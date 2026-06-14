@@ -1,0 +1,67 @@
+% chapters/ch03-problem.tex
+
+\chapter{RESEARCH PROBLEM, QUESTIONS, AND OBJECTIVES}
+
+\section{Problem Statement}
+
+Given a failed multi-agent execution log, current automated methods predominantly assign blame by prompting an LLM to identify the erroneous step or by structured causal reasoning over the transcript. These approaches conflate pattern recognition with decisive-error identification and may not generalize across failure types such as cascading errors or team-effort failures. There remains no widely validated log-only method that attributes failures through \emph{statistical deviation from counterfactual step regeneration} without direct blame assignment.
+
+\section{Research Questions}
+
+\subsection{Main Research Question}
+
+How effectively can failure-responsible agents and decisive error steps be identified from failed LLM multi-agent logs using prefix-consistent regeneration and log-relative deviation scoring, compared to existing log-only and replay-based attribution methods?
+
+\subsection{Sub-Questions}
+
+\begin{enumerate}
+  \item How does CDA step-level accuracy compare to Who\&When baselines and A2P on the Algorithm-Generated and Hand-Crafted subsets?
+  \item What is the computational cost trade-off of regeneration-based attribution versus LLM-judge and replay-based methods?
+  \item On which failure types (early logic errors, verification failures, cascading errors) does deviation-based attribution agree or disagree with ground-truth labels?
+\end{enumerate}
+
+\section{Research Objectives}
+
+\subsection{General Objective}
+
+To design, implement, and evaluate Counterfactual Deviation Attribution (CDA) as a training-free, replay-free method for automated failure localization in LLM multi-agent systems.
+
+\subsection{Specific Objectives}
+
+\begin{enumerate}
+  \item To formalize the CDA decision procedure: prefix extraction, step regeneration, embedding-based deviation scoring, and log-relative outlier thresholding.
+  \item To implement CDA and reproduce Who\&When baseline and A2P comparison pipelines on the public benchmark dataset.
+  \item To evaluate agent-level and step-level accuracy, cost, and failure-type breakdown against baselines.
+  \item To analyze limitations including cascade failures, precursor vs.\ decisive step ambiguity, and deviation--error mismatch.
+\end{enumerate}
+
+\section{Objective Alignment Matrix}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Alignment of research questions, objectives, and methodology}
+  \label{tab:objective-alignment}
+  \small
+  \begin{tabular}{@{}p{4.5cm}p{4.5cm}p{4.5cm}@{}}
+    \toprule
+    \textbf{Research Question} & \textbf{Objective} & \textbf{Method / Output} \\
+    \midrule
+    RQ1 (accuracy) & SO1, SO2 & CDA implementation; Who\&When metrics \\
+    RQ2 (cost) & SO3 & API call / token counts; runtime \\
+    RQ3 (failure types) & SO4 & Error taxonomy analysis \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Scope and Delimitations}
+
+The study is limited to post-hoc attribution on static logs from the Who\&When benchmark. It does not propose a new multi-agent system, does not fine-tune attribution models, and does not re-execute agent environments (unlike CAR). Attribution outputs a single agent--step pair per failure, consistent with the benchmark evaluation protocol.
+
+\section{Limitations and Assumptions}
+
+\begin{itemize}
+  \item Deviation from regenerations is a proxy for error, not equivalent to causal decisiveness.
+  \item Regeneration quality depends on the reference LLM and embedding model used.
+  \item Compute cost scales with the number of candidate steps and regeneration samples $k$.
+  \item Hand-Crafted logs (up to $\sim$130 steps) require candidate pruning or binary search to remain feasible.
+\end{itemize}

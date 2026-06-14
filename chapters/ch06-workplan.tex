@@ -1,0 +1,90 @@
+% chapters/ch06-workplan.tex
+
+\chapter{WORK PLAN, RESOURCES, AND RISK MANAGEMENT}
+
+\section{Semester Timeline}
+
+Figure~\ref{fig:gantt} presents the proposed work plan for the thesis period (adjust dates in \texttt{metadata.tex} and the chart below).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{ganttchart}[
+    x unit=0.42cm,
+    y unit title=0.55cm,
+    y unit chart=0.5cm,
+    vgrid,
+    hgrid,
+    title/.style={draw=none, fill=gray!20},
+    title label font=\small\bfseries,
+    bar/.append style={fill=gray!45},
+    bar label font=\small,
+    group/.append style={fill=gray!25},
+    milestone/.append style={fill=orange!70},
+    milestone label font=\small
+  ]{1}{24}
+    \gantttitle{Thesis Work Plan (24 Weeks --- adjust as needed)}{24} \\
+    \gantttitlelist{1,...,24}{1} \\
+
+    \ganttgroup{Phase 1: Literature \& Proposal}{1}{4} \\
+    \ganttbar{Literature review}{1}{3} \\
+    \ganttbar{Proposal writing \& defense}{3}{4} \\
+    \ganttmilestone{Proposal submitted}{4} \\
+
+    \ganttgroup{Phase 2: Implementation}{5}{12} \\
+    \ganttbar{Log parser \& Who\&When loader}{5}{6} \\
+    \ganttbar{CDA core (regen + embed + score)}{7}{10} \\
+    \ganttbar{Baseline reproduction}{9}{11} \\
+    \ganttmilestone{Working pipeline}{12} \\
+
+    \ganttgroup{Phase 3: Evaluation}{13}{18} \\
+    \ganttbar{Full benchmark run}{13}{15} \\
+    \ganttbar{Ablations \& failure analysis}{15}{17} \\
+    \ganttmilestone{Results complete}{18} \\
+
+    \ganttgroup{Phase 4: Thesis Writing}{19}{24} \\
+    \ganttbar{Draft thesis chapters}{19}{22} \\
+    \ganttbar{Revision \& submission}{23}{24} \\
+    \ganttmilestone{Thesis submission}{24}
+  \end{ganttchart}
+  \caption{Gantt chart of proposed thesis activities}
+  \label{fig:gantt}
+\end{figure}
+
+\section{Resource and Budget Estimation}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Estimated resources for thesis completion}
+  \label{tab:resources}
+  \small
+  \begin{tabular}{@{}p{4cm}p{3cm}p{6cm}@{}}
+    \toprule
+    \textbf{Resource} & \textbf{Cost} & \textbf{Notes} \\
+    \midrule
+    LLM API (regeneration + baselines) & Low--moderate & Dev subset first; cache embeddings \\
+    Embedding API & Low & One embedding per step/regeneration \\
+    Compute (local) & Free & MacBook / lab machine \\
+    Who\&When dataset & Free & HuggingFace / GitHub \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Risk Management Matrix}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Risk management plan}
+  \label{tab:risks}
+  \small
+  \begin{tabular}{@{}p{3.5cm}p{2cm}p{4cm}p{4cm}@{}}
+    \toprule
+    \textbf{Risk} & \textbf{Level} & \textbf{Impact} & \textbf{Mitigation} \\
+    \midrule
+    CDA accuracy below A2P & Medium & Weak headline result & Report cost + failure-type analysis; honest comparison \\
+    API cost overrun & Medium & Delayed experiments & Prune candidates; smaller dev split; cache \\
+    Baseline reproduction issues & Low & Incomplete comparison & Use official repos; match subset \\
+    Time overrun & Medium & Incomplete thesis & Fixed-scope MVP; weekly milestones \\
+    Similar prior work found & Low & Gap narrows & arXiv monitoring; emphasize mechanism difference \\
+    \bottomrule
+  \end{tabular}
+\end{table}

@@ -1,0 +1,86 @@
+% chapters/ch04-methodology.tex
+
+\chapter{RESEARCH METHODOLOGY}
+
+\section{Overall Research Design}
+
+This is an experimental computer science study: design a novel attribution algorithm (CDA), implement it on a public benchmark, and compare against published baselines under identical metrics. The research follows a design--implement--evaluate cycle over a 2--3 month MSc timeline.
+
+\section{Data, Materials, Tools, and Equipment}
+
+\subsection{Datasets}
+
+The primary dataset is Who\&When \parencite{zhang2025whowhen}: 184 annotated failure logs (126 Algorithm-Generated, 58 Hand-Crafted), each with failure-responsible agent, decisive error step, and natural-language explanation. Ground-truth labels are used for evaluation only.
+
+\subsection{Models and Software}
+
+\begin{itemize}
+  \item \textbf{Regeneration LLM:} Open-source or API model (e.g., GPT-4o-mini class) for prefix-consistent step regeneration.
+  \item \textbf{Embedding model:} Sentence-level encoder (e.g., \texttt{text-embedding-3-small} or open alternative) for deviation scoring.
+  \item \textbf{Baselines:} Who\&When official code; A2P repository for comparison \parencite{weng2025a2p}.
+  \item \textbf{Implementation:} Python 3.10+, HuggingFace \texttt{datasets}, NumPy, scikit-learn (or equivalent).
+\end{itemize}
+
+\section{CDA Algorithm}
+
+\subsection{Step 1: Log Parsing}
+
+Parse each JSON record into an ordered sequence of steps: agent name, role, content, and step index $t \in \{0, \ldots, T-1\}$.
+
+\subsection{Step 2: Candidate Step Selection}
+
+To limit cost, candidate steps are selected via agent-turn filtering (skip pure terminal outputs) and/or binary-search-style pruning inspired by Who\&When baselines. Full linear scan is reported as an ablation.
+
+\subsection{Step 3: Prefix-Consistent Regeneration}
+
+For candidate step $t$, construct prefix $P_t = \{s_0, \ldots, s_{t-1}\}$. Prompt the regeneration LLM with $P_t$ and agent role $a_t$ to produce $k$ independent samples of step $t$:
+\[
+\hat{s}_t^{(1)}, \ldots, \hat{s}_t^{(k)} \sim \text{Regenerate}(P_t, a_t)
+\]
+
+\subsection{Step 4: Deviation Scoring}
+
+Embed the observed step $s_t$ and each regeneration $\hat{s}_t^{(i)}$. Define deviation:
+\[
+d_t = \frac{1}{k}\sum_{i=1}^{k} \text{dist}\bigl(\text{embed}(s_t),\, \text{embed}(\hat{s}_t^{(i)})\bigr)
+\]
+where $\text{dist}$ is cosine distance (or equivalent metric).
+
+\subsection{Step 5: Log-Relative Threshold and Attribution}
+
+Normalize scores within the log:
+\[
+z_t = \frac{d_t - \mu_d}{\sigma_d + \epsilon}
+\]
+Flag steps with $z_t > \lambda$ (or $d_t \geq \alpha \cdot \max_j d_j$). The attributed step is:
+\[
+t^* = \min \{ t \mid t \text{ is flagged} \}
+\]
+Agent name $a_{t^*}$ is the predicted failure-responsible agent. Threshold parameter $\lambda$ (or $\alpha$) is tuned on a held-out dev subset of Who\&When.
+
+\section{Validation and Evaluation Plan}
+
+\subsection{Primary Metrics}
+
+Agent-level accuracy and step-level accuracy, matching Who\&When and A2P reporting \parencite{zhang2025whowhen, weng2025a2p}.
+
+\subsection{Secondary Metrics}
+
+\begin{itemize}
+  \item Regeneration API calls and token cost per log
+  \item Accuracy by subset (Algorithm-Generated vs.\ Hand-Crafted)
+  \item Confusion patterns: precursor step vs.\ decisive step
+\end{itemize}
+
+\subsection{Ablation Studies}
+
+\begin{itemize}
+  \item Effect of regeneration count $k$
+  \item Threshold sensitivity ($\lambda$ or $\alpha$)
+  \item Candidate pruning vs.\ full scan
+  \item Embedding model choice
+\end{itemize}
+
+\section{Ethical, Legal, and Safety Considerations}
+
+The study uses publicly released benchmark logs. No human subjects are involved. API usage follows provider terms. AI-assisted writing is disclosed per university policy; all technical claims are verified against cited sources.

@@ -1,0 +1,38 @@
+% backmatter/appendices.tex
+
+\chapter{Sample Who\&When Log Structure}
+
+% Optional appendix — shows examiners you understand the data format
+
+\begin{verbatim}
+{
+  "question": "...",
+  "history": [
+    {"name": "Agent_A", "role": "assistant", "content": "..."},
+    {"name": "Computer_terminal", "role": "user", "content": "..."}
+  ],
+  "mistake_agent": "Agent_A",
+  "mistake_step": "3",
+  "mistake_reason": "..."
+}
+\end{verbatim}
+
+\chapter{Literature Matrix Template}
+
+% Duplicate and fill as you read papers
+
+\begin{table}[htbp]
+  \centering
+  \caption{Literature matrix (template)}
+  \label{tab:lit-matrix}
+  \scriptsize
+  \begin{tabular}{@{}p{2cm}p{2.5cm}p{2cm}p{2.5cm}p{2cm}p{2.5cm}@{}}
+    \toprule
+    \textbf{Author/Year} & \textbf{Focus} & \textbf{Method} & \textbf{Findings} & \textbf{Limitation} & \textbf{Gap for CDA} \\
+    \midrule
+    Zhang et al.\ 2025 & Who\&When & LLM judge & 14\% step acc. & LLM blame & Different decision \\
+    Weng et al.\ 2025 & A2P & Causal prompt & 47\% step (Alg) & LLM judge & Regen outlier \\
+    Shah 2026 & CAR & Replay + Shapley & Causal & Needs replay & Log-only alt. \\
+    \bottomrule
+  \end{tabular}
+\end{table}

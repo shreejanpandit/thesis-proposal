@@ -1,0 +1,9 @@
+% frontmatter/abstract.tex
+% Write the abstract LAST — replace the placeholder text below.
+
+\frontmatterchapter{ABSTRACT}
+
+Automated failure attribution in large language model (LLM) multi-agent systems---identifying which agent and which step caused a task failure---is essential for debugging but remains largely unsolved at step-level granularity. Existing log-only methods, including those evaluated on the Who\&When benchmark, rely on LLM-as-judge or structured causal prompting to assign blame, achieving limited step-level accuracy. This research proposes Counterfactual Deviation Attribution (CDA), a training-free and replay-free decision procedure that attributes failures without asking the model which step failed. Given a failed execution log, CDA regenerates candidate steps from their prefixes, embeds the observed and regenerated texts, and flags statistically deviant steps using a log-relative outlier threshold. The earliest flagged step yields the predicted failure-responsible agent and decisive error step. CDA will be implemented and evaluated on the Who\&When benchmark (184 annotated failure logs) against Who\&When baselines and A2P Scaffolding, measuring agent-level and step-level accuracy, computational cost, and failure-type analysis. Expected contributions include a novel attribution mechanism, an empirical comparison with prompting-based and replay-based alternatives, and an honest characterization of settings where deviation-based attribution succeeds or fails.
+
+\vspace{1cm}
+\noindent\textbf{Keywords:} \ProposalKeywords

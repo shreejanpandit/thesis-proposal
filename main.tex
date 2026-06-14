@@ -1,0 +1,53 @@
+% =============================================================================
+% main.tex — PU SoE MSc Research Proposal (CDA)
+% Compile: latexmk -pdf main.tex   (or upload folder to Overleaf)
+% =============================================================================
+
+\documentclass{pu-soe-proposal}
+
+\input{metadata.tex}
+
+\addbibresource{references.bib}
+
+% ---------------------------------------------------------------------------
+\begin{document}
+
+% ===== Preliminary pages (Roman numerals) ==================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\makecoverpage
+\input{frontmatter/declaration.tex}
+\input{frontmatter/supervisor.tex}
+\input{frontmatter/abstract.tex}
+
+% Table of contents + lists (auto-generated)
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+\cleardoublepage
+\input{frontmatter/abbreviations.tex}
+
+% ===== Main body (Arabic numerals from Chapter 1) ==========================
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{chapters/ch01-introduction.tex}
+\input{chapters/ch02-literature.tex}
+\input{chapters/ch03-problem.tex}
+\input{chapters/ch04-methodology.tex}
+\input{chapters/ch05-contributions.tex}
+\input{chapters/ch06-workplan.tex}
+
+% ===== References ===========================================================
+\cleardoublepage
+\printbibliography[title={REFERENCES}]
+
+% ===== Appendices (optional) ================================================
+\appendix
+\input{backmatter/appendices.tex}
+
+\end{document}

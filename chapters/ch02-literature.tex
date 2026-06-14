@@ -1,0 +1,63 @@
+% chapters/ch02-literature.tex
+
+\chapter{LITERATURE REVIEW AND RESEARCH GAP}
+
+\section{Theoretical Framework and Conceptual Background}
+
+% TODO: Decisive error step, log-only attribution, counterfactual reasoning
+Failure attribution requires distinguishing correlational errors from \emph{decisive} errors---steps that actually determined the failure outcome \parencite{zhang2025whowhen}. Counterfactual reasoning asks whether correcting a single step would have prevented failure; recent work operationalizes this through causal prompting (A2P) or executed replay (CAR) \parencite{weng2025a2p, shah2026car}.
+
+\section{Synthesis of Existing Work}
+
+\subsection{Who\&When Benchmark and Baselines}
+
+% TODO: Expand — All-at-Once, Step-by-Step, Binary Search
+Zhang et al.\ introduced Who\&When, comprising 184 annotated failure logs from algorithm-generated and hand-crafted multi-agent systems \parencite{zhang2025whowhen}. Baselines feed logs to an LLM judge using holistic, sequential, or binary-search strategies, achieving approximately 53.5\% agent-level and 14.2\% step-level accuracy.
+
+\subsection{A2P Scaffolding}
+
+% TODO: Abduct → Act → Predict; numbers
+A2P guides an LLM through abduction, intervention, and counterfactual prediction within a single inference pass, achieving 47.46\% (Algorithm-Generated) and 29.31\% (Hand-Crafted) step-level accuracy \parencite{weng2025a2p}. The decision mechanism remains LLM-based causal judgment over the full log.
+
+\subsection{Causal Agent Replay (CAR)}
+
+CAR intervenes on individual steps and re-executes the agent forward under a stochastic policy, using point-of-commitment rules and Shapley credit for interacting failures \parencite{shah2026car}. It addresses cascade and team-effort failures more rigorously than log-only judges, but requires live replay and substantial compute.
+
+\section{Methodological and Structural Limitations}
+
+Table~\ref{tab:related-comparison} summarizes how existing families differ from the proposed approach.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of failure attribution method families}
+  \label{tab:related-comparison}
+  \small
+  \begin{tabular}{@{}p{2.2cm}p{2.5cm}p{2.8cm}p{2.8cm}p{2.2cm}@{}}
+    \toprule
+    \textbf{Method} & \textbf{Input} & \textbf{Decision} & \textbf{Replay?} & \textbf{Training?} \\
+    \midrule
+    Who\&When baselines & Log & LLM judge & No & No \\
+    A2P & Log & LLM causal scaffold & No & No \\
+    CAR & Log + execution & Intervention + outcome shift & Yes & No \\
+    \textbf{CDA (proposed)} & \textbf{Log} & \textbf{Regeneration outlier} & \textbf{No} & \textbf{No} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Research Gap Identification}
+
+% TODO: Sharpen in your words
+Prior log-only methods decide attribution through LLM judgment or causal prompting. No existing Who\&When method uses \emph{prefix-consistent regeneration with statistical deviation scoring} as the sole decision mechanism. The gap is narrow but distinct: a different attribution algorithm, empirically comparable on the same benchmark, without system replay or training.
+
+Figure~\ref{fig:cda-overview} previews the proposed pipeline.
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{\parbox{0.88\textwidth}{\centering\vspace{2.2cm}
+    \textbf{[Figure placeholder --- CDA pipeline diagram]}\\[0.3cm]
+    \small Replace with \texttt{figures/cda-overview.pdf}\\
+    (Parse log $\rightarrow$ regenerate $\rightarrow$ embed $\rightarrow$ score $\rightarrow$ attribute)
+    \vspace{2.2cm}}}
+  \caption{High-level overview of Counterfactual Deviation Attribution (CDA)}
+  \label{fig:cda-overview}
+\end{figure}

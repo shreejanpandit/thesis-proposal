@@ -1,0 +1,25 @@
+% chapters/ch01-introduction.tex
+
+\chapter{INTRODUCTION}
+
+\section{Background and Context}
+
+% TODO: Broad context → narrow to MAS failure debugging
+Multi-agent systems built on large language models (LLMs) are increasingly deployed for complex tasks such as web browsing, data analysis, and collaborative problem solving \parencite{wu2024autogen, li2023camel}. When these systems fail, developers must inspect long conversational logs to determine \emph{who} made the error and \emph{when} it occurred. Manual attribution is slow, error-prone, and does not scale to production deployments.
+
+Automated failure attribution formalizes this debugging task: given a failed execution log, predict the failure-responsible agent and the decisive error step---the earliest step whose correction would most likely change the outcome from failure to success \parencite{zhang2025whowhen}.
+
+\section{Disciplinary Context}
+
+% TODO: Position within CS — algorithms, NLP, multi-agent systems
+This research sits at the intersection of multi-agent LLM systems, automated evaluation, and post-hoc trace analysis. The contribution is algorithmic: a new decision procedure for step-level attribution, not a new agent framework or application deployment.
+
+\section{Motivation Towards the Research}
+
+% TODO: Why now? Why step-level matters? Why not LLM-judge only?
+Step-level attribution accuracy of existing log-only baselines on the Who\&When benchmark remains below 17\% for direct LLM-judge methods, rising to approximately 47\% with structured causal prompting (A2P) \parencite{weng2025a2p}. These approaches treat attribution as language judgment. This thesis explores whether \emph{statistical deviation from prefix-consistent regeneration} offers a complementary, training-free alternative that does not ask the model to assign blame directly.
+
+\section{Problem in Brief}
+
+% Optional bridging paragraph before Chapter 2
+The central problem addressed is: \emph{How can failure-responsible agents and decisive error steps be identified from failed multi-agent logs without LLM blame assignment, system replay, or model training?}
