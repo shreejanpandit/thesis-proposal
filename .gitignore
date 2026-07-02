@@ -9,15 +9,23 @@
 *.out
 *.run.xml
 *.synctex.gz
+*.xdv
 *.toc
 *.lof
 *.lot
+*.nav
+*.snm
 *.pdf
+*-SAVE-ERROR
 
-# Keep a committed build optional — uncomment if you want to track PDF
+# Keep a committed build optional — uncomment if you want to track a specific PDF
 # !proposal.pdf
 
 # OS / editor
 .DS_Store
 *.swp
 *~
+
+# Python venv and caches for figure scripts
+.venv/
+.matplotlib/

@@ -1,38 +1,57 @@
 % backmatter/appendices.tex
 
-\chapter{Sample Who\&When Log Structure}
+\chapter{SAMPLE WHO\&WHEN FAILURE CASE}
 
-% Optional appendix — shows examiners you understand the data format
+One algorithm-generated case from the Who and When benchmark \parencite{zhang2025whowhen} (\texttt{12.json}). Step \texttt{content} text is shortened; field names match the published dataset.
 
+\begin{small}
 \begin{verbatim}
 {
-  "question": "...",
+  "is_correct": false,
+  "question": "As of May 2023, how many stops are between
+    South Station and Windsor Gardens on MBTA's
+    Franklin-Foxboro line (not included)?",
+  "question_ID": "db4fd70a-2d37-40ea-873f-9433dc5e301f",
+  "level": 2,
+  "ground_truth": "10",
   "history": [
-    {"name": "Agent_A", "role": "assistant", "content": "..."},
-    {"name": "Computer_terminal", "role": "user", "content": "..."}
+    {
+      "name": "MBTA_FranciscoFoxboroLine_Expert",
+      "role": "assistant",
+      "content": "You are given a task and a plan from
+        your manager. [truncated]"
+    },
+    {
+      "name": "Verification_Expert",
+      "role": "user",
+      "content": "To verify the number of stops ... we'll
+        check the official source. [truncated]"
+    },
+    {
+      "name": "Computer_terminal",
+      "role": "user",
+      "content": "exitcode: 0\nCode output: 12\n12"
+    },
+    {
+      "name": "MBTA_FranciscoFoxboroLine_Expert",
+      "role": "assistant",
+      "content": "There are 12 stops between South Station
+        and Windsor Gardens. [truncated]"
+    },
+    {
+      "name": "MBTA_FranciscoFoxboroLine_Expert",
+      "role": "assistant",
+      "content": "TERMINATE"
+    }
   ],
-  "mistake_agent": "Agent_A",
-  "mistake_step": "3",
-  "mistake_reason": "..."
+  "mistake_agent": "Verification_Expert",
+  "mistake_step": 1,
+  "mistake_reason": "The agent uses internal knowledge
+    instead of searching for up-to-date information as of
+    May 2023.",
+  "system_prompt": { "...": "per-agent prompts; omitted" }
 }
 \end{verbatim}
+\end{small}
 
-\chapter{Literature Matrix Template}
-
-% Duplicate and fill as you read papers
-
-\begin{table}[htbp]
-  \centering
-  \caption{Literature matrix (template)}
-  \label{tab:lit-matrix}
-  \scriptsize
-  \begin{tabular}{@{}p{2cm}p{2.5cm}p{2cm}p{2.5cm}p{2cm}p{2.5cm}@{}}
-    \toprule
-    \textbf{Author/Year} & \textbf{Focus} & \textbf{Method} & \textbf{Findings} & \textbf{Limitation} & \textbf{Gap for CDA} \\
-    \midrule
-    Zhang et al.\ 2025 & Who\&When & LLM judge & 14\% step acc. & LLM blame & Different decision \\
-    Weng et al.\ 2025 & A2P & Causal prompt & 47\% step (Alg) & LLM judge & Regen outlier \\
-    Shah 2026 & CAR & Replay + Shapley & Causal & Needs replay & Log-only alt. \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+Benchmark labels (\texttt{mistake\_agent}, \texttt{mistake\_step}) are used only for evaluation, not inside the proposed attribution procedure.
