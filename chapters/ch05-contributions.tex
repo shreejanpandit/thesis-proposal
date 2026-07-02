@@ -2,25 +2,42 @@
 
 \chapter{EXPECTED CONTRIBUTIONS AND OUTCOMES}
 
-\section{Scholarly and Technical Outputs}
+\section{Original Scholarly Contributions}
+
+This thesis is expected to produce the following original contributions:
+
+\noindent\textbf{C1: Log-Only Failure Attribution via Step Regeneration and Deviation Scoring (Primary Contribution):}
+
+A log-only procedure for finding the failure-responsible agent and decisive error step in a multi agent log. Instead of asking an LLM to judge the trace \parencite{zhang2025whowhen,weng2025a2p} or replaying the agent system \parencite{shah2026car}, the method regenerates each step from the earlier context, converts the real and generated text to embedding vectors, computes a deviation score, and picks the earliest step with unusually high deviation.
+
+\noindent\textbf{C2: Empirical Evaluation on the Who and When Benchmark:}
+
+Agent-level and step-level accuracy results on the 184 failure logs, compared with published Who and When baselines and A2P on the same benchmark \parencite{zhang2025whowhen,weng2025a2p}. The baselines will not be re-run; published numbers will be used for comparison. This answers RQ1 and RQ2 in Chapter~3.
+
+\noindent\textbf{C3: Match and Miss Case Analysis:}
+
+A summary of failure logs where the proposed method matches or misses the benchmark labels for the failure-responsible agent and decisive error step. This shows where deviation-based attribution works and where it fails. This answers RQ3 in Chapter~3.
+
+\section{Technical Outputs}
 
 \begin{itemize}
-  \item A formal specification of Counterfactual Deviation Attribution (CDA).
-  \item An open-source implementation evaluated on Who\&When.
-  \item Empirical comparison with Who\&When baselines, A2P, and discussion of CAR as a replay-based contrast.
-  \item Failure-type analysis characterizing when deviation-based attribution succeeds or fails.
+  \item A Python pipeline to load Who and When logs, parse steps, regenerate text, compute deviation scores, and return a predicted agent and step \parencite{zhang2025whowhen}.
+  \item Evaluation results on 184 failure logs, with agent-level and step-level accuracy reported for algorithm-generated and hand-crafted subsets.
+  \item A comparison table with published Who and When baselines and A2P \parencite{zhang2025whowhen,weng2025a2p}.
+  \item A match and miss summary grouped by log type.
 \end{itemize}
 
-\section{Multi-Level Impact Analysis}
+\section{Academic Outputs}
 
-\subsection{Academic Contribution}
+The primary academic output is the MSc thesis submitted to Pokhara University, School of Engineering. Potential publication venues for a paper derived from this work include:
 
-A novel log-only attribution \emph{decision mechanism} distinct from LLM-as-judge and causal prompting, contributing to the algorithmic study of multi-agent debugging.
+\begin{itemize}
+  \item IEEE Access; open-access IEEE journal suitable for experimental computer science and AI research at MSc level.
+  \item AAAI (Association for the Advancement of Artificial Intelligence); major international AI conference where agent and LLM related work is published.
+\end{itemize}
 
-\subsection{Technical and Practical Contribution}
+\section{Contribution to National Context}
 
-A training-free tool that helps developers localize failures in agent logs without re-running production systems, with explicit cost--accuracy trade-offs documented.
+LLM based multi agent systems are starting to be used in software development, research, and education in Nepal as well. When these systems fail, developers and students must read long logs to find the cause. Many teams do not have resources to replay large agent systems or train custom models.
 
-\subsection{Societal and National Relevance}
-
-As LLM agents are adopted in education, industry, and public services in Nepal and globally, reliable post-hoc diagnosis supports safer deployment and faster iteration on agent systems.
+This thesis tests a method that works from a saved log only, using a public benchmark and standard Python tools. It can help build basic capacity among Nepali computer science graduates to work on automated debugging of LLM agent systems without needing special hardware or a live production deployment.

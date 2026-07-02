@@ -1,6 +1,6 @@
 # PU SoE MSc Research Proposal — LaTeX Template
 
-Professional LaTeX template for Pokhara University, School of Engineering research proposals (MSc / PhD). Pre-configured for the **CDA** thesis topic with PU SoE formatting from Dr. Udaya Raj Dhungana's guidelines.
+Professional LaTeX template for Pokhara University, School of Engineering research proposals (MSc / PhD). Pre-configured for the **deviation-based failure attribution** thesis topic with PU SoE formatting from Dr. Udaya Raj Dhungana's guidelines.
 
 ## Quick start
 
@@ -59,7 +59,7 @@ proposal-latex/
 | Chapter content | `chapters/chXX-*.tex` |
 | References | `references.bib` + `\cite{}` in chapters |
 | Gantt chart dates | `chapters/ch06-workplan.tex` |
-| CDA pipeline figure | add `figures/cda-overview.pdf`, update ch02 |
+| Attribution pipeline figure | add `figures/attribution-overview.pdf`, update ch04 |
 
 ## PU SoE formatting (built in)
 
@@ -119,7 +119,7 @@ Then compile with **XeLaTeX + biber** on Overleaf (Menu → Compiler → XeLaTeX
 
 ## Content status
 
-Chapter files contain **CDA starter text** and `% TODO` markers. Replace placeholders with your final prose. The old `Proposal_MSC_ShreejanPandit.docx` structure is mirrored; topic updated to CDA.
+Chapter files contain starter text and `% TODO` markers. Replace placeholders with your final prose. The old `Proposal_MSC_ShreejanPandit.docx` structure is mirrored; topic updated to deviation-based failure attribution via step regeneration.
 
 ## Submission
 

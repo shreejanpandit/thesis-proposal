@@ -2,89 +2,115 @@
 
 \chapter{WORK PLAN, RESOURCES, AND RISK MANAGEMENT}
 
-\section{Semester Timeline}
+\section{Work Plan and Timeline}
 
-Figure~\ref{fig:gantt} presents the proposed work plan for the thesis period (adjust dates in \texttt{metadata.tex} and the chart below).
+The main research work is planned for ten weeks after the proposal is approved. This covers implementation, evaluation on the Who and When benchmark, and thesis writing. The full semester allows about 2-3 months in total, including proposal revision and defense preparation.
+
+Table~\ref{tab:workplan} shows the week-by-week plan. Figure~\ref{fig:gantt} gives a visual timeline of the same schedule.
+
+{\small
+\captionsetup{justification=centering,singlelinecheck=true}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+  \caption{Ten-week detailed work plan for the MSc thesis} \label{tab:workplan} \\
+  \toprule
+  \textbf{Week} & \textbf{Phase} & \textbf{Activities} & \textbf{Deliverable} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{4}{c}{\small\textit{Table~\thetable\ (continued)}} \\
+  \toprule
+  \textbf{Week} & \textbf{Phase} & \textbf{Activities} & \textbf{Deliverable} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  1 & Literature & Finish reading Who and When, A2P, and related papers; download the 184 failure logs from GitHub or Hugging Face \parencite{zhang2025whowhen} & Notes on benchmark format and labels \\
+  2-3 & Implementation & Set up Python environment; build log parser; implement step regeneration through LLM API & Working parser and regeneration module \\
+  4-5 & Implementation & Add embedding-based deviation scoring and threshold rule; run pilot on a small log subset; fix LLM, embedding model, $k$, and threshold & Pilot results and fixed settings \\
+  6-7 & Evaluation & Run the method on all 184 failure logs; record agent-level and step-level accuracy & Accuracy results by subset \\
+  8 & Evaluation & Compare with published Who and When baselines and A2P; prepare match and miss summary \parencite{zhang2025whowhen,weng2025a2p} & Comparison table and match or miss notes \\
+  9-10 & Writing & Draft thesis chapters, figures, and references; revise after supervisor feedback & Complete thesis draft \\
+\end{longtable}
+}
 
 \begin{figure}[htbp]
   \centering
-  \begin{ganttchart}[
-    x unit=0.42cm,
-    y unit title=0.55cm,
-    y unit chart=0.5cm,
-    vgrid,
-    hgrid,
-    title/.style={draw=none, fill=gray!20},
-    title label font=\small\bfseries,
-    bar/.append style={fill=gray!45},
-    bar label font=\small,
-    group/.append style={fill=gray!25},
-    milestone/.append style={fill=orange!70},
-    milestone label font=\small
-  ]{1}{24}
-    \gantttitle{Thesis Work Plan (24 Weeks --- adjust as needed)}{24} \\
-    \gantttitlelist{1,...,24}{1} \\
-
-    \ganttgroup{Phase 1: Literature \& Proposal}{1}{4} \\
-    \ganttbar{Literature review}{1}{3} \\
-    \ganttbar{Proposal writing \& defense}{3}{4} \\
-    \ganttmilestone{Proposal submitted}{4} \\
-
-    \ganttgroup{Phase 2: Implementation}{5}{12} \\
-    \ganttbar{Log parser \& Who\&When loader}{5}{6} \\
-    \ganttbar{CDA core (regen + embed + score)}{7}{10} \\
-    \ganttbar{Baseline reproduction}{9}{11} \\
-    \ganttmilestone{Working pipeline}{12} \\
-
-    \ganttgroup{Phase 3: Evaluation}{13}{18} \\
-    \ganttbar{Full benchmark run}{13}{15} \\
-    \ganttbar{Ablations \& failure analysis}{15}{17} \\
-    \ganttmilestone{Results complete}{18} \\
-
-    \ganttgroup{Phase 4: Thesis Writing}{19}{24} \\
-    \ganttbar{Draft thesis chapters}{19}{22} \\
-    \ganttbar{Revision \& submission}{23}{24} \\
-    \ganttmilestone{Thesis submission}{24}
-  \end{ganttchart}
-  \caption{Gantt chart of proposed thesis activities}
+  \includegraphics[width=\textwidth]{figures/thesis_timeline}
+  \captionsetup{justification=centering,singlelinecheck=true}
+  \caption{Ten-week thesis timeline by activity phase}
   \label{fig:gantt}
 \end{figure}
 
-\section{Resource and Budget Estimation}
+\section{Required Resources}
 
-\begin{table}[htbp]
-  \centering
-  \caption{Estimated resources for thesis completion}
-  \label{tab:resources}
-  \small
-  \begin{tabular}{@{}p{4cm}p{3cm}p{6cm}@{}}
-    \toprule
-    \textbf{Resource} & \textbf{Cost} & \textbf{Notes} \\
-    \midrule
-    LLM API (regeneration + baselines) & Low--moderate & Dev subset first; cache embeddings \\
-    Embedding API & Low & One embedding per step/regeneration \\
-    Compute (local) & Free & MacBook / lab machine \\
-    Who\&When dataset & Free & HuggingFace / GitHub \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+Table~\ref{tab:resources} lists the resources needed for this thesis and their availability.
 
-\section{Risk Management Matrix}
+{\small
+\captionsetup{justification=centering,singlelinecheck=true}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+  \caption{Required resources and availability} \label{tab:resources} \\
+  \toprule
+  \textbf{Resource} & \textbf{Status} & \textbf{Notes} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{3}{c}{\small\textit{Table~\thetable\ (continued)}} \\
+  \toprule
+  \textbf{Resource} & \textbf{Status} & \textbf{Notes} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  Laptop & Available & Main machine for Python coding and benchmark runs \\
+  Who and When dataset & Available (free) & Public GitHub and Hugging Face copy \parencite{zhang2025whowhen} \\
+  Python and libraries & Available (free) & NumPy, pandas, Hugging Face \texttt{datasets}, and local scripts \\
+  LLM API & Required & Used for step regeneration; pilot on a small subset first \\
+  Embedding model (local or API) & Available & Used for deviation scoring; local option avoids extra API cost \\
+  Agent system replay & Not required & Method uses saved logs only; no live multi agent system needed \\
+  Supervisor time & Required & Weekly meetings and review \\
+\end{longtable}
+}
 
-\begin{table}[htbp]
-  \centering
-  \caption{Risk management plan}
-  \label{tab:risks}
-  \small
-  \begin{tabular}{@{}p{3.5cm}p{2cm}p{4cm}p{4cm}@{}}
-    \toprule
-    \textbf{Risk} & \textbf{Level} & \textbf{Impact} & \textbf{Mitigation} \\
-    \midrule
-    CDA accuracy below A2P & Medium & Weak headline result & Report cost + failure-type analysis; honest comparison \\
-    API cost overrun & Medium & Delayed experiments & Prune candidates; smaller dev split; cache \\
-    Baseline reproduction issues & Low & Incomplete comparison & Use official repos; match subset \\
-    Time overrun & Medium & Incomplete thesis & Fixed-scope MVP; weekly milestones \\
-    Similar prior work found & Low & Gap narrows & arXiv monitoring; emphasize mechanism difference \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\section{Risk Management Plan}
+
+Table~\ref{tab:risks} lists the main risks and how each will be handled.
+
+{\small
+\captionsetup{justification=centering,singlelinecheck=true}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
+  \caption{Risk management plan} \label{tab:risks} \\
+  \toprule
+  \textbf{Risk} & \textbf{Prob.} & \textbf{Impact} & \textbf{Mitigation Strategy} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{4}{c}{\small\textit{Table~\thetable\ (continued)}} \\
+  \toprule
+  \textbf{Risk} & \textbf{Prob.} & \textbf{Impact} & \textbf{Mitigation Strategy} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  Step-level accuracy below published A2P & Medium & Medium & Report results honestly; match and miss analysis still supports RQ3 \parencite{weng2025a2p} \\
+  High API cost on long hand-crafted logs & Medium & Medium & Run pilot first; reduce candidate steps on the longest logs if needed \\
+  Log parsing takes longer than expected & Low & Low & Follow the published Who and When file format; allow buffer time in Weeks 2-3 \\
+  Regenerated steps too unstable across runs & Medium & Medium & Fix LLM settings in pilot; adjust $k$ before the full benchmark run \\
+  Scope grows beyond Who and When & Medium & High & Keep scope fixed to 184 logs and log-only attribution; supervisor review at Week~5 \\
+\end{longtable}
+}
+
+\section{Feasibility Assessment}
+
+The proposed research is feasible for the following reasons:
+
+\begin{itemize}
+  \item The Who and When benchmark is public and already labeled, so no new data collection is needed \parencite{zhang2025whowhen}.
+  \item All main software is free and can run on a normal laptop with internet access.
+  \item No agent system replay, special hardware, or model training is required.
+  \item The embedding model can run locally, which reduces cost compared with using APIs for every step.
+  \item The pilot run in Weeks 4-5 checks the method on a small subset before the full 184-log run.
+  \item Even if accuracy does not beat stronger baselines such as A2P, the thesis can still be completed with a working pipeline, a fair comparison, and an honest discussion of results \parencite{weng2025a2p}.
+\end{itemize}

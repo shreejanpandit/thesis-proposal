@@ -1,6 +1,7 @@
 % =============================================================================
-% main.tex — PU SoE MSc Research Proposal (CDA)
-% Compile: latexmk -pdf main.tex   (or upload folder to Overleaf)
+% main.tex — PU SoE MSc Research Proposal
+% Compile: latexmk -pdf main.tex   (runs pdflatex + biber + pdflatex)
+% Do NOT use pdflatex alone — citations need biber for APA author–year format.
 % =============================================================================
 
 \documentclass{pu-soe-proposal}
@@ -12,10 +13,7 @@
 % ---------------------------------------------------------------------------
 \begin{document}
 
-% ===== Preliminary pages (Roman numerals) ==================================
-\pagenumbering{roman}
-\setcounter{page}{1}
-
+% ===== Preliminary pages (Roman numerals from ABSTRACT = IV) ===============
 \makecoverpage
 \input{frontmatter/declaration.tex}
 \input{frontmatter/supervisor.tex}
@@ -23,15 +21,15 @@
 
 % Table of contents + lists (auto-generated)
 \tableofcontents
-\cleardoublepage
-\listoffigures
-\cleardoublepage
+\clearpage
 \listoftables
-\cleardoublepage
+\clearpage
+\listoffigures
+\clearpage
 \input{frontmatter/abbreviations.tex}
 
 % ===== Main body (Arabic numerals from Chapter 1) ==========================
-\cleardoublepage
+\clearpage
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
@@ -43,11 +41,7 @@
 \input{chapters/ch06-workplan.tex}
 
 % ===== References ===========================================================
-\cleardoublepage
-\printbibliography[title={REFERENCES}]
-
-% ===== Appendices (optional) ================================================
-\appendix
-\input{backmatter/appendices.tex}
+\clearpage
+\printbibliography[title={REFERENCES},heading=bibintoc]
 
 \end{document}
