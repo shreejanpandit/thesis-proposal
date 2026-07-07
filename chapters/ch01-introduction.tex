@@ -1,16 +1,43 @@
+% !TEX root = ../main.tex
 % chapters/ch01-introduction.tex
 
 \chapter{INTRODUCTION}
 
 \section{Background and Context}
 
-Nowadays, LLM based multi agent systems are used rapidly. In this type of systems more than one agent work together on one task. For example, one agent can plan, another can call different tools, another may check the answer etc. When the task fails, everything is stored in a text log.
+An agent means one unit in the system that handles part of a task. One agent can plan, another can call different tools, another may check the answer etc. \parencite{wu2024autogen,russellnorvig2010aima}. When more than one agent works together on one task, it is called a multi agent system \parencite{li2023camel,cemri2025mast,wooldridge2009mas}. If each agent uses a large language model, it is an LLM based multi agent system \parencite{wu2024autogen,li2023camel,cemri2025mast}. When the task fails, everything is stored in a text log \parencite{zhang2025whowhen}.
 
-These logs can be very long. A developer must read them to find why the task failed and what caused it to fail. In multi agent system this process is harder than single agent system because many agents and many steps are mixed in one file. It is not enough to know only which task failed, but we also need to know which agent made the wrong step that led to failure at which point in the log. Finding them manually takes a lot of time and is more difficult when logs grow large. Faster and clearer attribution helps developers fix failed runs without reading the whole log each time.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/agent_russell_norvig}
+  \captionsetup{justification=centering,singlelinecheck=true}
+  \caption{An agent in its environment. The agent receives percepts through sensors and sends actions through actuators (adapted from \textcite{russellnorvig2010aima}, Fig.~2.1, p.~34).}
+  \label{fig:agent-environment}
+\end{figure}
 
-This research is in computer science field, in the area of multi agent systems and automated analysis of system logs. As agents use LLM, it is connected to NLP, but this work does not focus on training a new model or building a new agent system. The focus is on finding the failed agent and the step that led to failure using the log file. This research takes a failed log as input and tries to locate the wrong agent and wrong step. The result will be checked using the public Who and When benchmark and compared with existing log based methods.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/multi_agent_world}
+  \captionsetup{justification=centering,singlelinecheck=true}
+  \caption{A multi agent world: agents perceive, act, and communicate in a shared environment (adapted from \textcite{wooldridge2009mas}; \textcite{uhrmacher2009massim}).}
+  \label{fig:multi-agent-world}
+\end{figure}
+
+\clearpage
+
+These logs can be very long. A developer must read them to find why the task failed and what caused it to fail \parencite{zhang2025whowhen}. In multi agent system this process is harder than single agent system because many agents and many steps are mixed in one file. It is not enough to know only which task failed, but we also need to know which agent made the wrong step that led to failure at which point in the log \parencite{zhang2025whowhen}. Finding them manually takes a lot of time and is more difficult when logs get longer \parencite{zhang2025whowhen,cemri2025mast}. Faster and clearer attribution helps developers fix failed runs without reading the whole log each time.
+
+This research is in the computer science field, in the area of multi agent systems and automated analysis of system logs. As agents use LLM, it is connected to NLP, but this work does not focus on training a new model or building a new agent system. The focus will be on finding the failed agent and the step that led to failure using the log file. This research will take a failed log as input and try to locate the wrong agent and wrong step. The results will be checked using the public Who and When benchmark \parencite{zhang2025whowhen} and compared with existing log based methods \parencite{zhang2025whowhen,weng2025a2p}.
 
 \section{Motivation}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/whowhen_failure_attribution}
+  \captionsetup{justification=centering,singlelinecheck=true}
+  \caption{Failure attribution in LLM multi-agent systems: manual review is costly, while automated methods work from failure logs (adapted from \textcite{zhang2025whowhen}).}
+  \label{fig:whowhen-motivation}
+\end{figure}
 
 When a task fails in a multi agent system, developers need to read a long log file and find the issue manually. This becomes a real problem as these systems are used more and logs grow longer. There is a need for automated support to find which agent and which step caused the failure.
 
@@ -18,15 +45,58 @@ There is some existing work such as the Who\&When benchmark and A2P \parencite{z
 
 \section{Existing Approaches and Proposed Method}
 
-Figure~\ref{fig:approach-comparison} compares manual review, LLM-judge methods (Who and When baselines and A2P), replay-based CAR, and the proposed method on the same example failed log \parencite{zhang2025whowhen,weng2025a2p,shah2026car}. 
+Table~\ref{tab:approach-overview} summarizes how existing failure attribution approaches work on a failed multi agent log. The details come from the cited papers, not from a new experiment in this proposal.
 
-\begin{figure}[H]
+\begin{table}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/approach_comparison}
   \captionsetup{justification=centering,singlelinecheck=true}
-  \caption{Step-by-step flow of failure attribution methods on the same failed log}
-  \label{fig:approach-comparison}
-\end{figure}
+  \caption{Overview of failure attribution approaches on a failed log}
+  \label{tab:approach-overview}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+    \toprule
+    \textbf{Approach} &
+    \textbf{How it finds the error} &
+    \textbf{Log only?} &
+    \textbf{Replay?} &
+    \textbf{Source} \\
+    \midrule
+    Manual review &
+    Developer reads the full log and picks agent and step &
+    Yes &
+    No &
+    - \\
+    \addlinespace
+    Who and When baselines &
+    LLM reads the log and predicts the wrong agent and step &
+    Yes &
+    No &
+    \parencite{zhang2025whowhen} \\
+    \addlinespace
+    A2P &
+    LLM reads the log with a causal prompting scaffold &
+    Yes &
+    No &
+    \parencite{weng2025a2p} \\
+    \addlinespace
+    CAR &
+    Change one step and re-run the agent system to test causality &
+    No &
+    Yes &
+    \parencite{shah2026car} \\
+    \addlinespace
+    Proposed method (this thesis) &
+    Regenerate each step from the same prefix; flag steps with unusual deviation &
+    Yes &
+    No &
+    This research \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The Who and When baselines and A2P work from the saved log only \parencite{zhang2025whowhen,weng2025a2p}. They use an LLM to judge which agent and step failed. CAR needs the agent system to run again, so it is not log-only \parencite{shah2026car}. The proposed method also works from the log only, but it does not ask the LLM which step failed. It regenerates each step and uses deviation scoring to flag unusual steps. The full workflow is given in Chapter~4 (Figure~\ref{fig:attribution-overview}).
 
 \section{Problem Statement}
 
@@ -36,15 +106,15 @@ The main problem this proposal addresses is: \emph{given a failed multi agent lo
 
 \section{Research Gap}
 
-Section~1.3 and Figure~\ref{fig:approach-comparison} compared manual review, LLM-judge methods, replay-based methods, and the proposed method on the same example log. The Who and When baselines and A2P still depend on LLM judgment over the trace \parencite{zhang2025whowhen,weng2025a2p}. CAR depends on system replay \parencite{shah2026car}. In the reported results, step-level accuracy is still low for the log-based judge methods. There is room to test whether the wrong step can be found from the log alone by regenerating each step from the same prefix and flagging steps where the observed text looks unusual, without asking the LLM which step failed and without re-executing the agent system.
+Section~1.3 and Table~\ref{tab:approach-overview} summarized manual review, LLM-judge methods, replay-based methods, and the proposed method on a failed log. The Who and When baselines and A2P still depend on LLM judgment over the trace \parencite{zhang2025whowhen,weng2025a2p}. CAR depends on system replay \parencite{shah2026car}. In the reported results, step-level accuracy is still low for the log-based judge methods. There is room to test whether the wrong step can be found from the log alone by regenerating each step from the same prefix and flagging steps where the observed text looks unusual, without asking the LLM which step failed and without re-executing the agent system.
 
 \section{Objectives}
 
-The general objective is to design, implement, and evaluate a log-only deviation-based failure attribution procedure via step regeneration on the Who and When benchmark.
+The general objective is to design, develop, and evaluate a log-only deviation-based failure attribution procedure via step regeneration on the Who and When benchmark.
 
 The specific objectives are:
 \begin{enumerate}
-  \item To implement the proposed method, including log parsing, step regeneration, and deviation scoring.
+  \item To develop a log-only deviation-based failure attribution procedure based on log parsing, step regeneration, and deviation scoring.
   \item To evaluate the method on the Who and When benchmark using agent-level and step-level accuracy, compare the results with published baselines and A2P, and report where predictions match or miss the labels.
 \end{enumerate}
 

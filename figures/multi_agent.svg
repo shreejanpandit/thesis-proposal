@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="140" viewBox="0 0 520 140">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#222"/>
+    </marker>
+  </defs>
+  <rect x="20" y="45" width="90" height="50" rx="4" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="65" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Agent 1</text>
+  <rect x="190" y="45" width="90" height="50" rx="4" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="235" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Agent 2</text>
+  <rect x="360" y="45" width="90" height="50" rx="4" fill="#fff" stroke="#222" stroke-width="1.5"/>
+  <text x="405" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Agent 3</text>
+  <line x1="110" y1="70" x2="188" y2="70" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="280" y1="70" x2="358" y2="70" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="260" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">Multi agent system (one task)</text>
+</svg>

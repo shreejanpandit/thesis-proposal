@@ -12,7 +12,7 @@ FIG_DIR = ROOT / "figures"
 tasks = [
     ("Literature Review\n& Dataset", 1, 1, "Literature"),
     ("Parser &\nLLM Regeneration", 2, 2, "Implementation"),
-    ("Deviation Scoring\n& Pilot Study", 4, 2, "Implementation"),
+    ("Deviation Scoring\n& Small Run", 4, 2, "Implementation"),
     ("Full Experimental\nEvaluation", 6, 2, "Evaluation"),
     ("Baseline Comparison\n& Error Analysis", 8, 1, "Evaluation"),
     ("Thesis Writing\n& Revision", 8, 3, "Writing"),

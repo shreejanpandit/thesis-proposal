@@ -1,10 +1,11 @@
+% !TEX root = ../main.tex
 % chapters/ch04-methodology.tex
 
 \chapter{RESEARCH METHODOLOGY}
 
 \section{Research Design}
 
-This research follows an experimental design. First, the proposed method will be built in Python. Then it will be run on the Who and When benchmark and the results will be compared with the log-only baselines and A2P using the same metrics \parencite{zhang2025whowhen,weng2025a2p}.
+This research follows an experimental design. First, the proposed method is likely to be built in Python. Then it will be run on the Who and When benchmark and the results will be compared with the log-only baselines and A2P using the same metrics \parencite{zhang2025whowhen,weng2025a2p}.
 
 Table~\ref{tab:objective-alignment} in Chapter~3 shows how the objectives link to this work. In short, the method will be implemented, tested on 184 failure logs, and checked using agent-level and step-level accuracy. The benchmark labels will be used only to check the final predictions, not inside the method itself.
 
@@ -16,9 +17,18 @@ The data will come from the public Who and When benchmark \parencite{zhang2025wh
 
 The dataset is available from GitHub and Hugging Face \parencite{zhang2025whowhen}. This research will use the saved log text and the labels only. System prompts, tools, and live agent setup are not needed because the original systems will not be replayed.
 
+\Needspace{34\baselineskip}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/whowhen_task_example}
+  \captionsetup{justification=centering,singlelinecheck=true}
+  \caption{A task example from the Who and When benchmark. Each case annotates the failure-responsible agent, the decisive error step, and a short reason in the failure log (adapted from \textcite{zhang2025whowhen}).}
+  \label{fig:whowhen-task-example}
+\end{figure}
+
 \section{Tools and Software Environment}
 
-The proposed method will be implemented in Python. Table~\ref{tab:software-tools} lists the main tools. The LLM and embedding model will be chosen in a small pilot run and then kept fixed for the main experiments.
+The proposed method may be implemented in Python. Table~\ref{tab:software-tools} lists the main tools that are expected for this research. The LLM and embedding model are likely to be chosen in a small run and then kept fixed for the main experiments.
 
 \begin{table}[H]
   \centering
@@ -26,9 +36,9 @@ The proposed method will be implemented in Python. Table~\ref{tab:software-tools
   \caption{Software tools and their roles in the research}
   \label{tab:software-tools}
   \footnotesize
-  \setlength{\tabcolsep}{3pt}
-  \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}X@{}}
     \toprule
     \textbf{Tool} & \textbf{Version} & \textbf{Role} & \textbf{Purpose in Research} \\
     \midrule
@@ -38,11 +48,12 @@ The proposed method will be implemented in Python. Table~\ref{tab:software-tools
     Embedding model (local or API) & Fixed before run & Deviation scoring & Check how different the real step is from regenerated text \\
     NumPy & Latest & Numerical computing & Compute deviation scores and threshold \\
     pandas & Latest & Data processing & Store parsed steps and results \\
-    Jupyter Notebook & Latest & Analysis environment & Pilot runs and result checking \\
+    Jupyter Notebook & Latest & Analysis environment & small runs and result checking \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
+\clearpage
 \section{Proposed Procedure}
 
 For one failed log, the method takes the user query and the log text as input and returns one predicted agent and one predicted error step \parencite{zhang2025whowhen}. The benchmark labels are not used while the method is running. They are used only at the end to see whether the prediction is correct. The LLM is not asked which step failed.
@@ -97,12 +108,6 @@ A high deviation score means the embedding vector of the real step is far from t
 \section{Validation and Evaluation Plan}
 
 The method will be run on all 184 failure logs in the Who and When benchmark \parencite{zhang2025whowhen}. For each log, the predicted agent and step will be compared with the benchmark label.
-
-The same two scores used by Zhang et al.\ will be used \parencite{zhang2025whowhen}:
-\begin{itemize}
-  \item \textbf{Agent-level accuracy:} whether the predicted agent matches the label.
-  \item \textbf{Step-level accuracy:} whether the predicted step number matches the label.
-\end{itemize}
 
 Results will be reported for all 184 logs and also separately for algorithm-generated logs and hand-crafted logs \parencite{zhang2025whowhen,weng2025a2p}. These results will be compared with the three Who and When baselines (All-at-Once, Step-by-Step, and Binary Search) and with A2P. The baselines will not be re-run in this study. Published numbers from Zhang et al.\ and Weng et al.\ will be used for comparison \parencite{zhang2025whowhen,weng2025a2p}.
 

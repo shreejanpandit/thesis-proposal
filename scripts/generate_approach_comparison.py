@@ -98,8 +98,8 @@ def draw_panel(ax, panel):
     top = 0.84
     bottom = 0.16
     n = len(panel["steps"])
-    box_h = 0.075
     available = top - bottom
+    box_h = min(0.075, available / max(n, 1) * 0.82)
     gap = (available - n * box_h) / (n - 1) if n > 1 else 0
 
     y = top
@@ -162,29 +162,17 @@ def draw_panel(ax, panel):
 def main():
     plt.rcParams["font.family"] = "serif"
 
-    fig, axs = plt.subplots(2, 2, figsize=(8.5, 10))
+    fig, axs = plt.subplots(1, 4, figsize=(16, 4.8))
 
-    draw_panel(axs[0, 0], PANELS[0])
-    draw_panel(axs[0, 1], PANELS[1])
-    draw_panel(axs[1, 0], PANELS[2])
-    draw_panel(axs[1, 1], PANELS[3])
+    for ax, panel in zip(axs, PANELS):
+        draw_panel(ax, panel)
 
-    fig.text(
-        0.5,
-        0.98,
-        "Example log: Step 1 Planner → Step 2 Verifier (wrong) → Step 3 Writer → task fails",
-        ha="center",
-        va="top",
-        fontsize=9,
-        style="italic",
-    )
     fig.subplots_adjust(
-        left=0.05,
-        right=0.95,
-        top=0.94,
-        bottom=0.05,
-        wspace=0.18,
-        hspace=0.12,
+        left=0.03,
+        right=0.99,
+        top=0.96,
+        bottom=0.06,
+        wspace=0.10,
     )
 
     FIG_DIR.mkdir(parents=True, exist_ok=True)

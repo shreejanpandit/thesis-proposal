@@ -1,12 +1,15 @@
+% !TEX root = ../main.tex
 % chapters/ch03-problem.tex
 
 \chapter{RESEARCH PROBLEM, QUESTIONS AND OBJECTIVES}
 
 \section{Research Problem}
 
-When an LLM based multi agent system fails, the run is saved as a text log. Developers need to find the failure-responsible agent and the decisive error step. On the Who and When benchmark, the main log-only methods use an LLM as a judge \parencite{zhang2025whowhen}. A2P also works from the log only and guides the LLM through prompting \parencite{weng2025a2p}. Replay-based methods such as CAR need the system to run again, not only the saved log \parencite{shah2026car}. Step-level accuracy is still low in the reported results \parencite{zhang2025whowhen,weng2025a2p}.
+When an LLM based multi agent system fails, the run is saved as a text log. Developers need to find the failure-responsible agent and the decisive error step.
 
-This research asks whether the wrong agent and step can be found from a failed log only, without training a new model and without re-running the multi agent system. The idea is to regenerate each step from the same prefix in the log and flag steps where the observed text looks statistically unusual, without asking the LLM which step failed.
+Zhang et al.\ \parencite{zhang2025whowhen} studied this problem on the Who and When benchmark. They used an LLM as a judge to read the log and predict the wrong agent and step. Weng et al.\ \parencite{weng2025a2p} worked on the same benchmark with A2P, which also reads the log only but guides the LLM through prompting. Shah \parencite{shah2026car} proposed CAR, which needs the agent system to run again, not only a saved log. Zhang et al.\ and Weng et al.\ reported that step-level accuracy was still low in their results \parencite{zhang2025whowhen,weng2025a2p}.
+
+From this, the research problem is whether the wrong agent and step can be found from a failed log only, without training a new model and without re-running the multi agent system. The idea is to regenerate each step from the same prefix in the log and flag steps where the observed text looks statistically unusual, without asking the LLM which step failed.
 
 \section{Research Questions}
 
@@ -23,11 +26,11 @@ Can the proposed deviation-based method identify the failure-responsible agent a
 
 \section{Objectives}
 \noindent\textbf{General Objective:}
-To design, implement, and evaluate a log-only deviation-based failure attribution procedure via step regeneration on the Who and When benchmark.
+To design, develop, and evaluate a log-only deviation-based failure attribution procedure via step regeneration on the Who and When benchmark.
 
 \noindent\textbf{Specific Objectives:}
 \begin{enumerate}
-  \item To implement the proposed method, including log parsing, step regeneration, and deviation scoring.
+  \item To develop a log-only deviation-based failure attribution procedure based on log parsing, step regeneration, and deviation scoring.
   \item To evaluate the method on the Who and When benchmark using agent-level and step-level accuracy, compare the results with published baselines and A2P, and report where predictions match or miss the labels.
 \end{enumerate}
 \section{Objective Alignment Table}
@@ -51,7 +54,7 @@ Table~\ref{tab:objective-alignment} shows how the research questions, specific o
     \midrule
     RQ1 &
     General objective; SO1 &
-    Design, implement, and run the proposed method on the Who and When benchmark &
+    Design and implement the proposed method on the Who and When benchmark &
     Agent and step predictions for 184 failure logs \\
     RQ2 &
     SO2 &

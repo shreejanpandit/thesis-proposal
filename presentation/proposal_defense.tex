@@ -1,3 +1,4 @@
+% !TEX root = proposal_defense.tex
 % MSc Research Proposal Defense
 % Shreejan Pandit | School of Engineering, Pokhara University
 % Compile: cd presentation && pdflatex proposal_defense.tex && biber proposal_defense && pdflatex proposal_defense.tex
@@ -38,7 +39,7 @@
 \author{Shreejan Pandit\\[6pt]
 {\small PU Registration No.: 2024-1-23-0014 \quad Exam Roll No.: 242335004}}
 \institute{School of Engineering, Pokhara University}
-\date{June 2026}
+\date{July 2026}
 
 \begin{document}
 
@@ -65,138 +66,87 @@
 \section{Introduction}
 
 \begin{frame}{Background and Motivation}
-  \begin{wideitemize}
-    \item LLM based multi agent systems assign different roles to multiple agents on one task.
-    \item When the task fails, the execution is stored as a text log.
-    \item Long logs make it difficult to locate the failure-responsible agent and the decisive error step.
-    \item Manual review is time-consuming and becomes harder as logs grow.
-    \item Existing studies such as Who and When and A2P show that automated failure attribution is still difficult, especially at step level.
-    \item This motivates log based methods that do not require system replay or model training.
-  \end{wideitemize}
-\end{frame}
-
-\begin{frame}{Illustrative Example}
-  \textbf{User question:} How many stops are on the bus route from City A to City B?
-
-  \vspace{0.12cm}
-  {\small In this example, three agents run in order:}
-  \vspace{0.08cm}
-  \begin{center}
-    \begin{tikzpicture}[
-      box/.style={draw, rounded corners=2pt, minimum height=0.48cm, inner sep=4pt, font=\scriptsize, align=center},
-      arr/.style={-{Latex[length=1.8mm]}, semithick}
-    ]
-      \node[box] (user) {User};
-      \node[box, right=0.28cm of user] (plan) {Planner};
-      \node[box, right=0.28cm of plan] (ver) {Verifier};
-      \node[box, right=0.28cm of ver] (write) {Writer};
-      \node[right=0.28cm of write, font=\scriptsize] (fail) {task fails};
-      \draw[arr] (user) -- (plan);
-      \draw[arr] (plan) -- (ver);
-      \draw[arr] (ver) -- (write);
-      \draw[arr] (write) -- (fail);
-    \end{tikzpicture}
-  \end{center}
-
-  \vspace{0.08cm}
-  The run is saved as a log. Each row is one step:
-  \vspace{0.08cm}
-  {\small
-  \renewcommand{\arraystretch}{1.18}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.84\linewidth}>{\raggedleft\arraybackslash}p{0.10\linewidth}@{}}
-    \textbf{Planner} (Step 1): finds the official timetable for the route & OK \\
-    \textbf{Verifier} (Step 2): should count stops using that timetable, but guesses ``8 stops'' without reading it & \textbf{wrong} \\
-    \textbf{Writer} (Step 3): writes the final answer using the wrong count; the task fails & OK \\
-  \end{tabular}}
-
-  \vspace{0.15cm}
-  The log shows all three steps, but the task failed. A developer must find \textbf{who} went wrong (Verifier) and \textbf{when} (Step 2) without running the agents again.
+  \vspace{-0.15cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{4pt}
+        \item LLM based multi agent systems save each run as a text log when a task fails.
+        \item The developer must find which agent and step caused the failure.
+        \item Reading the full log by hand is slow.
+        \item \textcite{zhang2025whowhen} and \textcite{weng2025a2p} tested log-only methods on the Who and When benchmark; step-level accuracy is still low in their results.
+      \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{whowhen_failure_attribution}
+      \vspace{0.05cm}
+      {\tiny Failure attribution in LLM multi-agent systems (adapted from \textcite{zhang2025whowhen}).}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 \section{Literature Review}
 
 \begin{frame}{Comparison of Related Work}
-  \vspace{-0.15cm}
-  \footnotesize
-  \setlength{\tabcolsep}{8pt}
-  \renewcommand{\arraystretch}{1.45}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.5cm}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{2.4cm}@{}}
+  \vspace{-0.35cm}
+  {\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{1.35cm}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{2.1cm}@{}}
     \toprule
     \textbf{Author / Year} & \textbf{Focus} & \textbf{Method / Data} & \textbf{Key Findings} & \textbf{Limitation} \\
     \midrule
     Zhang et al.\ (2025) &
     Who and When &
-    184 failure logs; GPT-4o judge baselines &
-    53.5\% agent / 14.2\% step &
+    184 logs; GPT-4o judge baselines &
+    53.5\% agent-level / 14.2\% step-level &
     Low step-level accuracy \\
-    \addlinespace[0.35em]
+    \addlinespace[0.25em]
     Weng et al.\ (2025) &
     A2P &
     Who and When; log-only &
-    47.5\% / 29.3\% step-level &
+    \begin{minipage}[t]{\hsize}
+    Algo: 65.4\% agent-level / 47.5\% step-level\\[2pt]
+    Hand Craft: 58.6\% agent-level / 29.3\% step-level
+    \end{minipage} &
     Still uses LLM judgment \\
-    \addlinespace[0.35em]
+    \addlinespace[0.25em]
     Shah (2026) &
     CAR &
     Resample step; re-execute agent &
-    Synthetic test runs &
-    Needs system replay \\
-    \bottomrule
-  \end{tabularx}
-\end{frame}
-
-\begin{frame}{Comparison of Related Work (continued)}
-  \vspace{0.15cm}
-  \footnotesize
-  \setlength{\tabcolsep}{8pt}
-  \renewcommand{\arraystretch}{1.45}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.5cm}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{2.4cm}@{}}
-    \toprule
-    \textbf{Author / Year} & \textbf{Focus} & \textbf{Method / Data} & \textbf{Key Findings} & \textbf{Limitation} \\
-    \midrule
+    No Who and When accuracy reported &
+    Needs replay; synthetic tests only \\
+    \addlinespace[0.25em]
     Chen et al.\ (2026) &
     Trace\-Elephant &
-    Full traces with prompts and tools &
-    30\% step / 66\% agent &
-    Needs richer traces than logs \\
-    \addlinespace[0.35em]
-    This thesis &
-    Step regeneration &
-    Who and When; log-only &
-    To be measured on 184 logs &
-    Unusual text may not mean error \\
+    220 traces; full execution traces &
+    65.9\% agent-level / 30.3\% step-level &
+    Separate benchmark; not Who and When \\
     \bottomrule
   \end{tabularx}
+  }
 \end{frame}
 
 \begin{frame}{Comparison of Existing Approaches}
-  \vspace{-0.45cm}
+  \vspace{-0.4cm}
   \begin{center}
-    \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{approach_comparison}
+    \includegraphics[width=\linewidth]{approach_comparison}
   \end{center}
-\end{frame}
-
-\begin{frame}{Research Gap}
-  \textbf{What existing methods do}
-  \begin{wideitemize}
-    \item \textbf{Log-based} (Who and When, A2P): an LLM reads the trace and judges which agent and step failed
-    \item \textbf{Replay-based} (CAR): change one step and run the agent system again to test causality
-  \end{wideitemize}
-
-  \vspace{0.12cm}
-  \textbf{What is still missing}
-  \begin{wideitemize}
-    \item Step-level accuracy is still low in reported results (about 14\% for the best Who and When baselines)
-    \item LLM-judge methods depend on the model directly naming the failure step
-    \item Replay needs the live agent system, not only the saved log
-  \end{wideitemize}
+  \vspace{0.04cm}
+  {\tiny Overview of failure attribution approaches on a failed log (panels a--c based on \textcite{zhang2025whowhen,weng2025a2p,shah2026car}; panel d, this thesis).}
 \end{frame}
 
 \section{Research Problem and Objectives}
 
-\begin{frame}{Problem Statement}
-  \vspace{0.35cm}
-  {\large\itshape Given a failed multi agent log, how can we find the agent and the step that caused failure without replaying the system or training a new model?}
+\begin{frame}{Research Gap and Problem}
+  \textbf{Gap}\\[4pt]
+  {\small Who and When and A2P use an LLM on the log, CAR needs replay, and step-level accuracy is still low.}
+
+  \vspace{0.4cm}
+  \textbf{Problem}\\[4pt]
+  {\large Can the wrong agent and step be found from a failed log only, without training or re-running the system?}
 \end{frame}
 
 \begin{frame}{Research Questions}
@@ -209,22 +159,15 @@
   \textbf{Supporting Research Questions:}
   \begin{wideenum}
     \item {\small RQ2: How do agent-level and step-level accuracy of the proposed method compare with published Who and When baselines and A2P on the same benchmark?}
-    \item {\small RQ3: On which failure logs does the proposed method match or miss the benchmark labels for the failure-responsible agent and decisive error step?}
+    \item {\small RQ3: On which failure logs does the predicted agent and step match the benchmark labels?}
   \end{wideenum}
 \end{frame}
 
 \begin{frame}{Research Objectives}
-  \textbf{General Objective}
-  \vspace{0.1cm}
-
-  {\small To design, implement, and evaluate a log-only deviation-based failure attribution procedure via step regeneration on the Who and When benchmark.}
-
-  \vspace{0.25cm}
-  \textbf{Specific Objectives}
-  \begin{wideenum}
-    \item {\small To implement the proposed method, including log parsing, step regeneration, and deviation scoring.}
+  \begin{enumerate}\setlength{\itemsep}{10pt}
+    \item {\small To develop a log-only deviation-based failure attribution procedure based on log parsing, step regeneration, and deviation scoring.}
     \item {\small To evaluate the method on the Who and When benchmark using agent-level and step-level accuracy, compare the results with published baselines and A2P, and report where predictions match or miss the labels.}
-  \end{wideenum}
+  \end{enumerate}
 \end{frame}
 
 \section{Research Methodology}
@@ -262,32 +205,36 @@
 \end{frame}
 
 \begin{frame}{Evaluation Plan}
-  \textbf{Dataset}
-  \begin{wideitemize}
-    \item All 184 failure logs from the Who and When benchmark
-  \end{wideitemize}
-
-  \vspace{0.12cm}
-  \textbf{Metrics}
-  \begin{wideitemize}
-    \item Agent-level accuracy: whether the predicted agent matches the benchmark label
-    \item Step-level accuracy: whether the predicted step matches the benchmark label
-  \end{wideitemize}
-
-  \vspace{0.12cm}
-  \textbf{Comparison}
-  \begin{wideitemize}
-    \item Published Who and When baselines (All-at-Once, Step-by-Step, Binary Search) and A2P
-    \item Baselines will not be re-run; published numbers will be used
-  \end{wideitemize}
-
-  \vspace{0.12cm}
-  \textbf{Reporting}
-  \begin{wideitemize}
-    \item Overall results on all 184 logs
-    \item Separate results for algorithm-generated logs (126) and hand-crafted logs (58)
-    \item Match or miss per log for RQ3
-  \end{wideitemize}
+  \vspace{-0.35cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.44\textwidth}
+      {\scriptsize
+      \textbf{Dataset}
+      \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+        \item 184 failure logs (126 algorithm-generated, 58 hand-crafted)
+        \item Labels: agent, step, reason
+      \end{itemize}
+      \vspace{0.04cm}
+      \textbf{Metrics}
+      \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+        \item Agent-level and step-level accuracy
+      \end{itemize}
+      \vspace{0.04cm}
+      \textbf{Comparison \& reporting}
+      \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+        \item Compare with published Who and When baselines and A2P
+        \item For each log, check if the predicted agent and step match the labels (RQ3)
+        \item Report those results separately for algorithm-generated and hand-crafted logs
+      \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.54\textheight,keepaspectratio]{whowhen_task_example}
+      \vspace{0.02cm}
+      {\tiny Who and When task example (adapted from \textcite{zhang2025whowhen}).}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 \section{Expected Contributions}
@@ -295,15 +242,9 @@
 \begin{frame}{Expected Contributions}
   \begin{wideitemize}
     \item \textbf{C1:} A log-only failure attribution procedure via step regeneration and deviation scoring
-    \item \textbf{C2:} Empirical evaluation on the Who and When benchmark compared with published baselines and A2P (RQ1, RQ2)
+    \item \textbf{C2:} Evaluation on the Who and When benchmark compared with published baselines and A2P (RQ1, RQ2)
     \item \textbf{C3:} Match and miss analysis against benchmark labels (RQ3)
   \end{wideitemize}
-
-  \vspace{0.2cm}
-  \textbf{Technical output:} Python pipeline for log parsing, step regeneration, and deviation scoring
-
-  \vspace{0.15cm}
-  {\small Results may not exceed stronger baselines such as A2P; findings will be reported accordingly.}
 \end{frame}
 
 \section{Work Plan and Timeline}
@@ -313,7 +254,7 @@
     \includegraphics[width=0.9\textwidth]{thesis_timeline}
   \end{center}
   \vspace{0.1cm}
-  {\small Ten-week plan covering literature review, implementation, pilot study, full evaluation, and thesis writing}
+  {\small Ten-week plan covering literature review, implementation, small run, full evaluation, and thesis writing}
 \end{frame}
 
 \section{Risks and Limitations}
@@ -321,28 +262,26 @@
 \begin{frame}{Risks and Limitations}
   \textbf{Risks}
   \begin{wideitemize}
-    \item Step-level accuracy may remain below published A2P results
-    \item API cost may increase on long hand-crafted logs
-    \item Scope is fixed to 184 logs and log-only attribution
+    \item Step-level accuracy may stay below published A2P
+    \item API cost may be high on long hand-crafted logs
   \end{wideitemize}
   \vspace{0.2cm}
   \textbf{Limitations}
   \begin{wideitemize}
-    \item Unusual step text does not always correspond to a decisive error under the benchmark definition
-    \item Results depend on the choice of LLM, embedding model, $k$, and threshold
+    \item Unusual step text is not always a decisive error under Who and When
+    \item Results depend on LLM, embedding model, $k$, and threshold
+    \item Results may not beat A2P; they will be reported honestly
   \end{wideitemize}
 \end{frame}
 
 \section{Summary}
 
 \begin{frame}{Summary}
-  \begin{wideitemize}
-    \item Failure attribution in long multi agent logs remains a practical debugging problem
-    \item Existing log-only methods use LLM judgment; step-level accuracy is still limited
-    \item Replay-based methods require the live agent system
-    \item The proposed method regenerates each step from prefix context and flags unusual text
-    \item Evaluation will be conducted on the Who and When benchmark using standard accuracy metrics
-  \end{wideitemize}
+  \begin{itemize}\setlength{\itemsep}{10pt}
+    \item This study will use failed logs from Who and When only. The agent system will not be run again.
+    \item Each step will be regenerated from the prefix in the log. The earliest step with unusually high deviation will be the prediction.
+    \item Agent-level and step-level accuracy will be compared with published Who and When baselines and A2P.
+  \end{itemize}
 \end{frame}
 
 \begin{frame}[c]

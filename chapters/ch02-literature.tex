@@ -1,59 +1,60 @@
+% !TEX root = ../main.tex
 % chapters/ch02-literature.tex
 
 \chapter{LITERATURE REVIEW AND RESEARCH GAP}
 
 \section{Failure Attribution in Multi-Agent Systems}
 
-When multi agent systems fail on a task, developers need to find which part of the system caused the failure. Zhang et al.\ \parencite{zhang2025whowhen} call this failure attribution. They report that it is still underexplored and is often done manually by reading long logs. They propose automated failure attribution to reduce this manual work.
+When multi agent systems fail on a task, developers need to find which part of the system caused the failure. Zhang et al.\ \parencite{zhang2025whowhen} called this failure attribution. They reported that it was still underexplored and was often done manually by reading long logs. They proposed automated failure attribution to reduce this manual work.
 
-The task is that given a failed log from a multi agent system, automatically find the failure-responsible agent and the step where the error occurred \parencite{zhang2025whowhen}. In their benchmark, each failure is also annotated with a plain-language reason explaining why it happened.
+The task was that given a failed log from a multi agent system, automatically find the failure-responsible agent and the step where the error occurred \parencite{zhang2025whowhen}. In their benchmark, each failure was also annotated with a plain-language reason explaining why it happened.
 
-A log may contain several wrong steps, but not all of them cause the final task failure \parencite{zhang2025whowhen}. Zhang et al.\ define a decisive error as follows: if correcting the action of agent i at step t would change the outcome from failure to success, then that pair is decisive. They call the agent the failure-responsible agent and the step the decisive error step. When multiple decisive errors are present, they treat the earliest one in time as the principal cause.
+A log may contain several wrong steps, but not all of them cause the final task failure \parencite{zhang2025whowhen}. Zhang et al.\ defined a decisive error as follows: if correcting the action of agent i at step t would change the outcome from failure to success, then that pair was decisive. They called the agent the failure-responsible agent and the step the decisive error step. When multiple decisive errors were present, they treated the earliest one in time as the principal cause.
 
 \section{Synthesis of Existing Work}
 
 \subsection{Who and When Benchmark and Baselines}
 
-Zhang et al.\ introduced the Who and When dataset for automated failure attribution. The dataset contains failure logs from 127 multi agent systems and 184 annotated failure cases. The logs come from algorithm generated systems and one hand crafted system. Each case includes the user query, the full failure log, and labels for the responsible agent, the error step, and a short explanation of why the error occurred. For algorithm generated systems, each case also includes system prompts, tools, and agent names for that query.
+Zhang et al.\ introduced the Who and When dataset for automated failure attribution. The dataset contained failure logs from 127 multi agent systems and 184 annotated failure cases. The logs came from algorithm generated systems and one hand crafted system. Each case included the user query, the full failure log, and labels for the responsible agent, the error step, and a short explanation of why the error occurred. For algorithm generated systems, each case also included system prompts, tools, and agent names for that query.
 
-Zhang et al.\ measure methods using two main scores \parencite{zhang2025whowhen}. Agent-level accuracy checks whether the predicted failure-responsible agent is correct. Step-level accuracy checks whether the predicted decisive error step is correct. They also report step-level accuracy with tolerance, where a predicted step close to the true step is counted as correct.
+Zhang et al.\ measured methods using two main scores \parencite{zhang2025whowhen}. Agent-level accuracy checked whether the predicted failure-responsible agent was correct. Step-level accuracy checked whether the predicted decisive error step was correct. They also reported step-level accuracy with tolerance, where a predicted step close to the true step was counted as correct.
 
-They test three baseline methods that use an LLM as judge on the Who and When benchmark with GPT-4o. The experiments are done in two settings: when the correct query answer is given to the judge, and when it is not. The methods are:
+They tested three baseline methods that used an LLM as judge on the Who and When benchmark with GPT-4o. The experiments were done in two settings: when the correct query answer was given to the judge, and when it was not. The methods were:
 \begin{enumerate}
-  \item \textbf{All-at-Once} - the LLM reads the full failure log and predicts the agent and step together;
-  \item \textbf{Step-by-Step} - the LLM reads the log one step at a time and stops at the first step it marks as a mistake;
-  \item \textbf{Binary Search} - the LLM decides whether the error is in the upper or lower half of the log, and repeats until one step is left.
+  \item \textbf{All-at-Once} - the LLM read the full failure log and predicted the agent and step together;
+  \item \textbf{Step-by-Step} - the LLM read the log one step at a time and stopped at the first step it marked as a mistake;
+  \item \textbf{Binary Search} - the LLM decided whether the error was in the upper or lower half of the log, and repeated until one step was left.
 \end{enumerate}
 
-Zhang et al.\ report that the best methods reach about 53.5\% agent-level accuracy and 14.2\% step-level accuracy on the Who and When benchmark \parencite{zhang2025whowhen}. In their experiments with GPT-4o, All-at-Once works best for finding the responsible agent because it reads the full log. Step-by-Step works better for finding the exact error step in most settings. Step-level accuracy stays low overall, especially on hand-crafted logs with long conversations. This shows that automated failure attribution is still a hard problem.
+Zhang et al.\ reported about 53.5\% agent-level accuracy (All-at-Once) and 14.2\% step-level accuracy (Step-by-Step) on the Who and When benchmark \parencite{zhang2025whowhen}. In their experiments with GPT-4o, All-at-Once worked best for finding the responsible agent because it read the full log. Step-by-Step worked better for finding the exact error step in most settings. Step-level accuracy stayed low overall, especially on hand-crafted logs with long conversations. This showed that automated failure attribution was still a hard problem.
 
 \subsection{A2P Scaffolding}
 
-Weng et al.\ study the same failure attribution problem on failed multi agent logs \parencite{weng2025a2p}. They argue that prior methods on the Who and When benchmark treat attribution as pattern recognition over the log, which gives low step-level accuracy (below 17\%). They propose Abduct-Act-Predict (A2P), a prompting framework that guides an LLM through three steps in one inference pass. Abduction is used to find a hidden cause, Action to define a corrective step, and Prediction to check whether that change would have led to success. They evaluate A2P on the Who and When benchmark.
+Weng et al.\ studied the same failure attribution problem on failed multi agent logs \parencite{weng2025a2p}. They argued that prior methods on the Who and When benchmark treated attribution as pattern recognition over the log, which gave low step-level accuracy (below 17\%). They proposed Abduct-Act-Predict (A2P), a prompting framework that guided an LLM through three steps in one inference pass. Abduction was used to find a hidden cause, Action to define a corrective step, and Prediction to check whether that change would have led to success. They evaluated A2P on the Who and When benchmark.
 
-Weng et al.\ implement A2P as an extension of the All-at-Once baseline, so the LLM still reads the full failure log \parencite{weng2025a2p}. They only change the prompt, not the model architecture or the agent system. This means A2P is still log-only: it does not replay the system and does not need training. Before the log is sent to the LLM, each turn is prefixed with a step number and agent name.
+Weng et al.\ implemented A2P as an extension of the All-at-Once baseline, so the LLM still read the full failure log \parencite{weng2025a2p}. They only changed the prompt, not the model architecture or the agent system. This meant A2P was still log-only: it did not replay the system and did not need training. Before the log was sent to the LLM, each turn was prefixed with a step number and agent name.
 
-As A2P also uses the Who and When benchmark, Weng et al.\ test on 126 algorithm generated and 58 hand crafted failure cases \parencite{weng2025a2p}. On algorithm generated logs, A2P reaches 47.46\% step level accuracy compared to 16.67\% for All-at-Once. On hand crafted logs it reaches 29.31\% step level accuracy compared to 12.07\% for All-at-Once. This is a 2.85$\times$ and 2.43$\times$ improvement over All-at-Once respectively. It also gives higher step level accuracy than Step-by-Step and Binary Search in their comparison.
+As A2P also used the Who and When benchmark, Weng et al.\ tested on 126 algorithm generated and 58 hand crafted failure cases \parencite{weng2025a2p}. On algorithm generated logs, A2P reached 47.46\% step level accuracy compared to 16.67\% for All-at-Once. On hand crafted logs it reached 29.31\% step level accuracy compared to 12.07\% for All-at-Once. This was a 2.85$\times$ and 2.43$\times$ improvement over All-at-Once respectively. It also gave higher step level accuracy than Step-by-Step and Binary Search in their comparison.
 
 \subsection{Causal Agent Replay (CAR)}
 
-Shah proposes Causal Agent Replay (CAR) to find which step in an LLM agent run actually caused a failure \parencite{shah2026car}. Tools for observability and evaluation show what happened in a run, but not which step caused the bad outcome. Shah notes that LLM-judge methods on the Who and When benchmark reach only about 14\% step-level accuracy because they match patterns in the log instead of testing causality. CAR treats the run as a structural causal model, applies a do operation on one step, re-executes the agent forward, and checks how the outcome changes. This is a counterfactual test: it asks what would happen if that step were changed, not only what the log looks like.
+Shah proposed Causal Agent Replay (CAR) to find which step in an LLM agent run actually caused a failure \parencite{shah2026car}. Tools for observability and evaluation showed what happened in a run, but not which step caused the bad outcome. Shah noted that LLM-judge methods on the Who and When benchmark reached only about 14\% step-level accuracy because they matched patterns in the log instead of testing causality. CAR treated the run as a structural causal model, applied a do operation on one step, re-executed the agent forward, and checked how the outcome changed. This was a counterfactual test: it asked what would happen if that step were changed, not only what the log looked like.
 
-To run CAR, Shah rebuilds the agent state at each step and re-executes the agent forward from there \parencite{shah2026car}. This is not log-only like A2P because the system must be run again, not only read from a saved log. For each step, Shah keeps the earlier steps fixed, resamples the action at that step, and runs forward many times. Because the LLM is stochastic, the outcome is a distribution, and Shah reports confidence intervals on how much the bad outcome probability shifts. He uses a point-of-commitment rule to pick the step where re-deciding still changes the result, since resampling an early step also changes later random steps. When two steps together cause a failure, CAR also uses a Shapley estimator to split credit between them.
+To run CAR, Shah rebuilt the agent state at each step and re-executed the agent forward from there \parencite{shah2026car}. This was not log-only like A2P because the system had to be run again, not only read from a saved log. For each step, Shah kept the earlier steps fixed, resampled the action at that step, and ran forward many times. Because the LLM was stochastic, the outcome was a distribution, and Shah reported confidence intervals on how much the bad outcome probability shifted. He used a point-of-commitment rule to pick the step where re-deciding still changed the result, since resampling an early step also changed later random steps. When two steps together caused a failure, CAR also used a Shapley estimator to split credit between them.
 
-Shah tests CAR on simple fake runs where he already knows which step should be blamed \parencite{shah2026car}. In a three-step run where the middle step is the real cause, CAR points to that step. Steps after it do not look important. In another run, the task fails only when two steps both go wrong. Then CAR uses Shapley to share blame between those two steps, because one step alone is not enough to explain the failure. Shah mainly checks CAR this way rather than reporting full accuracy on the Who and When benchmark like A2P.
+Shah tested CAR on simple fake runs where he already knew which step should be blamed \parencite{shah2026car}. In a three-step run where the middle step was the real cause, CAR pointed to that step. Steps after it did not look important. In another run, the task failed only when two steps both went wrong. Then CAR used Shapley to share blame between those two steps, because one step alone was not enough to explain the failure. Shah mainly checked CAR this way rather than reporting full accuracy on the Who and When benchmark like A2P.
 
 \subsection{AgenTracer}
 
-Zhang et al.\ propose AgenTracer to build labeled failure data for multi agent systems \parencite{zhang2025agentracer}. It uses counterfactual replay and programmed fault injection to mark which step caused a failure, then trains a small model called AgenTracer-8B to find that step in long traces. This needs replay to make the data and training to run the tracer, so it is not a simple log-only method like A2P. They also test on the Who and When benchmark.
+Zhang et al.\ proposed AgenTracer to build labeled failure data for multi agent systems \parencite{zhang2025agentracer}. It used counterfactual replay and programmed fault injection to mark which step caused a failure, then trained a small model called AgenTracer-8B to find that step in long traces. This needed replay to make the data and training to run the tracer, so it was not a simple log-only method like A2P. They also tested on the Who and When benchmark.
 
 \subsection{TraceElephant}
 
-Chen et al.\ introduce TraceElephant, another failure attribution benchmark for multi agent systems \parencite{chen2026traceelephant}. Who and When logs mainly show agent outputs, but TraceElephant keeps full execution traces with inputs, prompts, tool calls, and system setup. They argue this matches how developers actually debug. With full traces they report about 30\% step level accuracy and about 66\% agent level accuracy, which is much better than using output-only logs like Who and When. Step level attribution is still harder than agent level, and they call for methods that use system architecture, not only the text log.
+Chen et al.\ introduced TraceElephant, another failure attribution benchmark for multi agent systems \parencite{chen2026traceelephant}. Who and When logs mainly showed agent outputs, but TraceElephant kept full execution traces with inputs, prompts, tool calls, and system setup. They argued this matched how developers actually debug. With full traces they reported about 30\% step level accuracy and about 66\% agent level accuracy, which was much better than using output-only logs like Who and When. Step level attribution was still harder than agent level, and they called for methods that used system architecture, not only the text log.
 
 \subsection{Other Related Work}
 
-Other recent work takes different approaches and needs different resources. FAMAS and DoVer re-run the live system to test which step caused failure \parencite{ge2025famas,huang2025dover}. StepFinder and GraphTracer train models on labeled failures \parencite{li2026stepfinder,zhang2025graphtracer}. MASPrism uses internal model signals such as token probabilities and attention, not only API text \parencite{wang2026masprism}. RAFFLES and ECHO use multi-step LLM reasoning or voting over the log \parencite{liu2025raffles,banerjee2025echo}. Ma et al.\ combine causal discovery with Shapley values on static traces \parencite{ma2025causal}. These methods show that failure attribution is active, but many need replay, training, or white-box access that this thesis avoids.
+Other recent work took different approaches and needed different resources. FAMAS and DoVer re-ran the live system to test which step caused failure \parencite{ge2025famas,huang2025dover}. StepFinder and GraphTracer trained models on labeled failures \parencite{li2026stepfinder,zhang2025graphtracer}. MASPrism used internal model signals such as token probabilities and attention, not only API text \parencite{wang2026masprism}. RAFFLES and ECHO used multi-step LLM reasoning or voting over the log \parencite{liu2025raffles,banerjee2025echo}. Ma et al.\ combined causal discovery with Shapley values on static traces \parencite{ma2025causal}. These methods showed that failure attribution was active, but many needed replay, training, or white-box access that this thesis avoided.
 
 \section{Literature Matrix}
 
@@ -78,7 +79,7 @@ Section~2.2 reviewed each work in detail. Table~\ref{tab:comparative-related} su
     Zhang et al.\ (2025) &
     Who and When benchmark; LLM judge baselines &
     184 failure logs; GPT-4o as judge &
-    About 53.5\% agent-level and 14.2\% step-level accuracy &
+    53.5\% agent-level (All-at-Once); 14.2\% step-level (Step-by-Step) &
     Step-level accuracy stays low; LLM assigns blame from the log \\
     \addlinespace
     Weng et al.\ (2025) &
@@ -97,7 +98,7 @@ Section~2.2 reviewed each work in detail. Table~\ref{tab:comparative-related} su
     AgenTracer data and tracer &
     Replay + fault injection; AgenTracer-8B &
     Trained tracer for long traces &
-    Needs replay for labels and training for the model \\
+    Needed replay for labels and training for the model \\
     \addlinespace
     Chen et al.\ (2026) &
     TraceElephant benchmark &
@@ -116,6 +117,6 @@ Section~2.2 reviewed each work in detail. Table~\ref{tab:comparative-related} su
 
 \section{Summary of Research Gap}
 
-The Who and When baselines and A2P take a failed log and use an LLM to find the wrong agent and step \parencite{zhang2025whowhen,weng2025a2p}. CAR changes a step and runs the agent system again to see if the task outcome changes \parencite{shah2026car}. In both cases, step-level accuracy is still low in the reported results.
+The Who and When baselines and A2P took a failed log and used an LLM to find the wrong agent and step \parencite{zhang2025whowhen,weng2025a2p}. CAR changed a step and ran the agent system again to see if the task outcome changed \parencite{shah2026car}. In the reported results, step-level accuracy was still low for the log-based judge methods.
 
-This thesis uses a failed log only. It does not train a new model and does not re-run the multi agent system. It tests whether the wrong step can be found by regenerating each step from the same prefix in the log, comparing the observed text to those outputs, and picking the earliest step that looks statistically unusual, without asking the LLM which step failed. Unlike CAR, it does not re-execute the agent system after resampling a step. This deviation-based approach via step regeneration is proposed and evaluated on the Who and When benchmark.
+This thesis will use a failed log only. It will not train a new model and will not re-run the multi agent system. It will test whether the wrong step can be found by regenerating each step from the same prefix in the log, comparing the observed text to those outputs, and picking the earliest step that looks statistically unusual, without asking the LLM which step failed. Unlike CAR, it will not re-execute the agent system after resampling a step. This deviation-based approach via step regeneration will be evaluated on the Who and When benchmark.
