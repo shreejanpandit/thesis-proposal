@@ -39,9 +39,9 @@ This research is in the computer science field, in the area of multi agent syste
   \label{fig:whowhen-motivation}
 \end{figure}
 
-When a task fails in a multi agent system, developers need to read a long log file and find the issue manually. This becomes a real problem as these systems are used more and logs grow longer. There is a need for automated support to find which agent and which step caused the failure.
+When a task fails in a multi agent system, developers need to read a long log file and find the issue manually. This becomes a real problem as these systems are used more, logs grow longer and need automated support to find which agent and which step caused the failure.
 
-There is some existing work such as the Who\&When benchmark and A2P \parencite{zhang2025whowhen,weng2025a2p}. They study failure attribution from logs using LLM based methods. This benchmark also helps to measure this problem. They show the problem is real, but finding the wrong step in a long log is still hard. This motivates further research on other log based methods that do not require replaying the system or training a new model.
+Some existing work such as the Who\&When benchmark and A2P \parencite{zhang2025whowhen,weng2025a2p} helps to measure this problem. They show the problem is real, but finding the wrong step in a long log is still hard. This motivates further research on other log based methods that do not require replaying the system or training a new model.
 
 \section{Existing Approaches and Proposed Method}
 
@@ -55,7 +55,7 @@ Table~\ref{tab:approach-overview} summarizes how existing failure attribution ap
   \footnotesize
   \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}X>{\centering\arraybackslash}p{0.10\textwidth}>{\centering\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
     \toprule
     \textbf{Approach} &
     \textbf{How it finds the error} &
@@ -93,7 +93,7 @@ Table~\ref{tab:approach-overview} summarizes how existing failure attribution ap
     No &
     This research \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 The Who and When baselines and A2P work from the saved log only \parencite{zhang2025whowhen,weng2025a2p}. They use an LLM to judge which agent and step failed. CAR needs the agent system to run again, so it is not log-only \parencite{shah2026car}. The proposed method also works from the log only, but it does not ask the LLM which step failed. It regenerates each step and uses deviation scoring to flag unusual steps. The full workflow is given in Chapter~4 (Figure~\ref{fig:attribution-overview}).
@@ -108,6 +108,7 @@ The main problem this proposal addresses is: \emph{given a failed multi agent lo
 
 Section~1.3 and Table~\ref{tab:approach-overview} summarized manual review, LLM-judge methods, replay-based methods, and the proposed method on a failed log. The Who and When baselines and A2P still depend on LLM judgment over the trace \parencite{zhang2025whowhen,weng2025a2p}. CAR depends on system replay \parencite{shah2026car}. In the reported results, step-level accuracy is still low for the log-based judge methods. There is room to test whether the wrong step can be found from the log alone by regenerating each step from the same prefix and flagging steps where the observed text looks unusual, without asking the LLM which step failed and without re-executing the agent system.
 
+\clearpage
 \section{Objectives}
 
 The general objective is to design, develop, and evaluate a log-only deviation-based failure attribution procedure via step regeneration on the Who and When benchmark.

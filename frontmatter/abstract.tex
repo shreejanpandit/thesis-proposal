@@ -4,5 +4,4 @@
 
 This research work intends to develop a log based method to find the failed agent and the wrong step from a multi agent system failure log, without reading the full trace by hand or using only LLM judgment over the log. The proposed method will take a failed log as input without replaying the agent system or training a new model. Each step will be regenerated from the earlier steps using an LLM, the real step text will be compared with the regenerated text, and steps that look unusual may be flagged. The first flagged step will be treated as the predicted error step, and the agent at that step as the predicted failed agent. The LLM will not be asked which step failed. The method will be implemented in Python and evaluated on the public Who and When benchmark with 184 failure logs. Agent-level and step-level accuracy will be reported and compared with published baselines and A2P.
 
-\vspace{1cm}
 \noindent\textbf{Keywords:} \ProposalKeywords

@@ -28,12 +28,15 @@
 \titlespacing*{\subsection}{0pt}{6pt}{4pt}
 \titlespacing*{\subsubsection}{0pt}{6pt}{4pt}
 
-% Front matter + chapter titles — same compact block as ABSTRACT
-\newcommand{\prelimheading}[1]{{\bfseries\fontsize{20}{24}\selectfont #1\par\vspace{6pt}}}
+% Front matter + chapter titles — centered; chapter number and title on separate lines
+% Use \centering (not center env) so title-to-body space matches across pages
+\newcommand{\prelimheading}[1]{%
+  {\centering\bfseries\fontsize{20}{24}\selectfont \MakeUppercase{#1}\par}%
+  \vspace{6pt}}
 \newcommand{\Pu@chapterhead}[1]{%
-  \begin{center}\begin{minipage}{\textwidth}\centering
-  {\bfseries\fontsize{20}{24}\selectfont \MakeUppercase{\@chapapp} \thechapter: \MakeUppercase{#1}\par}%
-  \end{minipage}\end{center}\vspace{6pt}}
+  {\centering\bfseries\fontsize{20}{24}\selectfont \MakeUppercase{\@chapapp} \thechapter\par}%
+  {\centering\bfseries\fontsize{20}{24}\selectfont \MakeUppercase{#1}\par}%
+  \vspace{6pt}}
 
 \makeatletter
 \newcommand{\Pu@chapter}[1]{%
@@ -88,7 +91,12 @@
 \renewcommand{\cftchappresnum}{CHAPTER~}
 \renewcommand{\cftchapaftersnum}{:}
 \renewcommand{\cftchapaftersnumb}{\space}
+% Same leader density for every TOC line (front matter + chapters + sections)
+\renewcommand{\cftdotsep}{4.5}
+\renewcommand{\cftchapdotsep}{\cftdotsep}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
 \setlength{\cftbeforechapskip}{0pt}
 \setlength{\cftbeforesecskip}{0pt}
 \setlength{\cftbeforefigskip}{0pt}

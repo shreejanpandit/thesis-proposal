@@ -17,7 +17,7 @@ Table~\ref{tab:workplan} shows the week-by-week plan. Figure~\ref{fig:gantt} giv
   \small
   \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{1.05}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.95cm}>{\raggedright\arraybackslash}p{2.55cm}>{\RaggedRight\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}@{}}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{2.6cm}>{\RaggedRight\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}@{}}
     \toprule
     \textbf{Week} & \textbf{Phase} & \textbf{Activities} & \textbf{Deliverable} \\
     \midrule
@@ -43,61 +43,53 @@ Table~\ref{tab:workplan} shows the week-by-week plan. Figure~\ref{fig:gantt} giv
 
 Table~\ref{tab:resources} lists the resources needed for this thesis and their availability.
 
-{\small
-\captionsetup{justification=centering,singlelinecheck=true}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
-  \caption{Required resources and availability} \label{tab:resources} \\
-  \toprule
-  \textbf{Resource} & \textbf{Status} & \textbf{Notes} \\
-  \midrule
-  \endfirsthead
-  \multicolumn{3}{c}{\small\textit{Table~\thetable\ (continued)}} \\
-  \toprule
-  \textbf{Resource} & \textbf{Status} & \textbf{Notes} \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endfoot
-  \bottomrule
-  \endlastfoot
-  Laptop & Available & Main machine for Python coding and benchmark runs \\
-  Who and When dataset & Available (free) & Public GitHub and Hugging Face copy \parencite{zhang2025whowhen} \\
-  Python and libraries & Available (free) & NumPy, pandas, Hugging Face \texttt{datasets}, and local scripts \\
-  LLM API & Required & Used for step regeneration; small subset first \\
-  Embedding model (local or API) & Available & Used for deviation scoring; local option avoids extra API cost \\
-  Agent system replay & Not required & Method uses saved logs only; no live multi agent system needed \\
-  Supervisor time & Required & Weekly meetings and review \\
-\end{longtable}
-}
+\begin{table}[H]
+  \centering
+  \captionsetup{justification=centering,singlelinecheck=true}
+  \caption{Required resources and availability}
+  \label{tab:resources}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\RaggedRight\arraybackslash}X@{}}
+    \toprule
+    \textbf{Resource} & \textbf{Status} & \textbf{Notes} \\
+    \midrule
+    Laptop & Available & Main machine for Python coding and benchmark runs \\
+    Who and When dataset & Available (free) & Public GitHub and Hugging Face copy \parencite{zhang2025whowhen} \\
+    Python and libraries & Available (free) & NumPy, pandas, Hugging Face \texttt{datasets}, and local scripts \\
+    LLM API & Required & Used for step regeneration; small subset first \\
+    Embedding model (local or API) & Available & Used for deviation scoring; local option avoids extra API cost \\
+    Agent system replay & Not required & Method uses saved logs only; no live multi agent system needed \\
+    Supervisor time & Required & Weekly meetings and review \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Risk Management Plan}
 
 Table~\ref{tab:risks} lists the main risks and how each will be handled.
 
-{\small
-\captionsetup{justification=centering,singlelinecheck=true}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{6.6cm}@{}}
-  \caption{Risk management plan} \label{tab:risks} \\
-  \toprule
-  \textbf{Risk} & \textbf{Prob.} & \textbf{Impact} & \textbf{Mitigation Strategy} \\
-  \midrule
-  \endfirsthead
-  \multicolumn{4}{c}{\small\textit{Table~\thetable\ (continued)}} \\
-  \toprule
-  \textbf{Risk} & \textbf{Prob.} & \textbf{Impact} & \textbf{Mitigation Strategy} \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endfoot
-  \bottomrule
-  \endlastfoot
-  Step-level accuracy below published A2P & Medium & Medium & Report results honestly; match and miss analysis still supports RQ3 \parencite{weng2025a2p} \\
-  High API cost on long hand-crafted logs & Medium & Medium & Run small subset first; reduce candidate steps on the longest logs if needed \\
-  Log parsing takes longer than expected & Low & Low & Follow the published Who and When file format; allow buffer time in Weeks 2-3 \\
-  Regenerated steps too unstable across runs & Medium & Medium & Fix LLM settings in small run; adjust $k$ before the full benchmark run \\
-  Scope grows beyond Who and When & Medium & High & Keep scope fixed to 184 logs and log-only attribution \\
-\end{longtable}
-}
+\begin{table}[H]
+  \centering
+  \captionsetup{justification=centering,singlelinecheck=true}
+  \caption{Risk management plan}
+  \label{tab:risks}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\RaggedRight\arraybackslash}X@{}}
+    \toprule
+    \textbf{Risk} & \textbf{Prob.} & \textbf{Impact} & \textbf{Mitigation Strategy} \\
+    \midrule
+    Step-level accuracy below published A2P & Medium & Medium & Report results honestly; match and miss analysis still supports RQ3 \parencite{weng2025a2p} \\
+    High API cost on long hand-crafted logs & Medium & Medium & Run small subset first; reduce candidate steps on the longest logs if needed \\
+    Log parsing takes longer than expected & Low & Low & Follow the published Who and When file format; allow buffer time in Weeks 2-3 \\
+    Regenerated steps too unstable across runs & Medium & Medium & Fix LLM settings in small run; adjust $k$ before the full benchmark run \\
+    Scope grows beyond Who and When & Medium & High & Keep scope fixed to 184 logs and log-only attribution \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Feasibility Assessment}
 

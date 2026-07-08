@@ -32,7 +32,7 @@ Zhang et al.\ reported about 53.5\% agent-level accuracy (All-at-Once) and 14.2\
 
 Weng et al.\ studied the same failure attribution problem on failed multi agent logs \parencite{weng2025a2p}. They argued that prior methods on the Who and When benchmark treated attribution as pattern recognition over the log, which gave low step-level accuracy (below 17\%). They proposed Abduct-Act-Predict (A2P), a prompting framework that guided an LLM through three steps in one inference pass. Abduction was used to find a hidden cause, Action to define a corrective step, and Prediction to check whether that change would have led to success. They evaluated A2P on the Who and When benchmark.
 
-Weng et al.\ implemented A2P as an extension of the All-at-Once baseline, so the LLM still read the full failure log \parencite{weng2025a2p}. They only changed the prompt, not the model architecture or the agent system. This meant A2P was still log-only: it did not replay the system and did not need training. Before the log was sent to the LLM, each turn was prefixed with a step number and agent name.
+Weng et al.\ implemented A2P as an extension of the All-at-Once baseline, so the LLM still read the full failure log \parencite{weng2025a2p}. They only changed the prompt, not the model architecture or the agent system. A2P was still log-only and did not replay the system. Before the log was sent to the LLM, each turn was prefixed with a step number and agent name.
 
 As A2P also used the Who and When benchmark, Weng et al.\ tested on 126 algorithm generated and 58 hand crafted failure cases \parencite{weng2025a2p}. On algorithm generated logs, A2P reached 47.46\% step level accuracy compared to 16.67\% for All-at-Once. On hand crafted logs it reached 29.31\% step level accuracy compared to 12.07\% for All-at-Once. This was a 2.85$\times$ and 2.43$\times$ improvement over All-at-Once respectively. It also gave higher step level accuracy than Step-by-Step and Binary Search in their comparison.
 
@@ -56,6 +56,7 @@ Chen et al.\ introduced TraceElephant, another failure attribution benchmark for
 
 Other recent work took different approaches and needed different resources. FAMAS and DoVer re-ran the live system to test which step caused failure \parencite{ge2025famas,huang2025dover}. StepFinder and GraphTracer trained models on labeled failures \parencite{li2026stepfinder,zhang2025graphtracer}. MASPrism used internal model signals such as token probabilities and attention, not only API text \parencite{wang2026masprism}. RAFFLES and ECHO used multi-step LLM reasoning or voting over the log \parencite{liu2025raffles,banerjee2025echo}. Ma et al.\ combined causal discovery with Shapley values on static traces \parencite{ma2025causal}. These methods showed that failure attribution was active, but many needed replay, training, or white-box access that this thesis avoided.
 
+\clearpage
 \section{Literature Matrix}
 
 Section~2.2 reviewed each work in detail. Table~\ref{tab:comparative-related} summarizes the main papers by focus, method, findings, and limits that matter for this thesis.
@@ -66,9 +67,9 @@ Section~2.2 reviewed each work in detail. Table~\ref{tab:comparative-related} su
   \caption{Literature matrix of failure attribution methods}
   \label{tab:comparative-related}
   \footnotesize
-  \setlength{\tabcolsep}{5pt}
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}X@{}}
     \toprule
     \textbf{Author / Year} &
     \textbf{Research Focus} &
@@ -112,11 +113,11 @@ Section~2.2 reviewed each work in detail. Table~\ref{tab:comparative-related} su
     Same problem; different resources &
     Not log-only black-box like this thesis \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 \section{Summary of Research Gap}
 
-The Who and When baselines and A2P took a failed log and used an LLM to find the wrong agent and step \parencite{zhang2025whowhen,weng2025a2p}. CAR changed a step and ran the agent system again to see if the task outcome changed \parencite{shah2026car}. In the reported results, step-level accuracy was still low for the log-based judge methods.
+The Who and When baselines and A2P used an LLM on the log to find the wrong agent and step \parencite{zhang2025whowhen,weng2025a2p}. CAR re-ran the agent system \parencite{shah2026car}. Step-level accuracy stayed low for log-based judge methods.
 
-This thesis will use a failed log only. It will not train a new model and will not re-run the multi agent system. It will test whether the wrong step can be found by regenerating each step from the same prefix in the log, comparing the observed text to those outputs, and picking the earliest step that looks statistically unusual, without asking the LLM which step failed. Unlike CAR, it will not re-execute the agent system after resampling a step. This deviation-based approach via step regeneration will be evaluated on the Who and When benchmark.
+This thesis will use a failed log only. It will not train a new model or re-run the multi agent system. It will regenerate each step from the same prefix and flag the earliest unusual step. The LLM will not be asked which step failed. Evaluation will use the Who and When benchmark.
