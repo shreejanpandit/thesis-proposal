@@ -1,0 +1,9 @@
+It seems like we encountered an issue with accessing the captions due to a subscription requirement for the API used. Instead of using the `get_youtube_caption` function, let's manually find and download the subtitles file (`.srt`) for the video if available. We can then analyze it locally.
+
+To proceed:
+1. Manually locate the `.srt` subtitle file or open captions in YouTube.
+2. Download and parse the file to find the exact moment when dinosaurs are shown followed by a number mentioned.
+
+Let's navigate to the video page, enable closed captions if they exist, download them, and then review them locally for the specific timestamp where dinosaurs appear along with the number being spoken after that scene.
+
+Once you have downloaded the `.srt` file or opened YouTube’s built-in captions, I will assist in parsing through it to identify the relevant part.

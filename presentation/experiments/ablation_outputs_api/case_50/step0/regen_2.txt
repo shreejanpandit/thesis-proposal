@@ -1,0 +1,19 @@
+```python
+# filename: analyze_vendors.py
+import pandas as pd
+
+# Load the dataset
+file_path = 'path_to_the_attached_file.csv'  # Update with the actual file path
+data = pd.read_csv(file_path)
+
+# Calculate the revenue to rent ratio
+data['revenue_to_rent_ratio'] = data['monthly_revenue'] / data['rent']
+
+# Find the vendor with the least money relative to rent
+least_profitable_vendor = data.loc[data['revenue_to_rent_ratio'].idxmin()]
+
+# Extract the type of that vendor
+vendor_type = least_profitable_vendor['type']
+
+print(vendor_type)
+```

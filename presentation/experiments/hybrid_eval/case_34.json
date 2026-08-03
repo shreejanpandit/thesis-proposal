@@ -1,0 +1,27 @@
+{
+  "case": 34,
+  "gt_step": 4,
+  "gt_agent": "Locomotive_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "CSVProcessing_Expert",
+      "deviation": 5.138674766776591
+    },
+    {
+      "step": 2,
+      "agent": "Locomotive_Expert",
+      "deviation": 3.7773973835021577
+    },
+    {
+      "step": 6,
+      "agent": "Verification_Expert",
+      "deviation": 2.7646810365279024
+    }
+  ],
+  "judge_raw": "{\"step\":6,\"agent\":\"Verification_Expert\"}",
+  "pred": {
+    "step": 6,
+    "agent": "Verification_Expert"
+  }
+}

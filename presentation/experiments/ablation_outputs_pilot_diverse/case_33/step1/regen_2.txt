@@ -1,0 +1,18 @@
+```python
+import requests
+
+# Define the DOI and construct the API request URL
+doi = "10.2307/j.ctv9b2xdv"
+url = f"https://api.crossref.org/works/{doi}/transform/application/x-bibtex"
+
+# Send a request to get the bibliographic data for the DOI
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    # Extract the content from the response
+    bibtex_data = response.text
+    print(bibtex_data)
+else:
+    print("Failed to retrieve the data.")
+```

@@ -1,0 +1,28 @@
+It seems that the `pre` tag with class `'cpp'` was not found in the HTML, which means we need to locate the C++ code section correctly.
+
+Let's adjust our approach by finding a more reliable way to extract the C++ source code from the URL. Here’s an updated script:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find all pre tags and filter for C++ code based on context or specific tags.
+code_sections = soup.find_all('pre')
+cpp_code = None
+for section in code_sections:
+    if "language-cpp" in section.parent.get("class", ""):
+        cpp_code = section.get_text()
+        break
+
+# Save the C++ code to a file
+with open('quicksort.cpp', 'w') as file:
+    file.write(cpp_code)
+
+print("C++ code fetched and saved to quicksort.cpp")
+```
+
+Let’s execute this script again to correctly fetch and save the C++ source code.

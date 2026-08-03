@@ -1,0 +1,18 @@
+I will access the book using the provided DOI to locate the specific endnote mentioned. Here is the code to fetch the relevant details from the DOI:
+
+```python
+import requests
+
+doi = "10.2307/j.ctv9b2xdv"
+url = f"https://doi.org/{doi}"
+response = requests.get(url)
+
+if response.status_code == 200:
+    content = response.text
+    # Code to parse the content and find the specific endnote
+    # Assuming a function parse_endnote is defined to extract the date
+    access_date = parse_endnote(content, page=11, paragraph=-2)  # Example function call
+    print(access_date)
+else:
+    print("Failed to retrieve the document.")
+```

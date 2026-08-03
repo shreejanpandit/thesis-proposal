@@ -1,0 +1,57 @@
+To resolve the error encountered during the execution, we need to modify the code to ensure it correctly accesses the content of the revisions without assuming the presence of the 'slots' key. Let's revise the `find_revision_with_image` function to accommodate this.
+
+Here's the updated plan:
+1. Adjust the code to handle the potential absence of the 'slots' key in the revision data.
+2. Re-run the updated code to retrieve and validate the date when the image of St. Thomas Aquinas was added.
+
+Here’s the revised code:
+
+```python
+import requests
+
+def get_wikipedia_page_revisions(page_title, limit=500):
+    URL = "https://en.wikipedia.org/w/api.php"
+    PARAMS = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvprop": "timestamp|ids|comment|content",
+        "rvlimit": limit
+    }
+
+    response = requests.get(URL, params=PARAMS)
+    data = response.json()
+    revisions = data['query']['pages'].popitem()[1]['revisions']
+    
+    return revisions
+
+def find_revision_with_image(revisions, image_keyword):
+    for revision in revisions:
+        if 'comment' in revision and image_keyword in revision['comment']:
+            return revision['timestamp'], revision['comment']
+        # Check if 'slots' exists and has the expected structure
+        if 'slots' in revision and 'main' in revision['slots']:
+            content = revision['slots']['main']['*']
+            if image_keyword in content:
+                return revision['timestamp'], revision['comment']
+    
+    return None
+
+# Get revisions for "Principle of double effect" page
+page_title = "Principle_of_double_effect"
+revisions = get_wikipedia_page_revisions(page_title)
+
+# Keyword to identify image addition
+image_keyword = "Thomas Aquinas"
+
+# Find the first revision where the image was added
+result = find_revision_with_image(revisions, image_keyword)
+
+if result:
+    print(f"First revision with image of St. Thomas Aquinas: {result[0]} with comment: {result[1]}")
+else:
+    print("Image of St. Thomas Aquinas not found in the revision history.")
+```
+
+Let's execute this corrected code to validate the date when the image was first added.

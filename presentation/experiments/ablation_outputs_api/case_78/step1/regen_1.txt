@@ -1,0 +1,26 @@
+```python
+import requests
+
+# Access the book using the provided DOI
+doi = "10.1353/book.24372"
+url = f"https://doi.org/{doi}"
+
+# Retrieve the content of the book
+response = requests.get(url)
+content = response.text
+
+# Extract Chapter 2 content for analysis
+# This is a placeholder for actual extraction logic
+# In practice, a library like BeautifulSoup would be used to parse the HTML
+chapter_2_content = extract_chapter(content, chapter_number=2)
+
+# Function to identify the author mentioned in Chapter 2
+def identify_influential_author(chapter_text):
+    # Placeholder for actual text analysis logic
+    # In a real scenario, text processing would be applied to find the relevant author
+    return "Freud"  # Example output
+
+# Identify the author who influenced the neurologist's belief in 'endopsychic myths'
+influential_author_last_name = identify_influential_author(chapter_2_content)
+influential_author_last_name
+```

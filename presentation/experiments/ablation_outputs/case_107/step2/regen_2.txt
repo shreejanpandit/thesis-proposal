@@ -1,0 +1,32 @@
+Based on my search, the Broad Institute and Ensembl are two major repositories that house updated versions of the canine reference genome. For a specific point in time such as May 2020, I will consult their release notes or changelogs to pinpoint the exact version available then.
+
+Starting with the Broad Institute's CanFam 3.1 assembly, which was an update from the initial mapping released around 2005, it seems that no major releases were made after this point up until May 2020; however, improvements and refinements continued to be added incrementally through patches.
+
+Next, I will check Ensembl for a more detailed timeline since they often provide thorough documentation regarding their genomic datasets. Let's verify the Ensembl release version relevant to May 2020 now.
+```python
+# Python code to fetch the latest dog genome assembly from Ensembl as of May 2020
+from Bio import Entrez
+
+Entrez.email = "example@example.com" # Always inform NCBI of your email address when using their API.
+
+handle = Entrez.esearch(db="assembly", term="Canis lupus familiaris[organism]", retmax=1)
+record = Entrez.read(handle)
+
+latest_assembly_accession = record["IdList"][0]
+print(f"The latest assembly accession for the dog genome as of May 2020 is: {latest_assembly_accession}")
+handle.close()
+
+# Now let's fetch information about this specific assembly
+assembly_handle = Entrez.esummary(db="assembly", id=latest_assembly_accession)
+assembly_record = Entrez.read(assembly_handle)
+
+release_date = assembly_record["DocumentSummarySet"]["DocumentSummary"][0]["AssemblyAccessionReleaseDate"]
+print(f"The release date of the latest dog genome assembly is: {release_date}")
+
+# Checking if this matches May 2020
+if "May" in release_date and "2020" in release_date:
+    print("The relevant data was indeed available as of May 2020.")
+else:
+    print(f"The most recent version before May 2020 would be the one immediately preceding {release_date}.")
+assembly_handle.close()
+```

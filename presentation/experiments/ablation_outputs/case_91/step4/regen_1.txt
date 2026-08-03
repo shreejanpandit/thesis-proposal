@@ -1,0 +1,16 @@
+It seems there's an issue with filtering by 'Platform' as the column might not be named exactly like that in the dataset or may not exist at all. Let's verify the correct column name for distinguishing between different media types and proceed accordingly.
+To identify the accurate column header, I will inspect the data structure again and manually check the labels.
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame, skipping rows to use the third as header
+df = pd.read_excel(file_path, skiprows=2)
+
+# Display all column names and first few records to identify media type column correctly
+print(df.head())
+```
+This code will display initial rows of the dataset along with their headers for closer examination.

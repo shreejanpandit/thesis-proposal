@@ -1,0 +1,27 @@
+{
+  "case": 102,
+  "gt_step": 1,
+  "gt_agent": "Filmography_Expert",
+  "candidates": [
+    {
+      "step": 5,
+      "agent": "IMDB_Ratings_Expert",
+      "deviation": 5.887559061798438
+    },
+    {
+      "step": 0,
+      "agent": "Filmography_Expert",
+      "deviation": 3.9090992532732542
+    },
+    {
+      "step": 8,
+      "agent": "IMDB_Ratings_Expert",
+      "deviation": 3.7006988241070875
+    }
+  ],
+  "judge_raw": "{\"step\": 5, \"agent\": \"IMDB_Ratings_Expert\"}",
+  "pred": {
+    "step": 5,
+    "agent": "IMDB_Ratings_Expert"
+  }
+}

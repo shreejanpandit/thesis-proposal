@@ -1,0 +1,20 @@
+To provide a comprehensive answer to your question about the 2015 Metropolitan Museum of Art exhibition, I will begin by searching for specific details regarding the visibility of hands in the depictions of the twelve animals of the Chinese zodiac featured in the exhibition. This will include examining exhibition catalogs and scholarly articles related to the event. 
+
+I'll start the search now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for the exhibition details
+search_url = "https://www.metmuseum.org/exhibitions/listing/2015/chinese-zodiac"
+response = requests.get(search_url)
+
+# Parse the HTML content
+soup = BeautifulSoup(response.content, 'html.parser')
+exhibition_details = soup.find_all('div', class_='exhibition-info')
+
+# Extract and print the exhibition details
+for detail in exhibition_details:
+    print(detail.text.strip())
+```

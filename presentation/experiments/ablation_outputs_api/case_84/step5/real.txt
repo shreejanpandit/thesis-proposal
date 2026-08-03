@@ -1,0 +1,16 @@
+exitcode: 1 (execution failed)
+Code output: 2024-12-19 12:37:12.219880: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2024-12-19 12:37:12.243424: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1734629832.269598 1276483 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1734629832.277368 1276483 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2024-12-19 12:37:12.305895: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_eb432961a4d78d1ea6c0774b8c1d02bf.py", line 6, in <module>
+    result = image_qa(image_path, question)
+  File "/home/CaptainAgent/groupchat/functions.py", line 172, in image_qa
+    image = image_processing(image)
+  File "/home/CaptainAgent/groupchat/functions.py", line 150, in image_processing
+    if isinstance(img, Image.Image):
+NameError: name 'Image' is not defined

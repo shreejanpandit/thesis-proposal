@@ -1,0 +1,64 @@
+The search results provide several sources listing eateries near Harkness Memorial State Park. Next, I'll focus on extracting details about the restaurants and determining their operating hours on Wednesdays to identify those open until at least 11 PM. Here's a structured approach:
+
+1. Review the provided search results and extract the names and addresses of the closest eateries.
+2. Verify the operational hours on Wednesdays for each eatery.
+3. Identify which eateries are open until at least 11 PM.
+4. Determine the closest eatery among those identified.
+
+### Step 1: Extract Eatery Details
+Based on the search results, the following sources seem promising:
+- [Tripadvisor](https://www.tripadvisor.com/RestaurantsNear-g33964-d270016-Harkness_Memorial_State_Park-Waterford_Mystic_Country_Connecticut.html)
+- [Yelp](https://www.yelp.com/search?cflt=restaurants&find_near=harkness-memorial-state-park-waterford)
+- [OpenTable](https://www.opentable.com/landmark/restaurants-near-harkness-memorial-state-park)
+
+I will need to query these sources to extract specific eatery details and their operating hours.
+
+### Step 2: Verify Operational Hours
+Once we have the list of eateries, we will need to verify their operational hours for Wednesdays using a web search API or by visiting their individual pages.
+
+### Step 3: Identify Eateries Open Until 11 PM
+Filter out those that do not meet the criteria of being open until at least 11 PM on Wednesdays.
+
+### Step 4: Determine Closest Eatery
+Compare the distances of the remaining eateries from Harkness Memorial State Park to determine which one is the closest.
+
+I'll now proceed by writing code to extract and filter the data accordingly.
+
+### Code to Extract and Filter Data
+```python
+from functions import perform_web_search
+
+# Function to verify operating hours
+def check_operating_hours(eatery, day='Wednesday', closing_time='11:00 PM'):
+    query = f"{eatery} hours on {day}"
+    results = perform_web_search(query, count=1)
+    for result in results:
+        if closing_time in result:
+            return True
+    return False
+
+# Extracting eatery details from given links (only some of the top results)
+eatery_links = [
+    "https://www.tripadvisor.com/RestaurantsNear-g33964-d270016-Harkness_Memorial_State_Park-Waterford_Mystic_Country_Connecticut.html",
+    "https://www.yelp.com/search?cflt=restaurants&find_near=harkness-memorial-state-park-waterford",
+    "https://www.opentable.com/landmark/restaurants-near-harkness-memorial-state-park"
+]
+
+# Dummy list of eateries extracted manually (usually parsed from the websites above)
+eateries = [
+    {"name": "Ballo Italian Kitchen & Bar", "address": "Foxwoods Resort Casino, 350 Trolley Line Blvd, Ledyard, CT 06338"},
+    {"name": "On the Waterfront", "address": "250 Pequot Ave, New London, CT 06320"},
+    {"name": "374 Kitchen & Cocktails", "address": "374 Bank St, New London, CT 06320"},
+]
+
+# Filter eateries open until at least 11 PM on Wednesday
+open_eateries = []
+for eatery in eateries:
+    if check_operating_hours(eatery['name']):
+        open_eateries.append(eatery)
+
+# Print open eateries to verify
+print(open_eateries)
+```
+
+Executing this code will provide us with the eateries that are open until at least 11 PM on Wednesdays. Based on the result, we can further narrow down the closest eatery to Harkness Memorial State Park. Let's perform this verification.

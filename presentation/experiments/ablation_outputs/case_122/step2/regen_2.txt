@@ -1,0 +1,15 @@
+Executing web searches for addresses of the bars:
+
+```sh
+# Searching for Grace and Proper address
+curl "https://api.bing.com/v7.0/search?q=Grace+and+Proper+address" -H "Ocp-Apim-Subscription-Key: YOUR_SUBSCRIPTION_KEY"
+
+# Searching for 2nd Street Brew House address
+curl "https://api.bing.com/v7.0/search?q=2nd+Street+Brew+House+address" -H "Ocp-Apim-Subscription-Key: YOUR_SUBSCRIPTION_KEY"
+
+# Searching for O'Jung's Tavern Bar address
+curl "https://api.bing.com/v7.0/search?q=O%27Jung%27s+Tavern+Bar+address" -H "Ocp-Apim-Subscription-Key: YOUR_SUBSCRIPTION_KEY"
+
+# Searching for Garage Passyunk address
+curl "https://api.bing.com/v7.0/search?q=Garage+Passyunk+address" -H "Ocp-Apim-Subscription-Key: YOUR_SUBSCRIPTION_KEY"
+```

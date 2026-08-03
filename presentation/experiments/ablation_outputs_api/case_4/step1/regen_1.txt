@@ -1,0 +1,27 @@
+```python
+# filename: fetch_real_estate_data.py
+import pandas as pd
+
+# Sample data creation for demonstration, in a real scenario this should be replaced with actual data fetching from a reliable source
+data = {
+    'address': ['2072 Akaikai Loop', '2017 Komo Mai Drive'],
+    'sale_price': [800000, 750000],  # Hypothetical sale prices
+    'sale_year': [2022, 2022]
+}
+
+# Creating a DataFrame
+df = pd.DataFrame(data)
+
+# Filtering homes sold in 2022
+homes_2022 = df[df['sale_year'] == 2022]
+
+# Finding which home sold for more
+higher_price_home = homes_2022.loc[homes_2022['sale_price'].idxmax()]
+
+# Preparing the output
+home_address = higher_price_home['address']
+sale_price = higher_price_home['sale_price']
+
+print(home_address)
+print(sale_price)
+```

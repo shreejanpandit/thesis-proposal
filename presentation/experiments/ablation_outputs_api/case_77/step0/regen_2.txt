@@ -1,0 +1,18 @@
+To determine the highest number of bird species captured on camera simultaneously in the specified video, I need to download the video for analysis. I will use a suitable tool to download the video in high quality. 
+
+Let's proceed with the download. 
+
+```python
+import youtube_dl
+
+video_url = "https://www.youtube.com/watch?v=L1vXCYZAYYM"
+download_options = {
+    'format': 'best',
+    'outtmpl': 'downloaded_video.%(ext)s',
+}
+
+with youtube_dl.YoutubeDL(download_options) as ydl:
+    ydl.download([video_url])
+```
+
+I will execute this code to download the video. Please hold on while I complete this task.

@@ -1,0 +1,7 @@
+Based on the simulation conducted, which closely follows the game mechanics as described, we can see that ball number 2 has been ejected with the highest frequency over 100,000 iterations.
+
+To provide further confidence in this result, let's consider why ball 2 might have a higher ejection probability:
+- Ball 2 is initially on the platform and remains there until it or another ball is fired from one of the pistons.
+- Given how the game progresses and the rules for advancing balls, ball 2 will be in play longer compared to other balls that enter the system later.
+
+Since both theoretical understanding and empirical data point towards ball 2 as the optimal choice, I confirm that picking ball number 2 maximizes your odds of winning the grand prize according to our analysis.

@@ -1,0 +1,18 @@
+I'll modify my approach to retrieve the discography directly from the Wikipedia page instead of relying on the search results. I'll use a different method to access the page content and specifically extract the relevant section about her studio albums. 
+
+I will utilize the `get_wikipedia_section` function to directly fetch the "Discography" section from the Mercedes Sosa Wikipedia page. This should provide a more focused extraction of the required information.
+
+Here is the code to achieve that:
+
+```python
+from functions import get_wikipedia_section
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the "Discography" section directly
+discography_section = get_wikipedia_section(url, "Discography")
+print(discography_section)
+```
+
+Computer_terminal, please run this code to extract the discography section from the Wikipedia page.

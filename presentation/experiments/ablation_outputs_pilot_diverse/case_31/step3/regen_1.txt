@@ -1,0 +1,18 @@
+To verify the contributors to OpenCV version 4.1.2, I will extract the list of contributors directly from the ChangeLog available on the OpenCV GitHub repository. This will ensure that we have the most accurate and up-to-date information regarding the contributors.
+
+```python
+import requests
+
+# Fetching the ChangeLog from the OpenCV GitHub repository
+url = "https://github.com/opencv/opencv/wiki/ChangeLog"
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    changelog_content = response.text
+    print("ChangeLog fetched successfully.")
+else:
+    print("Failed to fetch ChangeLog. Status code:", response.status_code)
+```
+
+This will allow us to identify the contributors to OpenCV 4.1.2 accurately. After retrieving the information, I will proceed to compare the names with the list of former Chinese heads of government.

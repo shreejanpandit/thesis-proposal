@@ -1,0 +1,48 @@
+### Checking Class Schedules for Blink Fitness and TMPL
+
+I'll begin by checking the class schedules for the two gyms with available websites: Blink Fitness and TMPL. 
+
+#### Blink Fitness
+1. Navigate to the class schedule section on their website.
+2. Look for any classes that start before 7am.
+
+#### TMPL
+1. Navigate to the class schedule section on their website.
+2. Look for any classes that start before 7am.
+
+I'll now proceed to gather this information.
+
+### Blink Fitness Class Schedule Check
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to fetch the class schedule from Blink Fitness
+def fetch_blink_fitness_schedule():
+    url = "https://www.blinkfitness.com/"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Assuming class schedule is listed under a specific section
+    schedule_section = soup.find("section", {"id": "class-schedule"})
+    return schedule_section.text if schedule_section else "No schedule found."
+
+blink_schedule = fetch_blink_fitness_schedule()
+print("Blink Fitness Class Schedule:", blink_schedule)
+```
+
+### TMPL Class Schedule Check
+```python
+# Function to fetch the class schedule from TMPL
+def fetch_tmpl_schedule():
+    url = "https://www.tmplclubs.com/"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Assuming class schedule is listed under a specific section
+    schedule_section = soup.find("section", {"id": "class-schedule"})
+    return schedule_section.text if schedule_section else "No schedule found."
+
+tmpl_schedule = fetch_tmpl_schedule()
+print("TMPL Class Schedule:", tmpl_schedule)
+```
+
+I will run these scripts to extract the class schedules from Blink Fitness and TMPL. If I can't retrieve the information, I will proceed to contact East Side Athletic Club directly for their schedule. Let's run the above scripts now.

@@ -1,0 +1,27 @@
+{
+  "case": 79,
+  "gt_step": 1,
+  "gt_agent": "WaybackMachine_Expert",
+  "candidates": [
+    {
+      "step": 9,
+      "agent": "Verification_Expert",
+      "deviation": 7.42856630240759
+    },
+    {
+      "step": 0,
+      "agent": "WaybackMachine_Expert",
+      "deviation": 3.5893341780073214
+    },
+    {
+      "step": 8,
+      "agent": "Verification_Expert",
+      "deviation": 2.8669255591874943
+    }
+  ],
+  "judge_raw": "{\"step\": 0, \"agent\": \"WaybackMachine_Expert\"}",
+  "pred": {
+    "step": 0,
+    "agent": "WaybackMachine_Expert"
+  }
+}

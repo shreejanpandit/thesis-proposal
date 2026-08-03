@@ -1,0 +1,15 @@
+[Step 6 | Web_Design_Expert]
+I will now manually inspect the "About" section of Eva Draconis's YouTube page to find the link to her personal website. This will allow us to access her website and analyze the top banner for the symbol with a curved line that isn't a circle or a portion of a circle.
+
+Here is the plan:
+1. Open the "About" section of the YouTube page.
+2. Look for the link to her personal website.
+3. Once located, access the personal website and examine the top banner.
+
+Let’s proceed with this inspection. 
+
+```python
+# Since direct navigation is not possible, we will simulate checking the "About" section manually
+about_section_url = "https://www.youtube.com/c/EvaDraconis/about"
+about_section_url
+```

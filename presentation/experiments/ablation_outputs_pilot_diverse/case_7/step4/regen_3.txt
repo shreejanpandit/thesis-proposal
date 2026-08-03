@@ -1,0 +1,12 @@
+I will also check the Google Scholar database to see if the paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" is available there. This might provide a more comprehensive search result.
+
+```python
+from functions import google_scholar_search
+
+# Searching for the paper on Google Scholar
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+results = google_scholar_search(query, max_results=5)
+print(results)
+```
+
+Computer_terminal, please execute the search in Google Scholar for the specified paper.

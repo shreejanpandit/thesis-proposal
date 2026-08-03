@@ -1,0 +1,20 @@
+To address the error encountered during the execution of the provided code, I will correct the indentation issue in the Python script. The indentation error typically arises from having an unexpected space or tab at the beginning of a line. Here’s the revised code:
+
+```python
+# filename: calculate_snow_probability.py
+import pandas as pd
+
+weather_data = pd.read_csv('chicago_weather_data.csv')
+weather_data['Date'] = pd.to_datetime(weather_data['Date'])
+weather_data = weather_data[(weather_data['Date'].dt.month == 12) & (weather_data['Date'].dt.day == 31)]
+weather_data = weather_data[(weather_data['Date'].dt.year >= 2014) & (weather_data['Date'].dt.year <= 2023)]
+
+snowfall_data = weather_data[['Date', 'Snowfall']]
+snowfall_occurrences = snowfall_data[snowfall_data['Snowfall'] > 0].shape[0]
+total_years = snowfall_data.shape[0]
+probability = (snowfall_occurrences / total_years) * 100
+
+print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+```
+
+I will submit this corrected version for execution to see if the issue is resolved. Please execute the updated script.

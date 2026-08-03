@@ -1,0 +1,27 @@
+To calculate the total number of wheels for the listed steam locomotives in the provided CSV file, I will first read the data and filter for the steam locomotives. Then, I will sum the number of wheels for those locomotives. 
+
+Here's the plan:
+1. Load the CSV file.
+2. Inspect the data structure to identify the relevant columns.
+3. Filter the data to include only steam locomotives.
+4. Sum the number of wheels for the filtered locomotives.
+5. Print the total number of wheels.
+
+Now, I will execute the code to perform these steps.
+
+```python
+# filename: calculate_wheels.py
+import pandas as pd
+
+# Load the data from the CSV file
+data = pd.read_csv('locomotives.csv')
+
+# Inspect the first few rows of the dataframe to understand its structure
+print(data.head())
+
+# Filter for steam locomotives and calculate the total number of wheels
+total_wheels = data[data['Type'] == 'Steam']['Wheels'].sum()
+
+# Print the total number of wheels
+print(total_wheels)
+```

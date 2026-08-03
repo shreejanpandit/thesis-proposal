@@ -1,0 +1,15 @@
+The manual verification using the `check_operating_hours` function indicates that Captain Scott's Lobster Dock does not meet the criteria of being open until at least 11 PM on Wednesdays, as it closes earlier.
+
+Let me proceed to manually verify the next eatery from our updated list: **Fat Tuna**. 
+
+### Verification for Fat Tuna
+```python
+from functions import perform_web_search
+
+# Verify operating hours for Fat Tuna
+eatery_name = "Fat Tuna"
+open_status = check_operating_hours(eatery_name)
+print(f"{eatery_name} - Open status: {open_status}")
+```
+
+Let's execute this to verify the operational hours of Fat Tuna.

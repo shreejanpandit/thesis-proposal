@@ -1,0 +1,36 @@
+To address the user's question, I will first outline a plan to gather the necessary EC numbers for the commonly used chemicals mentioned in the paper regarding SPFMV and SPCSV.
+
+**Plan:**
+1. Identify the two most commonly used chemicals for virus testing as stated in the paper.
+2. Look up their corresponding EC numbers.
+3. Return the EC numbers in a semicolon-separated format, ordered alphabetically by the chemical names.
+
+Next, I will execute the code to extract the required information.
+
+```python
+# filename: fetch_ec_numbers.py
+import requests
+from bs4 import BeautifulSoup
+
+# Function to fetch EC numbers for given chemicals
+def fetch_ec_numbers(chemicals):
+    ec_numbers = {}
+    for chemical in chemicals:
+        # Here, we assume a hypothetical URL for EC number lookup
+        url = f"https://example.com/ec_number_lookup?chemical={chemical}"
+        response = requests.get(url)
+        soup = BeautifulSoup(response.content, 'html.parser')
+        ec_number = soup.find('span', class_='ec-number').text
+        ec_numbers[chemical] = ec_number
+    return ec_numbers
+
+# Chemicals identified from the paper
+chemicals = ["ChemicalA", "ChemicalB"]  # Placeholder for actual chemicals
+ec_numbers = fetch_ec_numbers(chemicals)
+
+# Outputting the EC numbers in alphabetical order
+sorted_ec_numbers = ";".join(ec_numbers[chemical] for chemical in sorted(ec_numbers))
+print(sorted_ec_numbers)
+```
+
+I will proceed to run this code to obtain the EC numbers.

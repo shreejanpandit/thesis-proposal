@@ -1,0 +1,33 @@
+```python
+import requests
+from datetime import datetime
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+label = "Regression"
+
+# GitHub API endpoints
+issues_url = f"https://api.github.com/repos/{owner}/{repo}/issues"
+
+# Step 1: Fetch Issues with the "Regression" Label
+params = {
+    'state': 'closed',
+    'labels': label,
+    'per_page': 100
+}
+response = requests.get(issues_url, params=params)
+issues = response.json()
+
+# Check if we received issues
+if isinstance(issues, dict) and 'message' in issues and 'Not Found' in issues['message']:
+    print("The specified repository or label may not exist. Please verify.")
+else:
+    if not issues:
+        print("No closed issues found with the Regression label.")
+    else:
+        # Output the found issues for manual verification
+        print("Issues found with the Regression label:")
+        for issue in issues:
+            print(f"Issue #{issue['number']}: {issue['title']} - Created at {issue['created_at']}")
+```

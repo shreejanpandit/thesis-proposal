@@ -1,0 +1,27 @@
+To find the maximum length of #9 mentioned in the first National Geographic short on YouTube, I will need to search the Monterey Bay Aquarium website for relevant information. I will check their resources and database for this specific detail. 
+
+Let's proceed with the search.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for the specific National Geographic short and its content on the Monterey Bay Aquarium website
+url = "https://www.montereybayaquarium.org/"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Look for information related to the National Geographic short
+search_term = "first National Geographic short"
+results = soup.find_all(string=lambda text: search_term in text)
+
+# Extract maximum length of #9 if available in the results
+max_length = None
+for result in results:
+    # This logic will need to be adjusted based on the actual HTML structure
+    if 'maximum length' in result:
+        max_length = result.split('maximum length')[1].strip().split()[0]  # Assuming length is in the next tokens
+        break
+
+max_length
+```

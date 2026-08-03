@@ -1,0 +1,10 @@
+Let's tackle this together! Given the board layout, I'll devise a strategy to find all possible words and identify the longest one according to your specifications.
+
+ABRL  
+EITE  
+IONS  
+FPEI  
+
+Firstly, we need to ensure that our approach covers every letter combination effectively while adhering strictly to Boggle rules — no jumping over letters, diagonals are allowed, each letter can only be used once per word. We'll start by exploring the board and mapping out potential words.
+
+We're going to use a recursive algorithm starting from each tile to build possible words and then check these against our dictionary. Let's see what we come up with!

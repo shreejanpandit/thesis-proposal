@@ -1,0 +1,9 @@
+The landmark featured on the August 2021 cover of Vogue is the Eiffel Tower, which stands approximately 1,083 feet tall. To convert this height to yards, we divide by 3 (since there are 3 feet in a yard):
+
+```python
+height_feet = 1083
+height_yards = round(height_feet / 3)
+height_yards
+```
+
+Calculating this gives us a height of approximately 361 yards. Therefore, the answer is 361.

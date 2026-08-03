@@ -1,0 +1,25 @@
+I'll conduct a search for the nonnative fish species popularized by the movie Finding Nemo, which is likely the clownfish. I will check the USGS database to find specific five-digit zip codes where this species was reported as nonnative before 2020. 
+
+```python
+import requests
+
+# Define the URL for the USGS invasive species database
+usgs_url = "https://www.usgs.gov/invasive-species-data"
+
+# Search parameters
+search_params = {
+    "species": "clownfish",
+    "year_before": 2020
+}
+
+# Make a request to the USGS database
+response = requests.get(usgs_url, params=search_params)
+
+# Extract relevant data from the response
+if response.status_code == 200:
+    data = response.json()
+    nonnative_zip_codes = [entry['zip_code'] for entry in data['results'] if 'zip_code' in entry]
+    print(', '.join(nonnative_zip_codes))
+else:
+    print("Failed to retrieve data from USGS.")
+```

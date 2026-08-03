@@ -1,0 +1,12 @@
+Now that we have downloaded the video, let's proceed to extract and analyze the captions to find Teal'c's response to the question "Isn't that hot?". We will use `yt-dlp` again with the `-S` option to select the best available subtitle track.
+
+```sh
+# Extracting subtitles from the YouTube video using yt-dlp
+yt-dlp -o 'captions.%(ext)s' --write-subs https://www.youtube.com/watch?v=1htKBjuUWec
+
+# Merging subtitles with the downloaded video if needed (optional)
+ffmpeg -i downloaded_video.mp4 -f srt captions.en.vtt -i captions.en.vtt -map 0:v:0 -map 1:a:0 -c copy -metadata:s:s:0 language=eng output_with_captions.mp4
+```
+
+We can then proceed to analyze the subtitle file to find the specific dialogue. Please run this shell script.
+[Next action is for Computer_terminal.]

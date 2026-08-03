@@ -1,0 +1,9 @@
+The height of the Eiffel Tower is 1063 feet including antennas. There are 0.333333 yards in a foot, so we will convert this to yards.
+
+Let's calculate:
+
+```python
+height_feet = 1063
+height_yards = round(height_feet / 0.333333)
+height_yards
+```

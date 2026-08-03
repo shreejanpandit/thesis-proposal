@@ -1,0 +1,13 @@
+Upon reviewing the unique wheel configurations, I will focus solely on the steam locomotives using the Whyte notation for our calculations. The relevant configurations are: '0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', and '2-8-4'. 
+
+To proceed, I will calculate the total number of wheels for each of these configurations based on the following breakdown:
+- For '0-4-0': 0 + 4 + 0 = 4 wheels
+- For '4-4-0': 4 + 4 + 0 = 8 wheels
+- For '2-6-0': 2 + 6 + 0 = 8 wheels
+- For '2-8-0': 2 + 8 + 0 = 10 wheels
+- For '2-6-4': 2 + 6 + 4 = 12 wheels
+- For '2-8-4': 2 + 8 + 4 = 14 wheels
+
+Now, I will sum these totals to find the overall count of wheels on the listed steam locomotives. 
+
+Let's compute this sum.

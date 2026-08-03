@@ -1,0 +1,14 @@
+From the unique wheel configurations listed, I can see that there are several steam locomotives with configurations such as 0-4-0, 4-4-0, 2-6-0, 2-8-0, 2-6-4, and 2-8-4. These configurations follow the Whyte notation system used to describe the wheel arrangement of steam locomotives.
+
+To calculate the total number of wheels for each configuration:
+1. The digits represent axles, which are groups of wheels connected together.
+2. Numbers between hyphens count driving wheels (wheels directly linked to the engine's pistons).
+3. The numbers before and after hyphens refer to leading and trailing non-powered wheels.
+
+Let me break down these configurations:
+
+- 0-4-0: This locomotive has no unpowered wheel at either end; it consists of four powered wheels.
+- 4-4-0: Four driven axles (8 total driving wheels) with two additional sets of non-driven wheels at both ends for support.
+- 2-6-0, 2-8-0: Similar to the above but instead of eight or more driving wheels they have six and eight respectively; leading and trailing wheelsets are present.
+
+Next step involves calculating exactly how many wheels each type carries based on its notation.

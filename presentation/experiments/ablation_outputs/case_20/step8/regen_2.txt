@@ -1,0 +1,21 @@
+The issue seems to stem from an incorrect use of OAuth tokens with the API request headers, leading to a `401 Unauthorized` error. For Wikimedia APIs, authorization does not require Bearer tokens but rather uses OAuth 2.0 for authentication and authorization.
+
+To correctly authenticate your requests:
+
+- Use `OAuth` instead of `Bearer` in the header.
+- Ensure that you are using an appropriate endpoint or parameter to include the OAuth credentials properly as described in the [Wikimedia API documentation](https://www.mediawiki.org/wiki/API:Authentication).
+
+You might want to revise the headers and ensure your request is correctly formatted according to these guidelines. Let's adjust the code accordingly.
+
+Here’s how you can modify the header:
+
+```python
+headers = {
+    'User-Agent': 'YourBot/1.0',  # Replace with a suitable user-agent string
+}
+params['token'] = token  # Include your OAuth access token in the parameters
+```
+
+Re-execute this modified code and share the results for further verification.
+
+If you still face issues, consider reaching out to [Wikimedia API documentation](https://www.mediawiki.org/wiki/API:Main_page) or relevant forums for more detailed guidance on OAuth authentication.

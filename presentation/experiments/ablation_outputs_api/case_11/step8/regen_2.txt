@@ -1,0 +1,37 @@
+It seems that the attempt to locate the discography section by using the 'span' tag with the ID 'Discography' did not yield any results, indicating that the structure of the page may differ from our expectations. 
+
+I will modify the approach to extract the entire text content of the page and manually search for the discography section. Once we have that section, I can identify the studio albums published between 2000 and 2009.
+
+Here’s an updated version of the code that retrieves the full text and then looks for the relevant albums:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract all text and locate the discography section
+text_content = soup.get_text()
+
+# Search for the discography section
+start_index = text_content.find("Discography")
+end_index = text_content.find("References", start_index)
+
+# Extract the discography section text
+discography_text = text_content[start_index:end_index]
+
+# Extract album names and release years from the discography text
+albums = []
+for line in discography_text.splitlines():
+    if any(year in line for year in map(str, range(2000, 2010))):
+        albums.append(line.strip())
+
+print(albums)
+```
+
+Computer_terminal, please run this updated code to extract the album names and release years from the discography section of the Wikipedia page for Mercedes Sosa.

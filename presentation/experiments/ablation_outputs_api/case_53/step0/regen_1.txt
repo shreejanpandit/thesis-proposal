@@ -1,0 +1,46 @@
+To begin the data extraction process, I will search the Arxiv repository for High Energy Physics - Lattice articles listed in January 2020. I will specifically look for those articles that have PS versions available. 
+
+Here is the Python code snippet I will use to perform the extraction:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+from datetime import datetime
+
+def fetch_arxiv_articles(category, start_date, end_date):
+    url = f"http://export.arxiv.org/api/query?search_query=cat:{category}&start=0&max_results=2000&sortBy=submittedDate&sortOrder=ascending"
+    response = requests.get(url)
+    articles = []
+    
+    if response.status_code == 200:
+        soup = BeautifulSoup(response.content, 'xml')
+        for entry in soup.find_all('entry'):
+            submitted_date = datetime.strptime(entry.updated.text, '%Y-%m-%dT%H:%M:%SZ')
+            if start_date <= submitted_date <= end_date:
+                title = entry.title.text
+                pdf_link = entry.id.text.replace('abs', 'pdf')
+                ps_link = pdf_link.replace('.pdf', '.ps')  # Assuming PS link format
+                articles.append({
+                    'title': title,
+                    'pdf_link': pdf_link,
+                    'ps_link': ps_link,
+                    'has_ps_version': check_ps_availability(ps_link)
+                })
+    return articles
+
+def check_ps_availability(ps_link):
+    response = requests.head(ps_link)
+    return response.status_code == 200
+
+# Define the search parameters
+category = "hep-lat"
+start_date = datetime(2020, 1, 1)
+end_date = datetime(2020, 1, 31)
+
+# Fetch articles
+articles = fetch_arxiv_articles(category, start_date, end_date)
+ps_articles = [article for article in articles if article['has_ps_version']]
+len(ps_articles)  # Count of articles with PS versions
+```
+
+I will execute this code to gather the necessary information and provide the count of articles with PS versions available. Please hold on while I perform this task.

@@ -1,0 +1,10 @@
+[Step 3 | WebServing_Expert]
+I will now retrieve the first citation reference link from the latest version of Carl Nebel's Wikipedia page. This involves extracting the citation reference and then following the link to access the webpage that contains the image. After that, I will verify the URL and ensure it points directly to the correct image for OCR analysis.
+
+```python
+# Find the first citation reference link from the Wikipedia page
+citation_link = soup.find('a', href=True, title="cite_note-thb-1")['href'] if soup.find('a', href=True, title="cite_note-thb-1") else None
+print(citation_link)
+```
+
+If the citation link is valid, I will follow it and retrieve the image for further analysis.

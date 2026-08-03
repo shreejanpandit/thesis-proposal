@@ -1,0 +1,14 @@
+To solve the problem, we need to gather more information about the specific book containing recommendations by two James Beard Award winners for Frontier Restaurant. Let's start with a search to identify if there are any books by James Beard Award winners mentioning this restaurant. 
+
+I will use the `perform_web_search` function to find relevant sources.
+
+```python
+from functions import perform_web_search
+
+query = "Frontier Restaurant Albuquerque recommended by James Beard Award winners"
+results = perform_web_search(query)
+
+results
+```
+
+Let's see what we can find from this search.

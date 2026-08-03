@@ -1,0 +1,30 @@
+To retrieve the required endnote from the book using the provided DOI, I will first access the book's content through a targeted search. I will construct a precise query to find the relevant section of the book and then extract the necessary information regarding the access date of the Wikipedia article.
+
+Here’s my plan:
+1. Use the DOI to locate the book online.
+2. Search for the specific page and paragraph to find the endnote.
+3. Extract the date from the endnote.
+
+I'll execute a search query using the Bing Search API to find the book's content. 
+
+```python
+import requests
+
+# Define the DOI and search parameters
+doi = "10.2307/j.ctv9b2xdv"
+search_url = f"https://api.bing.microsoft.com/v7.0/search?q={doi}"
+
+# Set up headers for the API request
+headers = {
+    "Ocp-Apim-Subscription-Key": "YOUR_BING_SEARCH_API_KEY"
+}
+
+# Send the GET request to the Bing Search API
+response = requests.get(search_url, headers=headers)
+data = response.json()
+
+# Check and extract information about the book
+print(data)
+```
+
+I will now proceed to run this code to retrieve the book's details and locate the endnote.

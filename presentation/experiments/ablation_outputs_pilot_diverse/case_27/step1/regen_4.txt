@@ -1,0 +1,17 @@
+```python
+import requests
+
+def search_world_record_time(track_name, mode, date):
+    query = f"{track_name} world record time {mode} as of {date}"
+    url = f"https://www.bing.com/search?q={query}"
+    response = requests.get(url)
+    return response.text
+
+track = "Sweet Sweet Canyon"
+mode = "150cc"
+date = "June 7, 2023"
+html_content = search_world_record_time(track, mode, date)
+
+# Further parsing of html_content would be required to extract the exact time.
+print(html_content)
+```

@@ -1,0 +1,31 @@
+From the printed DataFrame, it appears that the first row contains metadata (such as store name and address), while the second row seems to serve as a header for the actual data columns starting from the third row. The relevant information starts at row 3, where each subsequent row represents an individual item in the inventory.
+
+To accurately parse this structure:
+- Skip rows until we reach the third row (which contains the headers).
+- Load the remaining part of the file with these headers as the column names.
+  
+Given this understanding, I will adjust our code accordingly:
+
+```python
+import pandas as pd
+
+# Load the spreadsheet while skipping initial metadata and using correct header row
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Use skiprows to avoid non-data rows before headers, setting names to the third row (index 2)
+df = pd.read_excel(file_path, skiprows=2)
+
+# Display all column names to understand the structure of the DataFrame
+print(df.columns)
+
+# Filter the DataFrame to include only Blu-Ray entries using appropriate column name
+blu_ray_df = df[df['Platform'] == 'Blu-Ray']
+
+# Sort the filtered records by 'Year' to find the oldest Blu-Ray
+oldest_blu_ray = blu_ray_df.sort_values(by='Year').iloc[0]
+
+# Extract the title of the oldest Blu-Ray
+oldest_blu_ray_title = oldest_blu_ray['Title']
+
+print("The title of the oldest Blu-Ray recorded in the inventory is:", oldest_blu_ray_title)
+```

@@ -1,0 +1,11 @@
+It looks like there's a syntax error due to the way large numbers were written. In Python, commas should be omitted when defining integer literals. Let me correct that and suggest running this code:
+
+```python
+population_seattle = 737015
+population_colville = 4965
+
+population_difference = population_seattle - population_colville
+print(population_difference)
+```
+
+This should properly calculate the population difference between Seattle and Colville. Please run this corrected Python script to obtain the validated result.

@@ -1,0 +1,21 @@
+```python
+import pandas as pd
+
+# Step 1: Collect historical weather data for Houston, Texas for June 2020-2023
+# Assuming we have a CSV file 'houston_weather_june_2020_2023.csv' with columns: 'date' and 'max_temp'
+
+# Load the dataset
+weather_data = pd.read_csv('houston_weather_june_2020_2023.csv')
+
+# Step 2: Filter the data for June and count the days with max temperature over 95°F
+weather_data['date'] = pd.to_datetime(weather_data['date'])
+june_data = weather_data[weather_data['date'].dt.month == 6]
+hot_days = june_data[june_data['max_temp'] > 95].shape[0]
+total_days = june_data.shape[0]
+
+# Step 3: Calculate the percentage of days with max temperature over 95°F
+percentage_hot_days = (hot_days / total_days) * 100
+
+# Step 4: Print the result for verification
+print(f"The percentage of days in June from 2020 to 2023 where the max temperature exceeded 95°F is: {percentage_hot_days:.2f}%")
+```

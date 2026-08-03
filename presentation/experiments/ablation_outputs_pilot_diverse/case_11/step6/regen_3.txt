@@ -1,0 +1,15 @@
+Let's try a different approach to verify the discography of Mercedes Sosa. Instead of relying solely on the Wikipedia page, I will check another reliable source, such as the official music database or a dedicated music website like Discogs, to gather accurate information about her studio albums released between 2000 and 2009.
+
+I will search for "Mercedes Sosa discography site:discogs.com" to find her complete discography on Discogs.
+
+Here is the updated code to perform the web search:
+
+```python
+from functions import perform_web_search
+
+# Search for Mercedes Sosa's discography on Discogs
+search_results = perform_web_search("Mercedes Sosa discography site:discogs.com")
+print(search_results)
+```
+
+Computer_terminal, please run this code to retrieve the search results from Discogs.

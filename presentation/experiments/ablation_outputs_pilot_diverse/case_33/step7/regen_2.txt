@@ -1,0 +1,16 @@
+To ensure we have access to the necessary information, let's try a different approach by searching for the specific endnote directly on JSTOR's website instead of relying on the PDF. This will allow us to extract the relevant details without the need for downloading the entire document. 
+
+Here’s the plan:
+1. Perform a targeted search on JSTOR for the specific endnote related to the second-to-last paragraph of page 11 of the book.
+2. Extract the details of the endnote, specifically focusing on the date in November when the Wikipedia article was accessed.
+
+I will execute a search query on JSTOR to locate the endnote directly.
+
+```python
+from functions import perform_web_search
+
+# Searching for the specific endnote related to page 11 of the book on JSTOR
+jstor_query = "The Responsibility of Intellectuals endnote page 11"
+jstor_results = perform_web_search(jstor_query)
+print(jstor_results)
+```

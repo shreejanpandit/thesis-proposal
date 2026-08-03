@@ -1,0 +1,17 @@
+# filename: olympics_data_analysis.py
+import pandas as pd
+
+# Load the dataset for the 1928 Summer Olympics
+data = pd.read_csv('https://example.com/1928_olympics_athletes.csv')
+
+# Group by country and count the number of athletes
+athlete_counts = data.groupby('Country')['Athlete'].count()
+
+# Find the country with the least number of athletes
+least_athletes_country = athlete_counts.idxmin()
+least_athletes_count = athlete_counts.min()
+
+# In case of a tie, sort alphabetically and return the first
+result = athlete_counts[athlete_counts == least_athletes_count].sort_index().index[0]
+
+print(result)

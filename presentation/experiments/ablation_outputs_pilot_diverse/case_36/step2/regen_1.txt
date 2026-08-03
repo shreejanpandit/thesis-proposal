@@ -1,0 +1,16 @@
+```python
+from sympy import Rational
+
+# Define the extracted fractions
+fractions = [(3, 4), (1, 4), (2, 4), (5, 35), (1, 21), (30, 5)]
+
+# Simplify the fractions using sympy's Rational
+simplified_fractions = [Rational(num, denom) for num, denom in fractions]
+
+# Convert to string format for output
+output_fractions = [str(fraction) for fraction in simplified_fractions]
+
+# Join the fractions into a comma-separated list
+result = ','.join(output_fractions)
+print(result)
+```

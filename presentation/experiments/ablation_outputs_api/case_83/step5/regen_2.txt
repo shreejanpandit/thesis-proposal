@@ -1,0 +1,29 @@
+It seems that the content of the `nonindigenous_aquatic_species.csv` file is not in the expected CSV format, as it appears to be HTML content instead. This indicates that the file may not have been downloaded correctly from the USGS Nonindigenous Aquatic Species database. 
+
+To resolve this, I will perform a Bing search to locate the correct URL for downloading the dataset. Once I have the correct URL, I can download the dataset and proceed with the analysis.
+
+Here is the plan to find the correct URL:
+
+1. Search for the USGS Nonindigenous Aquatic Species database.
+2. Identify the correct URL for downloading the dataset.
+3. Download the dataset from the identified URL.
+
+I'll initiate a search for the dataset now.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Searching for the USGS Nonindigenous Aquatic Species database
+search_query = "USGS Nonindigenous Aquatic Species database"
+response = requests.get(f"https://www.bing.com/search?q={search_query}")
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the first result link
+first_result = soup.find('li', class_='b_algo')
+dataset_url = first_result.find('a')['href'] if first_result else None
+
+print(dataset_url)
+``` 
+
+This code will search for the USGS Nonindigenous Aquatic Species database and extract the first relevant link found in the search results. I will then use that link to proceed with downloading the dataset.

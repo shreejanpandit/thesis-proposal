@@ -1,0 +1,5 @@
+I will search the OpenCV GitHub repository's commit history for the version where Mask-RCNN support was added, and identify the contributors associated with that commit. This should help pinpoint the contributor whose name matches a former Chinese head of government when transliterated. 
+
+```bash
+git log --grep="Mask-RCNN" --pretty=format:"%h - %an, %ae" --reverse
+```

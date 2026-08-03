@@ -1,0 +1,33 @@
+To address the issue with the previous approach, I'll use a different method to locate the discography section by directly searching for the header "Discography" and parsing the content that follows it. Instead of relying solely on the `find_next` method, I will utilize a more comprehensive search through the HTML content to identify the section correctly.
+
+Here’s the updated code to accomplish this:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate the discography section
+discography_section = soup.find('span', id='Discography')
+albums = []
+
+# Traverse through the siblings to find the relevant content
+for sibling in discography_section.find_parent().find_next_siblings():
+    if sibling.name == 'h2':  # Stops when reaching the next header
+        break
+    if sibling.name == 'ul':
+        for li in sibling.find_all('li'):
+            text = li.get_text()
+            if any(year in text for year in map(str, range(2000, 2010))):
+                albums.append(text)
+
+print(albums)
+```
+
+Computer_terminal, please run this code to extract the album names and release years from the discography section of the Wikipedia page for Mercedes Sosa.

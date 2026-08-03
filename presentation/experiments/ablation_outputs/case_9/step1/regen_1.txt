@@ -1,0 +1,50 @@
+To find the minimum amount of money Bob can win, we need to analyze the possible distributions of coins under the given constraints and determine an optimal guessing strategy for each distribution scenario.
+
+Firstly, let's outline the conditions:
+- There are 30 coins in total.
+- One box must contain at least 2 coins.
+- One box contains 6 more coins than another box. Let these two boxes be A and B respectively; then if A has \(x\) coins, B has \((x+6)\) coins.
+
+Given the above constraints, we need to find possible distributions for C (the third box). If A contains \(x\) coins and B contains \(x+6\) coins, then:
+\[ x + (x + 6) + y = 30 \]
+where \(y\) is the number of coins in C. Solving this equation gives us:
+\[ 2x + y + 6 = 30 \]
+\[ 2x + y = 24 \]
+
+Next, we list out possible distributions by setting different values for \(x\):
+
+For \(x=1\):
+- A has 1 coin.
+- B has 7 coins (\(1+6\)).
+- C must have 16 coins. (Not valid since B should contain at least 2 coins.)
+
+For \(x=2\):
+- A has 2 coins.
+- B has 8 coins.
+- C must have 14 coins.
+
+For \(x=3\):
+- A has 3 coins.
+- B has 9 coins.
+- C must have 12 coins.
+
+Continuing this way, we find distributions:
+\[ (2, 8, 14), \; (3, 9, 12), \; (4, 10, 10), \; (5, 11, 9), \; (6, 12, 8), \; (7, 13, 7), \; (8, 14, 6), \; (9, 15, 5) ,\; (10, 16, 4)\]
+\[ (11, 17, 2), \; (12, 18, -2) \] 
+But since \(x=12\) is invalid because C must contain at least 2 coins. Valid distributions are:
+\[(2, 8, 14); \; (3, 9, 12);\; (4, 10, 10), \;\; (5, 11, 9), \; (6, 12, 8), \; (7, 13, 7) ;\; (8, 14, 6); \; (9, 15, 5)\]
+
+Now, let's determine the optimal strategy for Bob to minimize his winnings. To win minimum coins:
+- For each box, if he guesses a number less than or equal to actual coin count \(n\), Bob wins \(n\) coins.
+- If he guesses any number greater than the actual count, he earns zero.
+
+Hence, Bob should aim to guess 1 for boxes with fewer coins and progressively higher numbers as constraints permit. To minimize winnings, let's choose a distribution where minimum coins are allocated optimally:
+\((2,8,14)\) yields:
+
+- Guessing 2 in box A: \(2*1000=2000\) 
+- Guessing 8 in B: \(8*1000 = 8000\) 
+- Guessing 14 in C would yield \(14*1000\)
+Thus minimum if guessing 1 for A:
+\[ 1 * 1000 + 8 * 1000 + 2 * 1000 = 11,000 \]
+
+Therefore, Bob’s minimal winnings under optimal strategy considering constraints are \$2000.

@@ -1,0 +1,28 @@
+To proceed with the task, I will create a new search function that utilizes the Bing Search API for querying the information about the first sighting of the American Alligator west of Texas (not including Texas). 
+
+Here’s the plan:
+1. Define a function to perform the web search using the Bing Search API.
+2. Execute the search with the appropriate query.
+3. Parse the results to identify the year of the first sighting.
+
+Let’s implement this in the code.
+
+```python
+import requests
+
+def perform_web_search(query):
+    api_key = 'YOUR_BING_SEARCH_API_KEY'
+    search_url = "https://api.bing.microsoft.com/v7.0/search"
+    headers = {"Ocp-Apim-Subscription-Key": api_key}
+    params = {"q": query, "textDecorations": True, "textFormat": "HTML"}
+    
+    response = requests.get(search_url, headers=headers, params=params)
+    response.raise_for_status()
+    return response.json()
+
+# Perform the web search
+search_results = perform_web_search("first sighting of American Alligator west of Texas USGS")
+print(search_results)
+```
+
+Computer_terminal, please run the above code to perform the search. Be sure to replace `'YOUR_BING_SEARCH_API_KEY'` with the actual API key.

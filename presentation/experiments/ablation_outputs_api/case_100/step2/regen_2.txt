@@ -1,0 +1,24 @@
+Sure, here is the list of Daniel Craig movies that are less than 150 minutes:
+
+1. **Layer Cake (2004)** - 105 minutes
+2. **Casino Royale (2006)** - 144 minutes
+3. **Skyfall (2012)** - 143 minutes
+4. **Knives Out (2019)** - 130 minutes
+
+Now I will verify their IMDB ratings to identify the highest rated movie from this list. 
+
+```python
+from functions import get_imdb_rating
+
+# Checking IMDB ratings for the identified movies
+ratings = {
+    "Layer Cake": get_imdb_rating("Layer Cake"),
+    "Casino Royale": get_imdb_rating("Casino Royale"),
+    "Skyfall": get_imdb_rating("Skyfall"),
+    "Knives Out": get_imdb_rating("Knives Out"),
+}
+
+print(ratings)
+``` 
+
+Next, I will wait for the results of the IMDB ratings.

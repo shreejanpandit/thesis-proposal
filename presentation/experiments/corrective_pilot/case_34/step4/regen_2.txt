@@ -1,0 +1,21 @@
+To ensure accuracy, I will first confirm the total number of wheels for each steam locomotive configuration using the Whyte notation. This will involve breaking down each notation into its respective components and applying the correct formula. 
+
+Here’s the updated code to perform the calculations correctly, considering that each driving wheel is typically double (with two wheels per axle):
+
+```python
+# Define a function to calculate the total number of wheels for a given Whyte notation
+def calculate_wheels(whyte_notation):
+    parts = list(map(int, whyte_notation.split('-')))
+    # Each leading and trailing wheel is typically a single wheel, while driving wheels are double due to axles.
+    return parts[0] + (parts[1] * 2) + parts[2]
+
+# List of Whyte notations for steam locomotives
+steam_locomotive_configurations = ['0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', '2-8-4']
+
+# Calculate the total number of wheels for each configuration
+total_wheels = sum(calculate_wheels(config) for config in steam_locomotive_configurations)
+
+total_wheels
+```
+
+Once this code is executed, I will provide the total number of wheels on the listed steam locomotives. Let’s run this code to finalize our calculations.

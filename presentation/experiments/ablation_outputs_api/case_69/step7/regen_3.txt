@@ -1,0 +1,6 @@
+```sh
+# Attempting to extract captions directly using yt-dlp with the --write-auto-sub option
+yt-dlp --write-auto-sub --skip-download -o 'captions.vtt' https://www.youtube.com/watch?v=1htKBjuUWec
+```
+
+Let's execute this shell script to download the auto-generated subtitles for the video. Once we have the captions, we can analyze them for Teal'c's response.

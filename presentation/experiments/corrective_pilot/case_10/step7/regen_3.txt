@@ -1,0 +1,12 @@
+To address the syntax error, I will revise the code to eliminate the comma formatting in the population figures. Here's the corrected code for calculating the population difference:
+
+```python
+# filename: calculate_population_difference.py
+population_seattle = 737015
+population_colville = 4965
+
+population_difference = population_seattle - population_colville
+print(population_difference)
+```
+
+Please execute this code to determine the population difference between Seattle and Colville.

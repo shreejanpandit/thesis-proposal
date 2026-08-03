@@ -1,0 +1,32 @@
+Let's analyze the situation and apply logical reasoning based on the given behaviors of humans and vampires.
+
+### Statements Given by Residents:
+Each resident of Șirnea was asked: "How many vampires are living in Șirnea?". Each one responded with: "At least one of us is a human."
+
+### Behavioral Analysis:
+1. **Humans Always Tell the Truth**:
+   - If a human says, "At least one of us is a human," it must be true.
+   
+2. **Vampires Always Lie**:
+   - If a vampire says, "At least one of us is a human," it must be false.
+
+### Logical Reasoning:
+- Let's analyze the consistency of the statements:
+
+  **Scenario 1: All residents are humans**:
+  - If all residents are humans, each human would be telling the truth by saying "At least one of us is a human."
+  - This scenario is logically consistent.
+
+  **Scenario 2: Some residents are vampires**:
+  - If there is at least one vampire, then the statement "At least one of us is a human" made by vampires would be false, which contradicts the statement.
+
+### Conclusion:
+Given that each resident consistently says "At least one of us is a human", and knowing that vampires always lie, the only logical conclusion is that all residents must be humans. If there were any vampires, they would have lied and their statements would be inconsistent.
+
+Thus, **none** of the residents of Șirnea have been turned into vampires. All 100 residents are humans.
+
+### Output
+- Number of residents who have been turned into vampires: **0**
+- Logical reasoning: If there were any vampires, they would have lied and made inconsistent statements. The consistent statements "At least one of us is a human" made by all residents confirm that all are humans.
+
+The solution is logically consistent with the given behaviors of humans and vampires.

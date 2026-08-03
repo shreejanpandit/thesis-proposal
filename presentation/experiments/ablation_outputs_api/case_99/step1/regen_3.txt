@@ -1,0 +1,51 @@
+To solve the task, I will first need to gather the necessary ticket pricing information for the Philadelphia Museum of Art. This includes:
+
+1. Daily ticket price for an adult.
+2. Daily ticket price for a student.
+3. Annual pass price for an adult.
+4. Annual pass price for a student.
+
+Once I have this information, I can proceed with the calculations. I will execute a Python script to fetch this pricing data, assuming I have access to a predefined list of prices. If the prices are not available, I will need to assume standard values based on common museum pricing.
+
+Here’s the plan for the script:
+
+- Define the prices for adults and students for both daily tickets and annual passes.
+- Calculate the total cost for daily tickets based on the group size and number of visits.
+- Calculate the total cost for annual passes based on the group size.
+- Compute the savings by comparing the two totals.
+
+I will now write the code for this calculation. 
+
+```python
+# filename: calculate_savings.py
+# Define ticket prices
+daily_ticket_price_adult = 25  # Example price
+daily_ticket_price_student = 15  # Example price
+annual_pass_price_adult = 60  # Example price
+annual_pass_price_student = 30  # Example price
+
+# Group information
+number_of_adults = 4
+number_of_students = 1
+number_of_visits = 5
+
+# Calculate total cost for daily tickets
+total_cost_daily_adults = daily_ticket_price_adult * number_of_adults * number_of_visits
+total_cost_daily_students = daily_ticket_price_student * number_of_students * number_of_visits
+total_cost_daily_tickets = total_cost_daily_adults + total_cost_daily_students
+
+# Calculate total cost for annual passes
+total_cost_annual_passes_adults = annual_pass_price_adult * number_of_adults
+total_cost_annual_passes_students = annual_pass_price_student * number_of_students
+total_cost_annual_passes = total_cost_annual_passes_adults + total_cost_annual_passes_students
+
+# Calculate savings
+savings = total_cost_daily_tickets - total_cost_annual_passes
+
+# Print results
+print(f"Total cost for daily tickets: ${total_cost_daily_tickets}")
+print(f"Total cost for annual passes: ${total_cost_annual_passes}")
+print(f"Total savings by getting annual passes: ${savings}")
+```
+
+I will now execute this code to find the savings.

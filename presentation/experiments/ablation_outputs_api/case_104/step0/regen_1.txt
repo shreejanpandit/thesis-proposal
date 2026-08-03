@@ -1,0 +1,37 @@
+```python
+# filename: fetch_beluga_gff3.py
+
+import requests
+from datetime import datetime
+
+def fetch_gff3_link(species, date):
+    # Define the base URL for the GFF3 file repository
+    base_url = "https://example.com/gff3_files/"  # Replace with the actual URL
+    response = requests.get(base_url)
+    
+    if response.status_code == 200:
+        gff3_files = response.json()  # Assuming the response is in JSON format
+        
+        # Filter files for the specified species and date
+        filtered_files = [
+            file for file in gff3_files
+            if species in file['name'] and datetime.strptime(file['date'], "%d/%m/%Y") <= date
+        ]
+        
+        # Sort files by date and get the most recent one
+        if filtered_files:
+            most_recent_file = max(filtered_files, key=lambda x: datetime.strptime(x['date'], "%d/%m/%Y"))
+            return most_recent_file['link']
+    
+    return None
+
+# Set the parameters for the function
+species = "beluga_whale"
+date = datetime.strptime("20/10/2020", "%d/%m/%Y")
+
+# Fetch the GFF3 file link
+gff3_link = fetch_gff3_link(species, date)
+print(gff3_link)
+```
+
+Now I will instruct the Computer_terminal to execute this script to fetch the GFF3 file link for beluga whales.

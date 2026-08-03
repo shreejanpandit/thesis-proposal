@@ -1,0 +1,34 @@
+To proceed, we need to verify the data provided by DataAnalysis_Expert regarding the number of athletes from each country at the 1928 Summer Olympics and ensure that the correct country with the least number of athletes is identified, particularly in cases where there might be a tie.
+
+Let's first request Computer_terminal to execute the Python code suggested by DataAnalysis_Expert to gather and process the required data about the countries participating in the 1928 Summer Olympics. If no specific code has been provided yet, let me suggest an approach for extracting this information programmatically based on available datasets or APIs that store historical Olympic records.
+
+Since we don't have previous Python code from DataAnalysis_Expert, here's a suggested way to extract data using Python:
+
+```python
+import requests
+
+url = "https://historical-olympic-api.com/api/v1/athletes/summer/1928" # Hypothetical API URL for the 1928 Summer Olympics athlete data
+response = requests.get(url)
+
+if response.status_code == 200:
+    athletes_data_1928 = response.json()
+else:
+    print("Failed to retrieve data:", response.status_code)
+    
+# Processing step: Count number of athletes per country and determine the minimum count.
+country_count_dict = {}
+for athlete in athletes_data_1928['athletes']:
+    country_code = athlete['NOC']
+    if country_code not in country_count_dict:
+        country_count_dict[country_code] = 0
+    country_count_dict[country_code] += 1
+
+# Finding the country with minimum number of athletes.
+min_countries = [k for k, v in country_count_dict.items() if v == min(country_count_dict.values())]
+least_athletes_country_code = min(min_countries)
+print(least_athletes_country_code)
+```
+
+Please execute this code and report back so we can proceed with verification. If the URL does not exist or doesn't work as expected, please provide an alternative approach or dataset source to obtain necessary information about 1928 Summer Olympics participants.
+
+Computer_terminal, your task is to run the above script.

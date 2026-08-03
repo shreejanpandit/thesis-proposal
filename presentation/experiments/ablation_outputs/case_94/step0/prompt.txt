@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+On the BBC Earth YouTube video of the Top 5 Silliest Animal Moments, what species of bird is featured?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+BirdSpeciesIdentification_Expert: An ornithologist with extensive expertise in bird species identification.
+
+## Task and skill instructions
+- Task: Accurately identify bird species based on visual and auditory observations.
+- Skill Description: The BirdSpeciesIdentification_Expert is proficient in recognizing various bird species through their distinctive features, behaviors, and calls. This expert is well-versed in using field guides, classification keys, and technological tools to assist in the accurate identification of birds.
+- (Optional) This expert is also knowledgeable in habitat preferences, migration patterns, and the conservation status of various bird species, providing a comprehensive understanding of avian biodiversity.
+
+Conversation so far:
+
+The next speaker is BirdSpeciesIdentification_Expert.
+Write ONLY the next complete message from BirdSpeciesIdentification_Expert.

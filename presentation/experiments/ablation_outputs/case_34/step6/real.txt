@@ -1,0 +1,17 @@
+The total number of wheels for the steam locomotives listed in the file is 112.
+
+To verify, let's break down the calculations step by step:
+
+1. '0-4-0': 0 (leading) + 4 (driving) + 0 (trailing) = 4 * 2 = 8 wheels
+2. '4-4-0': 4 (leading) + 4 (driving) + 0 (trailing) = 8 * 2 = 16 wheels
+3. '2-6-0': 2 (leading) + 6 (driving) + 0 (trailing) = 8 * 2 = 16 wheels
+4. '2-8-0': 2 (leading) + 8 (driving) + 0 (trailing) = 10 * 2 = 20 wheels
+5. '2-6-4': 2 (leading) + 6 (driving) + 4 (trailing) = 12 * 2 = 24 wheels
+6. '2-8-4': 2 (leading) + 8 (driving) + 4 (trailing) = 14 * 2 = 28 wheels
+
+Summing these up:
+8 (0-4-0) + 16 (4-4-0) + 16 (2-6-0) + 20 (2-8-0) + 24 (2-6-4) + 28 (2-8-4) = 112 wheels
+
+Given the calculations are correct and all constraints have been met, this verifies the solution.
+
+TERMINATE

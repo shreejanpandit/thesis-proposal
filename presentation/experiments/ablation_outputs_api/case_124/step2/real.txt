@@ -1,0 +1,10 @@
+I will perform a web search to find the IPO year of Fubo.
+
+```python
+from functions import perform_web_search
+
+query = "Fubo IPO year"
+results = perform_web_search(query, count=1)
+
+print(results)
+```

@@ -1,0 +1,24 @@
+{
+  "case": 17,
+  "gt_step": 4,
+  "gt_agent": "Statistics_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "MarineBiology_Expert",
+      "deviation": 4.598975795094775
+    },
+    {
+      "step": 3,
+      "agent": "Verification_Expert",
+      "deviation": 4.026868034631974
+    },
+    {
+      "step": 8,
+      "agent": "Statistics_Expert",
+      "deviation": 2.9825288715929754
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"MarineBiology_Expert\"}",
+  "pred": null
+}

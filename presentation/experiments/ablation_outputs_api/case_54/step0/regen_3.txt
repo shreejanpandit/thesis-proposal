@@ -1,0 +1,31 @@
+I will begin by navigating the NIH clinical trial database to locate the specific trial focused on H. pylori in acne vulgaris patients during the specified period of January to May 2018. This will involve querying the database with relevant keywords and filtering the results based on the enrollment dates. 
+
+Let's initiate the data extraction process:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the search URL for NIH clinical trials
+search_url = "https://clinicaltrials.gov/ct2/results?term=H.+pylori+acne+vulgaris&cntry=&state=&city=&dist="
+
+# Send a GET request to the search URL
+response = requests.get(search_url)
+
+# Parse the HTML response
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Locate the trials listed and extract relevant data
+trials = soup.find_all('tr')
+enrollment_count = []
+
+# Loop through the trials to find the enrollment count
+for trial in trials:
+    if "H. pylori" in trial.text and "acne vulgaris" in trial.text:
+        enrollment_info = trial.find_all('td')[3]  # Assuming the 4th column has enrollment info
+        enrollment_count.append(enrollment_info.text.strip())
+
+enrollment_count
+```
+
+Once I retrieve the enrollment data, I will confirm the count and analyze it further for accuracy. Please hold on while I execute this.

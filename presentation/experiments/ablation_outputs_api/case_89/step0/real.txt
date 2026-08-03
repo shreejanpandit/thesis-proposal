@@ -1,0 +1,27 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+How many at bats did the Yankee with the most walks in the 1977 regular season have that same season? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Verify the Yankee player with the most walks in the 1977 regular season and determine the number of at bats that player had in the same season using historical records or online databases.
+
+## Plan for solving the task
+1. Access historical records or online databases to gather the 1977 regular season statistics for the New York Yankees.
+2. Identify the Yankee player with the most walks in the 1977 regular season.
+3. Determine the number of at bats that player had in the same season.
+
+## Output format
+- The name of the player with the most walks in the 1977 regular season.
+- The number of at bats that player had in the same season.
+
+## Constraints and conditions for completion
+- The data should be accurate and specific to the 1977 regular season.
+- The player must be a member of the New York Yankees.
+
+## Results from last response
+- Player with the most walks: Player_D
+- Number of walks: 80
+- Number of at bats: 375 

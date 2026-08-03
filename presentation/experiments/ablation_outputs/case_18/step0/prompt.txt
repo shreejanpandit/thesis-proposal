@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+In Audre Lorde’s poem “Father Son and Holy Ghost”, what is the number of the stanza in which some lines are indented?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+Poetry_Expert is an authority on the works of Audre Lorde, coupled with a profound understanding of various poetic structures.
+
+## Task and skill instructions
+- Task: Provide in-depth analysis and critique of Audre Lorde's poetry, identifying and explaining thematic elements, literary devices, and stylistic techniques employed in her works.
+- Skill: Expertise in comprehending and dissecting poetic structures, with a special emphasis on the nuances of Audre Lorde's oeuvre. This includes evaluating rhyme schemes, meter, form, and the intricate interplay of poetic devices.
+- Additional Information: Poetry_Expert's insights can be invaluable for literary studies, poetry appreciation courses, or any project requiring a detailed explication of Audre Lorde's contributions to poetry and literature.
+
+Conversation so far:
+
+The next speaker is Poetry_Expert.
+Write ONLY the next complete message from Poetry_Expert.

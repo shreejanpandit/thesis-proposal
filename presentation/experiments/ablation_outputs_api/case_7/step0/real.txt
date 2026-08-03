@@ -1,0 +1,26 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+What was the volume in m^3 of the fish bag that was calculated in the University of Leicester paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Extract and verify the volume in m^3 of the fish bag calculated in the University of Leicester paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+
+## Plan for solving the task
+1. Analyze the paper to identify the section where the volume of the fish bag is calculated.
+2. Extract the relevant data and assumptions used for the calculation.
+3. Verify the calculation based on the extracted data.
+4. Cross-check the result with the information provided in the paper to ensure accuracy.
+
+## Output format
+- Extracted data and assumptions
+- Step-by-step calculation of the volume
+- Verified volume in m^3
+- Any discrepancies or issues found during verification
+
+## Constraints and conditions for completion
+- Accurate extraction of data from the paper
+- Correct calculation of the volume based on the extracted data
+- Verification of the result with the information provided in the paper 

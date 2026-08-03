@@ -1,0 +1,27 @@
+{
+  "case": 23,
+  "gt_step": 3,
+  "gt_agent": "Church_Historian_Expert",
+  "candidates": [
+    {
+      "step": 3,
+      "agent": "Church_Historian_Expert",
+      "deviation": 3.842891922957212
+    },
+    {
+      "step": 7,
+      "agent": "DataVerification_Expert",
+      "deviation": 2.7482966247605893
+    },
+    {
+      "step": 9,
+      "agent": "Church_Historian_Expert",
+      "deviation": 2.510187037293383
+    }
+  ],
+  "judge_raw": "{\"step\": 3, \"agent\": \"Church_Historian_Expert\"}",
+  "pred": {
+    "step": 3,
+    "agent": "Church_Historian_Expert"
+  }
+}

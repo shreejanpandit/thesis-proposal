@@ -1,0 +1,18 @@
+To locate the specific 360 VR video narrated by the voice actor of Gollum from March 2018, I will initiate a search on YouTube using relevant keywords. The criteria will include "360 VR", "March 2018", and "Gollum voice actor." I will verify the video's authenticity and then analyze its content for the specific information regarding the number mentioned after the dinosaurs were first shown. 
+
+Let's proceed with the search.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def search_youtube(query):
+    search_url = f"https://www.youtube.com/results?search_query={query.replace(' ', '+')}"
+    response = requests.get(search_url)
+    return response.text
+
+youtube_content = search_youtube("360 VR March 2018 Gollum voice actor")
+soup = BeautifulSoup(youtube_content, 'html.parser')
+video_links = [a['href'] for a in soup.find_all('a', href=True) if '/watch?v=' in a['href']]
+video_links
+```

@@ -1,0 +1,8 @@
+To retrieve the specific endnote mentioned, I will first search for the book using its DOI and then find the exact location of the paragraph and the referenced date. Let's start by constructing a query to access the content related to page 11 of the book with the given DOI.
+
+Here is my plan:
+
+- Perform a targeted Bing Search API query to locate an online version or digital preview of the book at the specified page.
+- From there, I will navigate directly to the second-to-last paragraph on that page and look for any references or dates pertaining to Wikipedia access.
+
+Let's execute this by initiating a search now.

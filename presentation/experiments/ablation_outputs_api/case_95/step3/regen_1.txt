@@ -1,0 +1,22 @@
+[Step 3 | AcademicPublication_Expert]
+It appears there was an error in executing the web search function due to a missing definition. We can resolve this by directly querying Google Scholar manually or by using an alternative method to identify the authors of the paper "Pie Menus or Linear Menus, Which Is Better?" published in 2015.
+
+I will now switch to using a different approach to find the authors. I will search for the paper using its title in Google Scholar to retrieve the relevant publication details.
+
+```python
+import scholarly
+
+# Search for the paper using Google Scholar
+title = "Pie Menus or Linear Menus, Which Is Better?"
+search_results = scholarly.search_pubs(title)
+authors = []
+
+# Retrieve authors from the search results
+for result in search_results:
+    authors.append(result.bib['author'])
+    break  # We only need the first result
+
+authors
+```
+
+Once we identify the authors, we will proceed to check their publication history to find the first paper authored by the one who has prior publications.

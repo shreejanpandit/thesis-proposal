@@ -1,0 +1,24 @@
+{
+  "case": 27,
+  "gt_step": 1,
+  "gt_agent": "DataVerification_Expert",
+  "candidates": [
+    {
+      "step": 5,
+      "agent": "DataVerification_Expert",
+      "deviation": 6.778757293407196
+    },
+    {
+      "step": 3,
+      "agent": "MarioKart8Deluxe_Expert",
+      "deviation": 3.939936261817268
+    },
+    {
+      "step": 4,
+      "agent": "Verification_Expert",
+      "deviation": 3.0530997844506573
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"DataVerification_Expert\"}",
+  "pred": null
+}

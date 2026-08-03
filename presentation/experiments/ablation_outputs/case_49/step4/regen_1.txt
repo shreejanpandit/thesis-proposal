@@ -1,0 +1,20 @@
+It seems there was an error when attempting to use OCR on a .docx file, as the optical_character_recognition function expects an image path or bytes but received a non-image file format. Let's adjust our approach by converting the .docx document into text using Python libraries designed for handling Word documents.
+
+First, we'll convert the provided .docx file to plain text and then proceed with data extraction:
+
+```python
+from docx import Document
+
+# File path of the document
+file_path = "../2023/validation/cffe0e32-c9a6-4c52-9877-78ceb4aaa9fb.docx"
+
+# Load the Word document
+doc = Document(file_path)
+
+# Extract text from paragraphs in the document
+document_text = "\n".join([paragraph.text for paragraph in doc.paragraphs])
+
+print(document_text)
+```
+
+This will provide us with plain text content of the document which can be further processed to extract structured information.

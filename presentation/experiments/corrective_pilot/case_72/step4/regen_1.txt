@@ -1,0 +1,20 @@
+To ensure we accurately identify the issues, let's first confirm whether the "Regression" label actually exists in the numpy/numpy repository. This will help us verify our approach. I'll draft the code to fetch and display all available labels in the repository.
+
+```python
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+
+# GitHub API endpoint for fetching labels
+labels_url = f"https://api.github.com/repos/{owner}/{repo}/labels"
+
+# Fetch all labels
+response = requests.get(labels_url)
+labels = response.json()
+
+# Print all available labels
+for label in labels:
+    print(label['name'])
+```
+
+Computer_terminal, please execute this code to list all available labels in the numpy/numpy repository. This will help us confirm if the "Regression" label is present.

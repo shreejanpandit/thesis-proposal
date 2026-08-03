@@ -1,0 +1,41 @@
+To determine which of these logical equivalences does not fit with the rest, we can write a Python script to evaluate each equivalence statement for all possible boolean values of A and B. This will help us verify if they are logically equivalent or not.
+
+Let's start by writing a function that evaluates a given logical expression for all combinations of A and B. Then we'll test each equivalence statement using this function.
+```python
+# filename: evaluate_logical_equivalence.py
+
+from itertools import product
+
+def evaluate_expression(expression, variables):
+    from sympy.logic.inference import satisfiable
+    from sympy import symbols
+    
+    # Define symbols for the expression
+    sym_expr = expression.subs(variables)
+    
+    # Evaluate all possible boolean combinations of A and B
+    truth_values = []
+    for vals in product([True, False], repeat=len(variables)):
+        truth_vals = {var: val for var, val in zip(variables, vals)}
+        truth_values.append(sym_expr.subs(truth_vals))
+        
+    return set(truth_values)
+
+# Define logical expressions from given equivalences
+expressions = [
+    ('Not(A & B)', '(Not(A) | Not(B))'),
+    ('Not(A | B)', '(Not(A) & Not(B))'),
+    ('(A >> B)', '(Not(B) >> Not(A))'),
+    ('(A >> B)', '(Not(A) | B)'),
+    ('(Not(A) >> B)', '(A | Not(B))'),
+    ('Not(A >> B)', '(A & Not(B))')
+]
+
+# Define variables
+variables = {'A': symbols('A'), 'B': symbols('B')}
+
+# Check which equivalence does not hold for all cases
+for i, (expr1, expr2) in enumerate(expressions):
+    if evaluate_expression(sympify(expr1), variables) != evaluate_expression(sympify(expr2), variables):
+        print(f"The statement that is not logically equivalent to the rest is: {expr1} ↔ {expr2}")
+```

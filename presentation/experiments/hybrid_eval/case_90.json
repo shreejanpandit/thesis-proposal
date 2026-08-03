@@ -1,0 +1,24 @@
+{
+  "case": 90,
+  "gt_step": 5,
+  "gt_agent": "Federico_Lauria_Expert",
+  "candidates": [
+    {
+      "step": 9,
+      "agent": "Federico_Lauria_Expert",
+      "deviation": 4.431135399027595
+    },
+    {
+      "step": 7,
+      "agent": "Federico_Lauria_Expert",
+      "deviation": 2.985702976085307
+    },
+    {
+      "step": 5,
+      "agent": "Federico_Lauria_Expert",
+      "deviation": 2.8841901838535096
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Federico_Lauria_Expert\"}",
+  "pred": null
+}

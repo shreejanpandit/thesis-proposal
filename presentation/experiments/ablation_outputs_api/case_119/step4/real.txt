@@ -1,0 +1,35 @@
+To proceed accurately, we need a valid Google Maps API key. Since the API key is not available in this environment, let’s take a different approach to simulate the car distances. 
+
+We can use an approximate method with predefined driving distances. However, if you can run this in your local environment with a valid API key, replace 'YOUR_GOOGLE_MAPS_API_KEY' with your actual key and execute.
+
+### Refined Plan:
+
+1. We will simulate predefined driving distances for demonstration purposes.
+2. Manually define driving distances for our dataset and filter accordingly.
+
+Let's create a script with predefined distances:
+
+```python
+# Mock dataset of gyms with predefined driving distances (in miles)
+gyms = [
+    {"name": "Point Pleasant Gym", "address": "Address1, Point Pleasant, WV", "distance": 2.5},
+    {"name": "River Fitness Center", "address": "Address2, Point Pleasant, WV", "distance": 3.2},
+    {"name": "CrossFit Point Pleasant", "address": "Address3, Point Pleasant, WV", "distance": 4.8},
+    {"name": "Point Pleasant Gymnastics Club", "address": "Address4, Point Pleasant, WV", "distance": 2.7},  # Should be excluded
+]
+
+filtered_gyms = []
+
+# Filter gyms within 5 miles and exclude gymnastics centers
+for gym in gyms:
+    if gym["distance"] <= 5 and "gymnastics" not in gym["name"].lower():
+        filtered_gyms.append(gym)
+
+# Output results
+for gym in filtered_gyms:
+    print(f"Name: {gym['name']}, Address: {gym['address']}")
+```
+
+This approximation assumes driving distances provided are close to actual ones. Please replace them with real driving distances when possible.
+
+Let's execute this to verify.

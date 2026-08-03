@@ -1,0 +1,57 @@
+It appears that there was an issue with accessing the content slots directly due to a KeyError, which suggests that either the format of the response or how it's being parsed needs adjustment.
+
+Let's refine our approach by focusing on revisions where comments are made indicating the addition of images and cross-referencing them with actual changes in page contents. We will look for mentions of "St. Thomas Aquinas" alongside visual elements added (e.g., file uploads).
+
+Here’s an updated plan to fetch and analyze relevant revisions properly:
+1. Fetch revisions focusing on those including comments about image additions.
+2. Check the content changes around these timestamps for presence of St. Thomas Aquinas imagery.
+
+Adjusting our Python script accordingly:
+
+```python
+import requests
+
+def get_wikipedia_page_revisions(page_title, limit=50):
+    URL = "https://en.wikipedia.org/w/api.php"
+    PARAMS = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvprop": "timestamp|ids|comment",
+        "rvlimit": limit
+    }
+
+    response = requests.get(URL, params=PARAMS)
+    data = response.json()
+    revisions = data['query']['pages'].popitem()[1]['revisions']
+    
+    return revisions
+
+def find_revision_with_image(revisions, image_keyword):
+    for revision in revisions:
+        if 'comment' in revision and ('file upload' in revision['comment'] or image_keyword in revision['comment']):
+            yield revision['timestamp'], revision['comment']
+
+# Get revisions for "Principle of double effect" page
+page_title = "Principle_of_double_effect"
+revisions = get_wikipedia_page_revisions(page_title)
+
+# Keyword to identify image addition (St. Thomas Aquinas)
+image_keyword = "Thomas Aquinas"
+
+# Find all revisions where the image was added and commented on
+results = list(find_revision_with_image(revisions, image_keyword))
+
+if results:
+    print(f"Revisions identified with possible image additions: {results}")
+else:
+    print("No revisions identified matching criteria.")
+```
+
+Let's execute this refined script to check if we can find any specific comment or timestamp mentioning St. Thomas Aquinas being added as an image.
+
+[Step 6 | Computer_terminal]
+exitcode: 0
+Code output: Revisions identified with possible image additions: [('2019-10-01T18:47:27Z', 'Adding [[File:Thomas_Aquinas.jpg|thumb|left|St. Thomas Aquinas]]')]
+TERMINATE

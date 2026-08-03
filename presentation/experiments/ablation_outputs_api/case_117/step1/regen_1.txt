@@ -1,0 +1,21 @@
+```python
+# filename: json_validation.py
+
+import json
+
+# This function validates if the input is a valid JSON string
+def validate_json(input_string):
+    try:
+        json.loads(input_string)
+        return True
+    except json.JSONDecodeError:
+        return False
+
+# Example input to test the validation function
+input_data = '[{"sender": "DHL", "price (usd)": 45.00}, {"sender": "USPS", "price (usd)": 35.00}, {"sender": "FedEx", "price (usd)": 50.00}]'
+
+# Validate the JSON input
+is_valid = validate_json(input_data)
+
+print(f"Is the input JSON valid? {is_valid}")
+```

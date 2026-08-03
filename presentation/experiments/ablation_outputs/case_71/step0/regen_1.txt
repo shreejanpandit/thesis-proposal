@@ -1,0 +1,54 @@
+To accomplish this task, we need to retrieve the latest 2022 Lego Wikipedia article and then parse it for images. Let's start by fetching the article content using an API or scraping directly if necessary.
+
+I'll write a Python script to fetch the English Wikipedia page for Lego in 2022 and extract image information from it. We will use the BeautifulSoup library for parsing HTML and requests for making HTTP requests.
+
+Here is the code:
+```python
+# filename: lego_wikipedia_images.py
+import requests
+from bs4 import BeautifulSoup
+
+def get_latest_2022_lego_article():
+    # Wikipedia API endpoint to fetch latest revisions of Lego page in English
+    url = "https://en.wikipedia.org/w/api.php"
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': 'Lego',
+        'rvdir': 'newer',
+        'rvlimit': 1,
+        'rvstart': '2022-01-01T00:00:00Z',
+    }
+    
+    response = requests.get(url, params=params)
+    data = response.json()
+    page_id = next(iter(data['query']['pages']))
+    revision = data['query']['pages'][page_id]['revisions'][0]
+    
+    latest_revision_page_url = f"https://en.wikipedia.org/w/index.php?title=Lego&diff=latest&oldid={revision['revid']}"
+    return latest_revision_page_url
+
+def extract_images_from_wiki(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    images = []
+    for img in soup.find_all('img', src=True):
+        if "thumbimage" in img['src']:
+            image_url = f"https://en.wikipedia.org{img['src']}"
+            images.append(image_url)
+
+    return images
+
+def main():
+    latest_revision_page_url = get_latest_2022_lego_article()
+    print(f"The latest Lego Wikipedia article URL for 2022 is: {latest_revision_page_url}")
+
+    images = extract_images_from_wiki(latest_revision_page_url)
+    print(f"Number of images found in the article: {len(images)}")
+    # Optionally, we could also display image URLs if required.
+    
+if __name__ == "__main__":
+    main()
+```

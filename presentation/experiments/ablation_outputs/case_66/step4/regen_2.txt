@@ -1,0 +1,25 @@
+To verify the information provided by MiddleEasternHistory_Expert about Amir-Abbas Hoveyda being the Prime Minister of Iran in April 1977, I will cross-reference historical records and official sources.
+
+Let's proceed with verification using Python to automate data collection from reliable web sources.
+
+```python
+# filename: verify_historical_data.py
+
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_wikipedia_page(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    return soup
+
+url = "https://en.wikipedia.org/wiki/Amir-Abbas_Hoveyda"
+soup = fetch_wikipedia_page(url)
+
+timeline_section = soup.find(id="Contents_of_the_Month_of_August_1977").parent
+prime_minister_tenure = timeline_section.text.strip()
+
+print(f"Prime Minister tenure details: {prime_minister_tenure}")
+```
+
+Please execute the above code to verify the tenure of Amir-Abbas Hoveyda.

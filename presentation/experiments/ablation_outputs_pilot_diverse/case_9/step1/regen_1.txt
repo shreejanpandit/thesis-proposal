@@ -1,0 +1,49 @@
+To determine the minimum amount of money Bob can win using an optimal strategy, we first need to explore the constraints on the distribution of coins in the boxes. 
+
+1. **Constraints**: 
+   - One box must contain at least 2 coins.
+   - One box must contain 6 more coins than another box.
+   - The total number of coins is 30.
+
+2. **Possible distributions**: 
+   Let’s denote the number of coins in the three boxes as \( x \), \( y \), and \( z \), with the conditions:
+   - \( x + y + z = 30 \)
+   - \( x \geq 2 \)
+   - \( y = x + 6 \) (without loss of generality)
+   This gives us \( z = 30 - x - y = 30 - x - (x + 6) = 24 - 2x \).
+
+   To satisfy \( z \geq 0 \), we have:
+   \[
+   24 - 2x \geq 0 \implies x \leq 12
+   \]
+   This means \( x \) can take values from 2 to 12.
+
+3. **Valid distributions**: 
+   We can calculate valid distributions for \( x \) from 2 to 12:
+   - If \( x = 2 \), \( y = 8 \), \( z = 20 \) → (2, 8, 20)
+   - If \( x = 3 \), \( y = 9 \), \( z = 18 \) → (3, 9, 18)
+   - If \( x = 4 \), \( y = 10 \), \( z = 16 \) → (4, 10, 16)
+   - If \( x = 5 \), \( y = 11 \), \( z = 14 \) → (5, 11, 14)
+   - If \( x = 6 \), \( y = 12 \), \( z = 12 \) → (6, 12, 12)
+   - If \( x = 7 \), \( y = 13 \), \( z = 10 \) → (7, 13, 10)
+   - If \( x = 8 \), \( y = 14 \), \( z = 8 \) → (8, 14, 8)
+   - If \( x = 9 \), \( y = 15 \), \( z = 6 \) → (9, 15, 6)
+   - If \( x = 10 \), \( y = 16 \), \( z = 4 \) → (10, 16, 4)
+   - If \( x = 11 \), \( y = 17 \), \( z = 2 \) → (11, 17, 2)
+   - If \( x = 12 \), \( y = 18 \), \( z = 0 \) → (12, 18, 0)
+
+4. **Optimal strategy**: 
+   Bob should guess the minimum possible coins in each box based on the distributions. To minimize his winnings, he should guess the minimum number in each box that still allows him to win coins. 
+
+   - For the distribution (2, 8, 20), he could guess (2, 8, 20) and win 2 coins.
+   - For (3, 9, 18), he could guess (3, 9, 18) and win 3 coins.
+   - Continuing this, we find that for each distribution, the minimum winnings correspond to the number of coins in the smallest box.
+
+5. **Conclusion**: 
+   The minimum amount Bob can win, therefore, is determined by the distribution that allows the smallest winning guess. The smallest box has at least 2 coins. Thus, the minimum amount of money Bob can win using the optimal strategy is:
+
+\[
+\text{Minimum Win} = 2 \text{ coins} \times 1000 = 2000 \text{ dollars}.
+\]
+
+The minimum amount of money Bob can win from the game is **$2,000**.

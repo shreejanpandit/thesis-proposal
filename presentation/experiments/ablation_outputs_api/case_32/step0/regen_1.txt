@@ -1,0 +1,20 @@
+To address your inquiry regarding the first recorded sighting of the American Alligator west of Texas, I will need to access the USGS historical species sightings database. I will conduct a query to determine the earliest year of sightings beyond the borders of Texas. Please hold on while I retrieve this information. 
+
+```python
+# Pseudocode to query the USGS database for American Alligator sightings west of Texas
+def get_earliest_sighting(species, state_exclusion):
+    # Access the database and filter records
+    results = usgs_database.query(
+        species=species,
+        location_exclusion=state_exclusion,
+        sort_by='year',
+        limit=1
+    )
+    return results
+
+# Execute the query for American Alligator
+earliest_sighting = get_earliest_sighting('American Alligator', 'Texas')
+earliest_sighting
+``` 
+
+I will process this and get back to you shortly with the results.

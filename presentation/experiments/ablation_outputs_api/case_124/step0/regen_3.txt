@@ -1,0 +1,35 @@
+To identify the members of Fubo's Management Team who joined the company in the same year as its IPO, I will first need to establish the date of Fubo's IPO and then cross-reference that with the joining dates of the current management team. 
+
+Fubo's IPO occurred on October 8, 2020. I will now compile the list of current management team members and their respective joining years. 
+
+Let's gather this information from credible sources and financial databases. 
+
+Executing the data retrieval now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL for Fubo's management team information
+url_management_team = "https://www.fubo.tv/management"
+
+# Function to get management team members
+def get_management_team(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Assuming the management team members are listed in a specific HTML structure
+    team_members = {}
+    for member in soup.find_all('div', class_='team-member'):
+        name = member.find('h3').text
+        join_year = member.find('span', class_='join-year').text
+        team_members[name] = join_year
+    
+    return team_members
+
+# Fetching management team information
+management_team = get_management_team(url_management_team)
+management_team
+```
+
+I will verify the joining years against the IPO year and compile the relevant members. Stand by for the results.

@@ -1,0 +1,18 @@
+I acknowledge the need for the poem's text to proceed with the analysis. Given that we have not yet located it through the web search, I will take a moment to search a reliable literary database for the full text of "Father Son and Holy Ghost" by Audre Lorde. I will continue with this approach to ensure we can identify the stanza with indented lines accurately.
+
+```python
+# Python script to search a literary database for the poem "Father Son and Holy Ghost" by Audre Lorde
+from functions import search_literary_database
+
+poem_title = "Father Son and Holy Ghost"
+poet = "Audre Lorde"
+poem_text = search_literary_database(poem_title, poet)
+
+# Check if the poem was found
+if poem_text:
+    print("Poem text retrieved successfully.")
+else:
+    print("Failed to retrieve the poem text.")
+```
+
+Computer_terminal, please execute the above code to search the literary database for the poem text.

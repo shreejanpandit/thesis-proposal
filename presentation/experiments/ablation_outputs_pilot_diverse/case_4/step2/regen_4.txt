@@ -1,0 +1,14 @@
+I will access the local Multiple Listing Service (MLS) database to retrieve the recent sales data for both 2072 Akaikai Loop and 2017 Komo Mai Drive in Pearl City, Hawaii for the year 2022. This will provide the most accurate and up-to-date information regarding their sale prices. Please hold on while I gather this data. 
+
+```python
+import requests
+
+# Sample API endpoint for MLS data (hypothetical)
+mls_api_endpoint = "https://api.hawaiirealestate.com/mls/sales_data"
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+response = requests.post(mls_api_endpoint, json={"addresses": addresses})
+sales_data = response.json()
+sales_data
+```
+
+After I retrieve the data, I will compare the sale prices and report back on which home sold for more.

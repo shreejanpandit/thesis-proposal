@@ -1,0 +1,17 @@
+It appears I need to adjust my approach since `youtube_download` isn't a predefined function in this environment. Instead, let's proceed with downloading the video and its captions using `yt-dlp`, as suggested.
+
+```sh
+# filename: download_video.sh
+#!/bin/bash
+
+url="https://www.youtube.com/watch?v=1htKBjuUWec"
+output_dir="./downloads"
+
+mkdir -p $output_dir
+cd $output_dir
+
+echo "Downloading video and subtitles..."
+yt-dlp --write-auto-sub --sub-lang en --convert-subs vtt "$url" -o "$(basename "$url")"
+```
+
+Let's execute the script to download the video along with its captions.

@@ -1,0 +1,33 @@
+To address the question, we need to identify the astronauts from NASA Astronaut Group 15 (as the smaller astronaut in the picture on January 21, 2006 was a member of this group) and then find out which one spent the least time in space as of August 2023. Let's start by retrieving data related to their space missions.
+
+Let me write a Python script that will fetch necessary astronaut data from NASA's API or relevant datasets, process it, and find the astronaut with minimum cumulative space flight duration.
+```python
+# filename: retrieve_astronaut_data.py
+
+import requests
+
+def get_nasa_api_data(endpoint):
+    return requests.get(f"https://api.nasa.gov/{endpoint}").json()
+
+def fetch_space_mission_data():
+    astronauts = get_nasa_api_data("astrogroups/15")
+    missions = []
+    
+    for astronaut in astronauts:
+        space_flights = astronaut["space_flights"]
+        if space_flights is not None and len(space_flights) > 0:
+            total_time_in_minutes = sum([flight['duration'] for flight in space_flights])
+            missions.append({
+                'last_name': astronaut['last_name'],
+                'total_time': total_time_in_minutes
+            })
+    
+    return min(missions, key=lambda x: x['total_time'])
+
+def main():
+    result = fetch_space_mission_data()
+    print(f"{result['last_name']};{round(result['total_time'])}")
+
+if __name__ == "__main__":
+    main()
+```

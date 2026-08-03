@@ -1,0 +1,22 @@
+To ensure the accuracy of the extracted and simplified fractions, I will create a new verification plan that includes checking each fraction against standard simplification methods using the `fractions` module in Python. I will implement this check using a simple script to compare the simplified results with those obtained previously.
+
+Here's the plan:
+1. Define the original fractions.
+2. Simplify each fraction using Python's `Fraction` class.
+3. Print both the original and simplified fractions for verification.
+
+Here's the code to perform this verification:
+
+```python
+from fractions import Fraction
+
+# Original fractions
+fractions = ["3/4", "1/4", "2/4", "5/35", "1/21", "30/5"]
+
+# Simplification verification
+for frac in fractions:
+    simplified = Fraction(frac).limit_denominator()
+    print(f"Original: {frac}, Simplified: {simplified}")
+```
+
+I will execute this code to verify the accuracy of the simplifications.

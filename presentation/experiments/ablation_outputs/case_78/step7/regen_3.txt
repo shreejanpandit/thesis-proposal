@@ -1,0 +1,13 @@
+Based on the search results, we have identified the book with the DOI 10.1353/book.24372 titled "A Dark Trace." To find the specific information required, I will now access and read Chapter 2 of this book to identify the author who influenced the neurologist's belief in 'endopsychic myths.'
+
+Let me proceed with accessing the content of Chapter 2.
+
+```python
+from functions import fetch_book_chapter
+
+# Fetch chapter 2 from the specified book
+chapter_content = fetch_book_chapter("10.1353/book.24372", "Chapter 2")
+
+# Output the content for analysis
+print(chapter_content)
+```

@@ -1,0 +1,18 @@
+To gather the recent sales data for the homes in Pearl City, Hawaii, I will access the property sales records for 2022. I will look up the sale prices for both 2072 Akaikai Loop and 2017 Komo Mai Drive. 
+
+Let me retrieve the relevant information now.
+
+```python
+# Pseudocode to represent the data retrieval process
+def fetch_sales_data(addresses):
+    sales_data = {}
+    for address in addresses:
+        sales_data[address] = get_sale_price(address, year=2022)  # Function to get sale price
+    return sales_data
+
+addresses = ["2072 Akaikai Loop", "2017 Komo Mai Drive"]
+sales_data = fetch_sales_data(addresses)
+sales_data
+```
+
+I will now proceed to verify the sale prices for both properties. Please hold on for a moment.

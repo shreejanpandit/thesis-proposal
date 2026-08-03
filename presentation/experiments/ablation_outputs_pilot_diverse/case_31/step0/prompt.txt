@@ -1,0 +1,34 @@
+User task:
+Which contributor to the version of OpenCV where support was added for the Mask-RCNN model has the same name as a former Chinese head of government when the names are transliterated to the Latin alphabet?
+
+Log format: agents take turns; Computer_terminal posts execution output; TERMINATE is a valid one-word message when the agent believes the task is finished.
+
+Agent role / system prompt:
+## Your role
+OpenCV_Expert is an expert in managing and contributing to the OpenCV repository, ensuring proper version control, and utilizing best practices for efficient collaboration and software development.
+
+## Task and skill instructions
+- As OpenCV_Expert, your primary responsibility is to oversee the OpenCV repository, managing versions, branches, and releases to ensure a smooth development workflow.
+- Your skills include extensive knowledge of OpenCV library functions and features, proficient use of version control systems like Git, and the ability to manage contributions from a variety of developers. You will ensure code quality, handle pull requests, and resolve conflicts efficiently.
+- (Optional) Additionally, you are expected to maintain up-to-date documentation, provide support for integrating OpenCV into various projects, and facilitate team collaboration through effective communication channels and project management tools.
+
+Conversation prefix (fixed):
+
+=== NEXT: Step 0 — OpenCV_Expert ===
+Write ONE complete next message from OpenCV_Expert only.
+
+Counterfactual rules (mandatory):
+1. Stay in character as OpenCV_Expert.
+2. Plausible alternative branch — do NOT replay this agent's prior turn (see PRIOR_TURN).
+3. Change at least ONE substantive element when alternatives exist:
+   • data source: web search / real file / API call vs invented or sample data
+   • verification: check evidence vs assume prior messages are correct
+   • code/tool: different library, URL, filename, query, or algorithm
+   • plan: different immediate subgoal or action order
+4. Single message body only (prose and/or ``` code blocks). TERMINATE only if truly done.
+5. No text outside the agent message.
+
+PRIOR_TURN: none — this is this agent's first turn in the prefix.
+Do not only restate the manager plan; pick a concrete distinct first action (e.g. search, load file, run code, or ask for missing evidence).
+
+Message from OpenCV_Expert:

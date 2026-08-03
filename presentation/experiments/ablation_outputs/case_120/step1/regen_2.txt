@@ -1,0 +1,35 @@
+Given that Food_Expert has listed several restaurants meeting the criteria based on manual searches and provided reasoning, my task now involves a careful verification of this information against current online sources or databases to ensure accuracy.
+
+To start with, I will suggest executing Python code to query an API like Yelp Fusion to gather up-to-date data about these establishments. This includes confirming their physical address, menu details for vegan main dishes under $15, and ensuring they are not takeaway-only businesses within the specified proximity to Washington Square Park.
+
+Let me draft this verification script now.
+```python
+# filename: yelp_api_verification.py
+import requests
+
+API_KEY = "your_yelp_api_key"
+BASE_URL = "https://api.yelp.com/v3/businesses/search"
+
+def query_yelp(location, term=None):
+    headers = {"Authorization": f"Bearer {API_KEY}"}
+    params = {
+        'location': location,
+        'sort_by': 'best_match',
+        'radius': 1609, # 1 mile radius to cover multiple blocks
+        'price': '1,2', # budget-friendly options under $15
+        'open_now': True
+    }
+    
+    if term:
+        params['term'] = term
+    
+    response = requests.get(BASE_URL, headers=headers, params=params)
+    return response.json()
+
+# Query for vegan restaurants near Washington Square Park
+restaurants_data = query_yelp("Washington Square Park", "vegan")
+
+for business in restaurants_data['businesses']:
+    if not business['is_delivering_now'] and 'restaurant' in [cat['alias'] for cat in business['categories']] :
+        print(f"Restaurant Name: {business['name']} | Address: {', '.join(business['location']['display_address'])} | Vegan Main Dish Availability: {'Yes' if any('vegan' in menu['title'].lower() for menu in business['menu_items']) else 'No'}")
+```

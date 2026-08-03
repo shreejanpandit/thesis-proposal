@@ -1,0 +1,29 @@
+## Plan:
+1. From the web search results, identify articles that pertain to DDC 633 and were published in 2020.
+2. Analyze these articles to determine if they are in an unknown language.
+3. Check for the uniqueness of the flags associated with the countries of origin.
+
+### Analyzing the results:
+- From the provided results, it seems that **Search Result 7** pertains to an article under DDC 633 from the year 2020 titled "Threatening Facial Expressions Impact Goal-Directed Actions Only if...". 
+- I will further examine this article to identify its language and the country of origin.
+
+To proceed, I will perform a detailed search on this specific article using its title to find the metadata that includes language and country information.
+
+```python
+# Perform a detailed search for the article using its title to gather more information
+article_title = "Threatening Facial Expressions Impact Goal-Directed Actions Only if ..."
+detailed_search_url = f"https://www.base-search.net/Search/Results?lookfor={article_title.replace(' ', '+')}&type=all"
+
+response = requests.get(detailed_search_url)
+
+if response.status_code == 200:
+    soup = BeautifulSoup(response.content, 'html.parser')
+    article_info = soup.find('div', class_='result')
+    title = article_info.find('a', class_='title').text.strip()
+    metadata = article_info.find('div', class_='metadata').text.strip()
+    
+    print(title)
+    print(metadata)
+else:
+    print("Failed to retrieve article details.")
+```

@@ -1,0 +1,22 @@
+Let's go ahead and perform the web searches for the addresses of the mentioned bars.
+
+```python
+# Performing web search for addresses of bars
+# We will perform separate searches for each bar and extract their addresses.
+
+def get_bar_address():
+    bars = ["Grace and Proper bar address Philadelphia", 
+            "2nd Street Brew House address Philadelphia", 
+            "O'Jung's Tavern Bar address Philadelphia", 
+            "Garage Passyunk bar address Philadelphia"]
+    
+    results = {}
+    for bar in bars:
+        result = perform_web_search(bar)
+        results[bar] = result
+        
+    return results
+
+results = get_bar_address()
+print(results)
+```

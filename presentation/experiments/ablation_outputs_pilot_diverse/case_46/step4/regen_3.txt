@@ -1,0 +1,37 @@
+Let's re-evaluate the information provided and consider the possibility of cross-referencing additional data sources regarding vampire lore and characteristics, as well as any historical accounts from similar villages. This may enhance our understanding of the situation. 
+
+I will write a Python script to simulate a scenario where we analyze the responses of residents under various conditions, taking into account different counts of vampires to see how the statements would hold up. This will help us confirm the conclusion reached so far.
+
+```python
+# filename: vampire_investigation.py
+import itertools
+
+def analyze_residents(total_residents, vampire_count):
+    human_count = total_residents - vampire_count
+    responses = []
+
+    # If there are vampires, they would lie
+    if vampire_count > 0:
+        # Vampires would falsely say "At least one of us is a human" is true
+        responses.append("At least one of us is a human" if human_count > 0 else "Inconsistent statement")
+    
+    # Humans would tell the truth
+    responses.extend(["At least one of us is a human"] * human_count)
+
+    return responses
+
+# Check different configurations
+results = {}
+total_residents = 100
+for vampires in range(total_residents + 1):
+    responses = analyze_residents(total_residents, vampires)
+    results[vampires] = responses
+
+# Evaluate results
+for vampire_count, responses in results.items():
+    print(f"Vampires: {vampire_count}, Responses: {responses}")
+```
+
+This script will help simulate the responses from residents if we vary the number of vampires in the village. Once executed, we can analyze the output to verify the consistency of the statements given by both humans and vampires. 
+
+Let's proceed to run the code to see the results.

@@ -1,0 +1,12 @@
+# filename: calculate_wheels.py
+import pandas as pd
+
+# Load the CSV file containing the locomotives data
+file_path = 'locomotives_collection.csv'  # Update this path as necessary
+data = pd.read_csv(file_path)
+
+# Filter for steam locomotives and calculate the total number of wheels
+steam_locomotives = data[data['Type'] == 'Steam']
+total_wheels = steam_locomotives['Wheels'].sum()
+
+print(total_wheels)

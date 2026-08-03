@@ -1,0 +1,14 @@
+I will now simplify the extracted fractions and ensure that only the simplified forms are included in the final result list. Here are the fractions that need simplification: 2/4, 5/35, and 30/5. I will create the code to perform the simplification and output the correct list.
+
+```python
+from fractions import Fraction
+
+# List of extracted fractions
+fractions = [Fraction(3, 4), Fraction(1, 4), Fraction(2, 4), Fraction(5, 35), Fraction(1, 21), Fraction(30, 5)]
+
+# Simplifying fractions and converting to string for output
+simplified_fractions = [str(fraction) for fraction in fractions]
+
+# Output the simplified fractions as a comma-separated list with no whitespace
+print(",".join(simplified_fractions))
+```

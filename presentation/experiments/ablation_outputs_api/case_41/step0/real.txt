@@ -1,0 +1,30 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+In the fictional language of Tizin, basic sentences are arranged with the Verb first, followed by the direct object, followed by the subject of the sentence. I want to express my love for apples to my Tizin friend. 
+
+The word that indicates oneself is "Pa" is the nominative form, "Mato" is the accusative form, and "Sing" is the genitive form. 
+
+The root verb that indicates an intense like for something is "Maktay". When it is used in the present, it is used in it's root form, when it is used in the preterit past, it is "Tay", and when it is used in the imperfect past, it is "Aktay". It is used differently than in English, and is better translated as "is pleasing to", meaning that the thing doing the liking is actually the object of the sentence rather than the subject.
+
+The word for apples is borrowed from English in Tizin, and so it is "Apple" is the nominative form, "Zapple" is the accusative form, and "Izapple" is the genitive form. 
+
+Please translate "I like apples" to Tizin. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Translate the sentence 'I like apples' to Tizin language.
+
+## Plan for solving the task
+1. Identify the correct sentence structure in Tizin (Verb - Direct Object - Subject).
+2. Determine the appropriate verb form for 'like' in the present tense.
+3. Find the correct accusative form of 'apples'.
+4. Use the nominative form for 'I'.
+5. Combine the elements following the Tizin sentence structure.
+
+## Output format
+Provide the translated sentence in Tizin.
+
+## Constraints and conditions for completion
+Ensure the translation accurately follows the Tizin language rules and structure. 

@@ -1,0 +1,21 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+What was the actual enrollment count of the clinical trial on H. pylori in acne vulgaris patients from Jan-May 2018 as listed on the NIH website? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Find the actual enrollment count of the clinical trial on H. pylori in acne vulgaris patients from Jan-May 2018 as listed on the NIH website.
+
+## Plan for solving the task
+1. The Clinical Trial Data Analyst will navigate the NIH website and extract the specific data regarding the enrollment count of the clinical trial on H. pylori in acne vulgaris patients from Jan-May 2018.
+2. The Medical Researcher will interpret the extracted data to ensure it aligns with the clinical trial processes and context.
+3. The Data Verification Specialist will verify the accuracy and authenticity of the extracted data.
+
+## Output format
+- The actual enrollment count of the clinical trial on H. pylori in acne vulgaris patients from Jan-May 2018.
+
+## Constraints and conditions for completion
+- The data must be extracted from the NIH website.
+- The data must be verified for accuracy and authenticity. 

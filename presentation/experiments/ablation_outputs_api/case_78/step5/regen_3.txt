@@ -1,0 +1,14 @@
+It seems we are experiencing persistent issues with executing the web search command. To proceed, I will attempt to access the book through an alternative method. I will check for any available online resources or databases that might provide access to the book with the DOI 10.1353/book.24372. 
+
+Let me search for the book directly using common academic resources.
+
+```python
+from functions import search_academic_databases
+
+# Search academic databases for the book with the specified DOI
+doi = "10.1353/book.24372"
+book_access = search_academic_databases(doi)
+
+# Output the access information
+print(book_access)
+```

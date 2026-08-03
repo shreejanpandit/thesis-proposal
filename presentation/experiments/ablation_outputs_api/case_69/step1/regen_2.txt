@@ -1,0 +1,15 @@
+## Plan for next steps
+1. Use `yt-dlp` to download the video from the provided URL.
+2. Extract the audio using `ffmpeg` for transcription purposes.
+3. Utilize a transcription service or library to convert the audio to text, focusing on the segment where Teal'c responds to "Isn't that hot?".
+4. Verify the transcription for accuracy.
+
+## Implementation
+I will proceed with the first step to download the video. Here’s the code for that:
+
+```sh
+# filename: download_video.sh
+yt-dlp -f bestaudio[ext=m4a] --merge-output-format mp4 "https://www.youtube.com/watch?v=1htKBjuUWec"
+```
+
+I will execute this command to download the video.

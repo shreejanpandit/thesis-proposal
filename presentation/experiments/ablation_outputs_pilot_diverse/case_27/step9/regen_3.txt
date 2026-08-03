@@ -1,0 +1,16 @@
+Let's take an additional step to ensure the accuracy of our findings by checking another reliable source for verification. I will perform a search specifically targeting the Mario Kart 8 Deluxe community forums, as they often have discussions and updates on world record times. 
+
+Here is the new search query: "Sweet Sweet Canyon 150cc world record time June 2023 site:reddit.com".
+
+Let's execute this search to see if we can find any further confirmations or updates on the world record time for the track.
+
+```python
+from functions import perform_web_search
+
+query = "Sweet Sweet Canyon 150cc world record time June 2023 site:reddit.com"
+search_results = perform_web_search(query, count=10)
+
+# Print the search results for review
+for result in search_results:
+    print(result['name'], result['url'], result['snippet'])
+```

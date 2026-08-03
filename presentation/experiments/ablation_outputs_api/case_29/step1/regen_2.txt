@@ -1,0 +1,17 @@
+[Step 1 | Wikipedia_Historian]
+I will access the edit history of the Wikipedia page for the Principle of double effect to identify when the picture of St. Thomas Aquinas was first added. This will involve checking the page's revision history for the relevant image upload. 
+
+```python
+import requests
+
+def get_wikipedia_history(page_title):
+    url = f"https://en.wikipedia.org/w/api.php?action=query&prop=revisions&titles={page_title}&rvprop=timestamp|user|comment&format=json"
+    response = requests.get(url)
+    return response.json()
+
+page_title = "Principle_of_double_effect"
+history_data = get_wikipedia_history(page_title)
+history_data
+```
+
+I will now execute this to retrieve the history data.

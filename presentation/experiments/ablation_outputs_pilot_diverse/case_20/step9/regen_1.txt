@@ -1,0 +1,33 @@
+To gather the number of edits made to the Wikipedia page on Antidisestablishmentarianism, I will attempt a different approach by using a public statistics tool that aggregates Wikipedia edit data. This may provide a reliable count without the need for an API token.
+
+I will check the Wikipedia Statistics page for the total number of edits to the specific article. This will help us bypass the previous issues with the API authorization.
+
+### New Plan:
+1. Visit the Wikipedia Statistics page that tracks edits.
+2. Search for the specific page on Antidisestablishmentarianism.
+3. Extract the total number of edits from the statistics provided.
+
+### Code to Scrape Wikipedia Statistics
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_wikipedia_edits(page_title):
+    url = f'https://en.wikipedia.org/wiki/{page_title}'
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Extract the edit count from the page's statistics
+    edit_count = soup.find('li', class_='editcount').text
+    return edit_count
+
+def main():
+    page_title = 'Antidisestablishmentarianism'
+    edits = fetch_wikipedia_edits(page_title)
+    print(f'Total edits made to the Wikipedia page on {page_title}: {edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+This code will scrape the Wikipedia page for the Antidisestablishmentarianism article and extract the edit count directly from the page. I will execute this code to obtain the necessary information.

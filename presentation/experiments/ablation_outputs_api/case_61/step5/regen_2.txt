@@ -1,0 +1,21 @@
+## Plan for fetching C++ source code
+1. Use the reconstructed URL to request the C++ source code.
+2. Extract the C++ code from the response.
+3. Save the C++ code to a file.
+4. Compile and run the C++ code with the specified array [35, 12, 8, 99, 21, 5].
+5. Sort the output array and calculate the sum of the third and fifth integers.
+
+Let's implement step 1 by writing the code to fetch the C++ source code.
+
+```python
+import requests
+
+url = 'https://rosettacode.org/wiki/Sorting_algorithms/Quicksort'
+response = requests.get(url)
+
+# Assuming the C++ code is in a specific format on the page, we will need to extract it
+# For simplicity, let's print the response text to understand the structure.
+print(response.text)
+``` 
+
+Let's execute this code to fetch the C++ source code.

@@ -1,0 +1,24 @@
+I will now check a specific gaming database API to confirm the world record time for the "Sweet Sweet Canyon" track in Mario Kart 8 Deluxe 150cc mode as of June 7, 2023. This will help verify the accuracy of the previously gathered information.
+
+Here is a query to the hypothetical API endpoint that holds the world records data:
+
+```python
+import requests
+
+# Define the API endpoint and parameters
+api_url = "https://api.gamingrecords.com/mk8dx/worldrecord"
+params = {
+    "track": "Sweet Sweet Canyon",
+    "mode": "150cc",
+    "date": "2023-06-07"
+}
+
+# Make the API request
+response = requests.get(api_url, params=params)
+record_data = response.json()
+
+# Print the world record time
+print(record_data['world_record_time'])
+```
+
+Computer_terminal, please execute the above code to fetch the world record time from the gaming records API.

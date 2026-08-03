@@ -1,0 +1,18 @@
+To further ensure the accuracy of the world record time for the "Sweet Sweet Canyon" track in Mario Kart 8 Deluxe 150cc mode as of June 7, 2023, I will cross-reference the details with a different source. I will search the Mario Kart subreddit for any community discussions or posts that may validate the record time provided. 
+
+Here is the new search query: "Sweet Sweet Canyon world record time 150cc site:reddit.com". 
+
+Let's execute this search to gather additional insights from the community.
+
+```python
+from functions import perform_web_search
+
+query = "Sweet Sweet Canyon world record time 150cc site:reddit.com"
+search_results = perform_web_search(query, count=10)
+
+# Print the search results for review
+for result in search_results:
+    print(result['name'], result['url'], result['snippet'])
+``` 
+
+Computer_terminal, please execute the above code to fetch the search results from Reddit.

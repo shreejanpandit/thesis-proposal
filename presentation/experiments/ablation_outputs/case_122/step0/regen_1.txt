@@ -1,0 +1,7 @@
+To find the closest wheelchair accessible bar to Mummers Museum in Philadelphia, I will craft a query using the Bing Search API that seeks information on bars near this location which are also suitable for patrons with disabilities. Let's proceed by executing a search request through the API.
+```python
+search_term = "closest wheelchair accessible bar to Mummers Museum Philadelphia"
+response = search_with_bing_api(search_term)
+print(response)
+```
+# filename: bing_search_query.py

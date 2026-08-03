@@ -1,0 +1,18 @@
+# filename: validate_yankee_stats.py
+```python
+import pandas as pd
+
+# Load the CSV file with player stats for the 1977 regular season
+df = pd.read_csv('yankees_1977.csv')
+
+# Filter rows to include only the New York Yankees and relevant columns
+yankees_df = df[df['Team'] == 'NYY'][['Player', 'AB', 'BB']]
+
+# Find the player with the most walks
+player_most_walks = yankees_df.loc[yankees_df['BB'].idxmax()]
+player_name, at_bats, walks = player_most_walks['Player'], player_most_walks['AB'], player_most_walks['BB']
+
+print(f"Player with the most walks: {player_name}")
+print(f"Number of walks: {walks}")
+print(f"Number of at bats: {at_bats}")
+```

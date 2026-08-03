@@ -1,0 +1,21 @@
+I'll start by processing the image using a different OCR library to enhance accuracy. I will utilize Tesseract OCR to extract any fractions represented with the '/' character. After extraction, I will verify the results against expected fraction formats.
+
+```python
+import pytesseract
+from PIL import Image
+
+# Load the image
+image_path = 'path_to_image.png'  # Update with the actual image path
+image = Image.open(image_path)
+
+# Perform OCR on the image
+extracted_text = pytesseract.image_to_string(image)
+
+# Extract fractions from the OCR result
+import re
+
+fractions = re.findall(r'\d+/\d+', extracted_text)
+print(fractions)
+```
+
+Next, I will analyze the output for any fractions and their corresponding answers.

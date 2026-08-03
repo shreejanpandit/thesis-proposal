@@ -1,0 +1,11 @@
+# filename: retrieve_doi_info.py
+import requests
+
+doi = "10.2307/j.ctv9b2xdv"
+url = f"https://api.crossref.org/works/{doi}/transform/application/vnd.citationstyles.csl+json"
+
+response = requests.get(url)
+data = response.json()
+
+# Print the entire response to find the page and endnote details
+print(data)

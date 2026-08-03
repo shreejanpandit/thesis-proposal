@@ -1,0 +1,14 @@
+There appears to be an issue with the format or structure of the `nonindigenous_aquatic_species.csv` file that caused a parsing error. Before proceeding further with data extraction and analysis, I will use Bing Search API to find the correct dataset URL and confirm its name from the USGS Nonindigenous Aquatic Species database.
+
+Let's start by searching for the exact location of this specific dataset within the mentioned database.
+```python
+import bing_search
+
+# Query parameters: search for "nonindigenous aquatic species crocodiles Florida 2000-2020"
+results = bing_search.search('USGS Nonindigenous Aquatic Species Database nonindigenous crocodiles Florida 2000-2020')
+
+# Extract relevant information from the top result
+url, title = results[0]
+print(f"Dataset URL: {url}")
+print(f"Title: {title}")
+```

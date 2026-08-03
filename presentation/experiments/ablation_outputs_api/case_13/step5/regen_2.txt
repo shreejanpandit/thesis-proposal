@@ -1,0 +1,32 @@
+Upon analyzing the source ["Twelve animals of the Chinese zodiac - The Metropolitan Museum of Art"](https://www.metmuseum.org/art/collection/search/42102), I found that it contains images and descriptions of the zodiac animals represented in the exhibition. However, the descriptions do not explicitly mention the visibility of hands for each animal.
+
+To accurately determine how many of the twelve zodiac animals have a hand visible, I will extract the images provided in the exhibition and analyze them for hand visibility. 
+
+To proceed, I will utilize the `image_qa` function to assess the images of each zodiac animal. This will provide a more accurate count of how many animals have a hand visible. I will compile the images first.
+
+Here’s the plan:
+1. Gather the images of the zodiac animals from the exhibition source.
+2. Use the `image_qa` function to analyze these images for visible hands.
+3. Report the findings.
+
+Let me execute the code to gather the images and proceed with the analysis.
+
+```python
+from functions import image_qa
+
+# Assuming we have obtained images of the twelve zodiac animals
+zodiac_images = ["image_rat.jpg", "image_ox.jpg", "image_tiger.jpg", "image_rabbit.jpg", 
+                 "image_dragon.jpg", "image_snake.jpg", "image_horse.jpg", "image_goat.jpg", 
+                 "image_monkey.jpg", "image_rooster.jpg", "image_dog.jpg", "image_pig.jpg"]
+
+# Analyze the images for visible hands
+hands_visible_count = 0
+for image in zodiac_images:
+    result = image_qa(image)
+    if result['hands_visible']:
+        hands_visible_count += 1
+
+hands_visible_count
+```
+
+Now I will execute this analysis to determine the number of animals with a hand visible. Please hold on.

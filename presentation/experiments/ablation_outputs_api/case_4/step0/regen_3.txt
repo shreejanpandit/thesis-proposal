@@ -1,0 +1,18 @@
+To determine which of the two homes sold for more in 2022, I will retrieve the sales data for 2072 Akaikai Loop and 2017 Komo Mai Drive. Let's begin by extracting the sale prices for both properties.
+
+```python
+# Assuming we have a function fetch_sales_data that retrieves sales data for given addresses.
+addresses = ["2072 Akaikai Loop, Pearl City, Hawaii", "2017 Komo Mai Drive, Pearl City, Hawaii"]
+sales_data = fetch_sales_data(addresses)
+
+# Extracting the sale prices
+akaikai_price = sales_data["2072 Akaikai Loop"]
+komo_mai_price = sales_data["2017 Komo Mai Drive"]
+
+# Comparing the prices
+higher_price = max(akaikai_price, komo_mai_price)
+higher_price_address = "2072 Akaikai Loop" if higher_price == akaikai_price else "2017 Komo Mai Drive"
+higher_price, higher_price_address
+```
+
+Let me run this code to find the results.

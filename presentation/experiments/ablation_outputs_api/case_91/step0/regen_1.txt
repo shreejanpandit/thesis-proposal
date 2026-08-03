@@ -1,0 +1,14 @@
+```python
+import pandas as pd
+
+# Load the spreadsheet data
+file_path = 'path_to_your_spreadsheet.xlsx'  # Replace with actual path
+data = pd.read_excel(file_path)
+
+# Filter for Blu-Ray items and find the oldest one
+blu_ray_data = data[data['Format'] == 'Blu-Ray']
+oldest_blu_ray = blu_ray_data.loc[blu_ray_data['Release Year'].idxmin()]
+
+# Output the title of the oldest Blu-Ray
+print(oldest_blu_ray['Title'])
+```

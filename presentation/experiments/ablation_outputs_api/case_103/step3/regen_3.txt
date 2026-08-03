@@ -1,0 +1,34 @@
+I will now analyze the search results to identify any eateries listed that might be open until 11 PM on Wednesdays. I will check the provided links for details about their operating hours and proximity to Harkness Memorial State Park.
+
+### Step 4: Extract and Verify Information from Search Results
+I will review the search results for any mention of operating hours and distance from the park. 
+
+1. Visit the top few links from the search results, particularly those from Yelp and TripAdvisor, as they often provide detailed information about operating hours.
+2. Look specifically for eateries that mention being open late on Wednesdays.
+3. Gather information such as the name of the eatery, address, and their distance from Harkness Memorial State Park.
+
+I'll start with the first link from TripAdvisor and proceed to check the others as necessary.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to extract operating hours from a restaurant page
+def extract_hours(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    hours = soup.find_all('div', class_='hours')
+    return [hour.text.strip() for hour in hours]
+
+# URLs from the search results
+urls = [
+    "https://www.tripadvisor.com/RestaurantsNear-g33964-d270016-Harkness_Memorial_State_Park-Waterford_Mystic_Country_Connecticut.html",
+    "https://www.yelp.com/search?cflt=restaurants&find_near=harkness-memorial-state-park-waterford"
+]
+
+# Extract operating hours from the first URL
+hours_info = extract_hours(urls[0])
+print(hours_info)
+```
+
+Let me execute this code to find the operating hours of eateries listed near Harkness Memorial State Park.

@@ -1,0 +1,12 @@
+Given that the search results have not provided a definitive book title where two James Beard Award winners recommend the Frontier Restaurant, I will proceed with a targeted exploration of prominent chefs known for their association with New Mexican cuisine. This may help us uncover relevant culinary literature or specific mentions of the restaurant in their works.
+
+I will identify notable James Beard Award-winning chefs from New Mexico and investigate their publications, which could potentially reference the Frontier Restaurant.
+
+```python
+from functions import perform_web_search
+
+query = "New Mexican cuisine chefs James Beard Award winners books"
+results = perform_web_search(query)
+
+results
+```

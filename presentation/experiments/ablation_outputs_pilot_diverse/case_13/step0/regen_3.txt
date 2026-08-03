@@ -1,0 +1,21 @@
+I will conduct a web search to gather information about the 2015 Metropolitan Museum of Art exhibition focusing on the Chinese zodiac and specifically identify how many of the "twelve animals of the Chinese zodiac" have a hand visible in the artworks presented. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for the 2015 Metropolitan Museum of Art exhibition details
+url = "https://www.metmuseum.org/exhibitions/listings/2015/chinese-zodiac"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract relevant information about the animals displayed
+exhibition_details = soup.find_all('div', class_='exhibition-details')
+animal_count = 0
+
+for detail in exhibition_details:
+    if "hand" in detail.text.lower():
+        animal_count += 1
+
+animal_count
+```

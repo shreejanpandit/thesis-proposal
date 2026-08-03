@@ -1,0 +1,6 @@
+```sh
+# Extracting captions from the downloaded video using ffmpeg
+ffmpeg -i downloaded_video.mp4 -map 0:s:0 captions.srt
+```
+
+Now, let's extract the captions from the downloaded video to analyze Teal'c's response. Please run this shell script.

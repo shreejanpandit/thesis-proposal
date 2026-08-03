@@ -1,0 +1,17 @@
+I will perform a web search to find the recent sale prices for the homes located at 2072 Akaikai Loop and 2017 Komo Mai Drive in Pearl City, Hawaii. This will allow me to determine which home sold for a higher price in 2022. 
+
+```python
+import requests
+
+# Define the URLs for real estate data
+urls = {
+    "Akaikai_Loop": "https://api.realestate.com/sales/2072-akaikai-loop",
+    "Komo_Mai_Drive": "https://api.realestate.com/sales/2017-komo-mai-drive"
+}
+
+# Fetch the sales data for both properties
+responses = {key: requests.get(url) for key, url in urls.items()}
+sales_data = {key: response.json() for key, response in responses.items()}
+
+sales_data
+```

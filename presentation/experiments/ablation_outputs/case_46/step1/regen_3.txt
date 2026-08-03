@@ -1,0 +1,13 @@
+Given that everyone in Șirnea responds to your question "How many vampires are living in Șirnea" with "At least one of us is a human," we can deduce information about the number of vampires in the village based on their behavioral patterns.
+
+Let's analyze this statement logically:
+
+1. **Human Response:** A human would truthfully say, “There is at least one human among us,” because humans tell the truth.
+2. **Vampire Response:** A vampire, who lies consistently, cannot directly lie about being a human or vampire by stating "At least one of us is a human" if there are no humans left (i.e., if all 100 residents are vampires). If there were only vampires left in the village and a vampire claimed “At least one of us is a human,” it would inherently be false, contradicting their nature to always lie.
+
+If every single person, regardless of whether they're human or vampire, gives this exact statement, it implies that there must indeed exist at least one human. If there were more than 98 vampires and only two humans left, the humans would correctly state "At least one of us is a human," while the remaining vampires would lie but their lie would be indistinguishable without knowing their exact number or lying pattern in this context.
+
+Therefore, to maintain logical consistency with vampire behavior, there must be at most 98 vampires and exactly two humans (one who truthfully claims "At least one of us is a human," and another who lies about the number of vampires but does not contradict the statement directly).
+
+Thus, **the conclusion**:
+- The number of residents turned into vampires is 98.

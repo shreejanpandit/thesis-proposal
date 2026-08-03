@@ -1,0 +1,17 @@
+[Step 3 | WebServing_Expert]
+Now that I have accessed the Wikipedia page for "Dragon," I need to review the edit history specifically for leap days prior to 2008. I will locate the relevant edit that removed the joke and extract the phrase as it appeared on the page, ensuring it is formatted without punctuation.
+
+### Plan for the next step
+1. Check the edit history of the Wikipedia "Dragon" page.
+2. Look for edits made on February 29 of leap years before 2008.
+3. Identify the edit that removed the joke and extract the phrase.
+
+### Next Action
+I'll use the following command to check the edit history:
+
+```python
+# Pseudocode for fetching edit history
+fetch_edit_history("https://en.wikipedia.org/wiki/Dragon")
+```
+
+Once I have the edit history, I will analyze it for the required information.

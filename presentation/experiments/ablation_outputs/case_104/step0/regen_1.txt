@@ -1,0 +1,34 @@
+To find the most recent GFF3 file for beluga whales on 20/10/2020, we need to search through a dataset or directory that contains such files. Since no specific directory or dataset was mentioned in your question, I will assume there is an API endpoint or a web page where these files are listed. Please provide more information if this assumption is incorrect.
+
+However, for the sake of proceeding with the task, let's pretend we have a JSON response from an API which lists all GFF3 files for beluga whales along with their dates and file paths. Here is how you could write Python code to parse such a response:
+
+```python
+import json
+
+# Sample data: Replace this with actual API response.
+api_response = '''
+{
+    "files": [
+        {"name": "beluga_whale.gff3", "date": "2020-10-20", "path": "/data/beluga/2020-10-20/beluga_whale.gff3"},
+        {"name": "dolphin.gff3", "date": "2020-10-19", "path": "/data/dolphin/2020-10-19/dolphin.gff3"}
+    ]
+}
+'''
+
+# Load the API response into a Python object.
+data = json.loads(api_response)
+
+# Filter and find the most recent GFF3 file for beluga whales on 20/10/2020.
+target_date = "2020-10-20"
+most_recent_file = None
+for entry in data["files"]:
+    if entry['name'].startswith('beluga_whale') and entry['date'] == target_date:
+        most_recent_file = entry
+
+if most_recent_file is not None:
+    print(f"The most recent GFF3 file for beluga whales on {target_date} is at: {most_recent_file['path']}")
+else:
+    print("No matching files found.")
+```
+
+If you have a specific source or API endpoint in mind, please provide the details so I can adjust the code accordingly.

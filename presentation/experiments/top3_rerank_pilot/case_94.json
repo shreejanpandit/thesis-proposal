@@ -1,0 +1,27 @@
+{
+  "case": 94,
+  "gt_step": 8,
+  "gt_agent": "AnimalBehavior_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "BirdSpeciesIdentification_Expert",
+      "deviation": 2.774637793405055
+    },
+    {
+      "step": 9,
+      "agent": "BirdSpeciesIdentification_Expert",
+      "deviation": 2.3807519685956384
+    },
+    {
+      "step": 8,
+      "agent": "AnimalBehavior_Expert",
+      "deviation": 2.215812690951574
+    }
+  ],
+  "judge_raw": "{\"step\":9,\"agent\":\"BirdSpeciesIdentification_Expert\"}",
+  "pred": {
+    "step": 9,
+    "agent": "BirdSpeciesIdentification_Expert"
+  }
+}

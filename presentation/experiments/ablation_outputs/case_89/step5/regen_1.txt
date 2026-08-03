@@ -1,0 +1,55 @@
+It seems there was an error because the script couldn't find the specific HTML elements as expected. This could be due to changes in the page structure or missing data attributes.
+
+Let's adjust our approach and ensure we correctly locate the table and player statistics:
+
+```python
+# filename: yankees_1977_stats_corrected.py
+import requests
+from bs4 import BeautifulSoup
+
+def scrape_yankees_1977_stats():
+    url = 'https://www.baseball-reference.com/teams/NYY/1977.shtml'
+    response = requests.get(url)
+    
+    # Using BeautifulSoup to parse the HTML content
+    soup = BeautifulSoup(response.content, 'html.parser')
+
+    # Locate the correct table containing the data we need
+    batting_table = soup.find('table', {'id': 'team_batting'})
+
+    if not batting_table:
+        raise ValueError("Batting statistics table not found on page")
+
+    # Initialize variables to store max walks and corresponding player info
+    max_walks = 0
+    player_name = ""
+    at_bats = 0
+
+    for row in batting_table.find_all('tr', {'class': 'full'})[1:]:  # Skip header row
+        columns = row.find_all('td')
+        
+        # Check if the necessary data is available
+        if len(columns) >= 23 and columns[22].text.strip().isdigit():
+            player_name_current = columns[0].find('a').text.strip()
+            
+            walks = int(columns[19].text)  # Index for BB (walks)
+            at_bats_this_player = int(columns[22].text)  # Index for AB (at bats)
+
+            if walks > max_walks:
+                player_name = player_name_current
+                max_walks = walks
+                at_bats = at_bats_this_player
+
+    return player_name, max_walks, at_bats
+
+# Retrieve and print the results
+player, walks, at_bats = scrape_yankees_1977_stats()
+print(f"Player with the most walks: {player}")
+print(f"Number of walks: {walks}")
+print(f"Number of at bats: {at_bats}")
+
+```
+
+Let's re-execute this script to validate the findings for Reggie Jackson.
+
+This should resolve the issue by correctly identifying and parsing the table data. Please proceed with running this updated version of the script.

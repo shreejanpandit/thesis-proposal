@@ -1,0 +1,15 @@
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = 'inventory_spreadsheet.csv'  # Replace with the actual path if necessary
+data = pd.read_csv(file_path)
+
+# Filter for Blu-Rays and find the oldest title
+blu_ray_data = data[data['Format'] == 'Blu-Ray']
+blu_ray_data['Release_Year'] = pd.to_datetime(blu_ray_data['Release_Date']).dt.year
+oldest_blu_ray = blu_ray_data.loc[blu_ray_data['Release_Year'].idxmin()]
+
+# Output the title of the oldest Blu-Ray
+print(oldest_blu_ray['Title'])
+```

@@ -1,0 +1,45 @@
+To find the date when Regression was added to the oldest closed numpy.polynomial issue with the Regression label, I will first query the GitHub API to fetch the issues for the numpy repository. I will filter the results to locate closed issues with the Regression label, and then identify the oldest one to extract its creation date.
+
+Here's the plan:
+1. Use the GitHub API to fetch issues from the numpy repository.
+2. Filter the issues for those that are closed and have the Regression label.
+3. Sort the filtered issues by their creation date to find the oldest one.
+4. Extract and format the creation date.
+
+I'll proceed with the implementation of this plan now.
+
+```python
+import requests
+
+# GitHub API endpoint for numpy issues
+url = "https://api.github.com/repos/numpy/numpy/issues"
+
+# Parameters to filter for closed issues with the 'Regression' label
+params = {
+    'state': 'closed',
+    'labels': 'Regression',
+    'per_page': 100,  # Fetch up to 100 issues
+    'page': 1
+}
+
+# List to hold the closed Regression issues
+regression_issues = []
+
+while True:
+    response = requests.get(url, params=params)
+    issues = response.json()
+    
+    if not issues:  # Break if no more issues are found
+        break
+    
+    regression_issues.extend(issues)
+    params['page'] += 1  # Move to the next page
+
+# Finding the oldest closed issue with the Regression label
+if regression_issues:
+    oldest_issue = min(regression_issues, key=lambda x: x['created_at'])
+    creation_date = oldest_issue['created_at'][:10]  # Get date in YYYY-MM-DD format
+    print(creation_date)
+else:
+    print("No closed issues with Regression label found.")
+```

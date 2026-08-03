@@ -1,0 +1,11 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/extract_vendor_data.py", line 11, in <module>
+    vendor_data = df[['vendor_name', 'monthly_revenue', 'rent', 'type']]
+  File "/home/envs/lib/python3.9/site-packages/pandas/core/frame.py", line 4108, in __getitem__
+    indexer = self.columns._get_indexer_strict(key, "columns")[1]
+  File "/home/envs/lib/python3.9/site-packages/pandas/core/indexes/base.py", line 6200, in _get_indexer_strict
+    self._raise_if_missing(keyarr, indexer, axis_name)
+  File "/home/envs/lib/python3.9/site-packages/pandas/core/indexes/base.py", line 6249, in _raise_if_missing
+    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
+KeyError: "None of [Index(['vendor_name', 'monthly_revenue', 'rent', 'type'], dtype='object')] are in the [columns]"

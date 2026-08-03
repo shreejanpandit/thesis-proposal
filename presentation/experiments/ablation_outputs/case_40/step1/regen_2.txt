@@ -1,0 +1,31 @@
+To implement Newton's Method and find the smallest \( n \) such that the value of \( x_n \) converges to four decimal places, I will follow these steps:
+
+1. Define the function \( f(x) = x^3 + 4x^2 - 3x + 8 \).
+2. Calculate its derivative \( f'(x) = 3x^2 + 8x - 3 \).
+3. Apply Newton's Method iteratively using an initial guess of \( x_0 = -5 \).
+4. Check for convergence at each iteration by comparing the current value with the previous one, ensuring they match up to four decimal places.
+5. Track and report the smallest \( n \) where this condition is met.
+
+Let's proceed with implementing this plan in Python code:
+
+```python
+from math import pow
+
+def f(x):
+    return x**3 + 4*x**2 - 3*x + 8
+
+def fp(x):
+    return 3*x**2 + 8*x - 3
+
+x = -5
+previous_x = None
+n = 0
+
+while previous_x is None or round(previous_x, 4) != round(x, 4):
+    previous_x = x
+    x = previous_x - f(previous_x)/fp(previous_x)
+    n += 1
+
+print(f"The smallest n where the value converges to four decimal places is {n}.")
+print(f"The converged value of x_n after convergence is {round(x, 4)}.")
+```

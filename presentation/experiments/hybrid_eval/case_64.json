@@ -1,0 +1,24 @@
+{
+  "case": 64,
+  "gt_step": 1,
+  "gt_agent": "MilitaryHistory_Expert",
+  "candidates": [
+    {
+      "step": 7,
+      "agent": "Verification_Expert",
+      "deviation": 4.311305157355151
+    },
+    {
+      "step": 0,
+      "agent": "Whitney_Collection_Expert",
+      "deviation": 3.489129978110565
+    },
+    {
+      "step": 6,
+      "agent": "Whitney_Collection_Expert",
+      "deviation": 2.5703120504892047
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Verification_Expert\"}",
+  "pred": null
+}

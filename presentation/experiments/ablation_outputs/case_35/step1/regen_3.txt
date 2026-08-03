@@ -1,0 +1,33 @@
+To verify and provide accurate details about the specific joke removed from Wikipedia's "Dragon" page on a leap year before 2008, I will now review the edit history for February 29th entries in years like 2004, 2000, etc., focusing on humorous changes or notable disambiguation edits.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_wikipedia_edit_history(page_title: str, year: int):
+    url = f"https://en.wikipedia.org/w/index.php?title={page_title}&action=history"
+    
+    # Extract revisions for leap day of the given year.
+    date_str = "02/29/{year}".format(year=str(year))
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    history_table = soup.find('table', {'class': 'mw-history'})
+    
+    # Parsing and searching through revisions on the specific leap day
+    revisions = []
+    for row in history_table.find_all('tr')[1:]:
+        cells = row.find_all('td') 
+        if len(cells) > 0:
+            date_cell = cells[3]
+            date_text = date_cell.get_text().strip()
+            
+            if date_text == date_str:  # Check if the revision is on our leap day
+                diff_url = url + '&diff=prev&oldid=' + row.find('a', {'class': 'mw-changeslist-date'})['href'].split('/')[-1]
+                revisions.append((date_text, diff_url))
+    
+    return revisions
+
+# Testing with a known year before 2008
+revisions_2004 = get_wikipedia_edit_history("Dragon", 2004)
+print(revisions_2004)
+```

@@ -1,0 +1,31 @@
+I'll change my approach to directly access the Wikipedia page for Mercedes Sosa using an API call to retrieve the structured data about her discography. This will allow us to extract the studio albums released between 2000 and 2009 more efficiently. 
+
+I'll use the MediaWiki API to fetch the necessary information regarding her discography. Here’s the code to achieve that:
+
+```python
+import requests
+
+# Define the API endpoint and parameters
+url = "https://en.wikipedia.org/w/api.php"
+params = {
+    "action": "query",
+    "format": "json",
+    "titles": "Mercedes_Sosa",
+    "prop": "extracts",
+    "explaintext": True,
+    "exsectionformat": "plain",
+}
+
+# Make the API request
+response = requests.get(url, params=params)
+data = response.json()
+
+# Extract the page content
+page = next(iter(data['query']['pages'].values()))
+extract = page.get('extract', '')
+
+# Print the extract for analysis
+print(extract)
+```
+
+Computer_terminal, please run this code to retrieve the extract from the Wikipedia page for Mercedes Sosa.

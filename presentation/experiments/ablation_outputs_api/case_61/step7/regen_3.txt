@@ -1,0 +1,23 @@
+## Plan for resolving the issue
+The error indicates that the script was unable to find the `<pre>` tag with the class `cpp` on the webpage, which likely means the structure of the webpage has changed or the code is not encapsulated as expected. 
+I will modify the script to inspect the HTML structure and locate the correct tag containing the C++ code.
+
+Here’s the updated Python script to fetch and save the C++ code:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find all <pre> tags and print them to inspect their content
+pre_tags = soup.find_all('pre')
+for i, pre in enumerate(pre_tags):
+    print(f"Pre tag {i}: {pre.get_text()[:100]}")  # Print the first 100 characters of each pre tag
+
+# After inspecting, I will determine which one contains the C++ code and save it.
+```
+
+Let’s execute this updated script to inspect the content of the `<pre>` tags and find the correct one containing the C++ code.

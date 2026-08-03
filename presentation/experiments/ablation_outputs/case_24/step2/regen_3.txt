@@ -1,0 +1,25 @@
+To address this task, I need to first gather information about individuals who formally held the position of United States secretary of homeland security prior to April 2019 and identify their bachelor's degree universities. Then, I will determine the westernmost and easternmost cities where these universities are located.
+
+Let's start by fetching a list of US secretaries of homeland security before April 2019 from Wikipedia or an official source.
+# filename: secretary_list.py
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://en.wikipedia.org/wiki/List_of_Secretaries_of_Homeland_Security"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+table = soup.find('table', {'class': 'wikitable sortable'})
+rows = table.findAll('tr')
+secretary_list = []
+for row in rows[1:]:  # Skip header row
+    cells = row.findAll(['td', 'th'])
+    name = cells[2].text.strip()
+    term_start = cells[3].text.split('-')[0]
+    
+    if not cells[4].text == "Acting":
+        secretary_list.append({"name": name, "term_start": term_start})
+
+print(secretary_list)
+```

@@ -1,0 +1,24 @@
+{
+  "case": 63,
+  "gt_step": 5,
+  "gt_agent": "MusicTheory_Expert",
+  "candidates": [
+    {
+      "step": 6,
+      "agent": "MathAnalysis_Expert",
+      "deviation": 4.352017207401242
+    },
+    {
+      "step": 3,
+      "agent": "MusicTheory_Expert",
+      "deviation": 4.255785635625229
+    },
+    {
+      "step": 2,
+      "agent": "Verification_Expert",
+      "deviation": 3.7691323670905432
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"MathAnalysis_Expert\"}",
+  "pred": null
+}

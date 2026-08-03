@@ -1,0 +1,29 @@
+To ensure the accuracy of the sales data provided, I will cross-reference the sale prices of the two homes with a reliable real estate database. I will perform a web search to confirm the sale prices for 2072 Akaikai Loop and 2017 Komo Mai Drive in Pearl City, Hawaii, for the year 2022.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to get sale prices from a real estate website
+def get_sale_prices(addresses):
+    sale_prices = {}
+    for address in addresses:
+        # Here we would use a real estate API or web scraping to get the sale price
+        # For demonstration, we will assume a placeholder URL and parsing logic
+        url = f"https://www.realestatewebsite.com/search?address={address.replace(' ', '+')}"
+        response = requests.get(url)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # Placeholder for actual parsing logic to find the sale price
+        price = soup.find('span', class_='sale-price').text.strip().replace('$', '').replace(',', '')
+        sale_prices[address] = int(price)
+    
+    return sale_prices
+
+# Addresses to check
+addresses = ["2072 Akaikai Loop", "2017 Komo Mai Drive"]
+sale_prices = get_sale_prices(addresses)
+print(sale_prices)
+```
+
+I will execute this code to retrieve the sale prices for both homes and verify which one sold for more.

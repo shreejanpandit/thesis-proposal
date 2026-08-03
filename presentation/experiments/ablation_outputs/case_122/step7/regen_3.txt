@@ -1,0 +1,36 @@
+It looks like we need to refine our search queries to extract just the addresses for each of these bars. Let's update the searches and ensure we get the exact addresses needed.
+
+Here are the revised search queries focusing on getting just the address:
+
+- "Grace and Proper address"
+- "2nd Street Brew House address"
+- "O'Jung's Tavern Bar address"
+- "Garage Passyunk address"
+
+BingAPI_Expert, please update your searches with these refined queries to ensure we obtain the exact addresses. Once you have those, we will proceed with determining their distances from Mummers Museum and verifying wheelchair accessibility.
+Let's perform the updated search.
+
+```python
+# Updated search function for precise address extraction
+from functions import perform_web_search
+
+def get_bar_address():
+    bars = ["Grace and Proper address Philadelphia", 
+            "2nd Street Brew House address Philadelphia", 
+            "O'Jung's Tavern Bar address Philadelphia", 
+            "Garage Passyunk address Philadelphia"]
+    
+    addresses = {}
+    for bar in bars:
+        result = perform_web_search(bar)
+        # Assuming the exact address is returned directly from the search
+        if 'address:' in result:
+            start_index = result.index('address:') + len('address:')
+            end_index = result.find('\n', start_index)  # Looking for the next newline character to extract one line only
+            addresses[bar] = result[start_index:end_index]
+    
+    return addresses
+
+addresses = get_bar_address()
+print(addresses)
+```

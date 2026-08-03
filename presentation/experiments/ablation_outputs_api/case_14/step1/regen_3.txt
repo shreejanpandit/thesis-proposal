@@ -1,0 +1,21 @@
+To identify the complete title of the book containing recommendations from two James Beard Award winners regarding the Frontier Restaurant, I will conduct a search for cookbooks or food literature that feature both the restaurant and its connections to New Mexican cuisine. This may involve reviewing notable works by chefs who have won James Beard Awards and have publicly endorsed Frontier Restaurant. 
+
+I will start by searching for relevant cookbooks or publications authored by James Beard Award winners that mention either the restaurant or New Mexican dishes, particularly the breakfast burrito. 
+
+Let's perform this search now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for cookbooks by James Beard Award winners that mention Frontier Restaurant or breakfast burrito
+search_terms = ["James Beard Award winners Frontier Restaurant", "New Mexican breakfast burrito cookbook"]
+search_results = []
+
+for term in search_terms:
+    response = requests.get(f"https://www.google.com/search?q={term}")
+    soup = BeautifulSoup(response.text, 'html.parser')
+    search_results.append(soup.title.text)
+
+search_results
+```

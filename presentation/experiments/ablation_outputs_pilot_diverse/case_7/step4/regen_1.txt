@@ -1,0 +1,14 @@
+To enhance our search for the paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?", I will now utilize a broader academic database, such as Google Scholar, to locate the document. This approach may yield better results if the paper is not indexed on arXiv.
+
+Let's conduct a search on Google Scholar with the original title.
+
+```python
+from functions import google_scholar_search
+
+# Searching for the paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" on Google Scholar
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+results = google_scholar_search(query, max_results=5)
+print(results)
+```
+
+Computer_terminal, please execute the code above to search for the paper on Google Scholar.

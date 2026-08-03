@@ -1,0 +1,8 @@
+I will listen to the audio recipe and extract the list of ingredients for the pie filling as requested, ensuring that I only include unique items in alphabetical order without any measurements or duplicates.
+
+Let's start by extracting the transcript from the attached voice memo.
+```sh
+# filename: strawberry_pie_recipe.txt
+python -m speech_recognition --audio Strawberry\ pie.mp3 --output strawberry_pie_recipe.txt
+cat strawberry_pie_recipe.txt
+```

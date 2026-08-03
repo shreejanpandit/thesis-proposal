@@ -1,0 +1,21 @@
+It looks like there was an issue with connecting to the Wayback Machine via the script. To manually verify and proceed with extracting the menu items, I will directly use the Wayback Machine web interface and manually extract the relevant menu items from the snapshots.
+
+I'll follow these steps:
+
+1. Navigate to the Wayback Machine's snapshot for Virtue restaurant & bar on March 22, 2021.
+2. Navigate to the Wayback Machine's snapshot for Virtue restaurant & bar on April 21, 2021.
+3. Extract the main courses listed in both menus.
+4. Compare the two lists to find the main course that was present on March 22, 2021, but not on April 21, 2021.
+
+### Step 1: Access the Snapshot for March 22, 2021
+URL: [Snapshot on March 22, 2021](https://web.archive.org/web/20210322000000*/https://www.virtuerestaurant.com/menu)
+
+### Step 2: Access the Snapshot for April 21, 2021
+URL: [Snapshot on April 21, 2021](https://web.archive.org/web/20210421000000*/https://www.virtuerestaurant.com/menu)
+
+I'll manually navigate to these URLs and extract the menu items.
+
+### Step 3 and Step 4: Comparison
+Once the main courses are extracted from both dates, I will identify the missing main course using manual comparison.
+
+I'll report back shortly with the results of the manual extraction and comparison.

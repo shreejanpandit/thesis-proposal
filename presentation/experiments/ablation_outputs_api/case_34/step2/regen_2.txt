@@ -1,0 +1,21 @@
+```python
+# Now that we have the unique wheel configurations, we will calculate the total number of wheels for the steam locomotives.
+def calculate_wheel_count(configurations):
+    wheel_counts = {
+        '0-4-0': 4,
+        '4-4-0': 8,
+        '2-6-0': 8,
+        '2-8-0': 10,
+        '2-6-4': 12,
+        '2-8-4': 14
+    }
+    total_wheels = 0
+    for config in configurations:
+        if config in wheel_counts:
+            total_wheels += wheel_counts[config]
+    return total_wheels
+
+# Calculate the total number of wheels for the identified steam locomotives
+total_wheels = calculate_wheel_count(wheel_configurations)
+total_wheels
+```

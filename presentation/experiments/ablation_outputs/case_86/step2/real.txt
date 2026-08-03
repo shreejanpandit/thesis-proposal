@@ -1,0 +1,18 @@
+Given the issue with direct web scraping due to connection timeouts and potential website restrictions, we need to consider alternative approaches.
+
+One effective way would be leveraging the `perform_web_search` function to query for the articles and obtain relevant metadata. Let's start by performing a web search for "DDC 633 2020" to gather initial data.
+
+**Plan:**
+1. Perform a web search using the query "DDC 633 2020".
+2. Extract and analyze the search results to identify relevant articles.
+3. Filter for articles in unknown languages and identify the unique flag among them.
+
+Let's proceed with step 1 and perform the web search.
+
+```python
+# Perform a web search with the query "DDC 633 2020" using the perform_web_search function
+from functions import perform_web_search
+
+results = perform_web_search("DDC 633 2020")
+print(results)
+```

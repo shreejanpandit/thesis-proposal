@@ -1,0 +1,28 @@
+[Step 9 | HistoricalWeatherData_Expert]
+Given the constraints we are facing with data access, I propose we validate the logic used in the mock data simulation to ensure it accurately reflects possible snowfall occurrences on New Year’s Eve in Chicago. 
+
+We can analyze the generated mock dataset to check the distribution of snowfall values and ensure it aligns with typical Chicago winter conditions. 
+
+Here's the code to visualize and validate the mock data:
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Assuming weather_df is the DataFrame from the mock data simulation
+# Visualize the snowfall distribution
+plt.figure(figsize=(10, 6))
+plt.hist(weather_df['Snowfall'], bins=10, alpha=0.7, color='blue')
+plt.title('Distribution of Snowfall on New Year\'s Eve (Mock Data)')
+plt.xlabel('Snowfall (in inches)')
+plt.ylabel('Frequency')
+plt.grid(axis='y')
+plt.axvline(x=0, color='red', linestyle='dashed', linewidth=1, label='No Snowfall')
+plt.legend()
+plt.show()
+
+# Display the mock data for reference
+print(weather_df)
+```
+
+This will help us understand the snowfall patterns in our mock dataset. After validating this, we can discuss whether to continue with the mock data or actively seek reliable historical data sources. Please let me know if this approach is acceptable, or if there are alternative suggestions.

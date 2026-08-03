@@ -1,0 +1,24 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/envs/lib/python3.9/site-packages/geopy/geocoders/base.py", line 368, in _call_geocoder
+    result = self.adapter.get_json(url, timeout=timeout, headers=req_headers)
+  File "/home/envs/lib/python3.9/site-packages/geopy/adapters.py", line 472, in get_json
+    resp = self._request(url, timeout=timeout, headers=headers)
+  File "/home/envs/lib/python3.9/site-packages/geopy/adapters.py", line 500, in _request
+    raise AdapterHTTPError(
+geopy.adapters.AdapterHTTPError: Non-successful status code 403
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/Assist/groupchat/tmp_code_9ccdf52ed0bb9989946641d45b12550f.py", line 21, in <module>
+    coordinates = geocode_address(address)
+  File "/home/Assist/groupchat/tmp_code_9ccdf52ed0bb9989946641d45b12550f.py", line 6, in geocode_address
+    location = geolocator.geocode(address)
+  File "/home/envs/lib/python3.9/site-packages/geopy/geocoders/nominatim.py", line 297, in geocode
+    return self._call_geocoder(url, callback, timeout=timeout)
+  File "/home/envs/lib/python3.9/site-packages/geopy/geocoders/base.py", line 388, in _call_geocoder
+    res = self._adapter_error_handler(error)
+  File "/home/envs/lib/python3.9/site-packages/geopy/geocoders/base.py", line 411, in _adapter_error_handler
+    raise exc_cls(str(error)) from error
+geopy.exc.GeocoderInsufficientPrivileges: Non-successful status code 403

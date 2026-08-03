@@ -1,0 +1,32 @@
+```python
+# filename: final_analysis.py
+import re
+from collections import defaultdict
+
+# Assuming the extracted qualifications and applicants data
+qualifications = [
+    "Masters Degree or higher in biology, biochemistry, or biotechnology",
+    "3+ years of experience",
+    "Training with laboratory equipment",
+    "3+ publications in the field of biotechnology",
+    "Citizenship in X Country",
+    "C++, C#, or Fortran experience",
+    "1+ second language"
+]
+
+applicants = [
+    {"Masters Degree or higher in biology, biochemistry, or biotechnology", "3+ years of experience", "Training with laboratory equipment", "3+ publications in the field of biotechnology", "Citizenship in X Country", "C++, C#", "1+ second language"},
+    {"Masters Degree or higher in biology, biochemistry, or biotechnology", "3+ years of experience", "Training with laboratory equipment", "3+ publications in the field of biotechnology", "Citizenship in X Country", "C++"},
+    {"Masters Degree or higher in biology, biochemistry, or biotechnology", "3+ years of experience", "Training with laboratory equipment", "3+ publications in the field of biotechnology", "C++", "1+ second language"},
+    # Add more applicants as needed
+]
+
+count_single_missing = 0
+
+for applicant in applicants:
+    missing_qualifications = len([q for q in qualifications if q not in applicant])
+    if missing_qualifications == 1:
+        count_single_missing += 1
+
+print(f"The number of applicants missing a single qualification: {count_single_missing}")
+```

@@ -1,0 +1,17 @@
+I will now search the USGS historical records to identify the year in which the American Alligator was first found west of Texas (not including Texas). This will involve querying the database for relevant sightings and cross-referencing the information to ensure accuracy. 
+
+Initiating search query... 
+
+```python
+# Placeholder for querying the USGS database for American Alligator sightings
+def query_usgs_database(species_name, region_exclusion):
+    # This function would interface with the USGS database to fetch the first sighting record
+    # The actual implementation will depend on the database's API or query structure
+    pass
+
+# Query for American Alligator sightings excluding Texas
+first_sighting_year = query_usgs_database("American Alligator", "Texas")
+first_sighting_year
+``` 
+
+I will proceed to analyze the results once the data retrieval is complete.

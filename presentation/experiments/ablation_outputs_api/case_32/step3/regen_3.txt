@@ -1,0 +1,21 @@
+To address the execution error, I will revise the approach and utilize a different method to conduct the web search for the American Alligator's first sighting west of Texas according to USGS. 
+
+I will use the Bing Search API directly to fetch the relevant information. Here’s the updated code:
+
+```python
+import requests
+
+def search_usgs_alligator():
+    query = "first sighting of American Alligator west of Texas USGS"
+    url = f"https://api.bing.microsoft.com/v7.0/search?q={query}"
+    headers = {"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"}
+    
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()  # Raise an error for bad responses
+    return response.json()
+
+results = search_usgs_alligator()
+print(results)
+```
+
+Please replace `"YOUR_BING_API_KEY"` with the actual Bing API key. Computer_terminal, execute this code to obtain the search results.

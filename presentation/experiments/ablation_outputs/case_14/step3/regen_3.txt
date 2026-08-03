@@ -1,0 +1,18 @@
+Based on the search results, it appears that Frontier Restaurant in Albuquerque has been recognized for its culinary excellence and has received recommendations from notable figures within the New Mexican food scene. However, we need to pinpoint a specific book by James Beard Award winners recommending this restaurant.
+
+From the provided search result snippets, there is no direct mention of such a book. We need to refine our approach. The title I'm looking for seems to be something along the lines of "New Mexico: A Food Lovers' Guide," but we should verify if it indeed contains recommendations by James Beard Award winners for Frontier Restaurant.
+
+Let's conduct another focused search to find this specific book, or a review that might point us towards its existence. We'll look for reviews or mentions where two distinct James Beard Award recipients praise the restaurant specifically.
+
+I will now perform another targeted web search.
+
+```python
+from functions import perform_web_search
+
+query = "New Mexico food guide by James Beard Award winners with recommendation for Frontier Restaurant"
+results = perform_web_search(query)
+
+results
+```
+
+Let's see what we can find from this refined search.

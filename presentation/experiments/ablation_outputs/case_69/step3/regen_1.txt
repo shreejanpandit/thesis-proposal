@@ -1,0 +1,12 @@
+It seems that there was an error because I didn't specify the correct command to use `yt-dlp` for downloading the video directly. Let's try executing the proper shell commands instead.
+
+```sh
+# filename: download_video.sh
+#!/bin/bash
+
+url="https://www.youtube.com/watch?v=1htKBjuUWec"
+output_directory="./downloaded_videos"
+
+mkdir -p $output_directory
+yt-dlp --embed-subs --skip-download --write-auto-sub -o "$output_directory/%(title)s.%(ext)s" $url
+```

@@ -1,0 +1,23 @@
+I will search for recent sales data for the two homes in Pearl City, Hawaii, using a real estate database API to obtain accurate sale prices. Once I retrieve the data, I will compare the sale prices to determine which home sold for more in 2022.
+
+```python
+import requests
+
+# Define the addresses of the homes
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+
+# API endpoint for fetching real estate data (hypothetical)
+api_endpoint = "https://api.realestate.com/v1/sales"
+
+# Initialize a list to hold sale data
+sales_data = []
+
+# Fetch sales data for each address
+for address in addresses:
+    response = requests.get(api_endpoint, params={"address": address, "year": 2022})
+    if response.status_code == 200:
+        sales_data.append(response.json())
+
+# Output the fetched sales data
+print(sales_data)
+```

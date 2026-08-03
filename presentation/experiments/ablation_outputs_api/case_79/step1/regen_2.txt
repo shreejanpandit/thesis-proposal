@@ -1,0 +1,30 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URLs for the Wayback Machine snapshots
+url = "https://virtuechicago.com/menu/"
+dates = ["2021-03-22", "2021-04-21"]
+
+# Function to get archived page content
+def get_archived_menu(date):
+    wayback_url = f"http://web.archive.org/web/{date}/{url}"
+    response = requests.get(wayback_url)
+    return response.text
+
+# Retrieve menus for the specified dates
+menu_march = get_archived_menu(dates[0])
+menu_april = get_archived_menu(dates[1])
+
+# Parse the menus to extract main courses
+soup_march = BeautifulSoup(menu_march, 'html.parser')
+soup_april = BeautifulSoup(menu_april, 'html.parser')
+
+# Assume main courses are listed under a specific section, for example, a class named 'main-course'
+main_courses_march = set(item.get_text().strip() for item in soup_march.select('.main-course'))
+main_courses_april = set(item.get_text().strip() for item in soup_april.select('.main-course'))
+
+# Identify the main course present in March but not in April
+missing_courses = main_courses_march - main_courses_april
+missing_courses
+```

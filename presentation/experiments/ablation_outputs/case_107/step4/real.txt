@@ -1,0 +1,10 @@
+I need to properly import the necessary function before using it.
+
+Let's try again by importing the `perform_web_search` function first:
+
+```python
+from functions import perform_web_search
+
+results = perform_web_search("dog genome assembly May 2020")
+print(results)
+```

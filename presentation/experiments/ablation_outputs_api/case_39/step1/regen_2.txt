@@ -1,0 +1,19 @@
+To ensure accuracy and reliability in the data presented, I will verify the identified zip codes (33040, 33037) against the USGS Nonindigenous Aquatic Species database for Amphiprion ocellaris. I will cross-check these locations and confirm that they are listed as nonnative species occurrences prior to the year 2020. 
+
+```python
+import requests
+
+# URL for the USGS Nonindigenous Aquatic Species database for Amphiprion ocellaris
+url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243"
+
+# Function to check the species occurrences
+def check_species_occurrences(url):
+    response = requests.get(url)
+    return response.text
+
+# Execute the function to retrieve data
+usgs_data = check_species_occurrences(url)
+usgs_data  # This will display the HTML content of the page for manual verification
+```
+
+Once I have verified the occurrences, I will confirm the final list of zip codes and proceed to format them as required.

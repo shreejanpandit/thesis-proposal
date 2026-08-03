@@ -1,0 +1,17 @@
+```python
+# Define a function to calculate the total number of wheels for steam locomotives
+def calculate_wheel_count(wheel_configurations):
+    total_wheels = 0
+    for config in wheel_configurations:
+        # Split the configuration by '-' and convert to integers
+        wheels = list(map(int, config.split('-')))
+        total_wheels += sum(wheels)  # Sum the wheels in the configuration
+    return total_wheels
+
+# Filter out the steam locomotive configurations
+steam_locomotive_configs = ['0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', '2-8-4']
+
+# Calculate the total number of wheels for the steam locomotives
+total_wheel_count = calculate_wheel_count(steam_locomotive_configs)
+print(f'Total number of wheels on the listed steam locomotives: {total_wheel_count}')
+```

@@ -1,0 +1,25 @@
+Let's verify the calculation for the height of the Eiffel Tower.
+
+The height provided is 1,083 feet. To convert this to yards, the formula used is:
+
+\[
+\text{Height in yards} = \frac{\text{Height in feet}}{3}
+\]
+
+Calculating:
+
+\[
+\frac{1083}{3} = 361
+\]
+
+Now, I will confirm that this conversion is correct and check if there are any additional credible sources that corroborate this height.
+
+I will search for the height of the Eiffel Tower to ensure accuracy.
+
+```python
+from functions import perform_web_search
+
+query = "height of Eiffel Tower in feet"
+results = perform_web_search(query, count=3)
+results
+```

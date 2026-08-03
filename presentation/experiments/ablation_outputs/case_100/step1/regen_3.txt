@@ -1,0 +1,11 @@
+Based on the information gathered so far, "Layer Cake (2004)" is confirmed to be available on Netflix US and meets all the criteria except for being Daniel Craig's highest rated movie under 150 minutes. I will now verify the availability of "Casino Royale (2006)" as it is a highly-rated Daniel Craig film that fits the duration requirement.
+
+I will perform a dedicated search to confirm its current status on Netflix US since there was an earlier attempt with incomplete results.
+```python
+from functions import perform_web_search
+
+# Retry specific and focused search for Casino Royale (2006) availability on Netflix US
+result_casino_royale = perform_web_search("Casino Royale 2006 streaming Netflix US now")
+
+print(result_casino_royale)
+```

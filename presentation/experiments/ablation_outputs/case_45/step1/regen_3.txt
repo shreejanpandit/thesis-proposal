@@ -1,0 +1,4 @@
+To solve this task, I will first find the total number of research articles published by Nature in 2020. Then, using a p-value threshold of 0.05, we can calculate the expected number of false positives among those papers with an average p-value of 0.04.
+
+Let's start by finding the exact number of research articles from Nature in 2020.
+(Note: I will be running a Python script to fetch this information.)

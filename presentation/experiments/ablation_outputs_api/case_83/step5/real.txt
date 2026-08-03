@@ -1,0 +1,15 @@
+It looks like the file `nonindigenous_aquatic_species.csv` is not the correct dataset; it appears to be an HTML file. This suggests that the placeholder URL used previously might have downloaded an HTML page instead of the required CSV data.
+
+We need to:
+
+1. Confirm the exact name and URL of the dataset from the USGS Nonindigenous Aquatic Species database.
+2. Download the correct dataset.
+
+I'll start by providing a plan to fetch the correct dataset from the USGS Nonindigenous Aquatic Species database.
+
+### Plan:
+1. Identify the correct URL for the USGS Nonindigenous Aquatic Species database.
+2. Download the correct CSV dataset.
+3. Verify the downloaded file to ensure it contains the necessary data.
+
+Once we confirm the URL, we can proceed to download the dataset correctly. If you have the exact URL for the dataset or need assistance in identifying it, please let us know.

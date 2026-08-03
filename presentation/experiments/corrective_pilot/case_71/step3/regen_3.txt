@@ -1,0 +1,23 @@
+Let's change our approach to ensure we accurately capture the number of images on the Wikipedia page. Instead of looking for tables, I will directly fetch the HTML content of the Lego Wikipedia article and search for all image tags. This method will provide a comprehensive count of images, including those in infoboxes and galleries.
+
+Here is the revised code that will extract the HTML and count the images:
+
+```python
+# filename: count_images.py
+
+import requests
+from bs4 import BeautifulSoup
+
+def count_images_in_wikipedia_article(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    images = soup.find_all('img')
+    return len(images)
+
+# URL of the Lego Wikipedia page
+url = "https://en.wikipedia.org/wiki/Lego"
+image_count = count_images_in_wikipedia_article(url)
+print(image_count)
+```
+
+Computer_terminal, please execute this code to retrieve the HTML content and count the images in the latest 2022 Lego English Wikipedia article.

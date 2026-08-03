@@ -1,0 +1,14 @@
+To begin this task, we need to search for the University of Leicester paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" on the arXiv repository. I will initiate the search to locate this paper.
+
+Let's use the `arxiv_search` function to find the paper.
+
+```python
+from functions import arxiv_search
+
+# Searching for the paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+results = arxiv_search(query, max_results=1, sortby='relevance')
+print(results)
+```
+
+Computer_terminal, please execute the code above to locate the paper.

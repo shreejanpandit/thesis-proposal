@@ -1,0 +1,27 @@
+{
+  "case": 20,
+  "gt_step": 0,
+  "gt_agent": "WebServing_Expert",
+  "candidates": [
+    {
+      "step": 1,
+      "agent": "WebServing_Expert",
+      "deviation": 3.870813509875882
+    },
+    {
+      "step": 5,
+      "agent": "Verification_Expert",
+      "deviation": 3.3294450333628256
+    },
+    {
+      "step": 7,
+      "agent": "WebServing_Expert",
+      "deviation": 2.9141725149864675
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"WebServing_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "WebServing_Expert"
+  }
+}

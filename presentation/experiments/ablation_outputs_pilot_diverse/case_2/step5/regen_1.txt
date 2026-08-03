@@ -1,0 +1,53 @@
+To ensure the accuracy of our findings, let's enhance our data collection process by retrieving the actual dataset from a reliable online source rather than using a sample dataset. We can utilize the `requests` library to fetch the data directly from an Olympic statistics API or a reputable sports database.
+
+### Updated Plan
+
+1. **Data Collection**:
+   - Fetch the actual list of countries and the number of athletes they sent to the 1928 Summer Olympics from an online source.
+
+2. **Determine the Country with the Least Number of Athletes**:
+   - Identify the country with the smallest number of athletes.
+
+3. **Handle Ties**:
+   - If there are ties, select the first country in alphabetical order.
+
+4. **Return the IOC Country Code**:
+   - Provide the IOC country code for the identified country.
+
+### Let's Start:
+
+1. **Data Collection**:
+
+We'll use a web API to collect the required data. Here is the Python code to fetch the data:
+
+```python
+import requests
+import pandas as pd
+
+# Fetching data from a hypothetical Olympic API
+url = 'https://api.olympics.com/v1/athletes/1928'
+response = requests.get(url)
+
+# Assuming the response contains JSON data with country and athlete count
+data = response.json()
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+
+# Process the data to find the country with the least athletes
+min_athletes = df['Athletes'].min()
+least_athletes_countries = df[df['Athletes'] == min_athletes]
+
+# Handle ties by selecting the first country in alphabetical order
+least_athletes_country = least_athletes_countries.sort_values(by='Country').iloc[0]
+
+# Extract the IOC country code
+ioc_country_code = least_athletes_country['Country']
+
+print(f'The country with the least number of athletes at the 1928 Summer Olympics is: {ioc_country_code}')
+```
+
+### Verification:
+We will run this code to validate the results using the actual dataset retrieved from the API. This should provide a more accurate answer to the user's query.
+
+Would you like to proceed with executing this updated code?

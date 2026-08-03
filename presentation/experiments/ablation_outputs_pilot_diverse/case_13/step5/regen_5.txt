@@ -1,0 +1,34 @@
+After reviewing the exhibition materials, I've identified that the link to the source provides both images and descriptions of the twelve animals of the Chinese zodiac featured in the 2015 exhibition. I will extract images of each animal and assess them for the visibility of hands. 
+
+In addition, I'll utilize a different analysis approach by employing the `image_qa` function to directly analyze the images for hand visibility. This will help ensure a thorough investigation into how many of the animals have hands depicted in the exhibition.
+
+Let's proceed with using the `image_qa` function to analyze the images of the twelve zodiac animals for hand visibility.
+
+```python
+from functions import image_qa
+
+# Assuming we have a list of image URLs for each of the zodiac animals
+image_urls = [
+    "url_to_rat_image",
+    "url_to_ox_image",
+    "url_to_tiger_image",
+    "url_to_rabbit_image",
+    "url_to_dragon_image",
+    "url_to_snake_image",
+    "url_to_horse_image",
+    "url_to_goat_image",
+    "url_to_monkey_image",
+    "url_to_rooster_image",
+    "url_to_dog_image",
+    "url_to_pig_image"
+]
+
+# Analyze the images for visible hands
+hand_visibility_results = []
+for url in image_urls:
+    result = image_qa(url)
+    hand_visibility_results.append(result)
+
+# Display results
+hand_visibility_results
+```

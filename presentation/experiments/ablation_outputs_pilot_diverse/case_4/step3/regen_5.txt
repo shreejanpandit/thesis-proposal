@@ -1,0 +1,23 @@
+I will now validate the sales data provided for the two homes by cross-referencing with an online real estate database to ensure accuracy. I'll extract the sale prices for both homes directly from the API to confirm the amounts reported. 
+
+Here is the code to fetch the data:
+
+```python
+import requests
+
+# Function to get sale price from a real estate API
+def get_sale_price(address):
+    # Replace with the actual API endpoint and key
+    api_endpoint = "https://api.realestate.com/v1/sales"
+    response = requests.get(f"{api_endpoint}?address={address}&year=2022")
+    data = response.json()
+    return data['sale_price'] if 'sale_price' in data else None
+
+# Addresses to check
+addresses = ["2072 Akaikai Loop, Pearl City, Hawaii", "2017 Komo Mai Drive, Pearl City, Hawaii"]
+sale_prices = {address: get_sale_price(address) for address in addresses}
+
+print(sale_prices)
+```
+
+I will execute this code to obtain the sale prices and then verify which property sold for more.

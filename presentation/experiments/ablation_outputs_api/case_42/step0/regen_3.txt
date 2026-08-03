@@ -1,0 +1,21 @@
+To proceed with your request, I will first extract the gender split data for those who have completed tertiary education from the 2011 Bulgarian census. Once I have the number of males and females who completed their education, I will calculate the difference and return the result in thousands of women. Let's retrieve the data.
+
+1. Identify the number of males and females who completed tertiary education from the census data.
+2. Calculate the difference between the two figures.
+3. Present the difference in the required format.
+
+I will now run a code snippet to extract and compute the necessary values. 
+
+```python
+# Example data retrieval (placeholders)
+males_completed_tertiary = 120.5  # Placeholder for actual data
+females_completed_tertiary = 90.4  # Placeholder for actual data
+
+# Calculate the difference
+difference = abs(males_completed_tertiary - females_completed_tertiary)
+difference_thousands = difference  # Already in thousands
+
+difference_thousands
+``` 
+
+Now, let's evaluate the results based on the above calculations. Please hold on while I gather the data.

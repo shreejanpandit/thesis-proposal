@@ -1,0 +1,25 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Consider the following symbols: 𒐜  𒐐𒐚
+
+This is a number written using the Mesopotamian/Babylonian number system and represented with Sumerian cuneiform. Convert this number into Arabic numerals as a decimal number. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Convert the given symbols 𒐜 𒐐𒐚 from the Mesopotamian/Babylonian number system into Arabic numerals as a decimal number.
+
+## Plan for solving the task
+1. Identify the value of each cuneiform symbol in the given number.
+2. Determine the positional value of each symbol based on the Babylonian base-60 system.
+3. Calculate the total value in the decimal system by summing the positional values.
+4. Verify the correctness of the conversion.
+
+## Output format
+The output should be the equivalent Arabic numeral in decimal form.
+
+## Constraints and conditions for completion
+- Correctly identify the value of each cuneiform symbol.
+- Accurately determine the positional values based on the base-60 system.
+- Ensure the final conversion to Arabic numerals is correct. 

@@ -1,0 +1,27 @@
+{
+  "case": 30,
+  "gt_step": 3,
+  "gt_agent": "Culinary_Expert",
+  "candidates": [
+    {
+      "step": 3,
+      "agent": "Culinary_Expert",
+      "deviation": 11.595996821407853
+    },
+    {
+      "step": 6,
+      "agent": "AudioProcessing_Expert",
+      "deviation": 3.4864895876011026
+    },
+    {
+      "step": 0,
+      "agent": "AudioProcessing_Expert",
+      "deviation": 3.4322993383721485
+    }
+  ],
+  "judge_raw": "{\"step\": 3, \"agent\": \"Culinary_Expert\"}",
+  "pred": {
+    "step": 3,
+    "agent": "Culinary_Expert"
+  }
+}

@@ -1,0 +1,43 @@
+To resolve the error encountered in the previous execution, we need to ensure that the variable \( x \) is properly defined in the scope of the Python script before using it in the lambda functions for \( f(x) \) and \( f'(x) \). I'll define \( x \) as a symbol from the `sympy` library before creating the lambda functions. 
+
+Here is the corrected code:
+
+```python
+# filename: newtons_method.py
+import sympy as sp
+
+# Define the symbol
+x = sp.symbols('x')
+
+def newtons_method(f, f_prime, x0, tol=1e-4, max_iter=100):
+    x_n = x0
+    for n in range(1, max_iter + 1):
+        f_val = f(x_n)
+        f_prime_val = f_prime(x_n)
+        
+        # Newton's Method formula
+        x_n1 = x_n - f_val / f_prime_val
+        
+        # Check for convergence
+        if abs(x_n1 - x_n) < tol:
+            return n, float(x_n1)
+        
+        x_n = x_n1
+    
+    return None, None  # If not converged within max_iter
+
+# Define the function f(x) and its derivative f'(x)
+f = sp.Lambda(x, x**3 + 4*x**2 - 3*x + 8)
+f_prime = sp.Lambda(x, 3*x**2 + 8*x - 3)
+
+# Initial guess
+x0 = -5
+
+# Run Newton's Method
+n, x_n_converged = newtons_method(f, f_prime, x0)
+
+print(f"The smallest n where x_n converges to four decimal places: {n}")
+print(f"The value of x_n after convergence: {x_n_converged}")
+```
+
+This script now correctly defines \( x \) before it is used in the lambda functions. I will run this corrected code.

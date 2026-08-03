@@ -1,0 +1,39 @@
+Now that we have confirmed there are 67 unique winners of the American version of Survivor by the end of its 44th season, I will proceed to gather the number of winners for American Idol. 
+
+I will follow a similar approach to scrape the relevant data from Wikipedia to find the total count of winners for American Idol. The URL I will use is: https://en.wikipedia.org/wiki/American_Idol. 
+
+I'll look for the section that lists the winners and calculate the total number. Let's execute this plan.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL for American Idol
+url_idol = "https://en.wikipedia.org/wiki/American_Idol"
+
+# Fetch the page content
+response_idol = requests.get(url_idol)
+soup_idol = BeautifulSoup(response_idol.content, 'html.parser')
+
+# Find the relevant table containing winners information
+tables_idol = soup_idol.find_all('table', {'class': 'wikitable'})
+
+# List to store winners
+unique_idol_winners = set()
+
+# Extract winners from the table
+for table in tables_idol:
+    rows_idol = table.find_all('tr')
+    for row in rows_idol:
+        cells_idol = row.find_all('td')
+        if len(cells_idol) > 0:
+            # Assume the winner's name is in the first column of the row
+            winner_name_idol = cells_idol[0].get_text(strip=True)
+            unique_idol_winners.add(winner_name_idol)
+
+# Get the count of unique winners
+unique_idol_winners_count = len(unique_idol_winners)
+print(unique_idol_winners_count)
+```
+
+Let's execute this code to determine the total number of unique winners for American Idol.

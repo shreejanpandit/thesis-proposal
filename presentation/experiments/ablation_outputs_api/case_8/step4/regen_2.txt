@@ -1,0 +1,34 @@
+```python
+# Continuing with the pathfinding algorithm implementation after confirming data loading
+
+from collections import deque
+
+# Define movement directions (right, down, left, up)
+directions = [(0, 2), (2, 0), (0, -2), (-2, 0)]
+
+# Function to check if the move is valid
+def is_valid_move(x, y, sheet_data):
+    return 0 <= x < sheet_data.shape[0] and 0 <= y < sheet_data.shape[1] and sheet_data.iloc[x, y] != 'blue'
+
+# Breadth-first search (BFS) for pathfinding
+def bfs(start, turns, sheet_data):
+    queue = deque([(start, [])])
+    visited = set([start])
+    
+    while queue:
+        (x, y), path = queue.popleft()
+        if len(path) == turns:
+            return path
+        for dx, dy in directions:
+            nx, ny = x + dx, y + dy
+            if is_valid_move(nx, ny, sheet_data) and (nx, ny) not in visited:
+                visited.add((nx, ny))
+                queue.append(((nx, ny), path + [(nx, ny)]))
+
+# Assuming start location is (0, 0) (the cell containing "START")
+start_loc = (0, 0)
+path_after_11_turns = bfs(start_loc, 11, sheet_data)
+
+# Print the path after 11 turns for verification
+print("Path after 11 turns:", path_after_11_turns)
+```

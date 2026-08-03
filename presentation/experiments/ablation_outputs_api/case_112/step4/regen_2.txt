@@ -1,0 +1,35 @@
+[Step 4 | HistoricalWeatherData_Expert]
+It appears that the CSV file containing the historical weather data for Chicago is not available. To proceed, I will attempt to gather the required data from an alternative source, such as a reliable weather API. I will draft a request to fetch snowfall data for New Year’s Eve from 2014 to 2023 using the API.
+
+Here's the Python code I will use to retrieve the data:
+
+```python
+import requests
+import pandas as pd
+from datetime import datetime
+
+API_KEY = 'YOUR_API_KEY'  # Replace with a valid API key
+LOCATION = 'Chicago,IL'
+START_YEAR = 2014
+END_YEAR = 2023
+
+data = []
+for year in range(START_YEAR, END_YEAR + 1):
+    date = f'{year}-12-31'
+    response = requests.get(f'API_ENDPOINT?date={date}&location={LOCATION}&key={API_KEY}')
+    if response.status_code == 200:
+        weather_data = response.json()
+        snowfall = weather_data.get('snowfall', 0)
+        data.append({'Date': date, 'Snowfall': snowfall})
+    else:
+        print(f"Failed to retrieve data for {date}")
+
+weather_df = pd.DataFrame(data)
+snowfall_occurrences = weather_df[weather_df['Snowfall'] > 0].shape[0]
+total_years = weather_df.shape[0]
+probability = (snowfall_occurrences / total_years) * 100
+
+print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+```
+
+I will need to execute this code after ensuring I have a valid API key and endpoint. Let's proceed with this plan to acquire the necessary data for analysis.

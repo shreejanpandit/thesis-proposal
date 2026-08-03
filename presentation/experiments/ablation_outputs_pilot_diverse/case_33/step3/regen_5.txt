@@ -1,0 +1,22 @@
+```python
+from functions import access_book
+
+# Access the book using the DOI to locate the specific page and paragraph
+doi = "10.2307/j.ctv9b2xdv"
+book_content = access_book(doi)
+
+# Extract the second-to-last paragraph from page 11
+page_number = 11
+paragraphs = book_content.get_page(page_number).paragraphs
+second_to_last_paragraph = paragraphs[-2]
+
+# Retrieve the endnote from the second-to-last paragraph
+endnote = second_to_last_paragraph.get_endnote()
+
+# Extract the date in November from the endnote
+access_date_november = endnote.extract_access_date()
+
+# Output the day of the month
+day_of_month = access_date_november.day
+print(day_of_month)
+```

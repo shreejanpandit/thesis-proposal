@@ -1,0 +1,19 @@
+I will attempt to access the book using a different method since the web search did not execute successfully. I will now directly query a digital library database to retrieve the book associated with the DOI 10.1353/book.24372. 
+
+Here is the plan:
+1. Query the digital library database for the book using the DOI.
+2. Retrieve the text and navigate to Chapter 2.
+3. Identify the author that influenced the neurologist’s belief in 'endopsychic myths.'
+
+Let’s proceed with querying the digital library.
+
+```python
+from functions import query_digital_library
+
+# Query the digital library for the book with the specified DOI
+doi = "10.1353/book.24372"
+book_text = query_digital_library(doi)
+
+# Output the retrieved book text
+print(book_text)
+```

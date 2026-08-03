@@ -1,0 +1,76 @@
+It appears that the cell landed on after the eleventh turn does not contain any color information. To ensure that our analysis is correct, I'll attempt to identify any nearby cells that might contain relevant color data.
+
+Here is an additional code to check adjacent cells around the final position for color information:
+
+```python
+# filename: path_finding.py
+
+import pandas as pd
+from collections import deque
+
+# Load the Excel file
+file_path = '../2023/validation/65afbc8a-89ca-4ad5-8d62-355bb401f61d.xlsx'
+sheet_data = pd.read_excel(file_path, sheet_name='Sheet1', header=None)
+
+# Directions for moving two cells: right, down, left, up
+directions = [(0, 2), (2, 0), (0, -2), (-2, 0)]
+
+# Function to check if a move is valid
+def is_valid_move(x, y, sheet_data):
+    return 0 <= x < sheet_data.shape[0] and 0 <= y < sheet_data.shape[1] and sheet_data.iloc[x, y] != 'blue'
+
+# BFS algorithm to find the path
+def bfs(start, turns, sheet_data):
+    queue = deque([(start, [])])
+    visited = set([start])
+    
+    while queue:
+        (x, y), path = queue.popleft()
+        if len(path) == turns:
+            return path
+        for dx, dy in directions:
+            nx, ny = x + dx, y + dy
+            if is_valid_move(nx, ny, sheet_data) and (nx, ny) not in visited:
+                visited.add((nx, ny))
+                queue.append(((nx, ny), path + [(nx, ny)]))
+
+start_loc = (0, 0)
+path_after_11_turns = bfs(start_loc, 11, sheet_data)
+
+# Get the final position after 11 turns
+final_position = path_after_11_turns[-1]
+final_color = sheet_data.iloc[final_position[0], final_position[1]]
+
+# Check for adjacent cells if final position does not contain color information
+def check_adjacent_cells(final_position, sheet_data):
+    adjacent_positions = [(final_position[0] + dx, final_position[1] + dy) for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]]
+    for pos in adjacent_positions:
+        if 0 <= pos[0] < sheet_data.shape[0] and 0 <= pos[1] < sheet_data.shape[1]:
+            cell_color = sheet_data.iloc[pos[0], pos[1]]
+            if pd.notna(cell_color) and cell_color != '':
+                return cell_color
+    return None
+
+if pd.isna(final_color) or final_color == '':
+    final_color = check_adjacent_cells(final_position, sheet_data)
+    if pd.isna(final_color) or final_color == '':
+        print("No color information found in adjacent cells.")
+    else:
+        import matplotlib.colors as mcolors
+        def convert_to_hex(color_value):
+            if isinstance(color_value, str) and color_value.startswith('#'):
+                return color_value[1:]
+            raise ValueError("Unsupported color format")
+        final_hex_code = convert_to_hex(final_color)
+        print("Final hex code from adjacent cell:", final_hex_code)
+else:
+    import matplotlib.colors as mcolors
+    def convert_to_hex(color_value):
+        if isinstance(color_value, str) and color_value.startswith('#'):
+            return color_value[1:]
+        raise ValueError("Unsupported color format")
+    final_hex_code = convert_to_hex(final_color)
+    print("Final hex code:", final_hex_code)
+```
+
+Let's execute this code to check for any color information in the adjacent cells.

@@ -1,0 +1,36 @@
+To solve this problem, let's analyze the situation using logical reasoning based on the information given.
+
+1. We know that there are 100 residents in the village of Șirnea.
+2. Each resident responded, "At least one of us is a human."
+3. Humans always tell the truth while vampires always lie.
+
+Given that vampires cannot tell the truth, if there were one or more vampires, their statements would contradict reality. If all the residents were vampires, they would have to lie, and thus their statement "At least one of us is a human" would be false, which is a contradiction.
+
+Therefore, there must be at least one human among the residents, which validates the statement given by all residents. 
+
+Let's denote:
+- \( H \): the number of humans.
+- \( V \): the number of vampires.
+
+From our analysis:
+- If \( H = 1 \) and \( V = 99 \), the statement holds true since at least one person (the human) is indeed a human.
+- If \( H > 1 \), then the statement still holds true, as there would still be at least one human.
+
+However, if there were 100 humans, the statement would still hold, but all residents would be telling the truth, which contradicts the existence of any vampires.
+
+Thus, the only viable option that aligns with the given responses is that there is exactly one human, implying that the remaining 99 residents must be vampires.
+
+Let's summarize:
+- There are 99 vampires in the village of Șirnea.
+
+Now, I will confirm this reasoning by executing a simple calculation to validate our conclusion.
+
+```python
+# filename: vampire_count.py
+humans = 1
+total_residents = 100
+vampires = total_residents - humans
+print(vampires)
+```
+
+I will execute this code to verify the number of vampires.

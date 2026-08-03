@@ -1,0 +1,39 @@
+Computer_terminal, please execute the following Python script to find out the two cities within the United States where U.S. presidents were born that are the farthest apart when going from west to east, and return them in alphabetical order as requested:
+
+```python
+import us
+
+# List of US president birthplaces (city, state)
+president_birthplaces = [
+    ('Springfield', 'Illinois'),  # Abraham Lincoln
+    ('Hartford', 'Connecticut'),  # John F. Kennedy
+    ('Beaumont', 'Texas'),        # George H.W. Bush
+    ('Denison', 'Texas'),         # Dwight D. Eisenhower
+    ('Nashville', 'Tennessee'),   # Andrew Jackson
+    ('Providence', 'Rhode Island'),# Theodore Roosevelt
+    ('Wishkah', 'Washington'),    # William Howard Taft
+    ('Lansing', 'Michigan'),      # James A. Garfield
+    ('Hickory Hill Farm', 'Virginia'),  # Richard Nixon
+    ('Barcellona Township', 'Florida'),  # Franklin D. Roosevelt
+]
+
+# Function to get the longitude of a city-state pair (assuming approximate central location)
+def get_longitude(city_state):
+    city, state = city_state
+    return us.states.lookup(state).west
+
+# Sort cities by their longitudinal coordinate from west to east
+sorted_birthplaces = sorted(president_birthplaces, key=get_longitude)
+
+# Get the westernmost and easternmost cities as per longitude
+western_city = sorted_birthplaces[0][0]
+eastern_city = sorted_birthplaces[-1][0]
+
+# Return city names in alphabetical order if going east from west
+if eastern_city < western_city:
+    result_cities = [eastern_city, western_city]
+else:
+    result_cities = [western_city, eastern_city]
+
+', '.join(result_cities)
+```

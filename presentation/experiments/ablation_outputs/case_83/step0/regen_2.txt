@@ -1,0 +1,18 @@
+To retrieve and analyze data about nonindigenous crocodiles in Florida from 2000 through 2020, I will follow these steps:
+1. Use the `requests` library to fetch the dataset from the USGS Nonindigenous Aquatic Species database.
+2. Parse the CSV file with pandas.
+3. Filter records for nonindigenous crocodiles in Florida between 2000 and 2020.
+4. Summarize the count of such entries.
+
+Let's start by fetching the dataset:
+
+```python
+# filename: fetch_data.py
+
+import requests
+url = 'https://www.usgs.gov/data-services/nonindigenous-species/FL_croc.csv'
+response = requests.get(url)
+with open('FL_croc.csv', 'wb') as file:
+    file.write(response.content)
+print('Data fetched successfully.')
+```

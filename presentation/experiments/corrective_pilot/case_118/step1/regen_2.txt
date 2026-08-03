@@ -1,0 +1,43 @@
+To accurately assess the likelihood of hitting a day with a maximum temperature over 95°F in Houston, Texas during June from 2020 to 2023, I will first gather the necessary historical weather data. This data will be sourced from a reliable weather database such as NOAA or Weather Underground, ensuring it includes daily maximum temperatures specifically for the month of June across the specified years.
+
+Once I obtain the dataset, I will proceed with the following steps:
+
+1. **Load the Data:** Import the data into a Pandas DataFrame for analysis.
+2. **Filter for June:** Isolate the June data for each year from 2020 to 2023.
+3. **Count Days Exceeding 95°F:** Calculate the number of days where the maximum temperature surpassed 95°F for each June.
+4. **Calculate Total Days:** Count the total number of days in June for the four years.
+5. **Compute the Percentage:** Determine the percentage of days exceeding 95°F relative to the total number of June days.
+
+Now, let’s begin by writing the code to download and process the data. This code will be structured to perform the above steps sequentially. 
+
+```python
+# filename: calculate_temperature_likelihood.py
+import pandas as pd
+
+# Load historical weather data
+url = 'YOUR_DATA_SOURCE_URL'  # Replace with the actual data source URL
+data = pd.read_csv(url)
+
+# Filter data for Houston and June months only
+data['Date'] = pd.to_datetime(data['Date'])
+data['Month'] = data['Date'].dt.month
+data['Year'] = data['Date'].dt.year
+
+june_data = data[(data['Month'] == 6) & (data['Year'].isin([2020, 2021, 2022, 2023]))]
+
+# Count the number of days with temperature over 95°F
+high_temp_days = june_data[june_data['MaxTemperature'] > 95].shape[0]
+
+# Calculate total days in June for each year
+total_days = june_data.shape[0]
+
+# Calculate the percentage
+if total_days > 0:
+    percentage = (high_temp_days / total_days) * 100
+else:
+    percentage = 0  # Handle case with no June data
+
+print(percentage)
+```
+
+Please run this code, ensuring to replace `YOUR_DATA_SOURCE_URL` with the appropriate URL where the weather data can be downloaded. After executing, share the output so I can assist with the next steps or verify the results.

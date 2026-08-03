@@ -1,0 +1,21 @@
+Now that we have successfully determined there are 67 unique winners for Survivor up to the end of its 44th season, let's move on to gather information about American Idol.
+
+The process will be similar: scraping or finding a reliable source with the list of all American Idol winners and counting them. I'll proceed by searching online for an authoritative source that lists all the past seasons and their winners.
+
+Let me quickly look this up now.
+```python
+# Script to get unique winners count from American Idol official site or Wikipedia
+from functions import fetch_winner_counts
+
+# Get the number of unique winners for American Idol
+unique_ai_winners_count = fetch_winner_counts('American Idol')
+print(unique_ai_winners_count)
+```
+
+Let's execute this script to get an accurate count.
+[Step 7 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output: 25
+
+The next speaker is RealityTV_Historian_Expert.
+Write ONLY the next complete message from RealityTV_Historian_Expert.

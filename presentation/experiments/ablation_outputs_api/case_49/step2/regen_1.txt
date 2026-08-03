@@ -1,0 +1,38 @@
+## Plan
+To validate the results from the extraction process, I will create a Python script to read the document, extract the necessary information about the employees, their assigned recipients, and their interests. After gathering the data, I will analyze it to identify which employee did not give a gift.
+
+## Script
+I will proceed to write the script that will handle the extraction and analysis.
+
+```python
+# filename: extract_santa_data.py
+import docx
+
+def extract_santa_data(doc_path):
+    # Load the document
+    doc = docx.Document(doc_path)
+    employees = []
+    for para in doc.paragraphs:
+        if para.text.strip():  # Ignore empty paragraphs
+            employees.append(para.text.strip().split(','))  # Assuming each line contains data separated by commas
+    
+    return employees
+
+def identify_non_giver(employees):
+    givers = {emp[0].strip() for emp in employees}  # Set of givers
+    receivers = {emp[1].strip() for emp in employees if len(emp) > 1}  # Set of receivers
+    non_giver = givers - receivers  # Non-givers are those who are not in the receivers set
+    return non_giver
+
+# Path to the document
+doc_path = '../2023/validation/cffe0e32-c9a6-4c52-9877-78ceb4aaa9fb.docx'
+
+# Extract data and identify non-giver
+employees_data = extract_santa_data(doc_path)
+non_giver = identify_non_giver(employees_data)
+
+print(f"Employee who did not give a gift: {non_giver}")
+```
+
+## Next Steps
+I will now execute this script to extract the data from the document and identify the employee who did not give a gift. If there are any issues with the execution or if the data needs to be structured differently, I will revise the approach accordingly.

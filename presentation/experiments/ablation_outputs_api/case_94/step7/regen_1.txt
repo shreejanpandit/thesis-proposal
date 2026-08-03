@@ -1,0 +1,13 @@
+# As we are currently unable to watch the video directly, I suggest an alternative approach to gather insights about the bird featured in the BBC Earth video. We can search for summaries, reviews, or discussions that provide details on the bird's characteristics from this specific video.
+
+Let's conduct a search to find any articles or discussions that describe the bird featured in the "Top 5 Silliest Animal Moments" video. 
+
+```python
+from functions import perform_web_search
+
+query = "Top 5 Silliest Animal Moments BBC Earth bird featured summary"
+results = perform_web_search(query)
+print(results)
+```
+
+Computer_terminal, please execute this code to help us gather information about the bird from external sources.

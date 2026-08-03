@@ -1,0 +1,84 @@
+To determine the optimal choice of ping-pong ball to maximize the chances of winning, I will analyze the mechanics of the game. Each of the three positions on the platform can potentially lead to the ejection of the chosen ball based on the rules provided.
+
+1. **Ball in Position 1**: If the piston fires at this position, the ball is ejected, and the balls in positions 2 and 3 advance.
+2. **Ball in Position 2**: If this ball is ejected, the first ball rolls away, and the third ball advances to the first position. The next two balls on the ramp take positions 2 and 3.
+3. **Ball in Position 3**: Ejecting this ball causes the first ball to roll away, and the second ball moves to the first position, with the next two balls from the ramp advancing.
+
+Next, I will simulate the outcomes of selecting each of the first three balls and calculate the probability of winning based on the mechanics described.
+
+Here’s a simulation approach to analyze which choice yields the highest probability of winning:
+
+```python
+import random
+
+def simulate_game(ball_choice, trials=100000):
+    win_count = 0
+    for _ in range(trials):
+        # Initial balls on the platform
+        platform = [1, 2, 3]
+        # Randomly fire one of the pistons
+        fired_piston = random.choice([0, 1, 2])  # 0, 1, or 2 corresponds to positions 1, 2, and 3
+        
+        if fired_piston == 0:  # Piston at position 1
+            if platform[0] == ball_choice:
+                win_count += 1
+            platform[1] = platform[1]  # stays the same
+            platform[2] = platform[2]  # stays the same
+        elif fired_piston == 1:  # Piston at position 2
+            if platform[1] == ball_choice:
+                win_count += 1
+            platform[0] = platform[2]  # position 1 gets ball from position 3
+            platform[1] = 4  # next ball from the ramp to position 2
+            platform[2] = 5  # next ball from the ramp to position 3
+        else:  # Piston at position 3
+            if platform[2] == ball_choice:
+                win_count += 1
+            platform[0] = platform[1]  # position 1 gets ball from position 2
+            platform[1] = 4  # next ball from the ramp to position 2
+            platform[2] = 5  # next ball from the ramp to position 3
+            
+    return win_count / trials
+
+# Simulate for each of the first three balls
+results = {ball: simulate_game(ball) for ball in range(1, 4)}
+results
+```
+
+I will execute this simulation now to find out which ball yields the highest probability of being ejected. 
+
+# filename: ping_pong_simulation.py
+```python
+import random
+
+def simulate_game(ball_choice, trials=100000):
+    win_count = 0
+    for _ in range(trials):
+        # Initial balls on the platform
+        platform = [1, 2, 3]
+        # Randomly fire one of the pistons
+        fired_piston = random.choice([0, 1, 2])  # 0, 1, or 2 corresponds to positions 1, 2, and 3
+        
+        if fired_piston == 0:  # Piston at position 1
+            if platform[0] == ball_choice:
+                win_count += 1
+            platform[1] = platform[1]  # stays the same
+            platform[2] = platform[2]  # stays the same
+        elif fired_piston == 1:  # Piston at position 2
+            if platform[1] == ball_choice:
+                win_count += 1
+            platform[0] = platform[2]  # position 1 gets ball from position 3
+            platform[1] = 4  # next ball from the ramp to position 2
+            platform[2] = 5  # next ball from the ramp to position 3
+        else:  # Piston at position 3
+            if platform[2] == ball_choice:
+                win_count += 1
+            platform[0] = platform[1]  # position 1 gets ball from position 2
+            platform[1] = 4  # next ball from the ramp to position 2
+            platform[2] = 5  # next ball from the ramp to position 3
+            
+    return win_count / trials
+
+# Simulate for each of the first three balls
+results = {ball: simulate_game(ball) for ball in range(1, 4)}
+results
+```

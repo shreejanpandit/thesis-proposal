@@ -1,0 +1,26 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Examine the video at https://www.youtube.com/watch?v=1htKBjuUWec.
+
+What does Teal'c say in response to the question "Isn't that hot?" Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Examine the video at https://www.youtube.com/watch?v=1htKBjuUWec and determine what Teal'c says in response to the question "Isn't that hot?"
+
+## Plan for solving the task
+1. The Video Content Analyst will watch the video and identify the timestamp where the question "Isn't that hot?" is asked.
+2. The Audio Transcription Specialist will transcribe Teal'c's response to the question.
+3. The Quality Checker will verify the accuracy of the transcription.
+
+## Output format
+Teal'c's response to the question "Isn't that hot?"
+
+## Constraints and conditions for completion
+- The transcription must be accurate and match Teal'c's exact words.
+- The timestamp of the question and response should be noted.
+
+## Previous results and reason for the results
+The previous attempt failed due to issues with retrieving or downloading the video and its captions. The experts suggested using `yt-dlp` for downloading the video and `ffmpeg` for merging the video and audio files. 

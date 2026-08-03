@@ -1,0 +1,20 @@
+Based on the search results, it seems that notable James Beard Award winners associated with New Mexican cuisine include:
+
+1. Mark Kiffin (Owner of The Compound in Santa Fe)
+2. Fernando Olea (Sazón, Santa Fe)
+3. Cheryl Jamison (Cookbook author known for "The Border Cookbook" and "Smoke & Spice")
+4. Martin Rios (Restaurant Martin, Santa Fe)
+5. The Salazar Brothers (La Guelaguetza, Albuquerque)
+
+Given Cheryl Jamison's accolades for cookbooks and her deep involvement in New Mexican cuisine, it's plausible that her works could feature recommendations for notable New Mexican restaurants like the Frontier Restaurant.
+
+Let's now perform a search specifically for books authored by Cheryl Jamison to check if Frontier Restaurant is mentioned in any of them.
+
+```python
+from functions import perform_web_search
+
+query = "Cheryl Jamison books Frontier Restaurant Albuquerque"
+results = perform_web_search(query)
+
+results
+```

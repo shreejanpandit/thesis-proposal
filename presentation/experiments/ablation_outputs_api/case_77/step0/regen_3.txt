@@ -1,0 +1,18 @@
+I'm currently unable to directly view or analyze YouTube videos, including the one you provided. However, I can guide you on how to download the video so you can check the number of bird species on camera yourself. 
+
+Here’s how you can download the video:
+
+1. Use a YouTube downloader tool like `youtube-dl` or an online service such as `Y2Mate`.
+2. If using `youtube-dl`, run the following command in your terminal:
+
+   ```bash
+   youtube-dl https://www.youtube.com/watch?v=L1vXCYZAYYM
+   ```
+
+3. Ensure you have the necessary software installed. For `youtube-dl`, you can install it via pip:
+
+   ```bash
+   pip install youtube-dl
+   ```
+
+Once downloaded, you can watch the video and count the bird species on camera. Let me know if you need further assistance!

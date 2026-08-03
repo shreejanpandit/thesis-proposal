@@ -1,0 +1,53 @@
+Before proceeding with the API call, I will modify the code to use the correct authentication method, as the previous response may have assumed an incorrect token usage. Instead of using a Bearer token, I will implement the standard method for querying the MediaWiki API, which does not require an Authorization header for public data. This will ensure we can retrieve the edit history without authentication issues.
+
+Here's the revised Python code to fetch the edit history for the Wikipedia page on Antidisestablishmentarianism:
+
+```python
+import requests
+
+def get_page_edits(title, start_date, end_date):
+    url = 'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date,
+        'continue': ''
+    }
+
+    total_edits = 0
+    while True:
+        response = requests.get(url, params=params)
+        data = response.json()
+        
+        if 'query' not in data:
+            raise ValueError("API response does not contain 'query' key. Please check the API request.")
+
+        page_id = list(data['query']['pages'].keys())[0]
+        revisions = data['query']['pages'][page_id].get('revisions', [])
+        total_edits += len(revisions)
+
+        # Check for more results
+        if 'continue' in data:
+            params['continue'] = data['continue']['continue']
+        else:
+            break
+
+    return total_edits
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+    
+    total_edits = get_page_edits(title, start_date, end_date)
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+This code will retrieve the edit history without requiring a token, and it should handle the pagination correctly to count all edits made to the specified page until June 2023. Please execute this code to obtain the required information.

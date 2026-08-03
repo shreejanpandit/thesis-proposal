@@ -1,0 +1,13 @@
+To begin addressing your inquiry, I will first identify the authors of the paper "Pie Menus or Linear Menus, Which Is Better?" from 2015. After that, I will check the publication history of those authors to find out who has authored prior papers and retrieve the title of their first paper. 
+
+Let's start by searching for the paper and extracting the relevant author information.
+
+```python
+import scholarly
+
+# Search for the paper
+search_query = scholarly.search_pubs("Pie Menus or Linear Menus, Which Is Better? 2015")
+paper = next(search_query)
+authors = paper.bib['author']
+authors
+```

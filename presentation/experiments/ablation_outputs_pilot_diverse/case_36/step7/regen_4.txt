@@ -1,0 +1,24 @@
+To ensure comprehensive validation of our extracted fractions and their simplifications, I will cross-check the results against a different computational library, `sympy`, to confirm the simplification process. This will provide an additional layer of verification. 
+
+Here’s the plan:
+1. Use the `sympy` library to simplify the fractions.
+2. Validate the output against our previous results.
+
+Here is the corresponding code to execute:
+
+```python
+# filename: validate_fractions_sympy.py
+from sympy import Rational
+
+# Given fractions
+fractions = ["3/4", "1/4", "2/4", "5/35", "1/21", "30/5"]
+
+# Simplified fractions using sympy
+simplified_fractions_sympy = [str(Rational(frac)) for frac in fractions]
+
+# Join the fractions into a comma-separated list without spaces
+output_sympy = ",".join(simplified_fractions_sympy)
+print(output_sympy)
+```
+
+Please execute the code to verify the simplifications using the `sympy` library.

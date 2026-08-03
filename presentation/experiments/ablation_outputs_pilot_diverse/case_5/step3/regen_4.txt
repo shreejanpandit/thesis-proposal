@@ -1,0 +1,29 @@
+```python
+import requests
+
+def get_revision_count_via_alternative_api(title, release_month):
+    url = f"https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": title,
+        "rvprop": "timestamp",
+        "rvlimit": "max",
+        "rvstart": f"2018-{release_month}-01T00:00:00Z",
+        "rvend": "2018-04-30T23:59:59Z"
+    }
+    
+    response = requests.get(url, params=params)
+    data = response.json()
+    
+    page = next(iter(data["query"]["pages"].values()))
+    if "revisions" in page:
+        return len(page["revisions"])
+    return 0
+
+title = "God of War (2018 video game)"
+release_month = "04"
+revision_count = get_revision_count_via_alternative_api(title, release_month)
+print(f"Number of revisions in April 2018: {revision_count}")
+```

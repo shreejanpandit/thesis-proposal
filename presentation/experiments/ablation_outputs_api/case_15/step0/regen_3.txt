@@ -1,0 +1,66 @@
+To find the longest word from the Boggle board provided, I will implement a depth-first search (DFS) algorithm to traverse the board while collecting valid words based on the specified dictionary. I will ensure that all adjacent letters are considered, and that each letter can only be used once per word formation.
+
+First, I will download and load the words_alpha dictionary, and then perform the board traversal. Let's get started with that.
+
+```python
+import requests
+
+# Download the words_alpha dictionary
+url = "https://raw.githubusercontent.com/dwyl/english-words/master/words.txt"
+response = requests.get(url)
+word_list = set(response.text.splitlines())
+
+# Define the Boggle board
+board = [
+    ['A', 'B', 'R', 'L'],
+    ['E', 'I', 'T', 'E'],
+    ['I', 'O', 'N', 'S'],
+    ['F', 'P', 'E', 'I']
+]
+
+# Function to check if a word is valid
+def is_valid_word(word):
+    return word in word_list
+
+# Function to perform DFS and find all possible words
+def dfs(board, i, j, visited, path, found_words):
+    if path:
+        word = ''.join(path)
+        if is_valid_word(word):
+            found_words.add(word)
+    
+    if len(path) >= 15:  # Limit to words of reasonable length
+        return
+
+    # Directions for adjacent cells
+    directions = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+    
+    for di, dj in directions:
+        ni, nj = i + di, j + dj
+        if 0 <= ni < len(board) and 0 <= nj < len(board[0]) and (ni, nj) not in visited:
+            visited.add((ni, nj))
+            path.append(board[ni][nj])
+            dfs(board, ni, nj, visited, path, found_words)
+            path.pop()
+            visited.remove((ni, nj))
+
+# Main function to find the longest word
+def find_longest_word(board):
+    found_words = set()
+    for i in range(len(board)):
+        for j in range(len(board[0])):
+            visited = set()
+            visited.add((i, j))
+            dfs(board, i, j, visited, [board[i][j]], found_words)
+    
+    if found_words:
+        longest_word = max(found_words, key=lambda x: (len(x), x))
+        return longest_word
+    return None
+
+# Find the longest word on the board
+longest_word = find_longest_word(board)
+longest_word
+```
+
+Now, I will execute this code to find the longest word from the given Boggle board.

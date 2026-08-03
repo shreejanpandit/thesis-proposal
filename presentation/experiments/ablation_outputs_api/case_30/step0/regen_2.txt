@@ -1,0 +1,36 @@
+```python
+# filename: extract_ingredients.py
+import speech_recognition as sr
+
+# Load the audio file
+audio_file = "Strawberry pie.mp3"
+
+# Initialize recognizer
+recognizer = sr.Recognizer()
+
+# Function to extract ingredients from audio
+def extract_ingredients(audio_file):
+    with sr.AudioFile(audio_file) as source:
+        audio_data = recognizer.record(source)
+        try:
+            # Recognize speech using Google Web Speech API
+            text = recognizer.recognize_google(audio_data)
+            return text
+        except sr.UnknownValueError:
+            return "Could not understand audio"
+        except sr.RequestError as e:
+            return f"Could not request results from Google Speech Recognition service; {e}"
+
+# Extract the text from the audio file
+ingredients_text = extract_ingredients(audio_file)
+
+# Process the text to list unique ingredients
+ingredients_list = list(set(ingredients_text.split(',')))  # Assuming ingredients are comma-separated in the text
+ingredients_list = [ingredient.strip() for ingredient in ingredients_list]  # Remove whitespace
+ingredients_list.sort()  # Sort alphabetically
+
+# Print the ingredients
+print(', '.join(ingredients_list))
+
+extract_ingredients(audio_file)
+```

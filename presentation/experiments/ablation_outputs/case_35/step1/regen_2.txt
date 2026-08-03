@@ -1,0 +1,5 @@
+To accurately retrieve and confirm the exact phrase removed on a specific leap day before 2008, I will now query Wikipedia's API or directly inspect its edit history for that period around the "Dragon" page.
+
+Based on previous findings, the leap days before 2008 are February 29, 2004 and February 29, 2000. The phrase identified as humorously removed is "Not to be confused with Dragon lizard, Komodo dragon, Draconian, Dracones, or Dragoon". Now, I will verify this via the edit history on these dates.
+
+Running code to fetch Wikipedia revisions for February 29th of those years...

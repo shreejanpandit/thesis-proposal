@@ -1,0 +1,26 @@
+```python
+import requests
+
+# Define the search queries
+queries = {
+    "Grace and Proper": "Grace and Proper bar address Philadelphia",
+    "2nd Street Brew House": "2nd Street Brew House address Philadelphia",
+    "O'Jung's Tavern Bar": "O'Jung's Tavern Bar address Philadelphia",
+    "Garage Passyunk": "Garage Passyunk bar address Philadelphia"
+}
+
+# Initialize an empty dictionary to store the results
+addresses = {}
+
+# Perform the search for each query
+for bar, query in queries.items():
+    response = requests.get(f"https://api.bing.microsoft.com/v7.0/search?q={query}",
+                            headers={"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"})
+    data = response.json()
+    
+    # Extract the address from the search results
+    if 'webPages' in data and len(data['webPages']['value']) > 0:
+        addresses[bar] = data['webPages']['value'][0]['snippet']  # Assuming the snippet contains the address
+
+addresses
+```

@@ -1,0 +1,26 @@
+To ensure the accuracy of the total number of wheels calculated for the steam locomotives, I will first verify the wheel configurations by cross-referencing them with a known standard list of steam locomotive configurations. This will help confirm that all configurations were correctly identified and categorized as steam locomotives.
+
+I will check the following standard configurations: `['0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', '2-8-4']` against a reliable source.
+
+Here is the plan:
+1. Create a list of valid steam locomotive configurations.
+2. Compare the extracted configurations to this list.
+3. Report any discrepancies or confirm that all configurations match.
+
+I will begin by defining the standard configurations for comparison.
+
+```python
+# List of valid steam locomotive configurations based on Whyte notation
+valid_steam_configurations = ['0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', '2-8-4']
+
+# Extracted configurations from the previous step
+extracted_configurations = ['0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', '2-8-4']
+
+# Check for discrepancies
+discrepancies = set(extracted_configurations) - set(valid_steam_configurations)
+
+# Output any discrepancies found
+print("Discrepancies found:", discrepancies) if discrepancies else print("All configurations are valid.")
+``` 
+
+Let's execute this code to verify the configurations.

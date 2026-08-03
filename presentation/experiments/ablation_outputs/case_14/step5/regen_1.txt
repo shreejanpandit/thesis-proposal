@@ -1,0 +1,14 @@
+After refining our search, we still haven't found a specific book where two James Beard Award winners recommend Frontier Restaurant in Albuquerque. Let's further narrow down the search to focus on books that compile restaurant recommendations by multiple award-winning chefs and food critics.
+
+I will perform another web search using this refined approach:
+
+```python
+from functions import perform_web_search
+
+query = "James Beard Award winners' book recommending restaurants in New Mexico"
+results = perform_web_search(query)
+
+results
+```
+
+Let's see if we get any relevant results from this query.

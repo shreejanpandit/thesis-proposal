@@ -1,0 +1,5 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_6ce8da89896a7862a1307ed7c5251cd4.py", line 22, in <module>
+    f = sp.Lambda(x, x**3 + 4*x**2 - 3*x + 8)
+NameError: name 'x' is not defined

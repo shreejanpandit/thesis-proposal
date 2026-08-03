@@ -1,0 +1,12 @@
+To convert the provided symbols 𒐜  𒐐𒐚 into a decimal number, we need to understand their numerical values in the Babylonian numeral system.
+
+In this system:
+- The symbol 𒐜 (U+12346) represents 10.
+- The group of symbols 𒐐𒐚 (U+12358 U+1235A) together represent 70, where each symbol individually stands for a power of 60.
+
+The number represented by these symbols in Babylonian numerals would be interpreted as 70 and then followed by 10. Since the Babylonian system is sexagesimal (base-60), this translates to \(70 + 10 \times 60^{-1}\). However, typically we interpret the lack of a separator between larger units as they are simply concatenated, meaning it's interpreted straightforwardly without fractional parts unless explicitly marked.
+
+Thus, the number is:
+\[70 + 10 = 80\]
+
+Therefore, the Arabic numeral equivalent for 𒐜  𒐐𒐚 in this context is **80**.

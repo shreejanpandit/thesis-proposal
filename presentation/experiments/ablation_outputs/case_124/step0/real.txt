@@ -1,0 +1,21 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Which members of Fubo's Management Team joined the company during the same year Fubo's IPO happened? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify which members of Fubo's Management Team joined the company during the same year Fubo's IPO happened.
+
+## Plan for solving the task
+1. Confirm the year of Fubo's IPO.
+2. Gather the names and joining years of the current members of Fubo's Management Team.
+3. Compare the joining years with the IPO year to identify the members who joined in the same year.
+
+## Output format
+Provide a list of names of the members who joined Fubo in the same year as the IPO (2020).
+
+## Constraints and conditions for completion
+- Ensure the accuracy of the IPO year and the joining years of the management team members.
+- Provide verifiable sources for the information gathered. 

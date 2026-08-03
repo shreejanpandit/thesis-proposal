@@ -1,0 +1,53 @@
+To solve this task, let's break down the plan step-by-step as suggested:
+
+### Step 1: Verify the minimum perigee distance between the Earth and the Moon
+The minimum perigee distance (closest approach) between the Earth and the Moon is approximately 356,500 kilometers according to the Wikipedia page for the Moon.
+
+### Step 2: Verify Eliud Kipchoge's marathon pace
+Eliud Kipchoge's marathon record is 1:59:40 (one hour, fifty-nine minutes, and forty seconds). We need to convert this to kilometers per hour (km/h).
+
+First, let's calculate the total time in hours:
+\[ \text{Total time in hours} = 1 + \left(\frac{59}{60}\right) + \left(\frac{40}{3600}\right) \]
+
+Then, the marathon distance is 42.195 kilometers.
+
+Eliud Kipchoge's pace in km/h:
+\[ \text{Pace (km/h)} = \frac{42.195 \text{ km}}{\text{Total time in hours}} \]
+
+### Step 3: Calculate the time it would take to run the distance between the Earth and the Moon at his marathon pace
+We have the distance (356,500 km) and the pace (in km/h). We can calculate the time required in hours:
+\[ \text{Time (hours)} = \frac{356,500 \text{ km}}{\text{Pace (km/h)}} \]
+
+### Step 4: Convert the time into thousand hours and round to the nearest 1000 hours
+We need to convert the calculated time into thousand hours and then round it.
+
+Let's carry out these calculations step-by-step using Python:
+
+```python
+# Eliud Kipchoge's record time (1:59:40)
+hours = 1
+minutes = 59
+seconds = 40
+
+# Convert total time to hours
+total_time_in_hours = hours + (minutes / 60) + (seconds / 3600)
+
+# Marathon distance in kilometers
+marathon_distance_km = 42.195
+
+# Kipchoge's pace in km/h
+kipchoge_pace_kmh = marathon_distance_km / total_time_in_hours
+
+# Distance between the Earth and the Moon at closest approach in kilometers
+distance_earth_moon_km = 356500
+
+# Calculate time to run the distance in hours
+time_to_run_hours = distance_earth_moon_km / kipchoge_pace_kmh
+
+# Convert to thousand hours and round to the nearest 1000 hours
+thousand_hours = round(time_to_run_hours / 1000) * 1000
+
+print(thousand_hours)
+```
+
+We will use this script to compute the result. Let's ask the Computer_terminal to execute this code.

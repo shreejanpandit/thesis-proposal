@@ -1,0 +1,28 @@
+To proceed with locating the requested information, I will first identify the authors of the paper "Pie Menus or Linear Menus, Which Is Better?" published in 2015. Then, I will check their publication history to find the title of the first paper authored by the one who has prior papers. 
+
+I will initiate a search in relevant academic databases. 
+
+```python
+# Pseudo-code for searching the paper and authors
+paper_title = "Pie Menus or Linear Menus, Which Is Better?"
+publication_year = 2015
+
+# Function to find authors of the specified paper
+def find_authors(paper_title, publication_year):
+    # Search in academic databases
+    authors = search_academic_database(paper_title, publication_year)
+    return authors
+
+# Function to get first paper authored by the author with prior publications
+def get_first_paper(author):
+    first_paper = search_publications(author)
+    return first_paper
+
+# Execute the searches
+authors = find_authors(paper_title, publication_year)
+# Assuming the first author has prior publications
+first_author = authors[0]  # This will depend on the actual results
+first_paper_title = get_first_paper(first_author)
+```
+
+I will now proceed with this search.

@@ -1,0 +1,25 @@
+I will now analyze the images on the webpage linked from the first citation reference on Carl Nebel's Wikipedia page to extract the latest chronological year date written in them. 
+
+To do this, I will utilize the image URL obtained earlier and apply Optical Character Recognition (OCR) to identify any dates present. I will check the retrieved images for any textual content that includes a year, focusing particularly on dates that might indicate their publication or creation. 
+
+Let's proceed with the OCR analysis on the identified images. 
+
+```python
+from PIL import Image
+import requests
+from io import BytesIO
+from functions import optical_character_recognition
+
+# URL of the image to analyze
+image_url = "https://emuseum.mfah.org/objects/58052/las-tortilleras;jsessionid=8E9BE9D5E251CFE87EF80E4FB2AB69A4"
+
+# Fetch the image
+response = requests.get(image_url)
+img = Image.open(BytesIO(response.content))
+
+# Perform OCR on the image
+extracted_text = optical_character_recognition(img)
+print(extracted_text)
+```
+
+Once I have the extracted text, I will look for the latest chronological year date.

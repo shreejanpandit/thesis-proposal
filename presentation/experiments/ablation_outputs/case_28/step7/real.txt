@@ -1,0 +1,44 @@
+I have located the first citation reference link on Carl Nebel's Wikipedia page. The citation reference link points to a webpage related to Carl Nebel on the Museum of Fine Arts, Houston (MFAH) website. I will now proceed with extracting the image URL from the webpage using the provided URL:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the webpage to analyze
+page_url = "https://emuseum.mfah.org/people/8856/carl-nebel"
+
+# Fetch the webpage content
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first image URL on the page (assuming it's the required image)
+image_tag = soup.find('img')
+
+# Print the image source URL
+image_url = image_tag['src'] if image_tag else None
+print(image_url)
+```
+
+Once I have the image URL, I will use the optical character recognition (OCR) function to analyze the text in the image to find the latest chronological year date written in it.
+
+Let's proceed by analyzing the image and performing OCR.
+
+```python
+from PIL import Image
+import requests
+from io import BytesIO
+from functions import optical_character_recognition
+
+# Assume image_url is obtained from the previous code block
+image_url = "URL_OF_THE_IMAGE"
+
+# Fetch the image
+response = requests.get(image_url)
+img = Image.open(BytesIO(response.content))
+
+# Perform OCR on the image
+extracted_text = optical_character_recognition(img)
+print(extracted_text)
+```
+
+After extracting the text, I will carefully verify the accuracy and authenticity of the date and provide the final result.

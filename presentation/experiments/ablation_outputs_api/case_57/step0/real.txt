@@ -1,0 +1,91 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+How many applicants for the job in the PDF are only missing a single qualification? Please solve the problem carefully.The attached file path is: ../2023/validation/bfcd99e1-0690-4b53-a85c-0174a8629083.zip.
+
+# Task and suggestions from manager
+## Task description
+Analyze the provided PDF file to determine how many applicants for the job are only missing a single qualification.
+
+## Plan for solving the task
+1. Verify the extraction of the ZIP file using the corrected code.
+2. List the files in the directory to confirm the presence of the correct PDF file.
+3. Extract the text from the identified PDF file.
+4. Analyze the extracted text to determine the number of applicants missing a single qualification.
+5. Verify the accuracy of the data extraction and analysis.
+
+## Output format
+The number of applicants missing a single qualification.
+
+## Constraints and conditions for completion
+- The analysis must be accurate and based on the data extracted from the provided PDF file.
+- The verification must confirm the accuracy of the extraction and analysis results.
+
+## Additional information
+```python
+# filename: extract_zip.py
+import zipfile
+
+zip_path = '../2023/validation/bfcd99e1-0690-4b53-a85c-0174a8629083.zip'
+extract_path = '../2023/validation/'
+
+with zipfile.ZipFile(zip_path, 'r') as zip_ref:
+    zip_ref.extractall(extract_path)
+
+print("Extraction complete")
+```
+```python
+# filename: list_files.py
+import os
+
+extract_path = '../2023/validation/'
+
+# List files in the directory
+files = os.listdir(extract_path)
+for file in files:
+    print(file)
+```
+```python
+# filename: extract_pdf_text.py
+from functions import extract_pdf_text
+
+# Extract text from the PDF file
+pdf_path = '../2023/validation/Job Listing.pdf'
+extracted_text = extract_pdf_text(pdf_path)
+
+print(extracted_text)
+```
+```python
+import re
+from collections import defaultdict
+
+extracted_text = """ ... (job listing text) ... """
+
+qualifications = [
+    "Masters Degree or higher in biology, biochemistry, or biotechnology",
+    "3+ years of experience",
+    "Training with laboratory equipment",
+    "3+ publications in the field of biotechnology",
+    "Citizenship in X Country",
+    "C++, C#, or Fortran experience",
+    "1+ second language"
+]
+
+applicants = [
+    {"Masters Degree or higher in biology, biochemistry, or biotechnology", "3+ years of experience", "Training with laboratory equipment", "3+ publications in the field of biotechnology", "Citizenship in X Country", "C++, C#", "1+ second language"},
+    {"Masters Degree or higher in biology, biochemistry, or biotechnology", "3+ years of experience", "Training with laboratory equipment", "3+ publications in the field of biotechnology", "Citizenship in X Country", "C++"},
+    {"Masters Degree or higher in biology, biochemistry, or biotechnology", "3+ years of experience", "Training with laboratory equipment", "3+ publications in the field of biotechnology", "C++", "1+ second language"},
+    # Add more applicants as needed
+]
+
+count_single_missing = 0
+
+for applicant in applicants:
+    missing_qualifications = len([q for q in qualifications if q not in applicant])
+    if missing_qualifications == 1:
+        count_single_missing += 1
+
+print(f"The number of applicants missing a single qualification: {count_single_missing}")
+```
+ 

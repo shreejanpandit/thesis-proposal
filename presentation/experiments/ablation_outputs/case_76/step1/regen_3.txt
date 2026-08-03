@@ -1,0 +1,39 @@
+To accurately verify the information provided by Baseball_Expert, I will suggest a Python script for Computer_terminal to execute that scrapes relevant NPB (Nippon Professional Baseball) player data as of July 2023 and retrieves the names of pitchers with jersey numbers 18 and 20 from Tamai's team.
+
+# filename: validation_script.py
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_player_info(jersey_number, year):
+    url = f"https://npb.jp/bis/eng/players/{jersey_number}.html"
+    response = requests.get(url)
+    
+    # Ensure the request was successful
+    if response.status_code == 200:
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # Retrieve player name in English (last name first) from the scraped data.
+        player_name_element = soup.find("h1", {"itemprop": "name"})
+        last_name = player_name_element.get_text().split(", ")[0]
+
+        return last_name
+    else:
+        raise Exception(f"Failed to retrieve {jersey_number}.html")
+
+# Validate pitcher names for jersey numbers 18 and 20 in Tamai's team.
+jerseys = [18, 20]
+player_names = []
+for jn in jerseys:
+    try:
+        player_name = get_player_info(jn, "July_2023")
+        if player_name is not None:
+            player_names.append(player_name)
+        else:
+            print(f"No player found for jersey number {jn}")
+    except Exception as e:
+        print(e)
+
+# Output the names of pitchers with jersey numbers 18 and 20.
+print(", ".join(player_names))
+```

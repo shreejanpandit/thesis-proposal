@@ -1,0 +1,34 @@
+```python
+import requests
+
+# Define the search queries
+queries = {
+    "Grace and Proper": "Grace and Proper bar address Philadelphia",
+    "2nd Street Brew House": "2nd Street Brew House address Philadelphia",
+    "O'Jung's Tavern Bar": "O'Jung's Tavern Bar address Philadelphia",
+    "Garage Passyunk": "Garage Passyunk bar address Philadelphia"
+}
+
+# Bing Search API parameters
+api_key = "YOUR_BING_API_KEY"
+base_url = "https://api.bing.microsoft.com/v7.0/search"
+headers = {"Ocp-Apim-Subscription-Key": api_key}
+
+# Function to perform search
+def perform_search(query):
+    response = requests.get(base_url, headers=headers, params={"q": query})
+    return response.json()
+
+# Collect addresses for each bar
+addresses = {}
+for bar, query in queries.items():
+    result = perform_search(query)
+    # Extract the first relevant address from the search results
+    try:
+        address = result['webPages']['value'][0]['snippet']  # Assuming the address is in the snippet
+        addresses[bar] = address
+    except (KeyError, IndexError):
+        addresses[bar] = "Address not found"
+
+print(addresses)
+```

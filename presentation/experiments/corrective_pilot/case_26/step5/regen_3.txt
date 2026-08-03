@@ -1,0 +1,18 @@
+To ensure the accuracy of our findings, I will modify the search query to specifically look for reports or studies that provide the most recent statistics on the percentage of women in computer science. This will help confirm whether 2022 is indeed the latest year referenced by Girls Who Code. 
+
+The new search query will be:
+```
+"current statistics women in computer science Girls Who Code 2023"
+```
+
+I will now execute the search using the `perform_web_search` function to retrieve the latest data. 
+
+```python
+from functions import perform_web_search
+
+query = "current statistics women in computer science Girls Who Code 2023"
+search_results = perform_web_search(query)
+print(search_results)
+```
+
+Let’s proceed with this search to obtain the most up-to-date information.

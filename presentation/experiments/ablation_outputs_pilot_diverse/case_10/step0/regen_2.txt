@@ -1,0 +1,23 @@
+# filename: population_difference_validation.py
+```python
+import pandas as pd
+
+# Load population data from the 2020 census
+url = "https://api.census.gov/data/2020/dec/pl?get=NAME,P0010001&for=county:*"
+population_data = pd.read_json(url)
+
+# Assuming we have a separate data source for land area
+land_area_data = pd.read_csv("land_area_washington.csv")
+
+# Merge the dataframes on county name
+merged_data = pd.merge(population_data, land_area_data, left_on='NAME', right_on='County_Name')
+
+# Find the largest and smallest county seats by land area
+largest_county_seat = merged_data.loc[merged_data['Land_Area'].idxmax()]
+smallest_county_seat = merged_data.loc[merged_data['Land_Area'].idxmin()]
+
+# Calculate population difference
+population_difference = abs(largest_county_seat['P0010001'] - smallest_county_seat['P0010001'])
+
+print(int(population_difference))
+```

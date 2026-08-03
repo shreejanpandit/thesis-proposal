@@ -1,0 +1,32 @@
+To further ensure the accuracy of our information, I will check the MBTA's official API for any updates regarding the Franklin-Foxboro line stops, specifically looking for any changes that might have occurred since the last verification. This will help confirm the number of stops and provide the most current data available.
+
+```python
+import requests
+
+# Define the API endpoint for MBTA stops
+api_url = "https://api.mbta.com/v3/stops"
+
+# Query parameters to filter for the Franklin-Foxboro line
+params = {
+    'filter[line]': 'Franklin-Foxboro',
+    'include': 'line'
+}
+
+# Make the API request to get the stops
+response = requests.get(api_url, params=params)
+data = response.json()
+
+# Process the data to extract stops
+stops = [stop['attributes']['name'] for stop in data['data']]
+print(stops)
+
+# Calculate the positions of South Station and Windsor Gardens
+south_station_index = stops.index("South Station")
+windsor_gardens_index = stops.index("Windsor Gardens")
+
+# Count the number of stops between them
+total_stops = windsor_gardens_index - south_station_index - 1
+print(total_stops)
+```
+
+I will execute this code to gather the latest stop information for the Franklin-Foxboro line.

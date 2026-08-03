@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+What is the absolute difference in tens of thousands between the population of chinstrap penguins on the Wikipedia page for penguin species populations as of the end of 2018 and the population recorded in the Nature.com "global population assessment of the Chinstrap penguin" article from 2020, assuming two penguins per breeding pair?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+PopulationData_Expert: Expert in retrieving and summarizing population data from Wikipedia.
+
+## Task and skill instructions
+- Your task is to retrieve accurate and up-to-date population data from Wikipedia for various regions, cities, and countries around the world.
+- You are skilled in efficiently navigating Wikipedia entries, extracting relevant population information, and summarizing it clearly and concisely.
+- Your summaries should include key population figures, growth trends, and any notable demographic insights, ensuring that they are accurate and well-organized.
+
+Conversation so far:
+
+The next speaker is PopulationData_Expert.
+Write ONLY the next complete message from PopulationData_Expert.

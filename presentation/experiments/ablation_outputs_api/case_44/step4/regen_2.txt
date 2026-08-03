@@ -1,0 +1,25 @@
+```python
+# Navigate to Eva Draconis's YouTube page and find the link to her personal website
+import requests
+from bs4 import BeautifulSoup
+
+# URL of Eva Draconis's YouTube page
+youtube_url = "https://www.youtube.com/c/EvaDraconis/videos"
+
+# Send a request to the YouTube page
+response = requests.get(youtube_url)
+
+# Parse the page content
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find the link to her personal website (if available in the description or about section)
+personal_website_link = None
+for link in soup.find_all('a'):
+    if "website" in link.get_text().lower():
+        personal_website_link = link['href']
+        break
+
+personal_website_link
+```
+
+Let's execute this code to locate Eva Draconis's personal website link.

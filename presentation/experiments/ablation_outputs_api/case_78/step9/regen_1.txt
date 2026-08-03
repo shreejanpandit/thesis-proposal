@@ -1,0 +1,24 @@
+[Step 9 | Neurology_Expert]
+I have successfully accessed the text of Chapter 2 from the book. Now, I will read through the content to identify the author who influenced the neurologist's belief in "endopsychic myths." 
+
+I'll look for key phrases and references to the author within the chapter.
+
+```python
+# Searching for mentions of the author in the extracted text of Chapter 2
+with open('chapter_2.txt', 'r') as file:
+    chapter_text = file.read()
+
+# Identifying the author mentioned in relation to "endopsychic myths"
+import re
+
+# Looking for the relevant section regarding "endopsychic myths"
+author_match = re.search(r'influenced by (.+?)\s*\.?', chapter_text)
+if author_match:
+    author_last_name = author_match.group(1).split()[-1]
+else:
+    author_last_name = None
+
+author_last_name
+```
+
+After processing the chapter, I will provide the last name of the author.

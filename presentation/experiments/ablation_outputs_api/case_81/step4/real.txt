@@ -1,0 +1,20 @@
+We have found a link to the August 2021 issue of Vogue.
+
+Here is the link: [August 2021 Vogue Cover](https://archive.vogue.com/issue/20210801).
+
+Let's examine the cover to identify the landmark in the background. 
+
+I'll use the image QA function to identify the landmark in the background. Let's check the image from the link provided.
+
+```python
+from PIL import Image
+from functions import image_qa
+
+image_path = "path_to_the_image"  # We need to provide the correct path to the image
+
+# Assuming we have downloaded the image
+image = Image.open(image_path)
+question = "What landmark is shown in the background of the image?"
+answer = image_qa(image, question)
+answer
+```

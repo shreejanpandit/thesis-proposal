@@ -1,0 +1,51 @@
+It appears that the "Regression" label does exist in the numpy/numpy repository. Given this, the lack of issues returned previously suggests that there may have been no closed issues with that label at the time of our query.
+
+To further investigate, let's modify our approach to fetch all closed issues without filtering by label first. We can then check for the "Regression" label in the issues returned. This will help us confirm whether there are any closed issues that have this label.
+
+Here's the updated Python code to fetch all closed issues and check for the "Regression" label:
+
+```python
+import requests
+from datetime import datetime
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+
+# GitHub API endpoint for fetching closed issues
+issues_url = f"https://api.github.com/repos/{owner}/{repo}/issues"
+
+# Step 1: Fetch all Closed Issues
+params = {
+    'state': 'closed',
+    'per_page': 100
+}
+response = requests.get(issues_url, params=params)
+issues = response.json()
+
+# Step 2: Filter issues that have the "Regression" label
+regression_issues = [issue for issue in issues if 'labels' in issue and any(label['name'] == 'Regression' for label in issue['labels'])]
+
+# Step 3: Find the oldest closed issue with the "Regression" label
+if not regression_issues:
+    print("No closed issues found with the Regression label.")
+else:
+    oldest_issue = min(regression_issues, key=lambda x: datetime.strptime(x['created_at'], "%Y-%m-%dT%H:%M:%SZ"))
+
+    # Step 4: Retrieve the Timeline Events for the Oldest Issue
+    events_url = f"https://api.github.com/repos/{owner}/{repo}/issues/{{issue_number}}/events"
+    issue_number = oldest_issue['number']
+    response = requests.get(events_url.format(issue_number=issue_number))
+    events = response.json()
+
+    # Find the event when the "Regression" label was added
+    label_added_event = next((event for event in events if event['event'] == 'labeled' and event['label']['name'] == 'Regression'), None)
+
+    if label_added_event:
+        label_added_date = datetime.strptime(label_added_event['created_at'], "%Y-%m-%dT%H:%M:%SZ")
+        print(f"{label_added_date.strftime('%m/%d/%y')}")
+    else:
+        print("No event found where the Regression label was added.")
+```
+
+Computer_terminal, please execute the updated code above.

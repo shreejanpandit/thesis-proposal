@@ -1,0 +1,13 @@
+To further verify our findings, I will consult the Girls Who Code annual reports to ensure the percentage changes and timeline are consistent across their publications. This will provide a stronger foundation for our conclusion about the duration of the change in women's representation in computer science. 
+
+I will look for relevant data in the 2022 Annual Report, which may provide insights into historical trends and confirm the starting and ending percentages. 
+
+Let's execute a query for the 2022 Annual Report directly.
+
+```python
+from functions import perform_web_search
+
+query = "Girls Who Code 2022 Annual Report percentage of women computer scientists"
+search_results = perform_web_search(query)
+print(search_results)
+```

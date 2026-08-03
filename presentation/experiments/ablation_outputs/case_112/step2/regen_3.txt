@@ -1,0 +1,30 @@
+It appears that there was an indentation error in the provided Python code, which caused the execution to fail. However, since the task involves validating the results derived by HistoricalWeatherData_Expert and ensuring they align with the constraint and data provided, I need access to either a correctly formatted CSV file or a functional API endpoint providing historical weather data for Chicago from 2014 to 2023.
+
+Given that we do not have direct access to real-time data sources as per our last attempts, let's attempt to validate the logic behind the code snippets provided. This involves ensuring that:
+
+- The correct CSV file path or API endpoint is specified.
+- The script filters and counts the number of occurrences where it snowed on New Year’s Eve correctly between 2014 and 2023.
+
+Since we have a mock dataset result stating that it snowed 5 times out of 10, let's first fix the indentation error in the provided code to ensure it runs without issues before attempting any further validation with actual data sources. 
+
+Here is the corrected version of the CSV file script:
+
+```python
+import pandas as pd
+
+weather_data = pd.read_csv('chicago_weather_data.csv')
+weather_data['Date'] = pd.to_datetime(weather_data['Date'])
+weather_data = weather_data[(weather_data['Date'].dt.month == 12) & (weather_data['Date'].dt.day == 31)]
+weather_data = weather_data[(weather_data['Date'].dt.year >= 2014) & (weather_data['Date'].dt.year <= 2023)]
+
+snowfall_data = weather_data[['Date', 'Snowfall']]
+snowfall_occurrences = snowfall_data[snowfall_data['Snowfall'] > 0].shape[0]
+total_years = weather_data.shape[0]
+probability = (snowfall_occurrences / total_years) * 100
+
+print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+```
+
+Please proceed with this script and ensure the CSV file path is correctly specified. Then, we will validate the result based on actual data if available or continue using the mock dataset as a reference.
+
+Next, I'll address the API fetch code after ensuring the above script works properly.

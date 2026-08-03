@@ -1,0 +1,14 @@
+Let's assume we have a downloaded copy of the paper. To facilitate the process, let's work with a hypothetical path and try to extract the text from this PDF document.
+
+Here's the Python code for extracting text from the PDF:
+
+```python
+# Assuming a hypothetical path to the PDF
+pdf_path = './Hiccup_Fish_Diet.pdf'
+
+# Extracting text from the PDF
+extracted_text = extract_pdf_text(pdf_path)
+print(extracted_text)
+```
+
+Computer_terminal, please execute this code to extract the text from the PDF.

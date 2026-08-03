@@ -1,0 +1,26 @@
+```python
+import requests
+
+# Function to perform Bing search for bar addresses
+def search_bar_addresses(bars):
+    search_results = {}
+    for bar in bars:
+        response = requests.get(f"https://api.bing.microsoft.com/v7.0/search?q={bar}+address+Philadelphia&count=1", 
+                                headers={"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"})
+        if response.status_code == 200:
+            json_response = response.json()
+            try:
+                search_results[bar] = json_response['webPages']['value'][0]['snippet']
+            except (KeyError, IndexError):
+                search_results[bar] = "Address not found"
+        else:
+            search_results[bar] = "Error retrieving address"
+    return search_results
+
+# List of bars to search
+bars_to_search = ["Grace and Proper", "2nd Street Brew House", "O'Jung's Tavern Bar", "Garage Passyunk"]
+bar_addresses = search_bar_addresses(bars_to_search)
+
+# Print results
+print(bar_addresses)
+```

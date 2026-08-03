@@ -1,0 +1,27 @@
+It appears that there was an error due to a missing column named "Platform". Given my expertise, I suspect that the correct column name might be something like "Format" or "Type", which would include Blu-Ray as one of its values.
+
+Let's adjust the code to check if the column is actually called "Format" instead of "Platform":
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame, skipping the first two rows and using the third row as the header
+df = pd.read_excel(file_path)
+
+# Display all column names to understand the structure of the DataFrame
+print(df.columns)
+
+# Filter the DataFrame to include only Blu-Ray entries using 'Format' instead of 'Platform'
+blu_ray_df = df[df['Format'] == 'Blu-ray']
+
+# Sort the filtered records by 'Year' to find the oldest Blu-Ray
+oldest_blu_ray = blu_ray_df.sort_values(by='Year').iloc[0]
+
+# Extract the title of the oldest Blu-Ray
+oldest_blu_ray_title = oldest_blu_ray['Title']
+
+print("The title of the oldest Blu-Ray recorded in the inventory is:", oldest_blu_ray_title)
+```

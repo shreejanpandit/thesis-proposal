@@ -1,0 +1,9 @@
+It seems like there was an error with the Google Maps API key. Please ensure that the API key you are using has the necessary permissions and access to the geocoding service.
+
+Here's a checklist for troubleshooting:
+- Make sure your API key is correct.
+- Ensure billing is enabled on your project in the Google Cloud Console.
+- Verify that the "Geocoding API" is enabled within the APIs & Services Dashboard.
+- Check if you have restricted this key to only allow requests from specific IP addresses or HTTP referrers, which might prevent it from working.
+
+If you are still facing issues after checking these points, we can try another geocoding service. Please provide a valid Google Maps API key so that we can proceed with the task. If obtaining an API key is not possible at this moment, let me know and I will suggest alternative methods to continue our work.

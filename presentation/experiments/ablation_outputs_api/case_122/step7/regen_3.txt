@@ -1,0 +1,32 @@
+It seems that the search did not return the expected addresses for the bars. Let's manually compile the addresses based on the previous searches:
+
+1. **Grace and Proper**: 941 S 8th St, Philadelphia, PA 19147
+2. **2nd Street Brew House**: 1700 S 2nd St, Philadelphia, PA 19148
+3. **O'Jung's Tavern Bar**: 1625 S 2nd St, Philadelphia, PA 19148
+4. **Garage Passyunk**: 1231 E Passyunk Ave, Philadelphia, PA 19147
+
+Next, I will calculate the distances from Mummers Museum to each of these bars. Once we have the distances, we can identify the closest bar. I will proceed with the calculations now. 
+
+### Distance Calculations
+Let's set up the calculations for the distances using the Haversine formula, which will give us the approximate distance between the coordinates of the Mummers Museum and each bar.
+
+```python
+from geopy.distance import great_circle
+
+# Coordinates of Mummers Museum
+mummers_museum_coords = (39.9354, -75.1457)  # Approximate coordinates for Mummers Museum
+
+# Bar coordinates
+bars_coords = {
+    "Grace and Proper": (39.9334, -75.1606),  # Approximate coordinates for Grace and Proper
+    "2nd Street Brew House": (39.9250, -75.1503),  # Approximate coordinates for 2nd Street Brew House
+    "O'Jung's Tavern Bar": (39.9252, -75.1498),  # Approximate coordinates for O'Jung's Tavern Bar
+    "Garage Passyunk": (39.9350, -75.1582)  # Approximate coordinates for Garage Passyunk
+}
+
+# Calculate distances
+distances = {bar: great_circle(mummers_museum_coords, coords).miles for bar, coords in bars_coords.items()}
+distances
+```
+
+Now, let's run this calculation to find out which bar is the closest to Mummers Museum.

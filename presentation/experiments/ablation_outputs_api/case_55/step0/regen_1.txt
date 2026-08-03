@@ -1,0 +1,29 @@
+Sure, I will search for the article by Carolyn Collins Petersen published on June 6, 2023, in Universe Today and locate the linked paper. Additionally, I will look for the NASA award number associated with R. G. Arendt's work mentioned in the article. 
+
+Starting the search now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL for the Universe Today article
+url = "https://universetoday.com/"
+
+# Function to get the article content
+def get_article():
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Assuming the article title and date is in <h2> and the article content in <p>
+    articles = soup.find_all('h2')
+    for article in articles:
+        if "June 6, 2023" in article.text:
+            link = article.find('a')['href']
+            return link
+    return None
+
+# Find the article link
+article_link = get_article()
+article_link
+```
+
+Now, I will execute this code to retrieve the article link.

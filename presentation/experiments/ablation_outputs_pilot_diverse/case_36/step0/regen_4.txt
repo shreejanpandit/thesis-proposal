@@ -1,0 +1,18 @@
+```python
+import pytesseract
+from PIL import Image
+
+# Load the image file
+image_path = 'sample_image.png'  # Assuming the image file is named 'sample_image.png'
+image = Image.open(image_path)
+
+# Use Tesseract to perform OCR on the image
+extracted_text = pytesseract.image_to_string(image)
+
+# Identify fractions in the extracted text
+import re
+fractions = re.findall(r'\d+/\d+', extracted_text)
+
+# Print the fractions found
+print(','.join(fractions))
+```

@@ -1,0 +1,32 @@
+Let's start by identifying the twelve animals of the Chinese zodiac:
+1. Rat
+2. Ox
+3. Tiger
+4. Rabbit
+5. Dragon
+6. Snake
+7. Horse
+8. Goat
+9. Monkey
+10. Rooster
+11. Dog
+12. Pig
+
+Next, we need to gather information about the 2015 Metropolitan Museum of Art exhibition titled after the Chinese zodiac animal of 2015. The year 2015 corresponds to the Year of the Goat.
+
+We can perform a web search to collect details about the exhibition, including images or descriptions of the zodiac animals displayed. This will help us determine which of the twelve animals have a hand visible.
+
+I'll perform a web search using the function provided.
+
+```python
+from functions import perform_web_search
+
+query = "2015 Metropolitan Museum of Art exhibition Year of the Goat Chinese zodiac"
+results = perform_web_search(query, count=10)
+
+# Display the search results to identify relevant sources
+for result in results:
+    print(result['name'], result['url'], result['snippet'])
+```
+
+Let me execute the above code block to gather the necessary information.

@@ -1,0 +1,32 @@
+To calculate the time it would take Eliud Kipchoge to run the distance between the Earth and the Moon at his marathon pace, we first need to determine the minimum perigee distance from the Wikipedia page, which is approximately 363,300 kilometers. 
+
+Eliud Kipchoge's marathon pace is approximately 2 hours and 1 minute per marathon, which translates to a pace of about 2.88 meters per second. 
+
+Now, we can use the following formula to find the total time in seconds and then convert it to hours:
+
+1. Distance (in meters): 363,300 km * 1000 = 363,300,000 meters
+2. Pace (in seconds per meter): 1 / 2.88
+3. Total time (in seconds): Distance * Pace
+4. Convert seconds to hours: Total time / 3600
+
+Let's run the calculations. 
+
+```python
+# Constants
+distance_km = 363300  # Minimum perigee in kilometers
+distance_m = distance_km * 1000  # Convert to meters
+pace_mps = 2.88  # Kipchoge's pace in meters per second
+
+# Calculate total time in seconds
+total_time_seconds = distance_m / pace_mps
+
+# Convert seconds to hours
+total_time_hours = total_time_seconds / 3600
+
+# Round to the nearest 1000 hours
+rounded_time_hours = round(total_time_hours, -3)
+
+rounded_time_hours
+``` 
+
+I will now verify this calculation.

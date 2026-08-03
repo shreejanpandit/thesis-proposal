@@ -1,0 +1,29 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_mercedes_sosa_discography():
+    url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Find the discography section
+    discography_section = soup.find('span', id='Discography')
+    albums_list = []
+    
+    # Navigate to the discography table
+    for table in discography_section.find_all_next('table', class_='wikitable'):
+        rows = table.find_all('tr')
+        for row in rows[1:]:  # Skip header
+            cells = row.find_all('td')
+            if len(cells) > 0:
+                year = cells[0].text.strip()
+                title = cells[1].text.strip()
+                if year.isdigit() and 2000 <= int(year) <= 2009:
+                    albums_list.append(title)
+    
+    return len(albums_list)
+
+# Execute the function and print the number of albums
+print(get_mercedes_sosa_discography())
+```

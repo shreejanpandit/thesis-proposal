@@ -1,0 +1,35 @@
+To proceed with the task, I will now conduct a search for the current number of edits on the Wikipedia page for Antidisestablishmentarianism. This will involve querying the Wikimedia API directly to get the most recent edit count without waiting for the user to provide the token. I will utilize a request that does not require authentication to check the page's edit history.
+
+```python
+import requests
+
+def fetch_edit_count(title):
+    url = 'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvprop': 'timestamp'
+    }
+
+    response = requests.get(url, params=params)
+    data = response.json()
+
+    if 'query' not in data:
+        raise ValueError("API response does not contain 'query' key. Please check the API request.")
+
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    total_edits = fetch_edit_count(title)
+    print(f'Total edits made to the Wikipedia page on {title}: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```

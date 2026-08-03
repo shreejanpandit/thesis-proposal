@@ -1,0 +1,28 @@
+## Plan
+1. Load the passenger data from the CSV file created earlier to identify the train with the highest number of passengers.
+2. Extract the train ID of that train.
+3. Load the train schedule data from the CSV file to find the scheduled arrival time for the identified train at Pompano Beach on May 27, 2019.
+
+I will now implement these steps in the code.
+
+```python
+import pandas as pd
+
+# Load passenger data
+passenger_data = pd.read_csv('passenger_data_may_27_2019.csv')
+
+# Identify the train with the most passengers
+train_with_most_passengers = passenger_data.loc[passenger_data['passengers'].idxmax()]
+
+# Extract the train ID
+train_id = train_with_most_passengers['train_id']
+
+# Load train schedule data
+train_schedule = pd.read_csv('train_schedule.csv')
+
+# Find the scheduled arrival time for the identified train ID
+scheduled_arrival_time = train_schedule.loc[train_schedule['train_id'] == train_id, 'scheduled_arrival_time'].values[0]
+
+# Print the result
+print(scheduled_arrival_time)
+```

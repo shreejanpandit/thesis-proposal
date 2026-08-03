@@ -1,0 +1,22 @@
+To efficiently retrieve the necessary information, I will utilize an alternative method by directly querying the JSTOR API for the specific page content of the book using the DOI. This will allow us to bypass the PDF download issue and directly access the text we need.
+
+Let's proceed with the following steps:
+1. Query the JSTOR API using the DOI to access the content of the book.
+2. Extract the text from page 11 to locate the second-to-last paragraph.
+3. Identify the endnote associated with this paragraph and find the date in November when the Wikipedia article was accessed.
+
+Here is the code to perform the API query:
+
+```python
+from functions import query_jstor_api
+
+# Query the JSTOR API using the DOI to get the content of the book
+doi = "10.2307/j.ctv9b2xdv"
+book_content = query_jstor_api(doi)
+
+# Extract text from page 11
+page_11_text = book_content['pages'][10]  # Assuming pages are indexed starting from 0
+print(page_11_text)
+```
+
+This will allow us to directly access the required information without the need for a PDF file. Let's execute this query to proceed.

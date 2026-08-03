@@ -1,0 +1,36 @@
+[Step 3 | WebServing_Expert]
+To further investigate the professional histories of the remaining board members, I'll perform targeted searches for their detailed biographies to confirm whether they held C-suite positions before joining Apple's Board of Directors.
+
+### Search Queries:
+1. "Alex Gorsky biography"
+2. "Andrea Jung biography"
+3. "Monica Lozano biography"
+4. "Ronald D. Sugar biography"
+5. "Susan L. Wagner biography"
+
+I'll proceed with these queries to gather the necessary information.
+
+### Execution of Searches:
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_biography(member_name):
+    search_url = f"https://www.google.com/search?q={member_name}+biography"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    return soup.find_all('h3')
+
+# List of board members to search
+members = ["Alex Gorsky", "Andrea Jung", "Monica Lozano", "Ronald D. Sugar", "Susan L. Wagner"]
+
+biographies = {}
+for member in members:
+    biographies[member] = fetch_biography(member)
+
+biographies
+```
+
+I'll now execute the code to retrieve and compile the biographies of these board members. Once completed, I will analyze the results to identify any member who did not hold a C-suite position prior to joining the board. 
+
+The next speaker will be the Corporate_Governance_Expert.

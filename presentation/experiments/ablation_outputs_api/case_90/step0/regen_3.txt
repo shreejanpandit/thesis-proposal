@@ -1,0 +1,16 @@
+To identify the specific work referenced in footnote 397 of my 2014 dissertation, I will need to consult the dissertation itself and cross-reference the footnote with my bibliography. Once I locate the work, I can examine the chapter numbers of the paintings' titles in the Smithsonian American Art Museum's collection. I will proceed with this verification now.
+
+```python
+# Assuming the dissertation is accessible and I can read the footnotes.
+dissertation_path = "path_to_federico_lauria_dissertation.pdf"
+footnote_number = 397
+
+def extract_footnote(diss_path, footnote_num):
+    # Function to extract specific footnote content from the dissertation PDF.
+    # Placeholder for PDF extraction logic.
+    footnote_content = "Extracted content related to footnote 397"
+    return footnote_content
+
+footnote_content = extract_footnote(dissertation_path, footnote_number)
+footnote_content
+```

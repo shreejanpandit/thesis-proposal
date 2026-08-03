@@ -1,0 +1,23 @@
+### Step 1: Verify proximity to Washington Square Park using alternative methods
+
+Since the Google Maps API is not available due to the missing module, I will manually verify the proximity of the listed restaurants to Washington Square Park using their addresses and map resources.
+
+### Action Plan
+1. Manually check the distance of each restaurant from Washington Square Park using online maps.
+2. Confirm that they are within 1 block (approximately 0.1 miles or 160 meters).
+
+#### Restaurants to Verify
+1. By Chloe - 185 Bleecker Street, New York, NY 10012
+2. Saigon Shack - 114 MacDougal Street, New York, NY 10012
+3. Greenwich Village Bistro - 13 Carmine Street, New York, NY 10014
+4. Peacefood Cafe - 41 E 11th Street, New York, NY 10003
+5. Murray's Falafel & Grill - 261 6th Avenue, New York, NY 10014
+6. Mamouns Falafel - 119 MacDougal Street, New York, NY 10012
+
+### Verification Method
+I will use an online map service to check the distances and confirm that each restaurant is within the required proximity.
+
+#### Expected Outcome
+I will provide a list of restaurants that are confirmed to be within 1 block of Washington Square Park after manual verification. 
+
+Let’s proceed with the manual checks now.

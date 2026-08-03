@@ -1,0 +1,26 @@
+```python
+# filename: stanza_analysis.py
+poem = """
+Father, Son and Holy Ghost,
+He is not here,
+He is in the garden,
+In the warm summer air.
+
+Mother, Father, and I,
+Dancing in the shadows,
+Light falls upon us,
+In the cool of the evening.
+"""
+
+# Split the poem into stanzas
+stanzas = poem.strip().split("\n\n")
+
+# Check each stanza for indented lines
+indented_stanza_numbers = []
+for i, stanza in enumerate(stanzas, start=1):
+    lines = stanza.split("\n")
+    if any(line.startswith(" ") for line in lines):  # Check for indented lines
+        indented_stanza_numbers.append(i)
+
+indented_stanza_numbers
+```

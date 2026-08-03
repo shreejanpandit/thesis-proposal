@@ -1,0 +1,39 @@
+Let's proceed to the second step, which involves gathering data on American Idol winners. We'll follow a similar process of scraping information from Wikipedia or another reliable source.
+
+To verify accuracy and uniqueness for both Survivor and American Idol winner counts, we should also cross-reference these numbers with official sources if possible. However, given our current task's focus, let's first extract the number of unique winners from American Idol using a comparable method to what was done for Survivor.
+
+We'll start by scraping the list of American Idol winners. Here is an example code block to get us started:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL
+url = "https://en.wikipedia.org/wiki/List_of_American_Idol_winners"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the relevant table containing winners information
+tables = soup.find_all('table', {'class': 'wikitable'})
+
+# List to store winners
+unique_ai_winners = set()
+
+# Extract winners from the table
+for table in tables:
+    rows = table.find_all('tr')
+    for row in rows:
+        cells = row.find_all('td')
+        if len(cells) > 0:
+            # Assume the winner's name is in the first column of the row
+            winner_name = cells[1].get_text(strip=True)
+            unique_ai_winners.add(winner_name)
+
+# Get the count of unique winners
+unique_ai_winners_count = len(unique_ai_winners)
+print(unique_ai_winners_count)
+```
+
+Let's execute this code to retrieve and count the unique winners of American Idol.

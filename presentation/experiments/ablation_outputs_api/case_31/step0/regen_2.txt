@@ -1,0 +1,9 @@
+To identify the contributor to the OpenCV version that added support for the Mask-RCNN model with a name that matches a former Chinese head of government, I will need to review the commit history for that specific version. The relevant version of OpenCV that introduced this feature is OpenCV 4.3.0. I will check the contributors for this release.
+
+Here is the command I will use to list the contributors for the OpenCV repository at version 4.3.0:
+
+```bash
+git log --pretty=format:"%an" v4.3.0
+```
+
+Let me execute this command to find the relevant contributor's name.

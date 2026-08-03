@@ -1,0 +1,49 @@
+Let's continue with implementing the Depth-First Search (DFS) algorithm to explore all possible words on the Boggle board. We will also validate these words against our loaded dictionary and keep track of the longest valid word found.
+
+Here is the code that implements DFS, validates words, and tracks the longest word:
+
+```python
+def dfs(board, visited, x, y, path, current_word, dictionary, max_word):
+    # Mark the current cell as visited
+    visited[x][y] = True
+    
+    # Add the current letter to the path and check if the word is valid
+    new_path = ''.join(path)
+    current_word += board[x][y]
+    
+    if current_word in dictionary:
+        if len(current_word) > len(max_word):
+            max_word[0] = current_word  # Update max_word with a new longer word
+        elif len(current_word) == len(max_word[0]) and current_word < max_word[0]:
+            max_word[0] = current_word  # Update to the lexicographically smaller one if equal length
+    
+    # If we haven't reached the maximum possible length, explore neighbors
+    directions = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
+    
+    for dx, dy in directions:
+        nx, ny = x + dx, y + dy
+        if 0 <= nx < len(board) and 0 <= ny < len(board[0]) and not visited[nx][ny]:
+            path.append(board[nx][ny])
+            dfs(board, visited, nx, ny, path, current_word, dictionary, max_word)
+            path.pop()  # Backtrack
+    
+    visited[x][y] = False  # Unmark the cell as it will be used in other paths
+
+def find_longest_valid_word(board, dictionary):
+    rows, cols = len(board), len(board[0])
+    max_word = [""]  # Initialize with an empty string to store the longest word
+    
+    for i in range(rows):
+        for j in range(cols):
+            visited = [[False] * cols for _ in range(rows)]
+            dfs(board, visited, i, j, [board[i][j]], "", dictionary, max_word)
+    
+    return max_word[0]
+
+# Find and print the longest valid word from the Boggle board
+longest_valid_word = find_longest_valid_word(boggle_board, dictionary)
+print(f"The longest word that can be generated from this Boggle board is: {longest_valid_word}")
+```
+
+Let's run this code to find the longest valid word.
+[Run Code]

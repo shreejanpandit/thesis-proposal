@@ -1,0 +1,9 @@
+exitcode: 0 (execution succeeded)
+Code output: FutureWarning: Support for nested sequences for 'parse_dates' in pd.read_csv is deprecated. Combine the desired columns with pd.to_datetime after parsing instead.
+FutureWarning: Support for nested sequences for 'parse_dates' in pd.read_csv is deprecated. Combine the desired columns with pd.to_datetime after parsing instead.
+FutureWarning: Support for nested sequences for 'parse_dates' in pd.read_csv is deprecated. Combine the desired columns with pd.to_datetime after parsing instead.
+FutureWarning: Support for nested sequences for 'parse_dates' in pd.read_csv is deprecated. Combine the desired columns with pd.to_datetime after parsing instead.
+Number of rainy days (>= 0.5mm) for each year during the first week of September:
+{2020: 0, 2021: 0, 2022: 0, 2023: 0}
+Total number of days analyzed: 28
+Probability of hitting a rainy day: 0.00%

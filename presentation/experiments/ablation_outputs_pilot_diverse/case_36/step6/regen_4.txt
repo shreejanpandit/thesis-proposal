@@ -1,0 +1,20 @@
+Let's perform a verification of the simplified fractions by using an alternative method with the `sympy` library, which can also handle fraction simplifications. This will allow us to cross-check the results we have obtained.
+
+Here is the updated Python code block:
+
+```python
+# filename: verify_simplified_fractions.py
+from sympy import Rational
+
+# Given fractions
+fractions = ["3/4", "1/4", "2/4", "5/35", "1/21", "30/5"]
+
+# Simplified fractions using sympy's Rational
+simplified_fractions = [str(Rational(frac)) for frac in fractions]
+
+# Join the fractions into a comma-separated list without spaces
+output = ",".join(simplified_fractions)
+print(output)
+```
+
+Please execute this code block to verify the output and ensure that the simplifications match our previous results.

@@ -1,0 +1,18 @@
+Since manual access to the Wayback Machine is not feasible within this chat, I'll utilize the `scrape_wikipedia_tables` function to collect and verify the population data of Greenland for the specified period.
+
+Let's proceed with the following steps:
+1. Scrape the population data from the Wikipedia page of Greenland using the appropriate URL and header keywords.
+2. Validate the scraped data to confirm the 2020 population estimate.
+
+I'll use the function provided to collect the necessary data:
+
+```python
+from functions import scrape_wikipedia_tables
+
+url = "https://en.wikipedia.org/wiki/Greenland"
+header_keyword = "Population"
+scraped_data = scrape_wikipedia_tables(url, header_keyword)
+print(scraped_data)
+```
+
+Computer_terminal, please execute the above code to scrape the population data from the Wikipedia page for Greenland.

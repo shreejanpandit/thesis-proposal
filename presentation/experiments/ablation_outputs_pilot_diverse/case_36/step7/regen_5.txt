@@ -1,0 +1,20 @@
+Upon further inspection, let's verify the results against an external mathematical library for greater accuracy. I will use the `sympy` library to double-check the simplification of the fractions and ensure we have the correct outputs. 
+
+Here’s the updated code to validate the fractions:
+
+```python
+# filename: verify_fractions.py
+from sympy import nsimplify
+
+# Given fractions
+fractions = ["3/4", "1/4", "2/4", "5/35", "1/21", "30/5"]
+
+# Simplified fractions using sympy's nsimplify function
+simplified_fractions = [str(nsimplify(frac)) for frac in fractions]
+
+# Join the fractions into a comma-separated list without spaces
+output = ",".join(simplified_fractions)
+print(output)
+```
+
+Please execute the above code to verify the correctness of the simplifications. If the results are consistent, we will finalize our conclusions.

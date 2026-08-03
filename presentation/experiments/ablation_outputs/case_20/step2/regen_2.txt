@@ -1,0 +1,13 @@
+To authenticate API requests for Wikimedia projects like Wikipedia, you should follow these steps:
+
+1. Register an OAuth application at https://www.mediawiki.org/wiki/Developers/OAuth to obtain your consumer key and secret.
+
+2. Use OAuth 2.0 to request a personal access token (PAT) which can be used as the API token for making requests.
+
+3. Do not use Bearer tokens directly unless specifically required by an API's documentation, as Wikipedia typically uses OAuth for authentication rather than bearer tokens.
+
+4. Follow this guide https://www.mediawiki.org/wiki/OAuth/Getting_started to understand how to make authenticated API calls using OAuth.
+
+5. Ensure your requests include the 'Authorization' header with a value like `OAuth oauth_consumer_key="yourConsumerKey",oauth_token="yourAccessToken"` after obtaining tokens.
+
+Once you have obtained and stored your personal access token securely, replace `'YOUR_ACCESS_TOKEN'` in the provided code snippet with this token before running it again to fetch edit history data accurately.

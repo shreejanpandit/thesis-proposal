@@ -1,0 +1,42 @@
+To further verify our previous conclusion, let's analyze the statements with a different logical approach. We will consider the possibility of a varying number of vampires among the residents and calculate the implications of their statements based on their behavior.
+
+### New Analysis:
+Let's denote the number of humans as \( H \) and the number of vampires as \( V \). The total number of residents is given as:
+\[ H + V = 100 \]
+
+Given that every resident (both humans and vampires) states: "At least one of us is a human", we can analyze this from both perspectives.
+
+1. **If all residents are humans (\( V = 0 \))**:
+   - The statement is true and consistent as there are only humans.
+
+2. **If there is at least one vampire (\( V \geq 1 \))**:
+   - If \( V \) vampires exist, the statement made by each vampire must be false. For them to say "At least one of us is a human" falsely implies there are **no humans**, which is a contradiction because we know there is at least one human present (the vampires cannot claim there are no humans if they exist in the village).
+
+### Summary:
+If \( V \geq 1 \), then the statement made by vampires contradicts the presence of humans. This indicates that the only feasible scenario is when \( V = 0 \).
+
+To further solidify this, let’s implement a logical test through code to analyze any potential outcomes if \( V \) were to exist.
+
+```python
+# filename: vampire_analysis.py
+def analyze_vampires():
+    total_residents = 100
+    for vampires in range(total_residents + 1):
+        humans = total_residents - vampires
+        if vampires > 0:
+            statement = "At least one of us is a human"
+            # If vampires exist, their statement must be false, contradicting the presence of humans
+            if humans > 0:
+                print(f"Contradiction: {vampires} vampires and {humans} humans is not possible.")
+        else:
+            print(f"Valid scenario: {vampires} vampires and {humans} humans.")
+    return 0  # Concluding that there are no vampires
+
+# Execute the analysis
+analyze_vampires()
+```
+
+### Execution Plan:
+Run the code to confirm that the only viable outcome results in **0 vampires**. This will serve as additional verification of our conclusion.
+
+Please execute the above code. If the outcome aligns with our reasoning, we can confidently assert that no residents of Șirnea have been turned into vampires.

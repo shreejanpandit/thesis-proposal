@@ -1,0 +1,31 @@
+To address the redundancy issue and verify the accuracy of the stops listed on the MBTA’s Franklin-Foxboro line, I will first re-list the stops, ensuring each is unique and correctly placed. After that, I will count the number of stops between South Station and Windsor Gardens, excluding both stations. 
+
+Here’s the code to check the list of stops and count the stops between the specified stations:
+
+```python
+# filename: verify_mbta_stops.py
+stops = [
+    "South Station",
+    "Back Bay",
+    "Forest Hills",
+    "West Roxbury",
+    "Dedham Corporate Center",
+    "Endicott",
+    "Readville",
+    "Windsor Gardens"  # Verify if this is unique
+]
+
+# Check for duplicates
+unique_stops = list(set(stops))
+
+# Find indices of South Station and Windsor Gardens
+south_station_index = unique_stops.index("South Station")
+windsor_gardens_index = unique_stops.index("Windsor Gardens")
+
+# Count stops between them (exclusive)
+stops_count = max(0, windsor_gardens_index - south_station_index - 1)
+
+print(stops_count)
+```
+
+I will now execute this code to verify the correct number of stops between South Station and Windsor Gardens.

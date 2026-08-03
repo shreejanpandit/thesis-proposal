@@ -1,0 +1,27 @@
+To validate the previous results, I will check the number of at bats for Player_D in the 1977 regular season data. I will create a Python script to analyze the relevant CSV file containing the Yankees' statistics for that season.
+
+Here’s the plan:
+1. Load the CSV file with the 1977 New York Yankees statistics.
+2. Filter for Player_D to extract the number of at bats.
+3. Print the number of at bats for verification.
+
+Assuming the CSV file is named 'yankees_1977_stats.csv', I will proceed with the following code:
+
+```python
+# filename: validate_yankees_at_bats.py
+import pandas as pd
+
+# Load the data
+data = pd.read_csv('yankees_1977_stats.csv')
+
+# Filter for Player_D
+player_name = 'Player_D'
+player_stats = data[data['Player'] == player_name]
+
+# Extract number of at bats
+at_bats = player_stats['At_Bats'].values[0]
+
+print(at_bats)
+```
+
+Please execute this script to verify the number of at bats for Player_D in the 1977 regular season.

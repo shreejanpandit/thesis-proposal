@@ -1,0 +1,52 @@
+Now that we have our dictionary, let's represent the given Boggle board and start generating words using a DFS algorithm.
+
+Here’s how we can proceed with this step:
+
+1. Represent the 4x4 Boggle board as a matrix.
+2. Implement a recursive function to explore all possible paths starting from each cell on the board.
+3. Ensure that once a letter is used, it cannot be reused in the same word to maintain the integrity of the Boggle game rules.
+
+Let me provide you with an initial implementation of this step:
+
+```python
+# Define the Boggle board as a matrix
+boggle_board = [
+    ['A', 'B', 'R', 'L'],
+    ['E', 'I', 'T', 'E'],
+    ['I', 'O', 'N', 'S'],
+    ['F', 'P', 'E', 'I']
+]
+
+# Function to perform DFS and find valid words
+def dfs(board, i, j, path, dictionary):
+    # Check if current path is a word in the dictionary
+    if ''.join(path) in dictionary:
+        print(f"Found: {''.join(path)}")
+    
+    # Mark the current cell as visited by adding it to the path
+    path.append(board[i][j])
+    
+    # Explore all 8 possible directions from the current cell
+    for x_dir, y_dir in [(-1,-1), (-1,0), (-1,1), (0,-1), (0,1), (1,-1), (1,0), (1,1)]:
+        new_x = i + x_dir
+        new_y = j + y_dir
+        
+        # Check boundaries and if the cell has already been visited
+        if 0 <= new_x < len(board) and 0 <= new_y < len(board[0]) and board[new_x][new_y] not in path:
+            dfs(board, new_x, new_y, path, dictionary)
+    
+    # Backtrack to find more words
+    path.pop()
+
+# Start DFS from each cell on the Boggle board
+for i in range(len(boggle_board)):
+    for j in range(len(boggle_board[0])):
+        dfs(boggle_board, i, j, [], dictionary)
+
+print("All possible paths have been explored.")
+```
+
+The code will explore all potential words starting from every single letter of the Boggle board and print out any valid word found. We'll then need to verify these against our dictionary.
+
+Let's run this code next.
+TERMINATE

@@ -1,0 +1,35 @@
+To find when Regression was added to the oldest closed numpy.polynomial issue with a Regression label, we need to query GitHub's API for issues related to numpy.polynomial that are labeled as Regression and have been closed. Then, among those results, we will identify the one with the earliest date of closure.
+
+Let's start by formulating a request to fetch issues from the numpy repository using the GitHub API.
+The API endpoint allows us to filter issues based on labels and states. We need to specifically look for 'numpy.polynomial' in the title or body of the issue, as well as filter by label and state. 
+
+I will write Python code that queries the GitHub API with these parameters.
+
+```python
+import requests
+
+# Define repository owner and name
+repo_owner = "numpy"
+repo_name = "numpy"
+
+# API endpoint for issues
+api_url_base = f"https://api.github.com/repos/{repo_owner}/{repo_name}/issues"
+
+# Query parameters to filter by label, state, and keyword in title or body
+params = {
+    'labels': 'Regression',
+    'state': 'closed',
+    'q': '"numpy.polynomial"',
+}
+
+headers = {
+    # Add your GitHub token here if needed for authentication
+    # "Authorization": "token YOUR_GITHUB_TOKEN",
+}
+
+# Make the API request
+response = requests.get(api_url_base, params=params, headers=headers)
+
+# Print response to check status and data received
+print(response.json())
+```

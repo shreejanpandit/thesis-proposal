@@ -1,0 +1,24 @@
+[Step 6 | WebServing_Expert]
+Next, I will follow the first citation reference link found in the latest version of Carl Nebel's Wikipedia page to access the Museum of Fine Arts, Houston (MFAH) collection page and retrieve the image. I will verify that the image URL is correct and accessible, then proceed to extract the date from the image using OCR.
+
+### Code Block for Fetching Image URL
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the webpage to analyze
+page_url = "https://emuseum.mfah.org/people/8856/carl-nebel"
+
+# Fetch the webpage content
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first image URL on the page
+image_tag = soup.find('img')
+image_url = image_tag['src'] if image_tag else None
+
+# Print the image source URL
+print(image_url)
+```
+
+I will run this code to confirm the correct image URL, and then I will attempt to fetch the image to perform OCR for extracting the latest chronological year date written in it.

@@ -1,0 +1,26 @@
+To confirm, "Thriller" is indeed the fifth single from Michael Jackson's sixth studio album, also titled "Thriller," released in 1982. Now, I will analyze the lyrics of "Thriller" to locate the second chorus and identify the last word before it. 
+
+I will proceed with this verification and analysis now. 
+
+```python
+# Assuming we have the lyrics stored in a variable called `lyrics`
+lyrics = """
+It's close to midnight and something evil's lurking in the dark
+Under the moonlight, you see a sight that almost stops your heart
+You try to scream, but horror takes the sound before you make it
+You start to freeze, as horror looks you right between the eyes
+You're paralyzed
+'Cause this is thriller, thriller night
+There ain't no second chance against the thing with forty eyes, girl
+Thriller, thriller night
+You're fighting for your life inside a killer, thriller tonight, yeah
+...
+"""
+# Locate the second chorus
+second_chorus_start = lyrics.index("Cause this is thriller")
+second_chorus_end = lyrics.index("You're fighting for your life")  # Next section starts here
+last_word_before_second_chorus = lyrics[second_chorus_start-1:second_chorus_start].strip().split()[-1]
+last_word_before_second_chorus
+```
+
+I will now execute the code to find the last word before the second chorus.

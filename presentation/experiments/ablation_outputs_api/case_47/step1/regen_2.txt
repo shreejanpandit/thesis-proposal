@@ -1,0 +1,26 @@
+To convert the given cuneiform symbols 𒐜 (which represents the numeral 10) and 𒐐𒐚 (which represents the numeral 20), we will proceed with the following steps:
+
+1. **Identify the Values**:
+   - The symbol 𒐜 corresponds to the value 10.
+   - The symbol 𒐐𒐚 corresponds to the value 20.
+
+2. **Positional Values**:
+   - In the Babylonian base-60 system, the rightmost symbol has a positional value of \(60^0\) (which is 1), the next symbol to the left has a value of \(60^1\), and so forth. However, since we have two symbols, we can treat them as follows:
+     - 𒐐𒐚 (20) is in the \(60^1\) position.
+     - 𒐜 (10) is in the \(60^0\) position.
+
+3. **Calculate Total Value**:
+   - The total value can be calculated as follows:
+   \[
+   \text{Total} = (20 \times 60^1) + (10 \times 60^0) = (20 \times 60) + (10 \times 1) = 1200 + 10 = 1210
+   \]
+
+4. **Verification**:
+   - We will now verify the calculations to ensure accuracy:
+   \[
+   \text{Verification: } 20 \times 60 = 1200 \quad \text{and} \quad 10 \times 1 = 10 \quad \text{thus, } 1200 + 10 = 1210
+   \]
+
+The final conversion of the number represented by the cuneiform symbols 𒐜 𒐐𒐚 into Arabic numerals as a decimal number is **1210**. 
+
+TERMINATE.

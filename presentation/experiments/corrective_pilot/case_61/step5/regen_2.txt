@@ -1,0 +1,19 @@
+Before proceeding to fetch the C++ code, we should first ensure the URL is correctly formatted. The concatenated string from the earlier step did not resemble a standard URL structure. 
+
+Let's reconstruct the URL to ensure it leads to the correct resource for the C++ code. The expected URL for sorting algorithms typically follows the format: `https://rosettacode.org/wiki/Sorting_algorithms/Quicksort`. 
+
+Now, I will verify that this URL works before attempting to fetch the C++ code. Here’s the modified Python script to check the URL:
+
+```python
+import requests
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.head(url)
+
+if response.status_code == 200:
+    print("URL is valid and reachable.")
+else:
+    print("URL is invalid or not reachable.")
+```
+
+Let's execute this code to verify the URL's validity before proceeding further.

@@ -1,0 +1,12 @@
+Based on the searches conducted, "Road to Perdition (2002)" is confirmed to be available on Netflix US.
+
+Next, I'll proceed with verifying the availability of "Enduring Love (2004)" on Netflix US:
+
+```python
+from functions import perform_web_search
+
+# Verify availability of Enduring Love (2004) on Netflix US
+result_enduring_love = perform_web_search("Enduring Love 2004 Netflix US availability")
+
+print(result_enduring_love)
+```

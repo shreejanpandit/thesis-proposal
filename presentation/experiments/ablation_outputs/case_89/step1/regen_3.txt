@@ -1,0 +1,23 @@
+To validate the solution provided by Baseball_Historian_Expert, I will cross-reference the data using a CSV file containing detailed statistics for the New York Yankees in the 1977 regular season.
+
+Let's perform the validation:
+
+- Load the CSV file with player stats for the New York Yankees during the 1977 regular season.
+- Filter for the player who had the most walks in that year and confirm their number of at bats matches what was reported earlier: 375. 
+
+Computer_terminal, please execute the Python code below to load and analyze the CSV file:
+
+# filename: validation_script.py
+import pandas as pd
+
+# Load the Yankees' 1977 regular season stats CSV file
+data = pd.read_csv('ny_yankees_1977_regular_season.csv')
+
+# Filter for most walks in the 1977 regular season by a Yankee player and their number of at bats
+most_walks_player = data.loc[data['Walks'].idxmax()]
+player_name = most_walks_player['Player']
+walk_count = most_walks_player['Walks']
+at_bats_count = most_walks_player['AtBats']
+
+print(f"Name: {player_name}")
+print(f"At Bats: {at_bats_count}")

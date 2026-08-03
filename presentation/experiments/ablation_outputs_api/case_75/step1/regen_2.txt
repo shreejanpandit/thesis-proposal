@@ -1,0 +1,40 @@
+[Step 1 | Data_Collection_Expert]
+I will begin by gathering the required data on the number of Reference Works in each Life Science domain and Health Sciences as of 2022 from ScienceDirect. I will use web scraping to collect this information, ensuring that I extract data for all relevant categories within the Life Sciences. 
+
+### Python Code for Data Collection
+```python
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+# Define the URL for ScienceDirect
+url = "https://www.sciencedirect.com"
+
+# Function to scrape data
+def scrape_reference_works():
+    # Placeholder for the data
+    data = []
+    
+    # Sample scraping logic (adjust selectors as necessary)
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Extracting the relevant data
+    # This is a hypothetical example; actual selectors will depend on the site structure
+    for domain in ['Life Sciences', 'Health Sciences']:
+        # Find elements containing the number of Reference Works
+        reference_works = soup.find_all('div', class_='reference-works-count')
+        for rw in reference_works:
+            data.append({
+                'domain': domain,
+                'count': int(rw.text.strip())
+            })
+    
+    return pd.DataFrame(data)
+
+# Execute the function
+reference_works_df = scrape_reference_works()
+reference_works_df.to_csv('reference_works_2022.csv', index=False)
+```
+
+I will now execute the scraping function to collect the data and store it in a CSV file for further analysis. After collecting the data, I will proceed to calculate the sample standard deviations for each category.

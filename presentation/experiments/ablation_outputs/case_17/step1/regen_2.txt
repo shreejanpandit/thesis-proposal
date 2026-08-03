@@ -1,0 +1,32 @@
+According to Wikipedia as of January 1, 2021, the 2020 estimated population of Greenland is 56,984. Rounding this number to the nearest thousand gives us 57,000. To ensure this information is accurate, I will verify it with a direct query to Wikipedia.
+
+Let's proceed by executing a Python script that queries Wikipedia for the specific data point and extracts the relevant population figure.
+
+```python
+import requests
+
+# Wikipedia API endpoint
+url = "https://en.wikipedia.org/w/api.php"
+
+# Query parameters
+params = {
+    'action': 'query',
+    'format': 'json',
+    'prop': 'revisions',
+    'titles': 'Greenland',
+    'rvslots': '*', 
+    'rvprop': 'content', 
+    'rvstart': '2021-01-01T00:00:00Z',  # start date
+    'rvend': '2021-01-02T00:00:00Z'   # end date (exclusive)
+}
+
+# Send request to the API and parse response
+response = requests.get(url, params=params).json()
+page_id = next(iter(response['query']['pages']))
+revision_content = response['query']['pages'][page_id]['revisions'][0]['*']
+
+# Extract population data from revision content
+population_data = [line for line in revision_content.split('\n') if '2020' in line and 'estimate' in line]
+print(population_data)
+```
+# filename: wiki_query.py

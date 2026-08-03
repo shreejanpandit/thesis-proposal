@@ -1,0 +1,54 @@
+Now that we have verified that the Excel file has been loaded correctly, let's proceed to implement a pathfinding algorithm according to the provided constraints. We'll use Breadth-First Search (BFS) to find the shortest path while adhering to movement rules and avoiding blue cells.
+
+Here is the implementation of BFS tailored for this problem:
+
+```python
+from collections import deque
+
+# Define possible directions for movement, ensuring two cell moves per turn
+directions = [(0, 2), (2, 0), (0, -2), (-2, 0)]
+
+def is_valid_move(x, y, sheet_data):
+    """Check if the move to a particular cell is valid."""
+    return 0 <= x < sheet_data.shape[0] and 0 <= y < sheet_data.shape[1] and not pd.isna(sheet_data.iloc[x, y]) and sheet_data.iloc[x, y] != 'blue'
+
+def bfs(start_loc):
+    """Breadth-first search to find a path avoiding blue cells."""
+    queue = deque([(start_loc, [])])
+    visited = set([start_loc])
+    
+    while queue:
+        (x, y), path = queue.popleft()
+        if len(path) == 11: # We need the final position after 11 turns
+            return path[-1]
+        for dx, dy in directions:
+            nx, ny = x + dx, y + dy
+            if is_valid_move(nx, ny, sheet_data) and (nx, ny) not in visited:
+                visited.add((nx, ny))
+                queue.append(((nx, ny), path + [(nx, ny)]))
+
+start_loc = (0, 0)
+final_position = bfs(start_loc)
+print(f"Final position after 11 turns: {final_position}")
+
+# Check color of the final cell and adjacent cells for color information
+def check_adjacent_cells(final_position):
+    """Check adjacent cells to find a valid color."""
+    x, y = final_position
+    adjacent_positions = [(x + dx, y + dy) for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]]
+    for nx, ny in adjacent_positions:
+        if is_valid_move(nx, ny, sheet_data):
+            cell_color = sheet_data.iloc[nx, ny]
+            if pd.notna(cell_color) and cell_color != '':
+                return cell_color
+    return None
+
+cell_color = check_adjacent_cells(final_position)
+if cell_color is not None:
+    print(f"Color found at an adjacent cell: {cell_color}")
+else:
+    print("No valid color information available.")
+```
+
+This code will find the final position after 11 turns and then checks if there's a valid color in any of the nearby cells. Let's run this script now.
+[Step 5 | Computer_terminal]

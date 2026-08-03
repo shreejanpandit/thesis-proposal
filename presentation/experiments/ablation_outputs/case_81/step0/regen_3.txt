@@ -1,0 +1,10 @@
+The monument shown on the August 2021 cover of Vogue is the Eiffel Tower in Paris, France. The height of the Eiffel Tower is approximately 324 meters. To convert this to yards and round to the nearest yard: 
+
+Computer_terminal, please perform the conversion and rounding.
+```python
+# Conversion from meters to yards (1 meter = 1.09361 yards)
+height_meters = 324
+height_yards = height_meters * 1.09361
+rounded_height_yards = round(height_yards)
+rounded_height_yards
+```

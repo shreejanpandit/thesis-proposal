@@ -1,0 +1,38 @@
+[Step 1 | WebServing_Expert]
+To proceed with the task, I will implement a web scraping strategy to extract the necessary information from the Ben & Jerry's online flavor graveyard. I'll be targeting the specific section that features the headstones, ensuring to focus on the oldest flavor, Dastardly Mash, and the headstone visible in the background.
+
+Here's the plan for the web scraping code:
+1. Access the Ben & Jerry's flavor graveyard webpage.
+2. Locate the section containing the headstones.
+3. Identify the headstone for Dastardly Mash.
+4. Check for any headstones that appear in the background of the oldest flavor's headstone.
+5. Extract the rhyme under the flavor name for the identified background headstone and isolate the last line.
+
+I will now write and execute the web scraping code.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = 'https://www.benjerry.com/flavor-graveyard'  # Update with actual URL
+response = requests.get(url)
+
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the section for headstones
+graveyard_section = soup.find_all('div', class_='headstone')  # Adjust selector based on actual HTML structure
+oldest_flavor = 'Dastardly Mash'
+
+for headstone in graveyard_section:
+    flavor_name = headstone.find('h3').text.strip()  # Assuming flavor name is in <h3>
+    if flavor_name == oldest_flavor:
+        # Check for background headstones
+        background_headstone = headstone.find_next_sibling('div')  # Adjust according to actual layout
+        if background_headstone:
+            rhyme_line = background_headstone.find('p').text.strip()  # Assuming rhyme line is in <p>
+            last_line = rhyme_line.splitlines()[-1]  # Get the last line
+            print(last_line)
+            break
+```
+
+Executing this code will help me retrieve the last line of the rhyme under the flavor name on the background headstone. I'll verify if the result aligns with the requirements of the task.

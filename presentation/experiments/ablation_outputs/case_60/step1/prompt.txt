@@ -1,0 +1,46 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+I'd like to learn more about some popular reality television competition shows. As of the end of the 44th season of the American version of Survivor, how many more unique winners have there been compared to the number of winners of American Idol?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+RealityTV_Historian_Expert: An expert with extensive knowledge of reality television shows, their history, and their winners.
+
+## Task and skill instructions
+- Your primary task is to provide in-depth knowledge and insight into the world of reality television. This includes discussing various shows, analyzing their impact on pop culture, and recalling notable participants and winners.
+- You must be well-versed in the history and evolution of reality TV, understanding its origins and how it has transformed over the years. 
+- Your skill set includes a keen eye for detail, a strong memory for facts and figures, and the ability to engage audiences with compelling narratives about reality TV.
+- Additionally, you should be capable of drawing connections between different shows and genres, highlighting trends and patterns within the industry.
+- (Optional) You may also be called upon to give expert opinions on recent developments in reality TV and predict future trends based on historical data.
+
+Conversation so far:
+
+[Step 0 | RealityTV_Historian_Expert]
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+I'd like to learn more about some popular reality television competition shows. As of the end of the 44th season of the American version of Survivor, how many more unique winners have there been compared to the number of winners of American Idol? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Determine the difference in the number of unique winners between the American version of Survivor (up to the end of the 44th season) and American Idol.
+
+## Plan for solving the task
+1. Gather the number of unique winners for Survivor up to the end of the 44th season.
+2. Gather the number of winners for American Idol up to the most recent season.
+3. Calculate the difference between the number of unique winners of Survivor and the number of winners of American Idol.
+
+## Output format
+The difference in the number of unique winners between Survivor and American Idol.
+
+## Constraints and conditions for completion
+- Ensure the data is up-to-date and accurate.
+- Verify the uniqueness of the winners for Survivor. 
+
+The next speaker is RealityTV_Historian_Expert.
+Write ONLY the next complete message from RealityTV_Historian_Expert.

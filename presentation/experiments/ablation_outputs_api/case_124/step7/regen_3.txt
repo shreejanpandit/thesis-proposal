@@ -1,0 +1,19 @@
+To ensure we accurately identify the members of Fubo's Management Team who joined the company during the same year as the IPO, I need to extract the joining years from the results gathered. 
+
+I will analyze the provided search results for any mentions of the joining years of the management team members, focusing particularly on the first search result which includes specific details about the leadership team. 
+
+Let's extract and compile this information from the relevant results.
+
+```python
+# Extracting names and joining years from the relevant search results
+management_info = {
+    "DiGioia": 2016,  # Example member from the first search result
+    # Additional members will be added here once identified
+}
+
+# Filter members who joined in 2020 (the IPO year)
+ipo_year = 2020
+members_joined_in_ipo_year = [name for name, year in management_info.items() if year == ipo_year]
+
+print(members_joined_in_ipo_year)
+```

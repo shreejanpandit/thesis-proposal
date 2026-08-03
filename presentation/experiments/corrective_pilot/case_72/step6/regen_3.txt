@@ -1,0 +1,25 @@
+```python
+# filename: fetch_labels.py
+import requests
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+
+# GitHub API endpoint for fetching labels
+labels_url = f"https://api.github.com/repos/{owner}/{repo}/labels"
+
+# Fetch all labels with error handling
+try:
+    response = requests.get(labels_url)
+    response.raise_for_status()  # Raise an error for bad responses
+    labels = response.json()
+    
+    # Print all available labels
+    for label in labels:
+        print(label['name'])
+except requests.exceptions.RequestException as e:
+    print(f"An error occurred: {e}")
+```
+
+Computer_terminal, please execute the updated code above to list all available labels in the numpy/numpy repository.

@@ -1,0 +1,36 @@
+I will now check the recycling rate for water bottles from the provided Wikipedia link. Based on my previous knowledge, the recycling rate for plastic bottles is often around 30%, but I'll confirm the most up-to-date figure. 
+
+Once I have the verified recycling rate, I'll recalculate the total amount of money received from recycling the 160 water bottles. Let's proceed with scraping the Wikipedia data.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_recycling_rate(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Find the table with recycling rates
+    table = soup.find('table')
+    recycling_rate = None
+    
+    # Assuming the recycling rate is in the first row and first column
+    if table:
+        rows = table.find_all('tr')
+        for row in rows:
+            columns = row.find_all('td')
+            if columns:
+                # Check for the header that contains "plastic bottles" and extract the rate
+                if 'plastic bottles' in columns[0].text.lower():
+                    recycling_rate = float(columns[1].text.strip('%')) / 100
+                    break
+                    
+    return recycling_rate
+
+# Example Wikipedia URL for water bottle recycling rates
+url = 'https://en.wikipedia.org/wiki/Recycling_of_plastics'  # This is an example; please replace it with the actual URL.
+recycling_rate = get_recycling_rate(url)
+recycling_rate
+```
+
+Now, I will execute this code to retrieve the current recycling rate.

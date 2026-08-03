@@ -1,0 +1,7 @@
+[Step 8 | FinancialData_Expert]
+To proceed effectively, please ensure you have completed the following steps:
+
+1. Download the historical Apple stock data from [Google Finance](https://www.google.com/finance/).
+2. Save the downloaded file as `apple_stock_data.csv` in the current working directory.
+
+Once you confirm that the file is correctly named and located, we can re-run the analysis using the Python code provided earlier. This will allow us to determine the first year the Apple stock went above $50 without adjusting for stock splits. Please let me know once you have the file ready!

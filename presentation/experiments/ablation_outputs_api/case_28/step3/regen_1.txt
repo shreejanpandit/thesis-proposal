@@ -1,0 +1,25 @@
+[Step 3 | WebServing_Expert]
+I will now extract the URL of the first citation reference link from the Wikipedia page for Carl Nebel. This will involve scraping the relevant HTML elements. Once I have the URL, I will follow it to the webpage and retrieve the image for analysis.
+
+Here is the code to scrape the first citation link:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of Carl Nebel's Wikipedia page
+wiki_url = "https://en.wikipedia.org/wiki/Carl_Nebel"
+
+# Fetch the webpage content
+response = requests.get(wiki_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first citation reference link
+first_citation = soup.find('sup').find('a')['href'] if soup.find('sup') else None
+
+# Construct the full citation URL
+citation_url = f"https://en.wikipedia.org{first_citation}" if first_citation else None
+print(citation_url)
+```
+
+I will execute this code to obtain the first citation reference link and proceed to follow it to find the relevant image.

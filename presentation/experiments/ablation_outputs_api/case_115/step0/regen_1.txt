@@ -1,0 +1,39 @@
+To determine how much you saved by purchasing a season pass instead of daily tickets, we first need to establish the cost of both options. 
+
+1. **Cost of Daily Tickets**: 
+   - We will assume the daily ticket price is a constant value (let's denote it as `daily_ticket_price`).
+   - You plan to visit four times (once in June, July, August, and September).
+   - Therefore, the total cost for daily tickets will be calculated as:
+     \[
+     \text{total_daily_ticket_cost} = 4 \times \text{daily_ticket_price}
+     \]
+
+2. **Cost of Season Pass**: 
+   - We will denote the season pass price as `season_pass_price`.
+
+3. **Savings Calculation**: 
+   - The savings from purchasing the season pass instead of daily tickets will be:
+     \[
+     \text{savings} = \text{total_daily_ticket_cost} - \text{season_pass_price}
+     \]
+
+Next, I will write a Python script that allows us to calculate the savings based on these formulas. We will need to input the `daily_ticket_price` and `season_pass_price`. 
+
+Here’s the code:
+
+```python
+# filename: calculate_savings.py
+def calculate_savings(daily_ticket_price, season_pass_price):
+    total_daily_ticket_cost = 4 * daily_ticket_price
+    savings = total_daily_ticket_cost - season_pass_price
+    return savings
+
+# Example input values
+daily_ticket_price = 50  # Assuming each daily ticket costs $50
+season_pass_price = 200   # Assuming the season pass costs $200
+
+savings = calculate_savings(daily_ticket_price, season_pass_price)
+print(f"Savings by purchasing a season pass: ${savings}")
+```
+
+Please execute the code above with your actual values for `daily_ticket_price` and `season_pass_price` to find out how much you saved.

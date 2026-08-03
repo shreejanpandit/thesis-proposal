@@ -1,0 +1,14 @@
+To determine the colors on the faces of the removed cube, we will analyze the information given about the configurations of the remaining cubes. 
+
+1. The standard Rubik's Cube has six colors: blue, green, orange, red, white, and yellow.
+2. All blue cubes have been found, meaning no blue cubes can be on the removed cube.
+3. The orange center cube and its adjacent cubes (directly left, right, above, and below) have all been found, confirming that orange cannot be on the removed cube either.
+4. All green corners have been found, and the green cubes bordering yellow are also accounted for. Therefore, green cannot be on the removed cube.
+5. Since the removed cube has two colored faces, the remaining colors to consider are red and white.
+
+Now we check the remaining configurations:
+- With the orange, blue, and green colors accounted for, and their adjacent cubes found, the two colors left for the removed cube must be red and white.
+
+Thus, the colors on the faces of the removed cube are:
+
+red, white

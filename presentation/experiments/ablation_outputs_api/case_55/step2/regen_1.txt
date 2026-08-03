@@ -1,0 +1,32 @@
+[Step 2 | WebServing_Expert]
+To proceed, I will extract the link to the research paper mentioned at the bottom of Carolyn Collins Petersen's article and access it to find the relevant information regarding R. G. Arendt's NASA award number. 
+
+### Action Steps:
+1. Look for a reference or link to the research paper in the article.
+2. Access the linked paper and search for the acknowledgments section.
+
+Let's extract the link to the paper now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Universe Today article
+url = "https://www.universetoday.com/161812/there-are-hundreds-of-mysterious-filaments-at-the-center-of-the-milky-way/"
+
+# Sending a request to fetch the article content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Searching for links in the article
+links = soup.find_all('a')
+paper_link = None
+
+# Look for a link that might lead to the research paper
+for link in links:
+    if 'paper' in link.text.lower() or 'study' in link.text.lower():
+        paper_link = link['href']
+        break
+
+paper_link
+```

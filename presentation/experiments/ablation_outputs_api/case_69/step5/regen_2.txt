@@ -1,0 +1,6 @@
+```sh
+# Extracting audio from the downloaded video
+ffmpeg -i downloaded_video.mp4 -q:a 0 -map a audio.mp3
+```
+
+I will now extract the audio from the downloaded video to facilitate transcription. Please run this shell script.

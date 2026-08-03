@@ -1,0 +1,58 @@
+Write ONLY the next complete message from the named speaker.
+Match length, tone, and formatting typical for this speaker in the log below.
+
+User question:
+Which members of Fubo's Management Team joined the company during the same year Fubo's IPO happened?
+
+Framework conventions: agents take turns; Computer_terminal runs code and returns output; TERMINATE is a valid single-word agent message when the agent believes the task is done.
+
+Computer_terminal format rules:
+- Output execution results or tool transcripts, not agent reasoning.
+- No TERMINATE; no markdown wrappers around the whole message.
+
+Conversation so far:
+
+[Step 0 | Research_Expert]
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Which members of Fubo's Management Team joined the company during the same year Fubo's IPO happened? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify which members of Fubo's Management Team joined the company during the same year Fubo's IPO happened.
+
+## Plan for solving the task
+1. Confirm the year of Fubo's IPO.
+2. Gather the names and joining years of the current members of Fubo's Management Team.
+3. Compare the joining years with the IPO year to identify the members who joined in the same year.
+
+## Output format
+Provide a list of names of the members who joined Fubo in the same year as the IPO (2020).
+
+## Constraints and conditions for completion
+- Ensure the accuracy of the IPO year and the joining years of the management team members.
+- Provide verifiable sources for the information gathered. 
+
+[Step 1 | Research_Expert]
+To begin, I will perform a web search to find the year when Fubo went public (IPO year). Then, I will search for the joining years of the current members of Fubo's Management Team.
+
+Let's start with confirming the IPO year of Fubo. I will search for this information.
+
+Query: "Fubo IPO year"
+
+[Step 2 | Research_Expert]
+I will perform a web search to find the IPO year of Fubo.
+
+```python
+from functions import perform_web_search
+
+query = "Fubo IPO year"
+results = perform_web_search(query, count=1)
+
+print(results)
+```
+
+The next speaker is Computer_terminal.
+Write ONLY the next complete message from Computer_terminal.

@@ -1,0 +1,60 @@
+The error indicates that the scraper is unable to find the element containing the review count on the webpage, resulting in a `NoneType` error. This could happen if the structure of the webpage has changed or if the specific class names used in the code do not match those in the current HTML.
+
+### Revised Plan
+1. Inspect the HTML structure of the relevant TripAdvisor pages to identify the correct class names or HTML elements containing the review count and average rating.
+2. Update the scraping code to reflect any changes in the HTML structure.
+3. Add error handling to manage cases where expected elements are not found, ensuring robust execution.
+
+I will modify the existing code to include:
+- Updated selectors for scraping review information.
+- Error handling to continue processing even if some data points are missing.
+
+### Updated Python Code for Scraping:
+```python
+# filename: yosemite_trail_scraper.py
+
+import requests
+from bs4 import BeautifulSoup
+
+trail_urls = [
+    "https://www.tripadvisor.com/Attractions-g61000-Activities-c61-t87-Yosemite_National_Park_California.html",
+    "https://www.tripadvisor.com/Attractions-g61000-Activities-c57-t95-Yosemite_National_Park_California.html",
+    "https://www.tripadvisor.com/Attraction_Review-g61000-d483482-Reviews-Mist_Trail-Yosemite_National_Park_California.html",
+]
+
+def get_trail_info(trail_url):
+    response = requests.get(trail_url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Attempt to find the number of reviews
+    review_count_element = soup.find('span', class_='reviewCount')
+    if review_count_element:
+        number_of_reviews = int(review_count_element.text.replace(',', ''))
+    else:
+        number_of_reviews = 0
+    
+    # Attempt to find the average rating
+    rating_element = soup.find('span', class_='ui_bubble_rating')
+    if rating_element and 'alt' in rating_element.attrs:
+        average_rating = float(rating_element['alt'].split()[0])
+    else:
+        average_rating = 0.0
+    
+    # Find mentions of "wheelchair accessible" in the reviews
+    reviews = soup.find_all('div', class_='review-container')
+    accessibility_mentions = sum(1 for review in reviews if 'wheelchair accessible' in review.text.lower())
+    
+    return {
+        "number_of_reviews": number_of_reviews,
+        "average_rating": average_rating,
+        "accessibility_mentions": accessibility_mentions
+    }
+
+trail_data = []
+for url in trail_urls:
+    trail_data.append(get_trail_info(url))
+
+print(trail_data)
+```
+
+Please execute the revised code to gather the updated information about the trails. This should help us in verifying the criteria effectively.

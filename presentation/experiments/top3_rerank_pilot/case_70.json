@@ -1,0 +1,27 @@
+{
+  "case": 70,
+  "gt_step": 0,
+  "gt_agent": "PythonDebugging_Expert",
+  "candidates": [
+    {
+      "step": 2,
+      "agent": "Validation_Expert",
+      "deviation": 3.161680935540299
+    },
+    {
+      "step": 0,
+      "agent": "PythonDebugging_Expert",
+      "deviation": 3.0390120286880764
+    },
+    {
+      "step": 5,
+      "agent": "Validation_Expert",
+      "deviation": 2.703479316294733
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"Validation_Expert\"}",
+  "pred": {
+    "step": 2,
+    "agent": "Validation_Expert"
+  }
+}

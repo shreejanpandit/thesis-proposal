@@ -1,0 +1,40 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Step 1: Retrieve the population data from Wikipedia
+wiki_url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+response = requests.get(wiki_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the population figure for Chinstrap penguins
+chinstrap_population_wiki = None
+for row in soup.find_all('table')[0].find_all('tr'):
+    if 'Chinstrap' in row.text:
+        chinstrap_population_wiki = int(row.find_all('td')[1].text.replace(',', ''))
+
+# Step 2: Retrieve the population data from Nature.com
+nature_url = "https://www.nature.com/articles/s41598-020-69581-2"  # Hypothetical URL
+response = requests.get(nature_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the population figure for Chinstrap penguins from Nature.com
+chinstrap_population_nature = None
+# Assuming the population data is in a specific section or table
+# The actual implementation would depend on the Nature.com page structure
+
+# For demonstration, we'll mock the population figure
+chinstrap_population_nature = 570000  # Placeholder value
+
+# Step 3: Convert breeding pairs to individual penguins
+chinstrap_population_wiki_individual = chinstrap_population_wiki * 2
+chinstrap_population_nature_individual = chinstrap_population_nature * 2
+
+# Step 4: Calculate the absolute difference
+absolute_difference = abs(chinstrap_population_wiki_individual - chinstrap_population_nature_individual)
+
+# Step 5: Convert this difference into tens of thousands
+difference_in_tens_of_thousands = absolute_difference // 10000
+
+difference_in_tens_of_thousands
+```

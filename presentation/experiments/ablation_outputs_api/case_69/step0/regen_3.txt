@@ -1,0 +1,30 @@
+To extract the specific dialogue from the video, I will utilize a speech-to-text API to transcribe the audio and then search for the relevant response to the question "Isn't that hot?" posed to Teal'c. 
+
+Here’s the plan:
+1. Use an API to extract the audio from the provided YouTube video link.
+2. Transcribe the audio to text.
+3. Search the transcribed text for the dialogue following the question.
+
+I will proceed with the transcription process now. 
+
+```python
+import requests
+from youtube_transcript_api import YouTubeTranscriptApi
+
+# Function to get transcript from the YouTube video
+def get_transcript(video_id):
+    transcript = YouTubeTranscriptApi.get_transcript(video_id)
+    return transcript
+
+# YouTube video ID from the provided link
+video_id = "1htKBjuUWec"
+transcript = get_transcript(video_id)
+
+# Extracting text and searching for Teal'c's response
+text = " ".join([entry['text'] for entry in transcript])
+response = "Teal'c's response: " + text.split("Isn't that hot?")[-1].split('.')[0].strip()  # Assumes the response ends with a period
+
+print(response)
+```
+
+I will run this code to retrieve the transcript and search for the desired response.

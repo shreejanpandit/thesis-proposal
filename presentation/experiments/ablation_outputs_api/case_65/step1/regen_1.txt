@@ -1,0 +1,31 @@
+To accomplish the task, I will first need to locate the 2018 VSCode blog post on replit.com and then analyze the last video to extract the relevant command. This will involve watching the video carefully to ensure I capture the correct command used to remove extra lines. 
+
+### Plan
+1. Access the 2018 VSCode blog post on replit.com.
+2. Identify the last video embedded in the post.
+3. Watch the video and note the command clicked on to remove extra lines.
+4. Provide the command.
+
+I will begin by searching for the blog post and accessing the video content. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the 2018 VSCode blog post on replit.com
+url = "https://replit.com/blog/vscode-2018"
+
+# Fetch the content of the blog post
+response = requests.get(url)
+blog_content = response.text
+
+# Parse the HTML to find video elements
+soup = BeautifulSoup(blog_content, 'html.parser')
+videos = soup.find_all('video')  # Assuming the video is embedded using <video> tag
+
+# Output the video links to analyze
+video_links = [video['src'] for video in videos if video.has_attr('src')]
+print(video_links)
+```
+
+This script will allow me to locate the videos in the blog post. I will execute this code to find the last video, then analyze it to extract the command needed.

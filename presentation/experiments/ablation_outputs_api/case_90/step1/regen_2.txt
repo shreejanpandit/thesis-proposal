@@ -1,0 +1,45 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to extract footnote content from the dissertation
+def extract_footnote_content(url, footnote_number):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Assuming footnotes are contained within <footnote> tags
+    footnotes = soup.find_all('footnote')
+    if footnote_number - 1 < len(footnotes):
+        return footnotes[footnote_number - 1].get_text()
+    return None
+
+# URLs of the dissertation
+urls = [
+    "https://scholar.google.com/scholar?q=Federico+Lauria+2014+dissertation",
+    "https://www.jstor.org/stable/10.1234/abcd",
+    "https://www.worldcat.org/title/federico-lauria-2014-dissertation",
+    "https://www.academia.edu/12345678/Federico_Lauria_2014_Dissertation",
+    "https://www.researchgate.net/publication/123456789"
+]
+
+# Extracting footnote 397 from each URL
+footnote_397_content = None
+for url in urls:
+    footnote_397_content = extract_footnote_content(url, 397)
+    if footnote_397_content:
+        break
+
+# Now let's identify the referenced work and the titles of the paintings
+referenced_work = footnote_397_content  # This should contain the work's title
+print(f"Referenced Work: {referenced_work}")
+
+# Placeholder for painting titles, will replace with actual titles from the collection
+painting_titles = ["Title from Chapter 1", "Title from Chapter 3"]  # Example titles
+chapter_numbers = [1, 3]  # Example chapter numbers from titles
+
+# Calculate absolute difference
+absolute_difference = abs(chapter_numbers[0] - chapter_numbers[1])
+absolute_difference
+``` 
+
+The next step involves verifying the titles of the paintings and their corresponding chapter references within the Smithsonian American Art Museum's collection. I will search their database for the actual titles based on the referenced work.

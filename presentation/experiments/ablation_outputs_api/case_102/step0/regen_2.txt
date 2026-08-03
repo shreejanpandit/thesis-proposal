@@ -1,0 +1,27 @@
+To address the user's inquiry, I will first compile a list of feature films starring Isabelle Adjani along with their runtimes. After gathering this data, I will filter the results to find films that are less than 2 hours long and check their availability on Vudu (Fandango at Home) for purchasing or renting. 
+
+I will start by retrieving Isabelle Adjani's filmography details. 
+
+### Step 1: Retrieve Filmography
+```python
+# This code will retrieve a list of Isabelle Adjani's feature films and their runtimes.
+import requests
+
+def get_filmography(actor_name):
+    # API endpoint for filmography
+    api_url = f"https://api.example.com/filmography?actor={actor_name}"
+    response = requests.get(api_url)
+    return response.json()
+
+adjani_films = get_filmography("Isabelle Adjani")
+adjani_films
+```
+
+### Step 2: Filter Films by Runtime
+```python
+# Filter films to find those with a runtime of less than 120 minutes
+filtered_films = [film for film in adjani_films if film['runtime'] < 120]
+filtered_films
+```
+
+I will execute this code to gather the necessary film details and then proceed with checking the availability on Vudu. Please hold on while I perform these actions.

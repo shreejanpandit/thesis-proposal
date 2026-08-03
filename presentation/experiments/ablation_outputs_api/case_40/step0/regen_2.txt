@@ -1,0 +1,39 @@
+To solve for the smallest \( n \) using Newton's Method, I will outline the steps required and then implement the necessary Python code.
+
+### Plan:
+1. Define the function \( f(x) = x^3 + 4x^2 - 3x + 8 \) and its derivative \( f'(x) \).
+2. Initialize \( x_0 = -5 \).
+3. Apply Newton's Method iteratively:
+   - Update \( x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} \).
+4. Round the results to four decimal places after each iteration.
+5. Check for convergence, which will be defined by whether the change in \( x \) is less than a predefined tolerance.
+
+I'll proceed to implement this logic in Python code.
+
+```python
+# filename: newtons_method.py
+import numpy as np
+
+def f(x):
+    return x**3 + 4*x**2 - 3*x + 8
+
+def f_prime(x):
+    return 3*x**2 + 8*x - 3
+
+x_n = -5
+tolerance = 1e-4
+max_iterations = 100
+n = 0
+
+for _ in range(max_iterations):
+    x_n1 = x_n - f(x_n) / f_prime(x_n)
+    x_n1_rounded = round(x_n1, 4)
+    if abs(x_n1_rounded - round(x_n, 4)) < tolerance:
+        break
+    x_n = x_n1_rounded
+    n += 1
+
+print(n)
+```
+
+I will execute this code to find the smallest \( n \).

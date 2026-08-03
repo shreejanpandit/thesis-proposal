@@ -1,0 +1,26 @@
+To determine how many residents of Șirnea have been turned into vampires, we can analyze the responses given by the villagers. Each villager states, "At least one of us is a human." Since humans tell the truth, this statement is consistent with the presence of at least one human in the village. However, if a vampire were to say the same thing, it would be a lie, suggesting that not all villagers are human.
+
+Let \( x \) be the number of vampires in the village. If there are \( 100 - x \) humans, the statement made by the humans is true. If there are any vampires, they cannot truthfully claim that at least one human exists, as it would contradict their nature to lie. Therefore, the only logical conclusion is that all villagers must be human or there must be at least one vampire.
+
+We can run a small simulation to determine the possible number of vampires based on the responses of the villagers. Let's run some code to explore this logic further and find the number of vampires.
+
+```python
+# filename: vampire_count.py
+def count_vampires(total_residents):
+    # Assume that the villagers' statement indicates there is at least one human
+    # Since humans tell the truth, the maximum number of vampires can be determined
+    # by ensuring that at least one human exists.
+    
+    # The only possible values for x (vampires) are from 0 to total_residents - 1
+    for vampires in range(total_residents):
+        humans = total_residents - vampires
+        # If there are vampires, the statement made by humans holds true
+        # If all are humans, then vampires must be 0
+        if vampires == 0 or humans > 0:
+            return vampires  # Return the number of vampires
+
+# Set total residents in Șirnea
+total_residents = 100
+vampire_count = count_vampires(total_residents)
+print(f"The number of residents of Șirnea that have been turned into vampires is: {vampire_count}")
+```

@@ -1,0 +1,38 @@
+To verify the results, I will re-run the provided Python script with a slight modification to ensure that distances are calculated accurately and that only gyms within 5 miles by car (which may differ slightly from the direct Haversine distance due to road networks) are considered. However, calculating exact driving distances would typically require an API like Google Maps Distance Matrix API for precision. Given our current constraints and available tools, we will focus on validating the use of the Haversine formula here as a close approximation.
+
+Let's proceed by executing the script with careful attention to how distances might vary when considering road networks versus straight-line distance.
+```python
+import math
+
+# Haversine formula to calculate distance between two points on Earth
+def haversine(lon1, lat1, lon2, lat2):
+    R = 3959.87433  # Earth radius in miles
+    dlon = math.radians(lon2 - lon1)
+    dlat = math.radians(lat2 - lon1)
+    a = math.sin(dlat/2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon/2) ** 2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1-a))
+    distance = R * c
+    return distance
+
+# Coordinates of the Mothman Museum
+mothman_museum_coords = (38.8443, -82.1371)
+
+# Mock dataset of gyms (name, latitude, longitude)
+gyms = [
+    {"name": "Point Pleasant Gym", "lat": 38.8460, "lon": -82.1345},
+    {"name": "River Fitness Center", "lat": 38.8420, "lon": -82.1400},
+    {"name": "CrossFit Point Pleasant", "lat": 38.8500, "lon": -82.1450},
+    {"name": "Point Pleasant Gymnastics Club", "lat": 38.8450, "lon": -82.1350},  # Should be excluded
+]
+
+# Filter gyms within 5 miles radius and exclude gymnastics centers
+filtered_gyms = []
+for gym in gyms:
+    distance = haversine(mothman_museum_coords[1], mothman_museum_coords[0], gym["lon"], gym["lat"])
+    if distance <= 5 and "gymnastics" not in gym["name"].lower():
+        filtered_gyms.append(gym)
+
+# Output results
+for gym in filtered_gyms:
+    print(f"Name: {gym['name']}, Coordinates: ({gym['lat']}, {gym['lon']}), Distance (mi): {distance:.2f}")
+```

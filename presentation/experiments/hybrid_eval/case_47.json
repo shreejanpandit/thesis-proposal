@@ -1,0 +1,27 @@
+{
+  "case": 47,
+  "gt_step": 1,
+  "gt_agent": "Mesopotamian_Number_Systems_Expert",
+  "candidates": [
+    {
+      "step": 2,
+      "agent": "Mesopotamian_Number_Systems_Expert",
+      "deviation": 7.761819857801182
+    },
+    {
+      "step": 3,
+      "agent": "Mesopotamian_Number_Systems_Expert",
+      "deviation": 6.900595897202232
+    },
+    {
+      "step": 0,
+      "agent": "Mesopotamian_Number_Systems_Expert",
+      "deviation": 2.854427472254552
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"Mesopotamian_Number_Systems_Expert\"}",
+  "pred": {
+    "step": 2,
+    "agent": "Mesopotamian_Number_Systems_Expert"
+  }
+}

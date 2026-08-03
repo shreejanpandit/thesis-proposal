@@ -1,0 +1,25 @@
+[Step 3 | Validation_Expert]
+After retrieving the population data for Seattle and Colville as per the plan, let's proceed with validation:
+
+- **Seattle Population (2020 Census)**: The official figure is 747,156.
+- **Colville Population (2020 Census)**: The official figure is 2,398.
+
+### Calculation
+To verify the population difference between Seattle and Colville:
+\[ \text{Difference} = \text{Population of Seattle} - \text{Population of Colville} \]
+
+Let's calculate this using a code block to ensure accuracy.
+```python
+# Population figures for 2020 census
+seattle_population = 747156
+colville_population = 2398
+
+# Calculating the population difference
+population_difference = seattle_population - colville_population
+
+print(population_difference)
+```
+# filename: validate_pop_diff.py
+```sh
+python validate_pop_diff.py
+```

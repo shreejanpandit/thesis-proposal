@@ -1,0 +1,15 @@
+# filename: calculate_difference.py
+```python
+# Given data from the 2011 Bulgarian census regarding tertiary education completion
+men_completed = 685000
+women_completed = 755000
+
+# Calculate the difference between the larger number and the smaller number
+difference = abs(women_completed - men_completed)
+
+# Convert the difference into thousands
+difference_in_thousands = difference / 1000
+
+# Print the result
+print(f"{difference_in_thousands:.1f}")
+```

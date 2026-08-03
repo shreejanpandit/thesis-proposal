@@ -1,0 +1,14 @@
+To streamline our approach, let's utilize the available resources more effectively. Since we are having difficulty accessing the specific text directly, I recommend conducting a focused web search that may include the context of the book or any summaries that might reference page 11. This could lead us to the second-to-last paragraph or the relevant endnote.
+
+Let's execute a refined search query specifically targeting references to the endnote on page 11 of "The Responsibility of Intellectuals." 
+
+```python
+from functions import perform_web_search
+
+# Refined search query targeting the endnote on page 11
+query = "endnote second-to-last paragraph page 11 The Responsibility of Intellectuals Noam Chomsky"
+results = perform_web_search(query)
+print(results)
+```
+
+This method may help us locate the necessary information without needing to access the entire PDF. Let's proceed with this search and review the results for any pertinent details.

@@ -1,0 +1,28 @@
+To verify the information provided by the Middle Eastern Historian, I will cross-reference the claim about Amir-Abbas Hoveyda's term as Prime Minister of Iran with reliable historical sources. 
+
+I will specifically check:
+1. The duration of Hoveyda's term in office.
+2. Any significant events or transitions in the Iranian government around April 1977 that could affect this information.
+
+I will now conduct a brief search for this historical data and summarize the findings.
+
+```python
+# filename: verify_hoveyda_term.py
+import requests
+from bs4 import BeautifulSoup
+
+def verify_hoveyda_term():
+    url = "https://en.wikipedia.org/wiki/Amir-Abbas_Hoveyda"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    term_info = soup.find('table', class_='infobox').find_all('tr')
+
+    for row in term_info:
+        if 'Prime Minister' in row.text:
+            return row.text.strip()
+
+result = verify_hoveyda_term()
+print(result)
+```
+
+I will execute this code to ensure the accuracy of the information regarding Amir-Abbas Hoveyda's term as Prime Minister.

@@ -1,0 +1,29 @@
+[Step 1 | Data_Collection_Expert]
+I will begin by gathering the necessary data on the number of Reference Works in each Life Science domain and Health Sciences from ScienceDirect as of 2022. This involves accessing the ScienceDirect database and performing a search for relevant articles and datasets. 
+
+To ensure a comprehensive collection, I will focus on the following Life Science domains:
+- Biology
+- Biochemistry
+- Microbiology
+- Genetics
+- Ecology
+
+I will also include Health Sciences in my search criteria. I will utilize specific queries to filter the results effectively. 
+
+Let me proceed with the data collection now.
+
+```python
+# Sample code for querying ScienceDirect API (assuming access)
+import requests
+
+def fetch_reference_works(domain):
+    url = f"https://api.elsevier.com/content/search/sciencedirect?query={domain}&year=2022"
+    headers = {"Accept": "application/json", "X-ELS-APIKey": "your_api_key"}
+    response = requests.get(url, headers=headers)
+    return response.json()
+
+domains = ["Biology", "Biochemistry", "Microbiology", "Genetics", "Ecology", "Health Sciences"]
+reference_works_data = {domain: fetch_reference_works(domain) for domain in domains}
+```
+
+I will extract and compile the data for analysis. Once I have the data, I will share the findings with the Data Analysis Expert.

@@ -1,0 +1,20 @@
+To advance our analysis, I will utilize a different approach by performing a search on Google Scholar to locate the paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" and gather the necessary information directly from there. I will conduct a search with the title and author details to improve the chances of finding the paper.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Searching for the paper on Google Scholar
+google_scholar_query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+search_url = f"https://scholar.google.com/scholar?q={google_scholar_query}"
+response = requests.get(search_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting search results
+results = soup.find_all('h3', class_='gs_rt')
+paper_links = [result.a['href'] for result in results if result.a]
+
+print(paper_links)
+```
+
+Computer_terminal, please execute the code above to search for the paper on Google Scholar and retrieve the relevant links.

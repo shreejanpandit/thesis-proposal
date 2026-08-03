@@ -1,0 +1,18 @@
+To find the vendor that makes the least money relative to its rent in the Liminal Springs mall, I will start by reading the CSV file and calculating a ratio for each vendor of their monthly revenue over their rent payment. This ratio will indicate how much profit (or loss) they make per dollar of rent. The vendor with the lowest ratio will be the one making the least money relative to its rent.
+
+I'll then extract the 'type' column value associated with this vendor and present it as the answer.
+
+Let me first load the data from the file you've attached.
+```python
+import pandas as pd
+
+# Load the vendors data from the provided CSV file.
+vendors_df = pd.read_csv('vendors.csv')
+
+# Add a new column to the dataframe which is the ratio of monthly revenue over rent.
+vendors_df['profitability_ratio'] = vendors_df['monthly_revenue'] / vendors_df['rent']
+
+# Find the vendor with the lowest profitability ratio and retrieve its type value.
+least_profitable_vendor_type = vendors_df.loc[vendors_df['profitability_ratio'].idxmin(), 'type']
+print(least_profitable_vendor_type)
+```

@@ -1,0 +1,12 @@
+From the search results, notable James Beard Award winners associated with New Mexican cuisine include Cheryl Jamison and Mark Kiffin.
+
+Let's look into their published works to see if either of them recommended the Frontier Restaurant in a book. I will perform another web search focusing on these chefs' books and recommendations for the Frontier Restaurant specifically.
+
+```python
+from functions import perform_web_search
+
+query = "Cheryl Jamison Mark Kiffin books New Mexican cuisine"
+results = perform_web_search(query)
+
+results
+```

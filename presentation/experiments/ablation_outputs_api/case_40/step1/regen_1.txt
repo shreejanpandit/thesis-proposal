@@ -1,0 +1,24 @@
+```python
+# filename: newtons_method.py
+
+def f(x):
+    return x**3 + 4*x**2 - 3*x + 8
+
+def f_prime(x):
+    return 3*x**2 + 8*x - 3
+
+def newtons_method(x0, tol=1e-4, max_iter=100):
+    x_n = x0
+    for n in range(max_iter):
+        x_n1 = x_n - f(x_n) / f_prime(x_n)
+        if round(x_n1, 4) == round(x_n, 4):
+            return n + 1, round(x_n1, 4)
+        x_n = x_n1
+    return max_iter, round(x_n, 4)  # Return max_iter if no convergence
+
+# Starting point
+x0 = -5
+n, x_n = newtons_method(x0)
+
+print(n, x_n)
+```

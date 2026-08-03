@@ -1,0 +1,27 @@
+To find how many High Energy Physics - Lattice articles listed on Arxiv in January 2020 had ps versions available, I will first extract all relevant papers for that month and then filter them by file type.
+
+I'll start by fetching the list of HEP-Lattice papers from Arxiv for January 2020. Let's proceed with this extraction task.
+Computer_terminal, please run the following Python code to fetch the data:
+
+```python
+import arxiv
+
+# Query parameters
+query = "cat:hep-lat"
+start_year = 2020
+end_year = 2020
+month = 1 # January
+max_results = None # Fetch all results for this time frame
+
+# Fetch papers
+search = arxiv.Search(
+    query=query,
+    max_results=max_results,
+    sort_by=arxiv.SortCriterion.SubmittedDate,
+    start=pd.Timestamp(f"{start_year}-{month}-01"),
+    max_date=pd.Timestamp(f"{end_year}-{month+1 if month<12 else 1}-01")
+)
+
+papers = list(search.results())
+len(papers) # Number of papers found
+```

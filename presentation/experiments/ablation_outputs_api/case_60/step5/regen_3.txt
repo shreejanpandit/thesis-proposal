@@ -1,0 +1,36 @@
+```python
+# Now that we have the count of unique Survivor winners, we need to gather the number of winners for American Idol. 
+# I'll use the same web scraping method to extract the relevant data for American Idol.
+
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL for American Idol
+url_ai = "https://en.wikipedia.org/wiki/American_Idol"
+
+# Fetch the page content
+response_ai = requests.get(url_ai)
+soup_ai = BeautifulSoup(response_ai.content, 'html.parser')
+
+# Find the relevant table containing winners information
+tables_ai = soup_ai.find_all('table', {'class': 'wikitable'})
+
+# List to store winners
+unique_ai_winners = set()
+
+# Extract winners from the table
+for table in tables_ai:
+    rows = table.find_all('tr')
+    for row in rows:
+        cells = row.find_all('td')
+        if len(cells) > 0:
+            # Assume the winner's name is in the first column of the row
+            winner_name = cells[0].get_text(strip=True)
+            unique_ai_winners.add(winner_name)
+
+# Get the count of unique winners for American Idol
+unique_ai_winners_count = len(unique_ai_winners)
+print(unique_ai_winners_count)
+```
+
+Let's execute this code to retrieve and count the unique winners of American Idol, so we can proceed with the final calculation.

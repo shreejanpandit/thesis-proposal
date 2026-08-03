@@ -1,0 +1,16 @@
+I will search the OpenCV GitHub repository's commit history to identify the contributor who added support for the Mask-RCNN model and check if their name matches that of a former Chinese head of government when transliterated to the Latin alphabet. 
+
+```python
+import requests
+
+# Define the repository and the specific commit to search for Mask-RCNN support
+repo = "opencv/opencv"
+url = f"https://api.github.com/repos/{repo}/commits?path=modules/dnn/src/layers/mask_rcnn_layer.cpp"
+
+response = requests.get(url)
+commits = response.json()
+
+# Extract contributor names from the commit data
+contributors = [commit['commit']['author']['name'] for commit in commits]
+contributors
+```

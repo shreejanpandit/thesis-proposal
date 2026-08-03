@@ -1,0 +1,23 @@
+To proceed with the task of estimating the volume of the fish bag, I will first create a web search to find relevant academic sources or databases where the paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" may be published. This will help us gather the necessary information regarding the fish bag volume. 
+
+Let's implement a web search to locate the paper using a broader query.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to search for the paper on Google Scholar
+def search_google_scholar(query):
+    search_url = f"https://scholar.google.com/scholar?q={query.replace(' ', '+')}"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    results = soup.find_all('h3', class_='gs_rt')
+    return [result.a['href'] for result in results if result.a]
+
+# Searching for the paper
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+results = search_google_scholar(query)
+print(results)
+```
+
+Computer_terminal, please execute the code above to search for the paper on Google Scholar and return the results.

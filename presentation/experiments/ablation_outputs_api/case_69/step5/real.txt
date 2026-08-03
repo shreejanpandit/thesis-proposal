@@ -1,0 +1,14 @@
+Great! The video has been successfully downloaded. Now, I'll extract the captions from the video. Since we are using the `yt-dlp`, we need to ensure we have the correct captions extracted.
+
+Let's proceed with the code to retrieve the captions:
+
+```python
+from functions import get_youtube_caption
+
+# Video ID for the YouTube video
+video_id = "1htKBjuUWec"
+captions = get_youtube_caption(video_id)
+print(captions)
+```
+
+Please run this script to fetch the captions from the video. Once we have the captions, we can search for the question "Isn't that hot?" and Teal'c's response.

@@ -1,0 +1,48 @@
+[Step 3 | Boggle_Board_Expert]
+Now that we have successfully loaded the `words_alpha` dictionary with 370,104 words, we can proceed to represent the Boggle board. 
+
+The Boggle board will be represented as a 2D list for easier traversal. Next, I will implement a Depth-First Search (DFS) algorithm to explore all possible words that can be formed from adjacent letters on the board.
+
+Here is how I will represent the Boggle board:
+
+```python
+# Representation of the Boggle board
+boggle_board = [
+    ['A', 'B', 'R', 'L'],
+    ['E', 'I', 'T', 'E'],
+    ['I', 'O', 'N', 'S'],
+    ['F', 'P', 'E', 'I']
+]
+```
+
+Next, I will implement the DFS algorithm to generate all possible words from the Boggle board. The algorithm will explore each letter, moving to adjacent letters while keeping track of the path taken to avoid reusing letters.
+
+Let’s outline the DFS implementation:
+
+```python
+def dfs(board, x, y, visited, path, result):
+    if len(path) > 0 and path in dictionary:
+        result.add(path)
+
+    # Directions for adjacent cells (8 directions)
+    directions = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+
+    for dx, dy in directions:
+        nx, ny = x + dx, y + dy
+        if 0 <= nx < len(board) and 0 <= ny < len(board[0]) and (nx, ny) not in visited:
+            visited.add((nx, ny))
+            dfs(board, nx, ny, visited, path + board[nx][ny], result)
+            visited.remove((nx, ny))
+
+# Initialize the result set
+result = set()
+
+# Start DFS from each cell in the board
+for i in range(len(boggle_board)):
+    for j in range(len(boggle_board[0])):
+        dfs(boggle_board, i, j, {(i, j)}, boggle_board[i][j], result)
+
+# Now we will have all valid words in the 'result' set
+```
+
+Next, I will run this DFS implementation to find all valid words formed from the board. Once we have the set of valid words, I will identify the longest one or the alphabetically first in case of ties. Let's execute the DFS algorithm now.

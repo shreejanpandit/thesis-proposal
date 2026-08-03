@@ -1,0 +1,20 @@
+To ensure we can retrieve the necessary information, let's first perform a search for the book using its DOI. We will look for a reliable source that allows us to access the text directly. After locating the book, we can navigate to page 11 and find the endnote in the second-to-last paragraph to extract the specific date in November when the Wikipedia article was accessed.
+
+Here's the query to execute for the search:
+
+```python
+import requests
+
+# Search for the book using the DOI
+doi = "10.2307/j.ctv9b2xdv"
+search_url = f"https://api.bing.microsoft.com/v7.0/search?q={doi}&count=10"
+headers = {"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"}
+
+response = requests.get(search_url, headers=headers)
+search_results = response.json()
+
+# Print the search results to find the link to the book
+print(search_results)
+```
+
+Please execute this code to find the link to the book, so we can access page 11 and proceed with our task.

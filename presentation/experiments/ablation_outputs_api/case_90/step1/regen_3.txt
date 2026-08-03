@@ -1,0 +1,26 @@
+```plaintext
+# Step 1: Locate Federico Lauria's 2014 dissertation
+# I will now search for the dissertation in the suggested repositories to find footnote 397.
+
+# Accessing Google Scholar
+search_url="https://scholar.google.com/search?q=Federico+Lauria+2014+dissertation"
+echo "Searching Google Scholar: $search_url"
+
+# Accessing JSTOR
+search_url="https://www.jstor.org/search?q=Federico+Lauria+2014+dissertation"
+echo "Searching JSTOR: $search_url"
+
+# Accessing WorldCat
+search_url="https://www.worldcat.org/search?q=Federico+Lauria+2014+dissertation"
+echo "Searching WorldCat: $search_url"
+
+# Accessing Academia.edu
+search_url="https://www.academia.edu/search?q=Federico+Lauria+2014+dissertation"
+echo "Searching Academia.edu: $search_url"
+
+# Accessing ResearchGate
+search_url="https://www.researchgate.net/search?q=Federico+Lauria+2014+dissertation"
+echo "Searching ResearchGate: $search_url"
+
+# After retrieving the dissertation, I will focus on footnote 397 to identify the referenced work.
+```

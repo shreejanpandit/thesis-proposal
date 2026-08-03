@@ -1,0 +1,16 @@
+To accurately determine the total number of wheels on the listed steam locomotives, I will first read the Excel file and isolate the relevant data for steam locomotives. Next, I will sum the wheel counts for these locomotives. Here’s the Python code to execute this plan:
+
+```python
+# filename: calculate_steam_locomotive_wheels.py
+import pandas as pd
+
+# Load the Excel file
+file_path = '../2023/validation/54612da3-fd56-4941-80f4-5eb82330de25.xlsx'
+data = pd.read_excel(file_path)
+
+# Filter for steam locomotives and sum the wheel counts
+steam_locomotives = data[data['Type'] == 'Steam']  # Assuming 'Type' column indicates the locomotive type
+total_wheels = steam_locomotives['Wheels'].sum()  # Assuming 'Wheels' column contains the wheel count
+
+print(total_wheels)
+```

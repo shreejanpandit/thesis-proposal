@@ -1,0 +1,20 @@
+To proceed with retrieving the necessary information, I will need to extract the content from page 11 of the book "The Responsibility of Intellectuals: Reflections by Noam Chomsky" on JSTOR, focusing on the second-to-last paragraph and its endnote.
+
+### Step 1: Extract the content from page 11
+I will write a query to search for a PDF version of the book to directly access the content on page 11.
+
+### Step 2: Analyze the extracted text
+Once the content is retrieved, I will identify the second-to-last paragraph and extract the endnote details, specifically looking for the date in November when the Wikipedia article was accessed.
+
+Let's perform a search for a PDF version of the book.
+
+```python
+from functions import perform_web_search
+
+# Perform web search for a PDF version of the book
+query = "The Responsibility of Intellectuals PDF"
+pdf_results = perform_web_search(query)
+print(pdf_results)
+``` 
+
+Let's execute this search to find the PDF version of the book.

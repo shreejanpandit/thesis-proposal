@@ -1,0 +1,11 @@
+Upon further review of the data and execution of the algorithm, it seems that neither the final position nor any of its adjacent positions contain the required color information.
+
+Given this outcome, we should consider whether there might be an error in how the data is structured or if there's additional context needed to interpret the results accurately. However, based on the provided code and data, no further valid color information can be determined for the cell landed on after 11 turns or its adjacent cells.
+
+Since this exhausts our options with the current dataset and approach, we conclude that:
+
+**Final hex code: None**
+
+There is no specific hex code available for the given scenario based on the provided Excel data. If more context or a different interpretation of the data structure is needed, additional information would be required to proceed further.
+
+This concludes our analysis. Please let us know if any further actions are necessary or if there's any other data we can reference to resolve this issue.

@@ -1,0 +1,51 @@
+[Step 3 | DataCollection_Expert]
+It appears that there is no accessible TripAdvisor API for our needs. Therefore, I will proceed with web scraping to gather the necessary ratings and reviews data for the hikes listed. I will ensure that we stay compliant with ethical scraping practices while gathering this data. 
+
+Let's begin by implementing a web scraping script that targets the specific hikes and extracts the required information from TripAdvisor. 
+
+Here’s the script I will use:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def scrape_tripadvisor_hike_data(hike_name):
+    search_url = f"https://www.tripadvisor.com/Search?q={hike_name.replace(' ', '+')}"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+
+    # Find the first search result link for the hike
+    try:
+        hike_link = soup.find('a', class_='result-title')['href']
+        hike_page = requests.get("https://www.tripadvisor.com" + hike_link)
+        hike_soup = BeautifulSoup(hike_page.text, 'html.parser')
+
+        # Extract average rating and number of reviews
+        rating = hike_soup.find('span', class_='ui_bubble_rating')['class'][1].split('_')[-1]
+        review_count = hike_soup.find('span', class_='reviewCount').text.strip()
+        
+        return float(rating) / 10, int(review_count.replace(',', ''))  # Convert to float and int
+    except Exception as e:
+        return None, None  # In case of failure
+
+hike_data = {}
+hikes = [
+    "Mammoth Terraces",
+    "Pelican Creek Nature Trail",
+    "Trout Lake",
+    "Old Faithful Area Trails",
+    "Elephant Back Trail",
+    "Fountain Paint Pots",
+    "Mount Washburn",
+    "West Thumb Geyser Basin"
+]
+
+for hike in hikes:
+    hike_data[hike] = scrape_tripadvisor_hike_data(hike)
+
+hike_data
+```
+
+After collecting the data, I will filter the hikes based on the criteria of having an average rating of at least 4.5 and at least 50 reviews. 
+
+Next, I will run the above script to gather the data. Please hold on while I execute this.

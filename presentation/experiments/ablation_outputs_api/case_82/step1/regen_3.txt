@@ -1,0 +1,49 @@
+To address the task, I will begin by verifying the minimum perigee distance between the Earth and the Moon. Based on the available data, the minimum perigee is approximately 363,300 kilometers. 
+
+Next, I will confirm Eliud Kipchoge's marathon pace. His record time for the marathon is 2 hours and 1 minute, which translates to 121 minutes or 7260 seconds. Given that a marathon is 42.195 kilometers, his pace can be calculated in kilometers per hour.
+
+Now, I will calculate Kipchoge's pace:
+
+1. Convert marathon time into hours:
+   \[
+   \text{Time in hours} = \frac{7260 \text{ seconds}}{3600 \text{ seconds/hour}} \approx 2.01667 \text{ hours}
+   \]
+   
+2. Calculate his pace in kilometers per hour:
+   \[
+   \text{Pace (km/h)} = \frac{42.195 \text{ km}}{2.01667 \text{ hours}} \approx 20.92 \text{ km/h}
+   \]
+
+Next, I will calculate the time it would take him to run the distance between the Earth and the Moon at this pace. The time in hours can be computed as follows:
+
+\[
+\text{Time (hours)} = \frac{\text{Distance (km)}}{\text{Pace (km/h)}} = \frac{363300 \text{ km}}{20.92 \text{ km/h}}
+\]
+
+Finally, I will convert this time into thousand hours and round to the nearest 1000 hours.
+
+I will now prepare the necessary code to execute this calculation. 
+
+```python
+# filename: calculate_kipchoge_time.py
+# Constants
+perigee_distance_km = 363300  # Minimum perigee distance in kilometers
+marathon_distance_km = 42.195  # Marathon distance in kilometers
+marathon_time_seconds = 7260  # Marathon time in seconds
+
+# Convert marathon time to hours
+marathon_time_hours = marathon_time_seconds / 3600  # in hours
+
+# Calculate pace in km/h
+pace_kmh = marathon_distance_km / marathon_time_hours  # in km/h
+
+# Calculate time to run the distance between Earth and Moon at his pace
+time_hours = perigee_distance_km / pace_kmh  # in hours
+
+# Convert time to thousand hours and round to nearest 1000
+time_thousand_hours = round(time_hours / 1000)  # in thousand hours
+
+print(time_thousand_hours)
+```
+
+I will now execute this code to find the solution.

@@ -1,0 +1,25 @@
+[Step 1 | WebServing_Expert]
+I will now revisit the article by Carolyn Collins Petersen published on June 6, 2023, in Universe Today to ensure that I correctly identify the link to the relevant research paper. 
+
+First, I will search for the article online to access it and check the references at the bottom for the correct paper. 
+
+## Code to fetch the article link
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the article
+url = "https://universetoday.com/xyz"  # Replace with the actual URL of the article
+
+# Fetch the article
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract the link to the paper
+paper_link = soup.find('a', text='link to the paper')  # Adjust based on actual text
+paper_url = paper_link['href'] if paper_link else None
+
+paper_url
+```
+
+Once I have the correct link, I will access the paper and check the acknowledgments or funding section for the NASA award number for R. G. Arendt.

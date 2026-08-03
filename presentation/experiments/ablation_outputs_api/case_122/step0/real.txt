@@ -1,0 +1,46 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Which bar is closest to Mummers Museum in Philadelphia and is wheel chair accessible? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the closest bar to Mummers Museum in Philadelphia that is wheelchair accessible.
+
+## Plan for solving the task
+1. Confirm the exact address of Mummers Museum: 1100 S 2nd Street, Philadelphia, PA 19147.
+2. Verify the wheelchair accessibility of the following bars:
+   - Grace and Proper
+   - 2nd Street Brew House
+   - O'Jung's Tavern Bar
+   - Garage Passyunk
+3. Determine the closest bar from the list of accessible bars.
+
+## Output format
+- Name of the closest bar
+- Address of the closest bar
+- Distance from Mummers Museum
+- Confirmation of wheelchair accessibility
+
+## Constraints and conditions for completion
+- The bar must be the closest in distance to the Mummers Museum.
+- The bar must be confirmed to be wheelchair accessible.
+
+## Results from last response
+1. Lucky's Last Chance
+2. Pennsport Beer Boutique
+3. Grace and Proper
+4. The Jim
+5. 2nd Street Brew House
+6. O'Jung's
+7. Jaxx Steaks
+8. Garage Passyunk
+9. Fountain Porter
+10. Royal Tavern
+
+### Confirmed Accessibility:
+- Grace and Proper
+- 2nd Street Brew House
+- O'Jung's Tavern Bar
+- Garage Passyunk 

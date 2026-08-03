@@ -1,0 +1,19 @@
+To validate the provided sales data for the homes in Pearl City, Hawaii, I will compare the sale prices for both addresses.
+
+1. **2072 Akaikai Loop:** Sold for 850000
+2. **2017 Komo Mai Drive:** Sold for 950000
+
+Now, I will verify which home sold for more in 2022 and confirm the sale price. Based on the data:
+
+- 2017 Komo Mai Drive sold for 950000, which is greater than 2072 Akaikai Loop's sale price of 850000.
+
+I will output the address of the home that sold for more and the corresponding sale price without commas or decimal places.
+
+```python
+# Output the result
+more_expensive_home = "2017 Komo Mai Drive"
+sale_price = 950000
+
+print(more_expensive_home)
+print(sale_price)
+```

@@ -1,0 +1,27 @@
+{
+  "case": 11,
+  "gt_step": 6,
+  "gt_agent": "InformationVerification_Expert",
+  "candidates": [
+    {
+      "step": 4,
+      "agent": "DataAnalysis_Expert",
+      "deviation": 4.571235235038653
+    },
+    {
+      "step": 0,
+      "agent": "Latin_American_Music_Expert",
+      "deviation": 4.494122242290328
+    },
+    {
+      "step": 8,
+      "agent": "InformationVerification_Expert",
+      "deviation": 3.6527604444145285
+    }
+  ],
+  "judge_raw": "{\"step\": 4, \"agent\": \"DataAnalysis_Expert\"}",
+  "pred": {
+    "step": 4,
+    "agent": "DataAnalysis_Expert"
+  }
+}

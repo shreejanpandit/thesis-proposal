@@ -1,0 +1,16 @@
+I realized that instead of scraping the entire discography section, it would be more efficient to directly reference the specific section that lists the studio albums. This will help us extract only the relevant information about Mercedes Sosa's albums published between 2000 and 2009. 
+
+I will modify the approach to focus on finding the specific text within the discography section and then filter that information for the desired time frame. Here’s the updated code to extract the studio album details directly from the relevant section:
+
+```python
+from functions import scrape_wikipedia_section
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Scrape the specific section related to discography
+section_data = scrape_wikipedia_section(url, "Discography")
+print(section_data)
+```
+
+Computer_terminal, please execute this code to retrieve the studio album information.

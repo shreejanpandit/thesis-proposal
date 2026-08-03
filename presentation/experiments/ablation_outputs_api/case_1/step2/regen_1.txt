@@ -1,0 +1,14 @@
+```python
+# The column names have been successfully identified. Now, I will proceed to extract the street numbers and count the even-numbered addresses.
+
+# Extract the street numbers from the 'Street Address' column
+data['Street Number'] = data['Street Address'].str.extract(r'(\d+)').astype(int)
+
+# Filter for clients with even-numbered addresses (facing west)
+even_address_clients = data[data['Street Number'] % 2 == 0]
+
+# Count the number of clients with even-numbered addresses
+num_even_address_clients = len(even_address_clients)
+
+num_even_address_clients
+```

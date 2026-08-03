@@ -1,0 +1,35 @@
+To proceed effectively, I will first gather historical weather data for Houston, Texas, specifically focusing on daily maximum temperatures for the month of June from 2020 to 2023. I will then analyze this data to determine how many days had a maximum temperature exceeding 95°F. I will use a reliable dataset, such as the National Oceanic and Atmospheric Administration (NOAA) database, to ensure accuracy.
+
+Once I have the data, I will load it into a Pandas DataFrame, filter it for June, and calculate the percentage of days exceeding 95°F. Here's the code to accomplish this:
+
+```python
+# filename: analyze_houston_weather.py
+import pandas as pd
+import requests
+
+# Step 1: Define the URL for the historical weather data (example URL, please replace with actual source)
+url = "https://example.com/houston_weather_data.csv"
+
+# Step 2: Load the data
+data = pd.read_csv(url)
+
+# Step 3: Convert the date column to datetime format
+data['date'] = pd.to_datetime(data['date'])
+
+# Step 4: Filter for Houston and the month of June
+june_data = data[(data['city'] == 'Houston') & (data['date'].dt.month == 6)]
+
+# Step 5: Count the number of days with max temperature over 95°F
+hot_days = june_data[june_data['max_temp_f'] > 95].shape[0]
+
+# Step 6: Calculate the total number of June days across the years
+total_days = june_data.shape[0]
+
+# Step 7: Calculate the percentage of hot days
+percentage_hot_days = (hot_days / total_days) * 100
+
+# Step 8: Output the result
+print(f"The likelihood of hitting a day with a max temperature over 95°F in June in Houston is {percentage_hot_days:.2f}%.")
+```
+
+Please execute this code to retrieve and analyze the data. After execution, I will review the output to confirm the percentage of days with temperatures exceeding 95°F.

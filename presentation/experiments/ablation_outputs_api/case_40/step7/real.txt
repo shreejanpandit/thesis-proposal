@@ -1,0 +1,17 @@
+The intermediate values are as follows:
+
+- Iteration 1: \( x_n = -5.0 \), \( x_{n+1} = -4.9375 \)
+- Iteration 2: \( x_n = -4.9375 \), \( x_{n+1} = -4.936105444345276 \)
+- Iteration 3: \( x_n = -4.936105444345276 \), \( x_{n+1} = -4.9361047573920285 \)
+
+The values confirm that the convergence to four decimal places (i.e., \( -4.9361 \)) occurs at the third iteration. Therefore, the smallest \( n \) where \( x_n \) converges to four decimal places is indeed 3.
+
+All verification steps are consistent and correct, validating the solution.
+
+Final results:
+- The smallest \( n \): 3
+- The value of \( x_n \) after convergence: -4.9361047573920285
+
+Since everything checks out, I am concluding the task with the appropriate result.
+
+TERMINATE

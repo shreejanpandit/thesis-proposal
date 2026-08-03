@@ -1,0 +1,30 @@
+```python
+# filename: test_sum_of_squares_even.py
+import unittest
+
+def sum_of_squares_even(numbers):
+    sum_squares = 0
+    for num in numbers:
+        if num % 2 == 0:
+            sum_squares += num ** 2
+    return sum_squares
+
+class TestSumOfSquaresEven(unittest.TestCase):
+
+    def test_with_regular_numbers(self):
+        self.assertEqual(sum_of_squares_even([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), 220)
+
+    def test_with_empty_list(self):
+        self.assertEqual(sum_of_squares_even([]), 0)
+
+    def test_with_no_even_numbers(self):
+        self.assertEqual(sum_of_squares_even([1, 3, 5, 7]), 0)
+
+    def test_with_all_even_numbers(self):
+        self.assertEqual(sum_of_squares_even([2, 4, 6]), 56)
+
+if __name__ == '__main__':
+    unittest.main()
+```
+
+Run this script to verify the functionality of the `sum_of_squares_even` function through unit testing. The output will confirm if the function behaves as expected in different scenarios.

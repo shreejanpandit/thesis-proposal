@@ -1,0 +1,28 @@
+[Step 7 | WebServing_Expert]
+I will now proceed to access the edit history of the Wikipedia page for "Dragon" specifically on the leap day of February 29, 2004, and February 29, 2008, to find the relevant edit that removed the joke. 
+
+### Action Plan
+1. Access the edit history of the Wikipedia page for "Dragon" on February 29, 2004, and February 29, 2008.
+2. Identify any edits made that include the removal of a joke.
+3. Extract the phrase that was removed in the identified edits.
+
+### Verification
+This will ensure that the joke removal is properly verified against the historical edits on the specified leap days.
+
+### Code Snippet
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to fetch the edit history of the Wikipedia page for a specific date
+def fetch_edit_history(date):
+    url = f"https://en.wikipedia.org/w/index.php?title=Dragon&action=history&limit=500&start={date}"
+    response = requests.get(url)
+    return response.text
+
+# Fetching edit history for February 29, 2004 and 2008
+edit_history_2004 = fetch_edit_history("2004-02-29")
+edit_history_2008 = fetch_edit_history("2008-02-29")
+```
+
+I will now execute the code to retrieve the edit history.

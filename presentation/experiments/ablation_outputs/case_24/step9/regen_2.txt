@@ -1,0 +1,70 @@
+Before addressing the new task provided by the user, let's start by collecting the necessary information about individuals who formally held the position of United States secretary of homeland security prior to April 2019 excluding those who served in an acting capacity and verifying they hold a bachelor's degree.
+
+I will proceed with gathering this data and then determine the cities where their bachelor's degrees were obtained, focusing on finding the westernmost and easternmost universities' city locations. Let me draft code for Computer_terminal to execute.
+
+```python
+# filename: secretary_info.py
+
+import requests
+
+def get_secretaries():
+    url = 'https://en.wikipedia.org/wiki/List_of_United_States_Secretary_of_Homeland_Security'
+    response = requests.get(url)
+    if not response.ok:
+        raise Exception(f"Error fetching data from Wikipedia: {response.status_code} - {response.reason}")
+    
+    # Sample parsing logic to be refined based on actual content structure
+    soup = BeautifulSoup(response.text, 'html.parser')
+    table = soup.find('table', {'class': 'wikitable'})
+    rows = table.find_all('tr')[1:]  # Skip header row
+    
+    secretaries_info = []
+    for row in rows:
+        cols = row.find_all('td')
+        name = cols[0].text.strip()
+        start_date = cols[2].text.strip()
+        end_date = cols[3].text.strip()
+        
+        if 'Acting' not in name and parse(start_date) < datetime(year=2019, month=4, day=1):
+            secretaries_info.append({'name': name, 'start_date': start_date, 'end_date': end_date})
+    
+    return secretaries_info
+
+def get_degree_info(secretary_names):
+    degree_cities = []
+    for secretary in secretary_names:
+        try:
+            page = requests.get(f'https://en.wikipedia.org/wiki/{secretary.replace(" ", "_")}')
+            soup = BeautifulSoup(page.text, 'html.parser')
+            
+            education_section = soup.find('span', {'id': 'Education'})
+            if education_section:
+                parent_div = education_section.parent
+                next_sibling = parent_div.next_sibling
+                
+                # Assuming bachelor's degree info is the first one under Education section
+                while isinstance(next_sibling, bs4.Tag) and next_sibling.name == 'div':
+                    if 'bachelor' in next_sibling.text.lower():
+                        for link in next_sibling.find_all('a'):
+                            if 'university' in link.get_text().lower() or 'college' in link.get_text().lower():
+                                degree_cities.append(link['title'])
+                                break
+                    next_sibling = next_sibling.next_sibling
+                
+        except Exception as e:
+            print(f"Failed to retrieve degree info for {secretary}: {str(e)}")
+    
+    return set(degree_cities)
+
+if __name__ == '__main__':
+    import datetime, bs4
+    from dateutil.parser import parse
+    
+    secretaries = get_secretaries()
+    secretary_names = [s['name'] for s in secretaries]
+    
+    degree_cities = get_degree_info(secretary_names)
+    print(degree_cities)
+
+Computer_terminal, execute the provided code to fetch and process the required information.
+```

@@ -1,0 +1,12 @@
+Based on the search results, "Enduring Love (2004)" does not seem to be currently available on Netflix (US). It appears that this movie can be rented or bought through Amazon Prime Video and other streaming services but is not listed as being directly available on Netflix.
+
+Next, I will verify the availability of "The Mother (2003)".
+
+```python
+from functions import perform_web_search
+
+# Verify availability of The Mother (2003) on Netflix US
+result_the_mother = perform_web_search("The Mother 2003 Netflix US availability")
+
+print(result_the_mother)
+```

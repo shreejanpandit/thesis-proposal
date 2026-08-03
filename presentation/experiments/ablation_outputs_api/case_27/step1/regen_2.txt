@@ -1,0 +1,18 @@
+## Plan
+I will utilize the Bing Search API to find the world record time for the track "Sweet Sweet Canyon" in 150cc mode as of June 7, 2023. After gathering the information, I will ensure to verify its accuracy through cross-referencing multiple sources.
+
+## Execution
+```python
+import requests
+
+def fetch_world_record(track_name, mode, date):
+    query = f"{track_name} world record time {mode} as of {date}"
+    url = f"https://api.bing.microsoft.com/v7.0/search?q={query}"
+    headers = {"Ocp-Apim-Subscription-Key": "YOUR_BING_SEARCH_API_KEY"}
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()
+    return response.json()
+
+record_data = fetch_world_record("Sweet Sweet Canyon", "150cc", "June 7, 2023")
+print(record_data)
+```

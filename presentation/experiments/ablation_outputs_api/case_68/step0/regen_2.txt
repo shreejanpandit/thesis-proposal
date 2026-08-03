@@ -1,0 +1,49 @@
+To find the two U.S. cities where presidents were born that are the farthest apart from west to east, I will first gather the relevant cities and their coordinates. Then, I will calculate the distances and identify the two that are farthest apart. Let's proceed with this plan.
+
+1. Compile a list of U.S. cities where presidents were born along with their geographical coordinates.
+2. Calculate the distance between each pair of cities.
+3. Identify the two cities that are farthest apart, and ensure they are listed in alphabetical order.
+
+Now, I'll initiate the data collection process. 
+
+```python
+# List of U.S. cities where presidents were born with their coordinates (latitude, longitude)
+president_birthplaces = {
+    "Barack Obama": ("Honolulu, HI", (21.3069, -157.8583)),
+    "George Washington": ("Westmoreland County, VA", (38.2998, -76.6356)),
+    "Thomas Jefferson": ("Shadwell, VA", (37.5752, -78.4373)),
+    "Abraham Lincoln": ("Hodgenville, KY", (37.5595, -85.7401)),
+    "Jimmy Carter": ("Plains, GA", (32.1113, -84.3660)),
+    "Franklin D. Roosevelt": ("Hyde Park, NY", (41.7750, -73.9330)),
+    "John F. Kennedy": ("Brookline, MA", (42.3184, -71.1212)),
+    "Ronald Reagan": ("Tampico, IL", (41.4779, -89.2005)),
+    "Harry S. Truman": ("Lamar, MO", (37.1512, -94.2380)),
+    "Calvin Coolidge": ("Plymouth Notch, VT", (43.5707, -72.7089)),
+}
+
+# Function to calculate distance between two points given their coordinates
+from geopy.distance import great_circle
+
+def find_farthest_cities(birthplaces):
+    max_distance = 0
+    farthest_cities = ("", "")
+    
+    cities = list(birthplaces.keys())
+    for i in range(len(cities)):
+        for j in range(i + 1, len(cities)):
+            city1, coords1 = birthplaces[cities[i]]
+            city2, coords2 = birthplaces[cities[j]]
+            distance = great_circle(coords1, coords2).miles
+            
+            if distance > max_distance:
+                max_distance = distance
+                farthest_cities = (city1, city2)
+
+    return sorted(farthest_cities)
+
+# Finding the farthest cities
+farthest_cities = find_farthest_cities(president_birthplaces)
+farthest_cities
+```
+
+Now, I will execute the code to get the result.

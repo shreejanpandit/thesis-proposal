@@ -1,0 +1,30 @@
+It seems there was an indentation error in the Python code provided. Let's fix the indentation and try running the code again. Before that, ensure that the CSV file `apple_stock_data.csv` is downloaded from Google Finance and available in the current working directory.
+
+Here is the corrected Python code:
+
+```python
+import pandas as pd
+
+# Assuming the file 'apple_stock_data.csv' is in the current directory
+csv_file_path = 'apple_stock_data.csv'
+
+# Load the data into a pandas DataFrame
+df = pd.read_csv(csv_file_path)
+
+# Convert the date column to datetime
+df['Date'] = pd.to_datetime(df['Date'])
+
+# Filter the rows where the closing price is greater than $50
+df_filtered = df[df['Close'] > 50]
+
+# Find the first date where the closing price went above $50
+first_date_above_50 = df_filtered['Date'].min()
+
+# Extract the year from that date
+first_year_above_50 = first_date_above_50.year
+
+# Output the result
+print(f"The first year Apple stock went above $50 was: {first_year_above_50}")
+```
+
+Let's execute this corrected code.

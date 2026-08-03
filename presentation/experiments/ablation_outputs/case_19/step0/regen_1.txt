@@ -1,0 +1,19 @@
+Based on the provided list of items, I will write a Python script to categorize them into vegetables while ensuring no botanical fruits are mistakenly included in this category. The final output should be an alphabetically sorted, comma-separated string containing only vegetable items.
+
+Let's proceed with writing and executing the code now.
+```python
+# filename: grocery_list_vegetables.py
+
+items = ["milk", "eggs", "flour", "whole bean coffee", "Oreos", "sweet potatoes", "fresh basil", "plums", "green beans", "rice", "corn", "bell pepper", "whole allspice", "acorns", "broccoli", "celery", "zucchini", "lettuce", "peanuts"]
+
+# Define a set of vegetable items.
+vegetables = ["green beans", "corn", "bell pepper", "broccoli", "celery", "zucchini", "lettuce"]
+
+# Filter and sort the vegetables from the list provided.
+filtered_vegetables = sorted([item for item in items if item in vegetables])
+
+# Join to form a comma-separated string.
+vegetable_string = ', '.join(filtered_vegetables)
+
+print(vegetable_string)
+```

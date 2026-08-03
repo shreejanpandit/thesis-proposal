@@ -1,0 +1,31 @@
+To address the issue with the previous attempt to scrape the discography section, I'll change the approach by searching for the discography section in a different way. Instead of looking for a specific HTML structure, I will retrieve the entire text from the Wikipedia page and then search for the discography section using string matching.
+
+Here's the updated code to extract the relevant information:
+
+```python
+import requests
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the page content
+response = requests.get(url)
+content = response.text
+
+# Locate the discography section by finding the text around it
+start_index = content.find('Discography')
+end_index = content.find('References', start_index)
+
+# Extract the discography text
+discography_text = content[start_index:end_index]
+
+# Split the text into lines and filter for albums between 2000 and 2009
+albums = []
+for line in discography_text.splitlines():
+    if any(year in line for year in map(str, range(2000, 2010))):
+        albums.append(line.strip())
+
+print(albums)
+```
+
+Computer_terminal, please run this code to extract the album names and release years from the discography section of the Wikipedia page for Mercedes Sosa.

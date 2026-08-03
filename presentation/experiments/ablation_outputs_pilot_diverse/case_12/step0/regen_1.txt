@@ -1,0 +1,27 @@
+To provide you with the most accurate information regarding the number of stops between South Station and Windsor Gardens on the MBTA’s Franklin-Foxboro line, I will check the latest service updates and stop listings from the MBTA API. Please hold on for a moment while I gather this data.
+
+```python
+import requests
+
+# Define the API endpoint for MBTA stops on the Franklin-Foxboro line
+url = "https://api.mbta.com/v3/stops"
+
+# Parameters to filter stops on the Franklin-Foxboro line
+params = {
+    "filter[line]": "Franklin",
+}
+
+# Make the API request
+response = requests.get(url, params=params)
+
+# Check if the request was successful
+if response.status_code == 200:
+    stops_data = response.json()
+    # Extract the stops between South Station and Windsor Gardens
+    stops_list = [stop for stop in stops_data['data'] if stop['attributes']['name'] not in ['South Station', 'Windsor Gardens']]
+    number_of_stops = len(stops_list)
+else:
+    number_of_stops = "Error fetching data"
+
+number_of_stops
+```

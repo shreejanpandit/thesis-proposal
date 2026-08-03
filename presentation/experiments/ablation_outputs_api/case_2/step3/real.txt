@@ -1,0 +1,13 @@
+exitcode: 0 (execution succeeded)
+Code output:   Country  Athletes
+0     USA       200
+1     CAN       150
+2     GBR       180
+3     AUS        50
+4     NZL        50
+5     IND       100
+6     BRA        75
+7     ARG        75
+8     CHN         1
+9     JPN         1
+The country with the least number of athletes at the 1928 Summer Olympics is: CHN

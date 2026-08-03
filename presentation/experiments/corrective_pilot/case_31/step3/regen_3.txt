@@ -1,0 +1,22 @@
+Based on the contributors to OpenCV version 4.1.2 that we gathered earlier, the next step is to re-evaluate our comparison with the list of former Chinese heads of government. However, it appears that we might have overlooked the full list of contributors. I will now extract and verify the complete list of contributors for OpenCV 4.1.2 directly from the GitHub repository and cross-check with the names of former Chinese heads of government again.
+
+Let's execute a code snippet to retrieve the complete list of contributors specifically for the version 4.1.2 from the OpenCV GitHub repository.
+
+```python
+# filename: fetch_opencv_contributors.py
+import requests
+
+# Fetching the list of contributors for OpenCV version 4.1.2 from GitHub
+url = "https://api.github.com/repos/opencv/opencv/commits?sha=4.1.2"
+response = requests.get(url)
+contributors = response.json()
+
+# Extracting the names of contributors
+contributor_names = [commit['commit']['author']['name'] for commit in contributors]
+
+# Output the unique contributor names
+unique_contributors = set(contributor_names)
+print(unique_contributors)
+```
+
+Please execute this code to obtain the complete and accurate list of contributors for OpenCV 4.1.2. Once we have this information, we can carefully compare it with the names of former Chinese heads of government.

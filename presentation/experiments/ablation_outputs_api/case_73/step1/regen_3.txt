@@ -1,0 +1,28 @@
+## Plan
+1. I will search for the official script of Series 9, Episode 11 of Doctor Who.
+2. I will extract the first scene heading from the script.
+3. I will ensure the extracted setting is accurate and matches the user's request.
+
+## Execution
+I will utilize a web scraping script to find the official script and extract the required information. 
+
+```python
+# filename: extract_doctor_who_script.py
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Doctor Who script for Series 9, Episode 11
+url = "https://example.com/doctor-who-s9e11-script"  # Placeholder URL
+
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find the first scene heading (assuming it is marked with a specific tag)
+first_scene_heading = soup.find('h1')  # Adjust the tag based on actual structure
+if first_scene_heading:
+    print(first_scene_heading.text.strip())
+else:
+    print("Scene heading not found.")
+```
+
+I will now execute this code to retrieve the scene heading.

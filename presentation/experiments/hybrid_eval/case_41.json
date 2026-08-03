@@ -1,0 +1,24 @@
+{
+  "case": 41,
+  "gt_step": 1,
+  "gt_agent": "Tizin_Translation_Expert",
+  "candidates": [
+    {
+      "step": 3,
+      "agent": "Verification_Expert",
+      "deviation": 7.219089631023079
+    },
+    {
+      "step": 0,
+      "agent": "TizinGrammar_Expert",
+      "deviation": 5.631210491457011
+    },
+    {
+      "step": 2,
+      "agent": "Verification_Expert",
+      "deviation": 4.088010057165217
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Verification_Expert\"}",
+  "pred": null
+}

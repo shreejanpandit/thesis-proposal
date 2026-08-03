@@ -1,0 +1,20 @@
+[Step 2 | WebServing_Expert]
+Accessing the link to the paper mentioned at the bottom of Carolyn Collins Petersen's article. I will check for the relevant paper regarding the observations made by the team, specifically focusing on the acknowledgments section to identify the NASA award number associated with R. G. Arendt's work.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the article
+url = "https://www.universetoday.com/161812/there-are-hundreds-of-mysterious-filaments-at-the-center-of-the-milky-way/"
+
+# Fetching the article
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Finding the link to the paper
+paper_link = soup.find('a', text='the paper')['href']  # Assuming the link is provided as 'the paper'
+paper_link
+```
+
+I will run this code to find the link to the paper. Once retrieved, I will access the paper to find the necessary information.

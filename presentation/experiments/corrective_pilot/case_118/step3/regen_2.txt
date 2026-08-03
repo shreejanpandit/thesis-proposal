@@ -1,0 +1,54 @@
+It appears that the required weather data file `houston_weather_june_2020_2023.csv` is missing. To proceed, I will first gather historical weather data for Houston, Texas during June from 2020 to 2023. We can source this data from a reputable weather database or API.
+
+Once we have the data, I will create a CSV file with the appropriate structure, including columns for the date and maximum temperature. After generating the file, we will re-run the analysis to determine the percentage of days exceeding 95°F.
+
+Let me outline the next steps to retrieve and save the historical weather data. 
+
+1. **Gather Historical Weather Data**: Use an API like OpenWeatherMap or a weather dataset repository to download the data for the specified period.
+2. **Create the CSV File**: Organize the data into a CSV format with the necessary columns.
+
+I will implement the first step to fetch the data and create the CSV file. Here's a Python script that can assist in downloading the data and formatting it correctly.
+
+```python
+# filename: fetch_and_create_weather_data.py
+
+import pandas as pd
+import requests
+from datetime import datetime, timedelta
+
+# Function to fetch weather data
+def fetch_weather_data(start_date, end_date, location):
+    # Dummy API URL; replace with actual weather API URL and parameters
+    api_url = f"https://api.weather.com/v1/location/{location}/historical.json"
+    
+    # Fetch data (this part will need to be customized with valid API calls)
+    response = requests.get(api_url)
+    
+    # This is a placeholder; you'll need to process the actual response.
+    # Assume we get a JSON response with 'date' and 'max_temp' fields.
+    weather_data = response.json()  
+    return weather_data
+
+# Generate dates for June 2020 to 2023
+def generate_june_dates():
+    dates = []
+    for year in range(2020, 2024):
+        for day in range(1, 31):
+            if datetime(year, 6, day).month == 6:
+                dates.append(datetime(year, 6, day).strftime('%Y-%m-%d'))
+    return dates
+
+# Main function to create mock data
+def create_weather_csv():
+    dates = generate_june_dates()
+    location = "Houston,TX"  # Example location
+    weather_data = fetch_weather_data("2020-06-01", "2023-06-30", location)
+
+    # Convert fetched data into DataFrame (assuming a format for demonstration)
+    df = pd.DataFrame(weather_data)
+    df.to_csv('houston_weather_june_2020_2023.csv', index=False)
+
+create_weather_csv()
+```
+
+This script is designed to fetch weather data and create a CSV file. Please run this script to generate the necessary data file. Once the file is created successfully, we can analyze it to determine the likelihood of exceeding 95°F in June.

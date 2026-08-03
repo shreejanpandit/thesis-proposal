@@ -1,0 +1,16 @@
+To extract the page numbers recommended by Professor Willowbrook for your Calculus mid-term exam preparation, I will first transcribe the audio file into text. Then, using string manipulation techniques, I'll isolate and sort the mentioned page numbers before presenting them in a comma-delimited list.
+
+Let's proceed with transcription and extraction of the relevant information.
+```python
+from pydub import AudioSegment
+from speech_recognition import Recognizer, AudioFile
+
+# Load audio file and transcribe it to text
+recognizer = Recognizer()
+audio_file = "Homework.mp3"
+with AudioFile(audio_file) as source:
+    audio_data = recognizer.record(source)
+text_from_audio = recognizer.recognize_google(audio_data)
+
+print(text_from_audio)
+```

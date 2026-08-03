@@ -1,0 +1,49 @@
+The output indicates that the final position does not contain color information, which suggests that we may need to check adjacent cells for valid color data. To address this, I will implement a function to examine the adjacent cells around the final position. 
+
+Here’s the plan:
+1. Use the final position from the path to check adjacent cells.
+2. If an adjacent cell contains valid color information, retrieve and convert it to a hex code.
+3. If no valid colors are found in adjacent cells, return an appropriate message.
+
+I will now code this solution:
+
+```python
+# filename: check_adjacent_cells.py
+
+import pandas as pd
+from collections import deque
+
+# Load the Excel file
+file_path = '../2023/validation/65afbc8a-89ca-4ad5-8d62-355bb401f61d.xlsx'
+sheet_data = pd.read_excel(file_path, sheet_name='Sheet1', header=None)
+
+# Final position after 11 turns
+final_position = (14, 8)
+
+# Function to check adjacent cells for color information
+def check_adjacent_cells(final_position, sheet_data):
+    adjacent_positions = [(final_position[0] + dx, final_position[1] + dy) for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]]
+    for pos in adjacent_positions:
+        if 0 <= pos[0] < sheet_data.shape[0] and 0 <= pos[1] < sheet_data.shape[1]:
+            cell_color = sheet_data.iloc[pos[0], pos[1]]
+            if pd.notna(cell_color) and cell_color != '':
+                return cell_color
+    return None
+
+# Check adjacent cells for color information
+adjacent_color = check_adjacent_cells(final_position, sheet_data)
+
+if adjacent_color:
+    # Convert to hex code if a color is found
+    def convert_to_hex(color_value):
+        if isinstance(color_value, str) and color_value.startswith('#'):
+            return color_value[1:]
+        raise ValueError("Unsupported color format")
+
+    final_hex_code = convert_to_hex(adjacent_color)
+    print("Final hex code from adjacent cells:", final_hex_code)
+else:
+    print("No valid color information found in adjacent cells.")
+```
+
+Let's execute this code to check for color information in adjacent cells.

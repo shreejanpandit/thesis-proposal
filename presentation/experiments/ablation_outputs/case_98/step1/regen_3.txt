@@ -1,0 +1,68 @@
+To address this riddle, I will develop a Python simulation based on the rules provided. This involves modeling the random firing of pistons for each ball position and tracking which balls are ejected throughout numerous iterations to determine their ejection frequency accurately.
+
+Here's how I'll proceed:
+
+1. Initialize an array representing the 100 ping-pong balls in sequence from 1 to 100.
+2. Simulate placing the first three balls on a platform with three pistons, positioned as described.
+3. Use random number generation for simulating the firing of one of the three pistons at each step, according to the game rules given.
+4. Keep track of which balls are ejected through each iteration by updating positions and advancing new balls from the ramp onto the platform when necessary.
+5. Run a large quantity (like 100k) of such iterations to gather enough data about ejection frequencies for all balls.
+
+After completing these steps, I'll calculate the frequency of each ball being ejected across iterations to identify which one has the highest probability of getting picked in the final round and thus winning you the grand prize. Let me start coding this simulation now.
+```python
+import random
+
+def simulate_game(num_balls=100, num_iterations=100000):
+    # Initialize an array for balls
+    balls = list(range(1, num_balls + 1))
+    
+    ejection_frequency = [0] * num_balls
+    
+    for _ in range(num_iterations):
+        platform = [balls.pop(0) for _ in range(3)]
+        
+        while len(platform) == 3:
+            # Randomly select a piston to fire (0, 1, or 2)
+            fired_piston = random.randint(0, 2)
+
+            if fired_piston == 0:  # Fire the first piston
+                ejection_frequency[platform.pop(0) - 1] += 1
+                platform.extend([balls.pop(0), balls.pop(0)])
+            
+            elif fired_p Piston fired positions and effects on ball advancement need to be correctly implemented in the simulation.
+
+Let's continue implementing the logic for advancing balls when a piston fires.
+```python
+def simulate_game(num_balls=100, num_iterations=100000):
+    ejection_frequency = [0] * num_balls
+    
+    for _ in range(num_iterations):
+        platform = [0, 0, 0]
+        
+        # Initialize the first three balls on the platform
+        platform[0], platform[1], platform[2] = 1, 2, 3
+        
+        balls_on_ramp = list(range(4, num_balls + 1))
+        
+        while len(platform) == 3:
+            fired_piston = random.randint(0, 2)
+
+            if fired_piston == 0:  # Fire the first piston
+                ejection_frequency[platform.pop(0) - 1] += 1
+                platform.extend([balls_on_ramp.pop(0), balls_on_ramp.pop(0)])
+            
+            elif fired_piston == 1:  # Fire the second piston
+                ejection_frequency[platform.pop(0) - 1] += 1
+                platform[0], platform[1], platform[2] = platform[1], balls_on_ramp.pop(0), balls_on_ramp.pop(0)
+            
+            elif fired_piston == 2:  # Fire the third piston
+                ejection_frequency[platform.pop(0) - 1] += 1
+                platform[0], platform[1], platform[2] = platform[1], platform[2], balls_on_ramp.pop(0)
+    
+    return ejection_frequency
+
+# Run the simulation and find out which ball is ejected most frequently
+ejection_frequencies = simulate_game()
+most_likely_ball_to_win = ejection_frequencies.index(max(ejection_frequencies)) + 1
+print(most_likely_ball_to_win)
+```

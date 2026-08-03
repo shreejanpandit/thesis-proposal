@@ -1,0 +1,14 @@
+I have reviewed the search result from the USGS article mentioned in Search Result 1, but I wasn't able to find the exact year of the first sighting of the American Alligator west of Texas.
+
+Based on my data access and analysis capabilities, I'm looking to find a more detailed dataset from the USGS regarding the specific sighting. However, it seems we might need a specific historical record search within the USGS database.
+
+I'll use an advanced search query to further narrow down and find precise historical sighting data for the American Alligator west of Texas. Let's search for detailed USGS records.
+
+```python
+from functions import perform_web_search
+
+results = perform_web_search("USGS historical records American Alligator sightings west of Texas year")
+print(results)
+```
+
+Computer_terminal, please execute the code above.

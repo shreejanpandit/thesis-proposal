@@ -1,0 +1,18 @@
+I realized that the initial search may not have provided the most reliable information regarding the world record time for "Sweet Sweet Canyon" in Mario Kart 8 Deluxe. Therefore, I will refine my search query to focus on more reputable sources, specifically looking for official leaderboards or community-recognized time records as of June 7, 2023. 
+
+Here is the new search query: "Mario Kart 8 Deluxe Sweet Sweet Canyon 150cc world record time June 2023 leaderboard."
+
+Let's execute this revised search query to gather accurate and trustworthy information.
+
+```python
+from functions import perform_web_search
+
+query = "Mario Kart 8 Deluxe Sweet Sweet Canyon 150cc world record time June 2023 leaderboard"
+search_results = perform_web_search(query, count=10)
+
+# Print the search results for review
+for result in search_results:
+    print(result['name'], result['url'], result['snippet'])
+``` 
+
+Computer_terminal, please execute the above code to fetch the updated search results.

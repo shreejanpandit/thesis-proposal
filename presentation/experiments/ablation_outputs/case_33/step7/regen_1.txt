@@ -1,0 +1,20 @@
+Now that the PDF should be available, let's extract the text from page 11 and identify the second-to-last paragraph and its associated endnote.
+
+Since we have the necessary file in place, here is the updated extraction code:
+
+```python
+from functions import extract_pdf_text
+
+# Path to the downloaded PDF of the book (assume the PDF is named 'responsibility_of_intellectuals.pdf')
+pdf_path = 'responsibility_of_intellectuals.pdf'
+
+# Extract text from page 10 (page numbers are 0-based for extraction)
+page_number = 10
+page_text = extract_pdf_text(pdf_path, page_number)
+
+print(page_text)
+```
+
+This script will help us get the content of page 11 and we can manually inspect it to locate the required endnote and date. Please confirm once you have the file in place so that I may execute this code block.
+
+Let me know when you're ready with the PDF, then proceed to the next steps for extraction and verification.

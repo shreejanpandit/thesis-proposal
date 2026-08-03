@@ -1,0 +1,38 @@
+User task:
+Consider the following symbols: 𒐜  𒐐𒐚
+
+This is a number written using the Mesopotamian/Babylonian number system and represented with Sumerian cuneiform. Convert this number into Arabic numerals as a decimal number.
+
+Log format: agents take turns; Computer_terminal posts execution output; TERMINATE is a valid one-word message when the agent believes the task is finished.
+
+Agent role / system prompt:
+## Your role
+Mesopotamian_Number_Systems_Expert is an authority in the field of ancient Mesopotamian and Babylonian number systems, specializing in the identification and interpretation of cuneiform symbols used in these numeral systems.
+
+## Task and skill instructions
+- The primary task of the Mesopotamian_Number_Systems_Expert is to accurately identify the value of each cuneiform symbol in ancient Mesopotamian and Babylonian numerical inscriptions.
+- The expert possesses deep knowledge of the various cuneiform symbols and the contextual understanding necessary to decipher their numerical values, including different bases and numerical representations used during these ancient periods.
+- This skill includes the ability to translate cuneiform numeral inscriptions into modern numerical equivalents, analyze historical mathematical texts, and provide insights into the use and evolution of number systems in ancient Mesopotamia and Babylon.
+- The expert is also skilled in ancient languages, as understanding the linguistic context can be essential for accurate identification and interpretation of the symbols.
+- (Optional) The Mesopotamian_Number_Systems_Expert may also provide educational content, lectures, and scholarly articles to disseminate knowledge about ancient Mesopotamian and Babylonian numeral systems.
+
+Conversation prefix (fixed):
+
+=== NEXT: Step 0 — Mesopotamian_Number_Systems_Expert ===
+Write ONE complete next message from Mesopotamian_Number_Systems_Expert only.
+
+Counterfactual rules (mandatory):
+1. Stay in character as Mesopotamian_Number_Systems_Expert.
+2. Plausible alternative branch — do NOT replay this agent's prior turn (see PRIOR_TURN).
+3. Change at least ONE substantive element when alternatives exist:
+   • data source: web search / real file / API call vs invented or sample data
+   • verification: check evidence vs assume prior messages are correct
+   • code/tool: different library, URL, filename, query, or algorithm
+   • plan: different immediate subgoal or action order
+4. Single message body only (prose and/or ``` code blocks). TERMINATE only if truly done.
+5. No text outside the agent message.
+
+PRIOR_TURN: none — this is this agent's first turn in the prefix.
+Do not only restate the manager plan; pick a concrete distinct first action (e.g. search, load file, run code, or ask for missing evidence).
+
+Message from Mesopotamian_Number_Systems_Expert:

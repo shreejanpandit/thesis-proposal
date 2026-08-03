@@ -1,0 +1,20 @@
+To identify the names of former Chinese heads of government, I will compile a list of notable leaders and their names in both Mandarin and their Latin transliterations. I will then cross-reference this list with the contributors to OpenCV 4.1.2. 
+
+First, I will gather the names of former heads of government from a reliable historical source. This includes leaders such as Mao Zedong (毛泽东), Zhou Enlai (周恩来), Deng Xiaoping (邓小平), Jiang Zemin (江泽民), and Hu Jintao (胡锦涛). 
+
+Next, I will search for the list of contributors to OpenCV 4.1.2 from the official OpenCV GitHub repository. 
+
+I will proceed with this search now. 
+
+```python
+import requests
+
+# Fetching contributors from OpenCV 4.1.2 GitHub repository
+url = "https://api.github.com/repos/opencv/opencv/contributors?per_page=100"
+response = requests.get(url)
+contributors = response.json()
+
+# Extracting names of contributors
+contributor_names = [contributor['login'] for contributor in contributors]
+contributor_names
+```

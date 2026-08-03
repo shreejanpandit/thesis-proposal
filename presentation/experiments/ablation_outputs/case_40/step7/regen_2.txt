@@ -1,0 +1,11 @@
+From the results, we observe that Newton's Method converges to four decimal places after 3 iterations:
+
+- Iteration 1: \( x_n = -5.0 \), \( x_{n+1} = -4.9375 \)
+- Iteration 2: \( x_n = -4.9375 \), \( x_{n+1} = -4.936105444345276 \)
+- Iteration 3: \( x_n = -4.936105444345276 \), \( x_{n+1} = -4.9361047573920285 \)
+
+The smallest \( n \) where the value of \( x_n \) converges to four decimal places is 3, with the final converged value being approximately -4.9361.
+
+Thus, the solution to the problem is verified and correct.
+
+TERMINATE.

@@ -1,0 +1,15 @@
+Let's perform a web search to find the Word of the Day from June 27, 2022.
+
+I will now request the Computer_terminal to perform a web search.
+
+```python
+from functions import perform_web_search
+
+query = "Merriam-Webster Word of the Day June 27, 2022"
+results = perform_web_search(query, count=1)
+
+for result in results:
+    print(result)
+```
+
+This will help us identify the Word of the Day and any relevant details for June 27, 2022.

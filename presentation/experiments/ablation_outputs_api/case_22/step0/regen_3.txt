@@ -1,0 +1,50 @@
+## Plan
+I will first extract the audio content from the provided `Homework.mp3` file, then use speech recognition to convert the audio to text. After obtaining the text, I will look for any mentions of page numbers related to the recommended reading for the Calculus mid-term. Finally, I will compile the extracted page numbers into a comma-delimited list in ascending order.
+
+## Code
+```python
+# filename: extract_page_numbers.py
+import speech_recognition as sr
+import re
+
+# Function to extract page numbers from the audio file
+def extract_page_numbers(audio_file):
+    # Initialize recognizer
+    recognizer = sr.Recognizer()
+    
+    # Load audio file
+    with sr.AudioFile(audio_file) as source:
+        audio = recognizer.record(source)  # Read the entire audio file
+    
+    # Recognize speech using Google Web Speech API
+    try:
+        text = recognizer.recognize_google(audio)
+        print("Recognized text:", text)
+        
+        # Find all page numbers in the text
+        page_numbers = re.findall(r'\b\d+\b', text)
+        
+        # Convert to integers and sort
+        page_numbers = sorted(set(int(num) for num in page_numbers))
+        
+        # Return as a comma-delimited string
+        return ','.join(map(str, page_numbers))
+    
+    except sr.UnknownValueError:
+        return "Could not understand audio"
+    except sr.RequestError as e:
+        return f"Could not request results from Google Speech Recognition service; {e}"
+
+# Specify the audio file path
+audio_file_path = 'Homework.mp3'
+# Extract page numbers
+page_numbers = extract_page_numbers(audio_file_path)
+print(page_numbers)
+```
+
+## Next Steps
+I will now execute this script to extract the page numbers from the audio file. 
+
+```python
+!python extract_page_numbers.py
+```

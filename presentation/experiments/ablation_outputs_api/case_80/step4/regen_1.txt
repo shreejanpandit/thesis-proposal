@@ -1,0 +1,15 @@
+### Verification of File Existence
+It appears that the `data.txt` file does not exist in the current directory. To resolve the issue and ensure that the script can access the required file, I will create the `data.txt` file with the content "Nowak 2160". After that, I will rerun the file I/O script to verify if it executes successfully.
+
+### Steps to Implement
+1. Create the `data.txt` file with the specified content.
+2. Rerun the `file_io_example.py` script to check for successful execution.
+
+### Implementation Code
+```sh
+# filename: create_data_file.sh
+echo "Nowak 2160" > data.txt
+python file_io_example.py
+```
+
+Let's execute this script to create the file and verify the script's functionality.

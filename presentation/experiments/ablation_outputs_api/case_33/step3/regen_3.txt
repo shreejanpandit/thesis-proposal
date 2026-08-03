@@ -1,0 +1,8 @@
+```python
+from functions import access_book
+
+# Access the book using the provided DOI
+doi = "10.2307/j.ctv9b2xdv"
+book_content = access_book(doi)
+print(book_content)
+```

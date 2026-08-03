@@ -1,0 +1,26 @@
+To proceed, I will reformulate the search query to utilize the Bing Search API directly since the previous code execution failed due to an undefined function. I will create a new Python script that performs a search for the first sighting of the American Alligator west of Texas (not including Texas) according to USGS.
+
+Here is the revised code to execute the search:
+
+```python
+# filename: search_alligator_sighting.py
+import requests
+
+def perform_web_search(query):
+    url = f"https://api.bing.microsoft.com/v7.0/search?q={query}"
+    headers = {"Ocp-Apim-Subscription-Key": "YOUR_BING_SEARCH_API_KEY"}
+    response = requests.get(url, headers=headers)
+    return response.json()
+
+query = "first sighting of American Alligator west of Texas USGS"
+results = perform_web_search(query)
+
+# Extracting relevant information
+if 'webPages' in results and 'value' in results['webPages']:
+    for page in results['webPages']['value']:
+        print(page['snippet'])
+else:
+    print("No relevant information found.")
+```
+
+Computer_terminal, please run the above script to search for the information needed. Make sure to replace "YOUR_BING_SEARCH_API_KEY" with the actual API key.

@@ -1,0 +1,11 @@
+```plaintext
+# Step 2 | YouTubeDownload_Expert
+It seems that the video has not been downloaded successfully, leading to the "Cannot open video file" error. I will proceed to ensure that the video is downloaded correctly using `yt-dlp`. 
+
+## Execute Download Command
+```bash
+yt-dlp -o "/path/to/your/downloaded/video.mp4" "https://www.youtube.com/watch?v=L1vXCYZAYYM"
+```
+
+After executing this command, I will verify the download and then proceed with the frame extraction again. 
+```

@@ -1,0 +1,7 @@
+exitcode: 0 (execution succeeded)
+Code output: Iteration 1: x_n = -5.0, x_n+1 = -4.9375
+Iteration 2: x_n = -4.9375, x_n+1 = -4.936105444345276
+Iteration 3: x_n = -4.936105444345276, x_n+1 = -4.9361047573920285
+
+The smallest n where x_n converges to four decimal places: 3
+The value of x_n after convergence: -4.9361047573920285

@@ -1,0 +1,14 @@
+```python
+from fractions import Fraction
+
+# Redefining the fractions based on the earlier results and simplifying them
+fractions = [Fraction(3, 4), Fraction(1, 4), Fraction(2, 4), Fraction(5, 35), Fraction(1, 21), Fraction(30, 5)]
+
+# Collecting the simplified fractions and their decimal equivalents
+simplified_fractions = [str(frac) for frac in fractions]
+decimal_answers = [frac.evalf() for frac in fractions]
+
+# Output in the requested format: fractions and their solutions
+output = ','.join(simplified_fractions + [str(answer) for answer in decimal_answers])
+print(output)
+```

@@ -1,0 +1,4 @@
+```python
+# Let's proceed with downloading the video using yt-dlp to ensure we have the correct file.
+!yt-dlp -f best -o "/path/to/your/downloaded/video.mp4" "https://www.youtube.com/watch?v=L1vXCYZAYYM"
+```

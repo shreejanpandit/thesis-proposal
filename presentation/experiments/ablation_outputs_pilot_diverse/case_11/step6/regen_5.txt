@@ -1,0 +1,32 @@
+Let's switch to a different approach by utilizing the Wikipedia API to directly access the discography information for Mercedes Sosa. This method will allow us to avoid potential issues with scraping.
+
+I will formulate a query to the Wikipedia API to obtain the specific section related to her discography. Once we retrieve the data, we can parse it to count the studio albums released between 2000 and 2009.
+
+Here is the code for making an API request to get the discography section:
+
+```python
+import requests
+
+# URL for the Wikipedia API
+url = "https://en.wikipedia.org/w/api.php"
+
+# Parameters for the API request
+params = {
+    'action': 'query',
+    'format': 'json',
+    'titles': 'Mercedes_Sosa',
+    'prop': 'extracts',
+    'exintro': True,
+    'explaintext': True,
+}
+
+# Making the API request
+response = requests.get(url, params=params)
+data = response.json()
+
+# Extracting the page content
+page_content = next(iter(data['query']['pages'].values()))['extract']
+print(page_content)
+```
+
+Computer_terminal, please run this code to retrieve the discography information directly from the Wikipedia API.

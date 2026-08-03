@@ -1,0 +1,26 @@
+To solve the task, we need to determine the number of years it took for the percentage of women computer scientists to decrease from 37% to 24%, which is a change of 13%, according to Girls Who Code.
+
+Let's break down the steps needed to solve the task:
+
+1. Verify the starting percentage, final percentage, and the change in percentage.
+2. Search for relevant information from Girls Who Code that specifies the timeline for this change.
+3. Extract and verify the information.
+
+I will begin by performing a web search using Bing API to find the specific information from Girls Who Code regarding the number of years it took for the percentage to decrease by 13%.
+
+Let's start with the search query:
+```
+"Girls Who Code percentage of computer scientists women change from 37% to 24%"
+```
+
+I'll use the `perform_web_search` function to get this information.
+
+```python
+from functions import perform_web_search
+
+query = "Girls Who Code percentage of computer scientists women change from 37% to 24%"
+search_results = perform_web_search(query)
+print(search_results)
+```
+
+Let the Computer_terminal execute this code to gather the relevant information.

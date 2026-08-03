@@ -1,0 +1,42 @@
+To verify the professional histories of the remaining Apple Board of Directors members, I will extract and analyze relevant data regarding Alex Gorsky, Andrea Jung, Monica Lozano, Ronald D. Sugar, and Susan L. Wagner. Based on their past roles, I will confirm if they held C-suite positions before joining Apple. 
+
+Here’s my plan:
+1. Compile the gathered data for each member.
+2. Analyze the findings to determine if any member did not hold a C-suite position prior to joining the board.
+3. Present the verified information succinctly.
+
+I will now execute the search queries to gather detailed professional histories for each member. 
+
+## Web Searches
+1. Search for **Alex Gorsky professional history**
+2. Search for **Andrea Jung professional history**
+3. Search for **Monica Lozano professional history**
+4. Search for **Ronald D. Sugar professional history**
+5. Search for **Susan L. Wagner professional history**
+
+I'll now proceed with the search queries for the remaining members. 
+
+```python
+# filename: search_apple_board.py
+import requests
+
+# Define search queries for the members
+queries = [
+    "Alex Gorsky biography professional history",
+    "Andrea Jung biography professional history",
+    "Monica Lozano biography professional history",
+    "Ronald D. Sugar biography professional history",
+    "Susan L. Wagner biography professional history"
+]
+
+# Execute Bing search for each query
+search_results = {}
+for query in queries:
+    response = requests.get(f"https://www.bing.com/search?q={query}")
+    search_results[query] = response.text
+
+# Print out the results
+print(search_results)
+```
+
+Please execute this script to gather detailed professional histories.

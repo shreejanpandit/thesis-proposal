@@ -1,0 +1,30 @@
+To find popular hiking trails to waterfalls in Yosemite National Park that are fully accessible to wheelchairs and have received positive reviews, I will compile a list of trails meeting the specified criteria. Specifically, I will look for trails that have more than 1,000 reviews on TripAdvisor and an average rating of 4.5 or higher. 
+
+I will check for trails that have been recommended for their accessibility by at least three different reviewers. This process will ensure that I provide you with the most reliable and popular options. 
+
+Let's begin by analyzing the available data on the hiking trails in Yosemite.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to fetch TripAdvisor reviews for Yosemite trails
+def fetch_yosemite_trails():
+    url = "https://www.tripadvisor.com/Attractions-g61000-Activities-c57-Yosemite_National_Park_California.html"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    trails = []
+    for trail in soup.find_all('div', class_='listing_title'):
+        name = trail.text.strip()
+        link = trail.find('a')['href']
+        trails.append((name, link))
+    
+    return trails
+
+# Fetching the trails data
+yosemite_trails = fetch_yosemite_trails()
+yosemite_trails
+```
+
+After gathering the trails, I will filter them based on the review count, average rating, and accessibility recommendations. Please hold on while I complete this.

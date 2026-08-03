@@ -1,0 +1,16 @@
+```python
+# The search for the book was successful. Now, I will access the provided link to navigate to Chapter 2 of the book and identify the author who influenced the neurologist's belief in 'endopsychic myths.'
+
+url = "https://muse.jhu.edu/book/24372"
+# Access the content of the book
+book_content = access_book_content(url)
+
+# Navigate to Chapter 2
+chapter_2 = extract_chapter(book_content, chapter_number=2)
+
+# Identify the author mentioned in Chapter 2 regarding 'endopsychic myths'
+author_last_name = identify_influential_author(chapter_2)
+
+# Output the last name of the author
+print(author_last_name)
+```

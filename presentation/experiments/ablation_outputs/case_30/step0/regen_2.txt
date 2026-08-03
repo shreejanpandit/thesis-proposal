@@ -1,0 +1,26 @@
+I will use my audio processing skills to listen to the voice memo and transcribe it in order to extract the ingredients for the strawberry pie filling that your friend mentioned, ensuring only a list of unique ingredients is provided without measurements or duplicates.
+
+Let's proceed with extracting the necessary information from Strawberry pie.mp3. I'll employ speech recognition technology to convert spoken words into text.
+```sh
+filename: strawberry_pie_recipe.txt
+audiotext=$(python -m speech_recognition extract_text_from_audio Strawberry\ pie.mp3)
+echo "$audiotext" > strawberry_pie_recipe.txt
+```
+After the transcription, I will parse it for ingredient names and ensure there are no duplicates before listing them alphabetically.
+```python
+import re
+
+# Load transcribed text
+with open('strawberry_pie_recipe.txt', 'r') as file:
+    recipe_text = file.read()
+
+# Use regex to find ingredients in the text
+ingredients = set(re.findall(r'\b\w+\b', recipe_text))
+
+# Filter out non-ingredient words and ensure only unique items remain
+filtered_ingredients = [word for word in ingredients if re.match(r'^(?!a|the|of|for)\b\w+\b$', word)]
+
+# Sort the list alphabetically before printing it as a comma-separated string
+sorted_ingredients = sorted(filtered_ingredients)
+print(','.join(sorted_ingredients))
+```

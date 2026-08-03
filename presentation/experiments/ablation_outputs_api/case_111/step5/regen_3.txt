@@ -1,0 +1,16 @@
+## Step 1: Identify a Reliable Source for Weather Data
+
+Since we currently lack access to the `seattle_weather.csv` file, our next step is to identify a reliable source to obtain the historical weather data for Seattle for the first week of September from 2020 to 2023. 
+
+### Suggested Sources:
+1. **NOAA Climate Data Online**: Provides historical weather data, which can be accessed for free.
+2. **Weather Underground**: Another service that offers extensive historical weather data.
+3. **Meteostat**: An online platform that provides weather and climate data, which is user-friendly.
+
+### Next Steps:
+1. **Choose a Source**: Please select one of the above sources to download the historical weather data.
+2. **Provide the Data**: Once you have the dataset, please upload it or provide the path to the file so we can continue with the analysis.
+
+After receiving the dataset, I will re-run the analysis to determine the probability of encountering a rainy day in Seattle during the first week of September for the years 2020-2023.
+
+Let me know how you would like to proceed!

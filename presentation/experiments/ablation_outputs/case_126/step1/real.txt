@@ -1,0 +1,16 @@
+Let's start by gathering the current C-suite members of monday.com. Then, we will determine the date of monday.com's IPO and identify the C-suite members at that time.
+
+**Step 1: Identify the current members of the monday.com C-suite.**
+
+We will perform a web search to get this information.
+
+```python
+from functions import perform_web_search
+
+query = "current monday.com C-suite members"
+result = perform_web_search(query)
+for name, url, snippet in result:
+    print(f"Name: {name}, URL: {url}, Snippet: {snippet}")
+```
+
+Let's execute this step to get the current C-suite members.

@@ -1,0 +1,14 @@
+I will start by conducting a search using Bing API to find relevant data or reports published by Girls Who Code that provide historical statistics about women in computer science. This information should help us determine how many years it took for the percentage of women computer scientists to change by 13% from the starting point of 37%. Let's proceed with this plan.
+```python
+import bing_search_api
+
+# Define query parameters
+query = "Girls Who Code statistics women in computer science historical data"
+num_results = 5
+
+# Execute Bing search
+results = bing_search_api.search(query, num_results)
+
+# Print the top result URL for manual inspection
+print(results[0]['url'])
+```

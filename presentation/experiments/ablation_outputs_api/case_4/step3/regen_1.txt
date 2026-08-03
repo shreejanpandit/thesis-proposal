@@ -1,0 +1,24 @@
+To validate the provided sales data, I will confirm the sale prices for both homes and determine which one sold for more in 2022. 
+
+Given the information received:
+- 2072 Akaikai Loop sold for 850000
+- 2017 Komo Mai Drive sold for 950000
+
+Now, I will verify that the prices are correct and determine which home sold for a higher amount. 
+
+Based on the provided sales data:
+- 2072 Akaikai Loop: 850000
+- 2017 Komo Mai Drive: 950000
+
+Since 950000 is greater than 850000, 2017 Komo Mai Drive sold for more. 
+
+I will now prepare the final confirmation output.
+
+```python
+# Output the result
+home_sold_more = "2017 Komo Mai Drive"
+sale_price = 950000
+
+print(home_sold_more)
+print(sale_price)
+```

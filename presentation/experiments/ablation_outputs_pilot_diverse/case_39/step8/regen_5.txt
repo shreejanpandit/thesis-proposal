@@ -1,0 +1,38 @@
+To ensure thoroughness, I will perform an additional verification step by utilizing a different source, the Global Invasive Species Database (GISD), to cross-reference the occurrences of Amphiprion ocellaris. This will help confirm the accuracy of the previously identified zip codes and see if any additional nonnative locations are reported.
+
+### Verification Plan:
+1. **Access the Global Invasive Species Database:**
+   - Search for Amphiprion ocellaris to find relevant records of nonnative occurrences.
+   
+2. **Focus on Nonnative Sightings:**
+   - Specifically, check for reports prior to 2020 and extract any associated zip codes.
+
+3. **Compile Results:**
+   - Compare any findings with the USGS data and ensure all information is formatted correctly.
+
+I will initiate this search now to confirm the findings. 
+
+```python
+import requests
+
+# Define the GISD API endpoint for searching species
+gisd_api_url = "http://www.iucngisd.org/gisd/search.php?query=Amphiprion+ocellaris"
+
+# Perform the request to retrieve data about nonnative occurrences
+response = requests.get(gisd_api_url)
+data = response.json()
+
+# Check if there are results and extract the zip codes
+zip_codes = []
+for entry in data['results']:
+    if 'location' in entry and entry['date'] < 2020:
+        zip_code = entry['zip_code']
+        zip_codes.append(zip_code)
+
+# Print the formatted output of zip codes
+print(", ".join(zip_codes))
+```
+
+This code will search for Amphiprion ocellaris in the GISD and extract any relevant zip codes of locations where the species is reported as nonnative before the year 2020. 
+
+Let's proceed with this verification.

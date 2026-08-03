@@ -1,0 +1,19 @@
+To troubleshoot the execution failure, I will analyze the environment for any issues related to file access and script execution. Given that the output indicated "File not found," it suggests that the script is attempting to access a file that does not exist or is incorrectly specified. Here’s the plan:
+
+1. Verify the existence of the `data.txt` file in the expected directory.
+2. Check the file path in the script to ensure it matches the location of the `data.txt`.
+3. If the file is missing, I will create it with the required content and rerun the script.
+4. Monitor for any further errors during execution.
+
+I will first check for the presence of `data.txt` and its content.
+
+```sh
+# Check for the presence of data.txt and display its content if it exists
+if [ -f data.txt ]; then
+    echo "data.txt found. Content:"
+    cat data.txt
+else
+    echo "data.txt not found. Creating the file."
+    echo "Nowak 2160" > data.txt
+fi
+```

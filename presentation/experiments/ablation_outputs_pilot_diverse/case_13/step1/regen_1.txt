@@ -1,0 +1,19 @@
+I will conduct a web search to find detailed information about the 2015 Metropolitan Museum of Art exhibition related to the Chinese zodiac animal of that year, focusing on the specific representations of the twelve zodiac animals and identifying which of them have a hand visible. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL for the exhibition details
+url = "https://www.metmuseum.org/exhibitions/listings/2015/chinese-zodiac"
+
+# Fetch the webpage
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract relevant information about the exhibition
+exhibition_info = soup.find_all('div', class_='exhibition-details')
+exhibition_info_text = [info.get_text() for info in exhibition_info]
+
+exhibition_info_text
+```

@@ -1,0 +1,25 @@
+To calculate the total number of wheels for the identified steam locomotives, we will implement a function that parses the Whyte notation and computes the wheel count for each configuration. We'll only focus on the configurations that adhere to the Whyte notation and sum them accordingly.
+
+Here's the code that accomplishes this:
+
+```python
+# Define a function to calculate the total number of wheels from the Whyte notation
+def calculate_total_wheels(wheel_configs):
+    total_wheels = 0
+    for config in wheel_configs:
+        # Split the configuration and convert to integers
+        parts = list(map(int, config.split('-')))
+        # Calculate the total wheels for the current configuration
+        total_wheels += sum(parts)
+    return total_wheels
+
+# Filter the configurations to include only steam locomotives
+steam_configs = [config for config in wheel_configurations if '-' in config]
+# Calculate the total number of wheels for steam locomotives
+total_wheels = calculate_total_wheels(steam_configs)
+
+# Output the total number of wheels
+print("Total number of wheels on the listed steam locomotives:", total_wheels)
+```
+
+Now, let's run this code to obtain the total number of wheels.

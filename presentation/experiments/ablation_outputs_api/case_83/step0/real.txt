@@ -1,0 +1,27 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+How many nonindigenous crocodiles were found in Florida from the year 2000 through 2020? You can get the data from the USGS Nonindigenous Aquatic Species database. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Determine the number of nonindigenous crocodiles found in Florida from the year 2000 through 2020 using the USGS Nonindigenous Aquatic Species database.
+
+## Plan for solving the task
+1. Confirm the exact name of the dataset file and the correct URL for downloading the dataset from the USGS Nonindigenous Aquatic Species database.
+2. Download the dataset using the correct URL and ensure it is available in the working directory.
+3. Extract data from the downloaded dataset for nonindigenous crocodiles in Florida from 2000 to 2020.
+4. Analyze the extracted data to count the number of nonindigenous crocodiles found during this period.
+5. Interpret the results and ensure the data is accurately reported.
+6. Verify the extracted and interpreted data for accuracy.
+
+## Output format
+Provide the number of nonindigenous crocodiles found in Florida from 2000 through 2020.
+
+## Constraints and conditions for completion
+- Ensure data is accurately extracted from the USGS Nonindigenous Aquatic Species database.
+- Ensure the count of nonindigenous crocodiles is accurate and verified.
+
+## Results from previous attempts
+The dataset `nonindigenous_aquatic_species.csv` has been downloaded and saved using a placeholder URL. However, the exact URL for the dataset from the USGS Nonindigenous Aquatic Species database was not confirmed, which could lead to incorrect data download. 

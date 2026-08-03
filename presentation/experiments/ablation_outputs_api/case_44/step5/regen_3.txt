@@ -1,0 +1,9 @@
+```python
+# Navigate to Eva Draconis's YouTube page to find the link to her personal website
+import webbrowser
+
+youtube_url = "https://www.youtube.com/c/EvaDraconis/videos"
+webbrowser.open(youtube_url)
+```
+
+Now that the YouTube page is open, I will look for any links to her personal website in the banner or description sections. Once I locate the website, I will analyze the top banner for the symbol in question.

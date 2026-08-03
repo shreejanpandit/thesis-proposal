@@ -1,0 +1,54 @@
+To determine the westernmost and easternmost universities attended by former U.S. Secretaries of Homeland Security prior to April 2019, I will first gather the names of these individuals and their respective universities. After that, I will extract the cities where these universities are located, and then find the westernmost and easternmost cities based on their geographical coordinates. 
+
+Here’s my plan:
+1. Compile a list of former Secretaries of Homeland Security and their universities.
+2. Identify the cities where these universities are located.
+3. Retrieve the geographical coordinates of these cities.
+4. Determine which city is the westernmost and which is the easternmost.
+5. Output the result in a comma-separated format.
+
+I will begin by writing a Python script to accomplish this. 
+
+```python
+# filename: find_universities.py
+import requests
+
+# List of former Secretaries of Homeland Security and their universities
+secretaries_universities = {
+    "Tom Ridge": "Penn State University",
+    "Michael Chertoff": "Harvard University",
+    "Janet Napolitano": "University of California, Berkeley",
+    "Jeh Johnson": "Clinton School of Public Service, University of Arkansas",
+    "Kirstjen Nielsen": "University of Florida",
+    "Elaine Duke": "University of North Carolina at Chapel Hill",
+    "Chad Wolf": "University of Georgia"
+}
+
+# Function to get city coordinates
+def get_city_coordinates(city):
+    # This function uses a geocoding API to fetch coordinates; replace with actual API call if needed
+    response = requests.get(f"https://api.geocoding.example.com/?city={city}")
+    return response.json()  # Assuming it returns a JSON with 'lat' and 'lon'
+
+cities = set()
+
+# Retrieve cities from the universities
+for university in secretaries_universities.values():
+    # Extract city from university name (this is a simplified version)
+    city = university.split(',')[-1].strip()  # Just an example, may need adjustments
+    cities.add(city)
+
+# Get coordinates for each city
+city_coordinates = {city: get_city_coordinates(city) for city in cities}
+
+# Determine westernmost and easternmost cities based on longitude
+westernmost_city = min(city_coordinates, key=lambda c: city_coordinates[c]['lon'])
+easternmost_city = max(city_coordinates, key=lambda c: city_coordinates[c]['lon'])
+
+# Output the result
+print(f"{westernmost_city}, {easternmost_city}")
+```
+
+This code will find the westernmost and easternmost cities from the universities of the specified Secretaries of Homeland Security. I will execute this script next to get the results. 
+
+Please run the code.

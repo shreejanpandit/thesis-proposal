@@ -1,0 +1,20 @@
+To find the list of articles promoted to Featured Article status in November 2016, I will scrape the Wikipedia Featured Article promotions page for that specific period. Once we have the list, we can identify if there's any dinosaur-related article among them.
+
+I'll run a script to get this information.
+
+Let's start by scraping the relevant tables from the Wikipedia page detailing Featured Article promotions in 2016.
+
+```python
+from functions import scrape_wikipedia_tables
+
+# URL for the Wikipedia page listing Featured Article promotions in 2016
+url = "https://en.wikipedia.org/wiki/Wikipedia:Featured_article_candidates/Featured_log/November_2016"
+
+# Scrape the table data
+table_data = scrape_wikipedia_tables(url, header_keyword="Title")
+
+# Display the table data to identify the dinosaur-related article
+print(table_data)
+```
+
+Computer_terminal, please execute the above Python script to get the list of Featured Articles promoted in November 2016.

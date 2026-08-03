@@ -1,0 +1,34 @@
+It seems there's still an issue with accessing the actual historical weather data for Chicago in CSV format. Let's proceed by attempting to fetch data using a reliable API endpoint that provides historical weather data. I will update and test the API fetching code snippet provided earlier.
+
+Please run the following script, but ensure you replace `'YOUR_API_KEY'` and `'API_ENDPOINT'` with valid values:
+
+```python
+# filename: fetch_weather_api.py
+import requests
+import pandas as pd
+
+API_KEY = 'YOUR_API_KEY'
+LOCATION = 'Chicago,IL'
+START_YEAR = 2014
+END_YEAR = 2023
+
+data = []
+for year in range(START_YEAR, END_YEAR + 1):
+    date = f'{year}-12-31'
+    response = requests.get(f'https://api.weather.com/v1/location/{LOCATION}/observations/date/{date}.json?apiKey={API_KEY}')
+    if response.status_code == 200:
+        weather_data = response.json()
+        snowfall = weather_data['observation']['snowfall']
+        data.append({'Date': date, 'Snowfall': snowfall})
+    else:
+        print(f"Failed to retrieve data for {date}")
+
+weather_df = pd.DataFrame(data)
+snowfall_occurrences = weather_df[weather_df['Snowfall'] > 0].shape[0]
+total_years = weather_df.shape[0]
+probability = (snowfall_occurrences / total_years) * 100
+
+print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+``` 
+
+Please ensure that the API_KEY is correctly set and try running this code. If there are any issues, let me know so we can troubleshoot further.

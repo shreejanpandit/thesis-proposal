@@ -1,0 +1,25 @@
+To answer this, I will check the history of edits on the Wikipedia page for "Principle of double effect" to find when St. Thomas Aquinas was first included in an image context.
+
+Running code:
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_wikipedia_revision_history(page_title):
+    url = f'https://en.wikipedia.org/w/index.php?title={page_title}&action=history'
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    revisions = []
+    for row in soup.select('#pagehistory tr'):
+        cells = row.find_all('td')
+        if len(cells) > 3:
+            date_time_str = cells[1].text.strip()
+            comment = cells[-2].find_next('a')['title']
+            user = cells[-2].find_next('span').text
+            revisions.append((date_time_str, comment, user))
+    
+    return revisions
+
+revisions = get_wikipedia_revision_history('Principle of double effect')
+```

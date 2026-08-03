@@ -1,0 +1,25 @@
+To identify which individuals in the monday.com C-suite did not hold a C-suite position during the company's IPO, we first need to establish the timeline of leadership roles at the time of the IPO, which occurred on June 10, 2021. 
+
+1. **Identify C-suite Members at IPO**: 
+   - The key executives typically include the CEO, CFO, COO, CMO, and CTO.
+   
+2. **Cross-reference with Current C-suite**: 
+   - We will compare the list of executives at the time of the IPO with the current C-suite to identify any discrepancies.
+
+3. **Compile Findings**: 
+   - This will allow us to determine which individuals were not part of the C-suite during the IPO.
+
+Let's proceed by gathering the necessary data on the C-suite members around the time of the IPO. 
+
+```python
+# Pseudocode to fetch C-suite members at the time of the IPO
+ipo_date = "2021-06-10"
+c_suite_at_ipo = fetch_c_suite_members(ipo_date)
+current_c_suite = fetch_current_c_suite_members()
+
+# Identify members who were not in the C-suite during the IPO
+non_c_suite_at_ipo = [member for member in current_c_suite if member not in c_suite_at_ipo]
+non_c_suite_at_ipo
+```
+
+Once we have this information, we can accurately respond to your question. I will execute the data retrieval now.

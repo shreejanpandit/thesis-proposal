@@ -1,0 +1,26 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+What is the area of the green polygon in the attached file? The numbers in purple represent the lengths of the side they are next to. Please solve the problem carefully.The attached file path is: ../2023/validation/6359a0b1-8f7b-499b-9336-840f9ab90688.png.
+
+# Task and suggestions from manager
+## Task description
+Calculate the area of the green polygon in the attached file. The numbers in purple represent the lengths of the side they are next to. The attached file path is: ../2023/validation/6359a0b1-8f7b-499b-9336-840f9ab90688.png.
+
+## Plan for solving the task
+1. Manually verify the polygon type and side lengths from the image.
+2. Use appropriate geometric formulas or methods to calculate the area of the polygon.
+3. Verify the calculations for accuracy.
+
+## Output format
+Provide the area of the green polygon in square units.
+
+## Constraints and conditions for completion
+- Ensure that all calculations are accurate and verified.
+- Provide a clear explanation of the steps and formulas used in the calculation.
+- The final result should be logically compliant and verified by the checker.
+
+## Results from last response
+The area of a hexagon with six sides and each side of length 10 units is approximately 259.81 square units.
+This calculation was based on the assumption that the polygon in question is a regular hexagon with each side measuring 10 units. This calculation followed a failure to process the image directly due to the absence of the Tesseract OCR tool. 

@@ -1,0 +1,3 @@
+Before proceeding with the code execution, it is essential to ensure that the token you obtained is valid and has the necessary permissions to access the Wikipedia API. Please verify the token's status on the API keys dashboard to confirm it is approved and active. Once confirmed, update the token in the code and run the script to fetch the edit history of the Wikipedia page on Antidisestablishmentarianism. 
+
+If you encounter any errors, please provide the error message so we can troubleshoot further.

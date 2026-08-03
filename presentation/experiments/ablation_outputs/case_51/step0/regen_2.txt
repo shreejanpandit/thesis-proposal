@@ -1,0 +1,41 @@
+To retrieve and process information about EC numbers of chemicals used for virus testing in a specific paper, we need to access its content or a relevant database entry if available online through Python. However, since direct web scraping or accessing academic databases might require permissions or API keys which aren't provided here, I'll assume there's already a source file or data structure holding the necessary information from the mentioned research paper.
+
+Given no specific document path was provided for this task, let's proceed under an assumption that we have such details stored in a structured format like JSON for easy querying. Here’s how we can extract and process it:
+
+1. Load the relevant data.
+2. Filter out the chemicals used specifically for virus testing related to SPFMV and SPCSV from Pearl Of Africa 2016 paper.
+3. Sort these chemicals alphabetically.
+4. Retrieve their EC numbers.
+5. Return semicolon-separated EC numbers in alphabetical order of chemicals.
+
+Here is the Python code to accomplish this task:
+
+```python
+# filename: retrieve_ec_numbers.py
+
+import json
+
+# Assuming we have a JSON file `data.json` containing structured data about papers and chemicals used
+with open('data.json', 'r') as file:
+    data = json.load(file)
+
+# Filtering out relevant information for SPFMV and SPCSV from Pearl Of Africa 2016 paper
+papers = [paper for paper in data['papers'] if paper['title'].startswith("SPFMV and SPCSV") and paper['year'] == 2016]
+
+if papers:
+    chemicals = {}
+    
+    # Collecting unique chemicals used for virus testing from relevant papers
+    for paper in papers:
+        for chemical in paper.get('chemicals', []):
+            if 'virus_testing' in chemical['applications']:
+                chemicals[chemical['name']] = chemical['ec_number']
+
+    # Sorting chemicals alphabetically before retrieving EC numbers
+    sorted_chemical_names = sorted(chemicals.keys())
+    
+    # Returning semicolon-separated EC numbers of the two most commonly used chemicals for virus testing
+    print(';'.join([chemicals[name] for name in sorted_chemical_names[:2]]))
+else:
+    print("No relevant paper found.")
+```

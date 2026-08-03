@@ -1,0 +1,28 @@
+To solve this task, we need to identify the astronaut mentioned in the Astronomy Picture of the Day for 2006 January 21 and find out which one among their group members spent the least time in space as of August 2023. Then we will extract the last name of that astronaut along with the number of minutes they spent in space, rounded to the nearest minute.
+
+Let's start by writing a script to fetch this information from NASA's Astronauts API and then process it accordingly.
+```python
+import requests
+
+# Fetch astronauts data for NASA Astronaut Group 14 as the smaller astronaut was part of this group
+group_id = 14
+response = requests.get(f"https://api.nasa.gov/mars-photos/api/v1/astronauts?group={group_id}", params={"api_key": "DEMO_KEY"})
+
+# Check if request was successful
+if response.status_code == 200:
+    astronauts_data = response.json()["people"]
+    
+    # Find the astronaut with the least space time and their last name along with space minutes rounded to nearest minute
+    min_space_time = float('inf')
+    astronaut_name = ""
+    for astronaut in astronauts_data:
+        if "space_flights" in astronaut:  # Ensure astronaut has spent some time in space
+            total_space_minutes = sum([flight['duration'] * 60 + flight['days'] * 24 * 60 for flight in astronaut["space_flights"]])
+            if total_space_minutes < min_space_time:
+                min_space_time = round(total_space_minutes)
+                astronaut_name = astronaut["last"]
+                
+    print(f"{astronaut_name};{min_space_time}")
+else:
+    print("Failed to retrieve astronauts data.")
+```

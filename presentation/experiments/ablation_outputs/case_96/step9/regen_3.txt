@@ -1,0 +1,22 @@
+From the previous inspection of the Wikipedia page content, it appears that there might not be a straightforward table with headers like "Species" or "Population". Let's manually inspect the tables present on the page to identify where the population data for chinstrap penguins could be located.
+
+Given that we have executed the code to retrieve all table headers from the Wikipedia page and did not find an exact match, let’s explicitly look into each table one by one. The second attempt might give us clues about the correct header or section name.
+
+```python
+from functions import scrape_wikipedia_tables
+
+url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+
+# Scrape all tables from the page
+tables = scrape_wikipedia_tables(url, "")
+
+for table in tables:
+    headers = [header for row in table[:10] if isinstance(row[0], str) and 'Species' in row[0]]
+    
+    # Inspect headers for specific mention of species or population details.
+    print(f"Table Headers: {headers}")
+
+# Once we identify the correct table, extract chinstrap penguin data from there
+```
+
+Computer_terminal, please execute this code to inspect each table header and identify where the relevant data might be located.

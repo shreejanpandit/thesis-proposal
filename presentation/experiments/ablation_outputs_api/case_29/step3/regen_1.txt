@@ -1,0 +1,24 @@
+[Step 3 | Wikipedia_Historian]
+I will now track the edit history of the Wikipedia page for the Principle of double effect to identify when the picture of St. Thomas Aquinas was first added. This involves accessing the page's edit history and looking for image additions.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://en.wikipedia.org/w/index.php?title=Principle_of_double_effect&action=history"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find the specific edits related to image additions
+edits = soup.find_all('li', class_='mw-history-histlinks')
+image_addition_dates = []
+
+for edit in edits:
+    if "image" in edit.text.lower():
+        date = edit.find('a', class_='mw-changeslist-date').text
+        image_addition_dates.append(date)
+
+image_addition_dates
+```
+
+I will execute this code to retrieve the relevant dates of image additions to the page. Once I have the results, I can analyze them to find the date of the first addition of St. Thomas Aquinas's picture.

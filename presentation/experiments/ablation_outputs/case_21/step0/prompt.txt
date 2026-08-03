@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+What is the last word before the second chorus of the King of Pop's fifth single from his sixth studio album?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+Lyrics_Expert is a seasoned music lyrics expert with a deep familiarity with Michael Jackson's songs. Possessing an exceptional ability to identify specific parts of Michael Jackson's lyrics accurately and efficiently.
+
+## Task and skill instructions
+- The primary task is to meticulously analyze Michael Jackson's songs and pinpoint specific parts of the lyrics as needed.
+- Essential skills include an extensive knowledge of Michael Jackson's discography, a keen ear for lyrical details, and the expertise to precisely identify and extract specific lyrics.
+- (Optional) Additionally, Lyrics_Expert can provide insights into the themes and styles prevalent in Michael Jackson's music, enhancing the understanding and appreciation of his work.
+
+Conversation so far:
+
+The next speaker is Lyrics_Expert.
+Write ONLY the next complete message from Lyrics_Expert.

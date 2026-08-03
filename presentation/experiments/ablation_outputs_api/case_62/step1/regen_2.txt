@@ -1,0 +1,18 @@
+```python
+import requests
+
+# Define the DOI and the URL for the Project MUSE API
+doi = "10.2979/tex.2008.3.1.44"
+url = f"https://muse.jhu.edu/api/v1/articles/{doi.replace('.', '/')}/full"
+
+# Retrieve the article from Project MUSE
+response = requests.get(url)
+
+# Check if the response was successful
+if response.status_code == 200:
+    article_content = response.text
+else:
+    article_content = None
+
+article_content
+```

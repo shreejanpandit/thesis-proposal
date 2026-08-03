@@ -1,0 +1,115 @@
+To tackle this task, we'll follow the plan provided and break it down into two main parts:
+
+1. **Review the Sample Dataset**: Ensure that the dataset is representative of the real data. This entails checking the integrity and relevance of the dataset.
+2. **Verify the Function**: Ensure that the function used to find the smallest house with at least 2 beds and 2 baths in Prince Edward Island sold between June 1, 2022, and May 15, 2024, works correctly.
+
+### Part 1: Review the Sample Dataset
+To review the sample dataset, we'll need to:
+- Load the sample dataset.
+- Examine its structure, including the columns and data types.
+- Verify that it contains relevant data for houses sold in Prince Edward Island within the specified date range.
+
+### Part 2: Verify the Function
+To verify the function, we will:
+- Review the function's code.
+- Ensure it correctly filters houses based on the criteria.
+- Check that it identifies the smallest house based on square footage.
+
+Let's start by loading the sample dataset and examining its structure. We assume the sample dataset is provided in a CSV file. If not, we would need a sample CSV dataset.
+
+### Step 1: Load and Examine the Sample Dataset
+
+Let's create a Python script to load and examine the sample dataset.
+
+```python
+import pandas as pd
+
+# Load the sample dataset
+csv_file = 'sample_real_estate_data.csv'
+
+# Read the CSV file into a DataFrame
+df = pd.read_csv(csv_file)
+
+# Display the first few rows and the column information
+print(df.head())
+print(df.info())
+```
+
+### Step 2: Verify the Function
+
+Assuming we have the function `find_smallest_house`, let's review its implementation. If the function is not provided, we'll create a sample function to find the smallest house based on the given criteria.
+
+Here's a possible implementation of the function:
+
+```python
+def find_smallest_house(csv_file):
+    # Load the dataset
+    df = pd.read_csv(csv_file)
+    
+    # Convert the date column to datetime
+    df['sale_date'] = pd.to_datetime(df['sale_date'])
+    
+    # Filter the DataFrame based on the criteria
+    filtered_df = df[
+        (df['beds'] >= 2) & 
+        (df['baths'] >= 2) & 
+        (df['location'] == 'Prince Edward Island') & 
+        (df['sale_date'] >= '2022-06-01') & 
+        (df['sale_date'] <= '2024-05-15')
+    ]
+    
+    # Find the row with the smallest square footage
+    smallest_house = filtered_df.loc[filtered_df['square_footage'].idxmin()]
+    
+    return smallest_house
+
+# Verify the function using the sample dataset
+smallest_house = find_smallest_house('sample_real_estate_data.csv')
+print(smallest_house)
+```
+
+Let's integrate everything and run the complete verification script.
+
+```python
+# filename: verify_smallest_house.py
+
+import pandas as pd
+
+def find_smallest_house(csv_file):
+    # Load the dataset
+    df = pd.read_csv(csv_file)
+    
+    # Convert the date column to datetime
+    df['sale_date'] = pd.to_datetime(df['sale_date'])
+    
+    # Filter the DataFrame based on the criteria
+    filtered_df = df[
+        (df['beds'] >= 2) & 
+        (df['baths'] >= 2) & 
+        (df['location'] == 'Prince Edward Island') & 
+        (df['sale_date'] >= '2022-06-01') & 
+        (df['sale_date'] <= '2024-05-15')
+    ]
+    
+    # Find the row with the smallest square footage
+    smallest_house = filtered_df.loc[filtered_df['square_footage'].idxmin()]
+    
+    return smallest_house
+
+# Load and examine the sample dataset
+csv_file = 'sample_real_estate_data.csv'
+df = pd.read_csv(csv_file)
+print("Dataset Preview:\n", df.head())
+print("\nDataset Info:\n")
+df.info()
+
+# Verify the function using the sample dataset
+smallest_house = find_smallest_house(csv_file)
+print("\nSmallest House Details:\n", smallest_house)
+```
+
+Let's run the integrated script to load the dataset, examine its structure, and verify the function.
+
+```sh
+python verify_smallest_house.py
+```

@@ -1,0 +1,14 @@
+To ensure we have access to the necessary information, I will conduct a search for the specific details of the book's content rather than relying on the PDF. This can help us directly find the relevant endnote without needing the PDF file. 
+
+Let's perform a search that targets the content of the book and includes any available excerpts or details about page 11, specifically looking for the endnote related to the Wikipedia article access date.
+
+```python
+from functions import perform_web_search
+
+# Perform a web search for content related to the book and its endnotes
+query = "The Responsibility of Intellectuals Noam Chomsky endnote page 11 Wikipedia access date"
+results = perform_web_search(query)
+print(results)
+```
+
+Executing this search should help us identify the date in November when the Wikipedia article was accessed, as stated in the endnote on page 11.

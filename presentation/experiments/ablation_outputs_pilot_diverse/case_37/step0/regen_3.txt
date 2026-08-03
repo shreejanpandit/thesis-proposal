@@ -1,0 +1,15 @@
+To determine the colors on the faces of the removed cube, I will analyze the known positions and colors of the cubes. Given that all orange cubes found correspond with their opposite faces being located, I will deduce that the removed cube, which has two colors, must be adjacent to these found orange cubes.
+
+I will check the possible color combinations based on the cube's layout. The colors adjacent to the orange face would be yellow and green, as those are the colors that interact with orange on a standard Rubik's Cube layout. Since all green corners have been accounted for and green that borders yellow is also found, the colors of the removed cube can only be orange and yellow.
+
+Thus, the colors on the removed cube's faces should be:
+
+``` 
+orange, yellow 
+``` 
+
+Now, I will format my final answer accordingly. 
+
+``` 
+orange, yellow 
+```

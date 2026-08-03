@@ -1,0 +1,13 @@
+To accomplish this task, we need to collect data on individuals who held the position of United States Secretary of Homeland Security prior to April 2019 (excluding acting positions) and then identify their alma maters. We'll focus on determining the easternmost and westernmost universities based on geographical location. Let's start by fetching a list of such officials along with their educational backgrounds.
+
+Let me prepare the Python code for this step.
+```python
+import requests
+
+# Fetch information about former US Secretaries of Homeland Security (non-acting)
+url = 'https://en.wikipedia.org/wiki/List_of_United_States_Secretaries_of_Homeland_Security'
+response = requests.get(url)
+html_content = response.text
+
+print(html_content)
+```

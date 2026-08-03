@@ -1,0 +1,65 @@
+It appears there was an issue with locating and processing the June 2022 AI regulation paper, as no relevant papers were found in the search results provided by `arxiv_search`. Let's refine our approach to ensure we accurately locate and extract information from the correct papers.
+
+Given that the searches did not yield the expected results initially, I will modify the query parameters and execute another set of queries to find the specific papers again. 
+
+### Step 1: Redefine Search Queries for Specific Papers
+I'll adjust the search criteria to be more precise in locating the June 2022 AI regulation paper.
+
+```python
+# Searching for the AI Regulation paper submitted specifically in June 2022 with a focus on relevant keywords
+query = "AI regulation AND submittedDate:2022-06"
+max_results = 1
+search_results = arxiv_search(query, max_results=max_results, sortby='relevance')
+
+# Display information about the first paper result
+june_2022_paper_info = search_results[0]
+print(june_2022_paper_info)
+```
+
+### Step 2: Redefine Search Queries for Specific Papers (Physics and Society Article)
+I will also refine the search to find the Physics and Society article submitted on August 11, 2016.
+
+```python
+# Searching for the Physics and Society paper submitted specifically on August 11, 2016 with a focus on relevant keywords
+query = "Physics and Society AND submittedDate:2016-08-11"
+max_results = 1
+search_results = arxiv_search(query, max_results=max_results, sortby='relevance')
+
+# Display information about the first paper result
+aug_2016_paper_info = search_results[0]
+print(aug_2016_paper_info)
+```
+
+These searches should help us identify and download the correct papers for further inspection.
+
+Let me proceed with these refined queries.
+```python
+from functions import arxiv_search, arxiv_download
+
+# Searching for the AI Regulation paper submitted specifically in June 2022
+query = "AI regulation AND submittedDate:2022-06"
+max_results = 1
+search_results = arxiv_search(query, max_results=max_results, sortby='relevance')
+
+june_2022_paper_info = search_results[0]
+print(june_2022_paper_info)
+
+# Downloading the June 2022 paper
+paper_id_june_2022 = june_2022_paper_info['entry_id'].split('/')[-1]
+download_dir = './downloads'
+downloaded_files_june_2022 = arxiv_download([paper_id_june_2022], download_dir=download_dir)
+print(downloaded_files_june_2022)
+
+# Searching for the Physics and Society paper submitted specifically on August 11, 2016
+query = "Physics and Society AND submittedDate:2016-08-11"
+max_results = 1
+search_results = arxiv_search(query, max_results=max_results, sortby='relevance')
+
+aug_2016_paper_info = search_results[0]
+print(aug_2016_paper_info)
+
+# Downloading the August 2016 paper
+paper_id_aug_2016 = aug_2016_paper_info['entry_id'].split('/')[-1]
+downloaded_files_aug_2016 = arxiv_download([paper_id_aug_2016], download_dir=download_dir)
+print(downloaded_files_aug_2016)
+```

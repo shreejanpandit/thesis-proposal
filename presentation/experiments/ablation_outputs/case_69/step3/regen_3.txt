@@ -1,0 +1,11 @@
+It seems like I forgot to import the correct function for downloading videos from YouTube using `yt-dlp`. Let's correct this and download the video properly.
+
+```python
+from yt_dlp import YoutubeDL
+
+ydl_opts = {}
+with YoutubeDL(ydl_opts) as ydl:
+    info_dict = ydl.extract_info("https://www.youtube.com/watch?v=1htKBjuUWec", download=True)
+    video_title = info_dict.get('title', None)
+    print(f"Downloaded: {video_title}")
+```

@@ -1,0 +1,35 @@
+Given that refining the keywords did not yield the correct paper in arXiv, we need to consider other repositories or direct searches through University of Leicester’s publications page and similar academic databases.
+
+Let's proceed with a broader search strategy by directly visiting the University of Leicester's website or contacting their library service for more accurate information regarding this specific publication. For now, I will attempt a general web search using Python code to see if there are any references to this paper available online.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define function to perform Google search and parse the first page of results.
+def google_search(query):
+    url = f"https://www.google.com/search?q={query.replace(' ', '+')}"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Find all search result links
+    results = []
+    for g in soup.find_all('div', class_='g'):
+        anchors = g.find_all('a')
+        if anchors:
+            link = anchors[0]['href']
+            title = g.find('h3').text
+            item = {'title': title, 'link': link}
+            results.append(item)
+    return results
+
+# Perform the search for the paper
+query = "University of Leicester Hiccup Dragon Diet Fish"
+results = google_search(query)
+
+for result in results[:5]:
+    print(f"Title: {result['title']}, Link: {result['link']}")
+
+```
+
+Computer_terminal, please execute the Google search script to find any references or links related to this paper.

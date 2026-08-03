@@ -1,0 +1,51 @@
+To further validate the results, let's retrieve real historical data regarding the number of athletes sent by countries to the 1928 Summer Olympics from a reliable online source, such as the Olympic official database or sports reference sites. After gathering this data, we'll analyze it to ensure accuracy and confirm the country with the least number of athletes.
+
+Here's the plan:
+
+1. **Data Collection**:
+   - Use web scraping or an API (if available) to collect the actual number of athletes per country for the 1928 Summer Olympics.
+
+2. **Data Processing**:
+   - Load and analyze this real dataset to find the country with the least number of athletes.
+
+3. **Verification**:
+   - Ensure the data aligns with known historical records for additional confirmation.
+
+Let's start by attempting to fetch the data using Python with the requests and BeautifulSoup libraries.
+
+```python
+# filename: fetch_1928_olympics_data.py
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+# Fetching data from a relevant source
+url = 'https://en.wikipedia.org/wiki/1928_Summer_Olympics'
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find the table with athlete counts
+tables = soup.find_all('table', {'class': 'wikitable'})
+# Assuming the first table contains the relevant data
+athlete_table = tables[0]
+
+# Extract country names and athlete counts
+countries = []
+athlete_counts = []
+for row in athlete_table.find_all('tr')[1:]:  # Skip header
+    cols = row.find_all('td')
+    if len(cols) >= 2:  # Ensure there are enough columns
+        countries.append(cols[0].text.strip())
+        athlete_counts.append(int(cols[1].text.strip()))
+
+# Create a DataFrame
+df_real = pd.DataFrame({'Country': countries, 'Athletes': athlete_counts})
+
+# Save the data for future analysis
+df_real.to_csv('real_1928_olympics_athletes.csv', index=False)
+
+# Print the DataFrame to check
+print(df_real)
+```
+
+Let's run this code to gather the necessary data and proceed with our analysis.

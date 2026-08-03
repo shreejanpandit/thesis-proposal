@@ -1,0 +1,31 @@
+Before proceeding with fetching the C++ code, I will first verify that the URL is correct and that it points to a valid C++ source code section on the Rosetta Code website. 
+
+If the URL is valid, I will then use the `requests` library to fetch the code. Here's a modified script that includes a check to ensure the response from the URL is successful before attempting to parse it:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Locate the C++ code segment
+    code_section = soup.find('pre', class_='cpp')
+    if code_section:
+        cpp_code = code_section.get_text()
+        
+        # Save the C++ code to a file
+        with open('quicksort.cpp', 'w') as file:
+            file.write(cpp_code)
+        print("C++ code has been successfully fetched and saved.")
+    else:
+        print("C++ code section not found in the response.")
+else:
+    print(f"Failed to retrieve the page, status code: {response.status_code}")
+```
+
+I will now execute this script to ensure we can retrieve the C++ source code reliably.

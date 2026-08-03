@@ -1,0 +1,53 @@
+To further validate our findings, let's cross-check the revision history using a different method by fetching the revisions from the MediaWiki API directly through a different endpoint. We will specifically look at the timestamps to ensure accuracy and reliability of our revision count. 
+
+Here is the new plan:
+1. Use the MediaWiki API to fetch the revisions for "God of War (2018 video game)".
+2. Count the number of revisions using a different request format to ensure the count aligns with our previous results.
+
+Here’s the updated Python code to execute:
+
+```python
+import requests
+from datetime import datetime
+
+def get_revision_count_v2(title, release_date):
+    url = "https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": title,
+        "rvprop": "timestamp",
+        "rvlimit": "max",
+        "continue": ""
+    }
+    
+    revisions = []
+    
+    while True:
+        response = requests.get(url, params=params)
+        data = response.json()
+        
+        page = next(iter(data["query"]["pages"].values()))
+        if "revisions" in page:
+            revisions.extend(page["revisions"])
+        
+        if 'continue' not in data:
+            break
+        params['continue'] = data['continue']['continue']
+    
+    release_datetime = datetime.strptime(release_date, "%Y-%m-%d")
+    
+    count = sum(1 for revision in revisions if datetime.strptime(revision["timestamp"], "%Y-%m-%dT%H:%M:%SZ") < release_datetime)
+    
+    return count
+
+title = "God of War (2018 video game)"
+release_date = "2018-04-20"
+revision_count_v2 = get_revision_count_v2(title, release_date)
+print(f"Name of the game: God of War")
+print(f"Release month and year: April 2018")
+print(f"Number of revisions before the release month: {revision_count_v2}")
+```
+
+Let's run this new script to verify our previous results against a different approach.

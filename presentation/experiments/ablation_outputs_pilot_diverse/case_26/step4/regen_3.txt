@@ -1,0 +1,11 @@
+To ensure accuracy, I will verify the timeline by checking additional sources that might provide insight into the context and trends regarding the percentage of women in computer science. I will search for historical data on women's representation in computing over the years, focusing on how the figures have evolved since 1995. 
+
+Let's refine the search query to include a broader scope on women's participation in computer science:
+
+```python
+query = "historical percentage of women in computer science from 1995 to 2022"
+search_results = perform_web_search(query)
+print(search_results)
+```
+
+This will help gather more comprehensive data on the trends, confirming the years involved in this significant decline. I will proceed with this search.

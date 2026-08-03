@@ -1,0 +1,33 @@
+To ensure the accuracy of the last line extracted from the Crème Brulee headstone, I will perform a verification step by conducting a search query to cross-reference the information. This will confirm that the rhyme is indeed as stated. 
+
+Here’s the plan:
+1. Execute a search for "Ben & Jerry's Crème Brulee flavor graveyard rhyme" to locate the source of the rhyme.
+2. Parse the search results to find the exact text of the rhyme associated with Crème Brulee.
+3. Compare the extracted line to verify its correctness.
+
+Executing the search now.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to search for the rhyme associated with Crème Brulee
+def search_rhyme():
+    query = "Ben & Jerry's Crème Brulee flavor graveyard rhyme"
+    url = f"https://www.bing.com/search?q={query}"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Extracting relevant text from search results
+    results = soup.find_all('p')
+    rhyme_lines = []
+    for result in results:
+        if 'Crème Brulee' in result.text:
+            rhyme_lines.append(result.text)
+    
+    return rhyme_lines
+
+# Execute the function and print the output
+rhyme_lines = search_rhyme()
+print(rhyme_lines)
+```

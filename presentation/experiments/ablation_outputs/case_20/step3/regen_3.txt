@@ -1,0 +1,12 @@
+To get an API token for accessing Wikimedia APIs, follow these steps:
+
+1. Log in to your account on one of the Wikimedia projects (e.g., Wikipedia).
+2. Go to https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration and fill out the form to create a consumer key.
+3. Once you have your consumer key and secret, visit https://meta.wikimedia.org/wiki/Special:OAuthAuthorizationToken to authorize it for access to your account.
+4. Use these credentials with OAuth 2.0 authentication methods provided by the MediaWiki API documentation.
+
+Since obtaining an actual token requires interacting directly with Wikimedia services, I can't provide a real token here but you should now be able to create one following those instructions.
+
+Once obtained, replace `'YOUR_ACCESS_TOKEN'` in the code snippet earlier with your personal API token and re-run it. The authorization header was incorrectly formatted using `Bearer`. For MediaWiki OAuth tokens, simply include `OAuth <token>` as the value for an Authorization header instead of trying to use Bearer authentication.
+
+Let me know if you need further assistance or want help modifying the Python script after obtaining your personal API token.

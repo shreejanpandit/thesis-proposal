@@ -1,0 +1,37 @@
+The previous approach to scrape the discography section may have encountered an issue due to the specific structure of the Wikipedia page. Instead, I will try to directly fetch the discography section without relying on specific tags that may not exist. I'll extract the entire text content of the page and then search for the relevant information regarding studio albums published between 2000 and 2009.
+
+Here's an updated plan: 
+
+1. Fetch the full text content of the Wikipedia page.
+2. Search through the text to locate the discography and identify the studio albums released in the specified time frame.
+
+I'll implement this using a modified script.
+
+```python
+import requests
+import re
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the page content
+response = requests.get(url)
+content = response.text
+
+# Use regular expressions to find the discography section
+discography_pattern = r'Discography(.*?)\n\n'
+match = re.search(discography_pattern, content, re.DOTALL)
+
+if match:
+    discography_content = match.group(1)
+    
+    # Find studio albums published between 2000 and 2009
+    albums = re.findall(r'(\d{4})\s*-\s*([^,]+)', discography_content)
+    filtered_albums = [album[1] for album in albums if 2000 <= int(album[0]) <= 2009]
+
+    print(filtered_albums)
+else:
+    print("Discography section not found.")
+```
+
+Computer_terminal, please run this code to extract the studio albums published by Mercedes Sosa between 2000 and 2009 from the Wikipedia page.

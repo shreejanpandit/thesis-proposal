@@ -1,0 +1,35 @@
+Let's gather the 2011 Bulgarian census data regarding tertiary education completion from a reliable online source to ensure we have the most accurate figures. I will conduct a web search for the specific statistics related to the gender split in tertiary education completion. 
+
+Here’s the plan:
+1. Perform a web search to find the 2011 Bulgarian census data for men and women who have completed tertiary education.
+2. Once the data is obtained, I will extract the relevant figures for men and women.
+3. Calculate the difference between the larger and smaller number.
+4. Convert this difference into thousands of women.
+5. Return the result.
+
+I'll proceed with the web search now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for the 2011 Bulgarian census data on tertiary education completion
+url = "https://www.census2021.bg/en/census-and-sampling-surveys/2011-census"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract the relevant data for men and women who completed tertiary education
+# Note: The actual extraction logic will depend on the structure of the webpage.
+
+# Placeholder for extracted data
+men_completed_tertiary = None  # to be replaced with actual value from the site
+women_completed_tertiary = None  # to be replaced with actual value from the site
+
+# Simulating extraction for example purposes
+# men_completed_tertiary = 685000 (sample value)
+# women_completed_tertiary = 755000 (sample value)
+
+print(men_completed_tertiary, women_completed_tertiary)
+```
+
+Now I'll run this search and analyze the returned data for the exact figures.

@@ -1,0 +1,23 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+According to github, when was Regression added to the oldest closed numpy.polynomial issue that has the Regression label in MM/DD/YY? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the oldest closed issue in the numpy/numpy repository that has the Regression label and determine the date when the Regression label was added to this issue.
+
+## Plan for solving the task
+1. Use the GitHub API to fetch issues from the numpy/numpy repository with the Regression label.
+2. Filter the issues to find the oldest closed issue.
+3. Retrieve the timeline events for this issue to identify when the Regression label was added.
+
+## Output format
+The output should be in the format: MM/DD/YY
+
+## Constraints and conditions for completion
+- The issue must be from the numpy/numpy repository.
+- The issue must have the Regression label.
+- The issue must be closed.
+- The date format should be MM/DD/YY. 

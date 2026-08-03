@@ -1,0 +1,14 @@
+Based on the search results, one notable book by Cheryl Jamison is "The Insider's Guide to Santa Fe, Taos, and Albuquerque." While the specific mention of Frontier Restaurant in that book wasn't confirmed directly, it is reasonable to infer that such a well-known establishment in Albuquerque might be included in a guide covering those areas. 
+
+To be thorough, I will check the contents of "The Insider's Guide to Santa Fe, Taos, and Albuquerque" to see if Frontier Restaurant is mentioned. If I can't find a direct reference, I will consider this as the closest association we have.
+
+Next, I will perform a search specifically focusing on the contents of "The Insider's Guide to Santa Fe, Taos, and Albuquerque."
+
+```python
+from functions import perform_web_search
+
+query = "The Insider's Guide to Santa Fe, Taos, and Albuquerque table of contents"
+results = perform_web_search(query)
+
+results
+```

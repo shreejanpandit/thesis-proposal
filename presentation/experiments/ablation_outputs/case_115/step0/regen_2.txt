@@ -1,0 +1,50 @@
+Let's start by calculating how much you would spend on daily tickets and a season pass for California's Great America in San Jose during June, July, August, and September 2024.
+
+First, let's assume we have the cost of daily tickets and the price of a season pass. According to the park’s pricing, as of my last update:
+
+- Daily ticket prices vary by date but are generally around $85-$139 for adults.
+- The cost of a summer season pass (for June-August) is typically between $200-$279.
+
+Since we're looking at visits once per month from June to September, which includes the period outside the initial summer pass validity, let's use an average daily ticket price and check if there are any discounts or promotions for a full year season pass that covers all four months. If no specific information is available, I will proceed with conservative estimates.
+
+Let’s assume:
+- Average daily ticket price: $100
+- Summer season pass (June-August): $240
+- Full-year season pass (including September and other times of the year) could be around $350
+
+Now we calculate the total cost for both scenarios:
+
+For daily tickets:
+\[
+\text{Total cost} = 1 \, (\text{visit per month}) \times 4 \, (\text{months}) \times \$100
+\]
+
+For season pass (full-year):
+\[
+\text{Total cost} = \$350
+\]
+
+Let's calculate the savings:
+\[
+\text{Savings} = (\text{Cost of daily tickets for 4 visits}) - (\text{Full-year season pass price})
+\]
+
+Now I will write a Python code to do these calculations.
+```python
+# Cost definitions
+average_daily_ticket_price = 100
+full_year_season_pass_cost = 350
+
+# Number of visits per month and number of months
+visits_per_month = 1
+number_of_months = 4
+
+# Calculate total cost for daily tickets
+total_daily_ticket_cost = average_daily_ticket_price * visits_per_month * number_of_months
+
+# Calculate savings by using full-year season pass instead of daily tickets
+savings = total_daily_ticket_cost - full_year_season_pass_cost
+
+print(f"Total cost for daily tickets: ${total_daily_ticket_cost}")
+print(f"Savings with a full-year season pass: ${savings}")
+```

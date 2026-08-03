@@ -1,0 +1,21 @@
+```python
+from fractions import Fraction
+
+# Given fractions
+fractions = ["3/4", "1/4", "2/4", "5/35", "1/21", "30/5"]
+
+# Function to simplify fractions and verify results
+def simplify_and_verify(fractions):
+    simplified_fractions = []
+    for frac in fractions:
+        simplified_fraction = str(Fraction(frac).limit_denominator())
+        simplified_fractions.append(simplified_fraction)
+    return simplified_fractions
+
+# Perform simplification and verification
+simplified_fractions = simplify_and_verify(fractions)
+
+# Join the fractions into a comma-separated list without spaces
+output = ",".join(simplified_fractions)
+print(output)
+```

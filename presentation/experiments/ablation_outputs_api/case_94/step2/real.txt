@@ -1,0 +1,7 @@
+# To identify the bird species, we first need to review the video. Let's search for the video and gather information about the featured bird. I will perform a web search to find the BBC Earth YouTube video of the "Top 5 Silliest Animal Moments."
+
+from functions import perform_web_search
+
+query = "Top 5 Silliest Animal Moments BBC Earth YouTube video"
+results = perform_web_search(query)
+results

@@ -1,0 +1,30 @@
+It seems there was an issue locating the exact section of the Wikipedia page that contains Mercedes Sosa's discography. Let me refine my approach to ensure I correctly identify and extract the relevant information.
+
+I'll modify the script to parse the entire text content of the Wikipedia page and then manually filter out the discography details, as it appears this section might not be structured in a consistent tabular format that can be easily scraped.
+
+Let's proceed with extracting the necessary text from the full article.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate and extract the main text content
+main_content = soup.find('div', id='bodyContent').get_text()
+
+# Filter out the relevant discography details
+discography_start = "Discography".lower()
+start_index = main_content.lower().find(discography_start)
+if start_index != -1:
+    discography_details = main_content[start_index:]
+else:
+    discography_details = ""
+
+print(discography_details)
+```

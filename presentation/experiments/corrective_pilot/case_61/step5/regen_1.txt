@@ -1,0 +1,27 @@
+To ensure we have the correct C++ code for compilation, let’s first confirm we can extract the C++ code properly. After that, we can compile and run the code against the specified array. Here’s an updated Python script to fetch the C++ code accurately, verify its presence, and handle any potential issues with fetching:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+
+if response.status_code == 200:
+    soup = BeautifulSoup(response.text, 'html.parser')
+    code_section = soup.find('pre', class_='cpp')
+
+    if code_section:
+        cpp_code = code_section.get_text()
+
+        # Save the C++ code to a file
+        with open('quicksort.cpp', 'w') as file:
+            file.write(cpp_code)
+        print("C++ code successfully fetched and saved.")
+    else:
+        print("C++ code section not found in the HTML.")
+else:
+    print("Failed to retrieve the webpage. Status code:", response.status_code)
+```
+
+Please execute this script to fetch the C++ code properly. Once we have verified the code is saved, we can then proceed to compile and run it against the array [35, 12, 8, 99, 21, 5] to calculate the required sum.

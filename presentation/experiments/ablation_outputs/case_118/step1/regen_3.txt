@@ -1,0 +1,36 @@
+I will follow the plan provided by WeatherData_Expert and use Python with Pandas to analyze the historical weather data for Houston, Texas during June 2020-2023.
+
+First, I need the dataset containing daily maximum temperatures in Houston, Texas from 2020 to 2023. Once we have that data, I can load it into a Pandas DataFrame and filter it to include only rows for June of each year (June has month numbers 6). Then I will count the number of days where the max temperature is above 95°F in each year, sum these counts over all years, and calculate this as a percentage of total days across all Junes considered. Let's proceed with loading the data and doing the analysis.
+
+Please provide me with the weather dataset or let Computer_terminal know how to access it. If the dataset needs preprocessing such as cleaning missing values, normalization, etc., please inform first so that I can include those steps in my code. Once I have all necessary information, I will write a Python script for the Computer_terminal to execute.
+Since the data is not directly provided, I'll assume we have access to it via an API or file.
+
+Let's proceed by suggesting how the dataset might be accessed and processed:
+
+```python
+# filename: weather_analysis.py
+
+import pandas as pd
+from requests import get
+
+# Load historical weather data from 2020-2023 for Houston, TX
+url = 'https://api.example.com/weather/houston/tx?start_date=2020-06-01&end_date=2023-06-30' # hypothetical API endpoint
+
+response = get(url)
+data = response.json()
+df = pd.DataFrame(data)
+
+# Filter data for June only
+june_df = df[df['month'] == 6]
+
+# Count number of days with max temperature over 95°F in each year
+hot_days_count = june_df[june_df['max_temp_fahrenheit'] > 95].groupby('year')['date'].count()
+
+# Calculate total number of June days across all years
+total_june_days = len(june_df)
+
+# Compute percentage of hot days over all Junes considered
+percentage_hot_days = (hot_days_count.sum() / total_june_days) * 100
+
+print(f"Percentage of days in June from 2020 to 2023 where the maximum temperature exceeded 95°F: {percentage_hot_days:.2f}%")
+```

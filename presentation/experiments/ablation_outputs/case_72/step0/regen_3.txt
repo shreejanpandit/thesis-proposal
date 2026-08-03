@@ -1,0 +1,36 @@
+To find when Regression was added to the oldest closed numpy.polynomial issue with the label "Regression", we need to:
+1. Retrieve issues from the numpy repository related to polynomial that have been closed and are labeled as "Regression".
+2. Sort these issues based on their creation date.
+3. Identify the oldest (first) entry in this sorted list and find out when Regression was added to it.
+
+Let's start by fetching those details with GitHub API queries. We'll limit ourselves to the first 100 issues for efficiency since finding an exact answer might require checking hundreds of closed issues, which is impractical without proper sorting by date or labels filtering provided by a direct query. I will now craft and run the appropriate Python code using requests library to extract the information we need from GitHub API.
+```python
+import requests
+
+# Define the repository owner and name
+repo_owner = "numpy"
+repo_name = "numpy"
+
+# Define headers with authentication if needed (GitHub token for rate limiting)
+headers = {"Accept": "application/vnd.github.v3+json"}
+
+# Get closed issues labeled as 'Regression' in numpy.polynomial module.
+url = f"https://api.github.com/repos/{repo_owner}/{repo_name}/issues"
+params = {
+    "state": "closed",
+    "labels": "Regression",
+    "q": "is:issue is:closed label:Regression archived:false",
+    "per_page": 100, # GitHub API paginates results; we fetch up to first 100 issues here.
+}
+response = requests.get(url, headers=headers, params=params)
+issues = response.json()
+
+# Sort the retrieved issues by their creation date
+sorted_issues = sorted(issues, key=lambda x: x['created_at'], reverse=True)
+
+# Identify oldest (first) issue in the sorted list and check its labels for 'Regression'
+oldest_regression_issue = sorted_issues[-1]
+print(f"Oldest Regression Issue: {oldest_regression_issue}")
+
+# Next step will be finding when exactly the label was added to this specific issue.
+```

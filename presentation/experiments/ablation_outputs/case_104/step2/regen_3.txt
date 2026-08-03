@@ -1,0 +1,41 @@
+Given that there was no code provided in the previous messages and the task requires finding a link to a GFF3 file for beluga whales as of 20/10/2020, I will need more context or a specific script to work with. However, based on the nature of the task, it likely involves web scraping or querying an API that maintains such data.
+
+Since no code has been written yet to accomplish this task, my plan is to:
+
+1. Suggest writing a Python script using libraries like `requests` and `BeautifulSoup` (or similar) to fetch and parse HTML content from relevant websites.
+2. Identify the correct URL or database query needed for accessing GFF3 files specific to beluga whales as of the specified date.
+
+First, let's write the initial code snippet that will attempt to retrieve this information from a generic search URL. This may require further refinement based on actual API documentation or website structure once we have more details.
+
+```python
+# filename: fetch_gff3.py
+import requests
+from bs4 import BeautifulSoup
+
+def get_beluga_whale_gff3_link(date_str):
+    url = f"https://example.com/search?query=beluga+whales+gff3&date={date_str}"
+    response = requests.get(url)
+    
+    if response.status_code == 200:
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # Further parsing logic would go here based on actual HTML structure
+        gff3_links = []
+        for link in soup.find_all('a', href=True):
+            if "gff3" in link['href']:
+                gff3_links.append(link)
+                
+        return gff3_links[-1]['href']  # Assuming we want the most recent link
+    
+    else:
+        print(f"Failed to retrieve data. Status code: {response.status_code}")
+        return None
+
+date = "20/10/2020"
+link = get_beluga_whale_gff3_link(date)
+print(link)
+```
+
+This is a placeholder script and would need adjustments based on the actual website or API being used. Please let me know if you can provide more specific details about where to find this data, such as a particular database endpoint or search URL format.
+
+The next step after executing this code (if it runs successfully) will be refining the parsing logic according to the exact structure of the page containing the GFF3 files for beluga whales.

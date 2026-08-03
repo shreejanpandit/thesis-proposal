@@ -1,0 +1,24 @@
+To accurately determine the likelihood of hitting a day with a maximum temperature over 95°F in Houston during June from 2020 to 2023, I will first obtain a reliable dataset. I will use the following Python code to download historical weather data for Houston, Texas. The data will then be processed to calculate the required percentage. 
+
+```python
+# filename: fetch_weather_data.py
+import pandas as pd
+import requests
+
+# Function to download weather data
+def fetch_weather_data():
+    url = "https://api.weather.com/v1/location/KHOU:9:US/historical.json?apiKey=your_api_key&units=e&startDate=20200601&endDate=20230630"
+    response = requests.get(url)
+    if response.status_code == 200:
+        data = response.json()
+        return pd.DataFrame(data['observations'])
+    else:
+        raise Exception("Error fetching data")
+
+# Fetch and save the weather data
+weather_data = fetch_weather_data()
+weather_data.to_csv('houston_june_weather_2020_2023.csv', index=False)
+print("Weather data for Houston from June 2020 to June 2023 has been downloaded.")
+```
+
+Please execute this code to fetch the weather data. Once the data is downloaded, I will proceed with the analysis to calculate the percentage of days with maximum temperatures exceeding 95°F.

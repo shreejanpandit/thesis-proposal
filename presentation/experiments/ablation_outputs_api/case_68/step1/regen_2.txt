@@ -1,0 +1,24 @@
+The distance calculation appears to be correct based on the coordinates provided. To confirm the accuracy of the output, I will run the verification code again, ensuring that the distance between Honolulu, Hawaii, and Quincy, Massachusetts, aligns with the previously stated distance of 8197.94 km. 
+
+I will execute the code below to re-verify the distance:
+
+```python
+import math
+
+def haversine(lat1, lon1, lat2, lon2):
+    R = 6371  # Earth radius in kilometers
+
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+    distance = R * c
+    return distance
+
+lat1, lon1 = 42.2529, -71.0023  # Quincy, Massachusetts
+lat2, lon2 = 21.3156, -157.8581  # Honolulu, Hawaii
+
+# Verify the distance calculation
+print(f"Distance: {haversine(lat1, lon1, lat2, lon2)} km")
+```

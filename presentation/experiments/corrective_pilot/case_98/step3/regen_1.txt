@@ -1,0 +1,7 @@
+Upon reviewing the simulation's implementation and its adherence to the game's mechanics, I propose conducting a more detailed analysis of the ejection probabilities for each ball. Specifically, I will focus on the dynamics of how the balls are advanced on the platform and how this might affect the overall ejection rates. 
+
+To verify the accuracy of our initial findings, I will implement a breakdown of ejection frequencies for each ball across multiple rounds, rather than relying solely on the highest ejection count. This will help us understand not just which ball had the highest ejection rate, but also how consistently this occurs across different scenarios. 
+
+Let’s modify the simulation to record the ejection counts for all balls and calculate the probabilities accordingly. I will run this refined simulation to ensure we have a comprehensive understanding of the dynamics at play. 
+
+I will proceed with this adjusted approach now.

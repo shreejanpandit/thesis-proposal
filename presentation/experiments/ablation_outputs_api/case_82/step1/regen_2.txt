@@ -1,0 +1,28 @@
+First, I will confirm the minimum perigee distance of the Moon from the Earth and Eliud Kipchoge's marathon pace. According to the information available, the minimum perigee distance is approximately 363,300 kilometers. Eliud Kipchoge's marathon record time is 2 hours and 1 minute, which translates to a pace of approximately 2.88 meters per second or 10.4 kilometers per hour.
+
+Now, I will calculate the time it would take for Kipchoge to run the distance between the Earth and the Moon at this pace. The formula to calculate time is:
+
+\[
+\text{Time (hours)} = \frac{\text{Distance (km)}}{\text{Speed (km/h)}}
+\]
+
+Following this, I will convert the time into thousand hours and round to the nearest 1000 hours. Here’s the Python code to perform these calculations:
+
+```python
+# Constants
+perigee_distance_km = 363300  # Minimum perigee distance in kilometers
+kipchoge_speed_kmh = 10.4      # Kipchoge's marathon pace in kilometers per hour
+
+# Calculate time in hours
+time_hours = perigee_distance_km / kipchoge_speed_kmh
+
+# Convert time to thousand hours
+time_thousand_hours = time_hours / 1000
+
+# Round to the nearest 1000 hours
+rounded_time = round(time_thousand_hours)
+
+print(rounded_time)
+``` 
+
+I will now pass this code to the Computer_terminal for execution to obtain the final result.

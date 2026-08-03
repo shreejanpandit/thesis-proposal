@@ -1,0 +1,29 @@
+I will now perform a Bing search to identify the correct URL for the USGS Nonindigenous Aquatic Species database dataset related to nonindigenous crocodiles in Florida. This search will help us find the appropriate link to download the required CSV file.
+
+### Search Query:
+"USGS Nonindigenous Aquatic Species database crocodiles Florida dataset"
+
+Let's execute this search and retrieve the relevant information. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Perform a Bing search
+search_query = "USGS Nonindigenous Aquatic Species database crocodiles Florida dataset"
+url = f"https://www.bing.com/search?q={requests.utils.quote(search_query)}"
+
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract the relevant links
+links = []
+for item in soup.find_all('li', class_='b_algo'):
+    link = item.find('a')['href']
+    links.append(link)
+
+# Output the found links
+print(links)
+```
+
+This code will help us find the appropriate dataset links, and we can then verify them before downloading the correct file.

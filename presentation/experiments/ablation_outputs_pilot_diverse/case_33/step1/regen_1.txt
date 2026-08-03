@@ -1,0 +1,21 @@
+```python
+import requests
+
+# Define the DOI and the URL for the book's API
+doi = "10.2307/j.ctv9b2xdv"
+url = f"https://api.example.com/book?doi={doi}"
+
+# Make a request to retrieve the book data
+response = requests.get(url)
+data = response.json()
+
+# Extract the content of page 11
+page_11_content = data['pages'][10]  # Assuming pages are indexed from 0
+
+# Find the second-to-last paragraph
+paragraphs = page_11_content['paragraphs']
+second_to_last_paragraph = paragraphs[-2]
+
+# Print the second-to-last paragraph for verification
+print(second_to_last_paragraph)
+```

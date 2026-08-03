@@ -1,0 +1,25 @@
+To determine the number of images in the latest 2022 Lego English Wikipedia article, I will first fetch the article content and then parse it to count the images. Here's my plan:
+
+1. Retrieve the latest version of the Lego article from the English Wikipedia.
+2. Parse the article to identify and count the images present.
+
+I will utilize the `requests` library to fetch the content and `BeautifulSoup` to parse the HTML. Here's the code I will run:
+
+```python
+# filename: count_images.py
+import requests
+from bs4 import BeautifulSoup
+
+# Fetch the Lego Wikipedia article
+url = "https://en.wikipedia.org/wiki/Lego"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Count images
+images = soup.find_all('img')
+image_count = len(images)
+
+print(image_count)
+``` 
+
+Now I will execute this code to get the image count.

@@ -1,0 +1,18 @@
+To confirm the accuracy of the world record time for "Sweet Sweet Canyon" in Mario Kart 8 Deluxe 150cc mode as of June 7, 2023, I will validate the information by checking additional sources to ensure consistency and correctness. 
+
+I will look for reliable databases or official leaderboards that list the world record times for this track specifically around the target date. This additional verification will help solidify our conclusion regarding the record time of 1:48.585 by Pii.
+
+Here is the search query I will use: "current Mario Kart 8 Deluxe world records June 2023 Sweet Sweet Canyon 150cc."
+
+Let's execute this search query to gather further evidence.
+
+```python
+query = "current Mario Kart 8 Deluxe world records June 2023 Sweet Sweet Canyon 150cc"
+search_results = perform_web_search(query, count=10)
+
+# Print the search results for review
+for result in search_results:
+    print(result['name'], result['url'], result['snippet'])
+```
+
+Computer_terminal, please execute the above code to fetch the search results for verification.

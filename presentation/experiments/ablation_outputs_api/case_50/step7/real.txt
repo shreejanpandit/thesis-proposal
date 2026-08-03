@@ -1,0 +1,22 @@
+The column names are not as expected. It seems that the first row might be acting as the header in this dataset. We need to re-read the Excel file by considering the first row as the header.
+
+Let's update the code to read the Excel file with the first row as the header:
+
+```python
+# filename: extract_vendor_data_with_header.py
+import pandas as pd
+
+# Load the Excel file with the first row as the header
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+
+# Read the Excel file
+df = pd.read_excel(file_path, header=1)
+
+# Extract the necessary columns
+vendor_data = df[['Name', 'Revenue', 'Rent', 'Type']]
+
+# Print the extracted data
+print(vendor_data.head())  # printing only the first few rows for verification
+```
+
+Computer_terminal, please execute this updated code to provide the extracted data for further analysis.

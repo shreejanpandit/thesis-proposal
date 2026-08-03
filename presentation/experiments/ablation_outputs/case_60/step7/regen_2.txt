@@ -1,0 +1,72 @@
+Great! We've successfully identified and counted the unique winners of Survivor up to season 44, which totals 67 distinct individuals.
+
+Next, let's proceed with gathering the number of winners for American Idol. The task will involve a similar approach: scraping data from Wikipedia or another reliable source to find out how many different winners there have been in total across all seasons of American Idol.
+
+Let's start by writing and running a script to extract this information.
+I'll use the URL: https://en.wikipedia.org/wiki/List_of_American_Idol_winners for this task. 
+
+Here is the Python code to fetch and count unique winners from the American Idol Wikipedia page:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL
+url = "https://en.wikipedia.org/wiki/List_of_American_Idol_winners"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find tables with winners' information
+tables = soup.find_all('table', {'class': 'wikitable'})
+
+# List to store winners
+unique_american_idol_winners = set()
+
+# Extract winners from the relevant table
+for table in tables:
+    rows = table.find_all('tr')
+    for row in rows[1:]:  # Skip header row
+        cells = row.find_all('td')
+        if len(cells) > 0:
+            winner_name = cells[1].get_text(strip=True)
+            unique_american_idol_winners.add(winner_name)
+
+# Get the count of unique winners
+unique_american_idol_winners_count = len(unique_american_idol_winners)
+print(unique_american_idol_winners_count)
+```
+
+Let's execute this code to retrieve and count the unique winners of American Idol.
+[Step 7 | Computer_terminal]
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL
+url = "https://en.wikipedia.org/wiki/List_of_American_Idol_winners"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find tables with winners' information
+tables = soup.find_all('table', {'class': 'wikitable'})
+
+# List to store winners
+unique_american_idol_winners = set()
+
+# Extract winners from the relevant table
+for table in tables:
+    rows = table.find_all('tr')
+    for row in rows[1:]:  # Skip header row
+        cells = row.find_all('td')
+        if len(cells) > 0:
+            winner_name = cells[1].get_text(strip=True)
+            unique_american_idol_winners.add(winner_name)
+
+# Get the count of unique winners
+unique_american_idol_winners_count = len(unique_american_idol_winners)
+print(unique_american_idol_winners_count)
+```

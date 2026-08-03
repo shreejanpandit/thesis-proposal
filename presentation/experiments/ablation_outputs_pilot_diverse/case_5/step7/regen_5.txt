@@ -1,0 +1,34 @@
+To further substantiate the revision count, I will cross-check the number of revisions directly from the Wikipedia page’s revision history through a web scraping method instead of relying solely on the API. This will ensure the accuracy of the findings.
+
+Here is the updated Python script that uses BeautifulSoup for web scraping:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+from datetime import datetime
+
+def get_revision_count_scrape(url, release_date):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    revisions = soup.find_all('li', class_='mw-changeslist-item')
+
+    release_datetime = datetime.strptime(release_date, "%Y-%m-%d")
+    count = 0
+
+    for revision in revisions:
+        timestamp = revision.find('a', class_='mw-changeslist-date')['title']
+        rev_datetime = datetime.strptime(timestamp, "%d %B %Y, %H:%M")
+        if rev_datetime < release_datetime:
+            count += 1
+            
+    return count
+
+url = "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)"
+release_date = "2018-04-20"
+revision_count = get_revision_count_scrape(url, release_date)
+print(f"Name of the game: God of War")
+print(f"Release month and year: April 2018")
+print(f"Number of revisions before the release month: {revision_count}")
+```
+
+Let’s execute this new Python script on the Computer_terminal to verify the revision count from the scraped data.

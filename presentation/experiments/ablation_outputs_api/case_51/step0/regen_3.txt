@@ -1,0 +1,31 @@
+```python
+# filename: fetch_ec_numbers.py
+import requests
+
+def fetch_ec_numbers(paper_title):
+    # Assuming we have a method to extract chemicals from the paper title
+    chemicals = extract_chemicals_from_paper(paper_title)
+    
+    ec_numbers = {}
+    for chemical in chemicals:
+        # Placeholder for an API or database call to get EC numbers
+        ec_number = get_ec_number(chemical)  # This function needs to be implemented
+        ec_numbers[chemical] = ec_number
+    
+    # Return the EC numbers sorted by the chemical name
+    return sorted(ec_numbers.items())
+
+def extract_chemicals_from_paper(title):
+    # Placeholder: implement logic to extract chemicals based on the title
+    return ["ChemicalA", "ChemicalB"]
+
+def get_ec_number(chemical):
+    # Placeholder: implement actual logic to fetch EC number
+    return "EC12345" if chemical == "ChemicalA" else "EC67890"
+
+# Fetch and print EC numbers for the given paper title
+paper_title = "SPFMV and SPCSV in the Pearl Of Africa"
+ec_numbers = fetch_ec_numbers(paper_title)
+formatted_output = ';'.join(ec[1] for ec in ec_numbers)
+print(formatted_output)
+```

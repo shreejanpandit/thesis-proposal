@@ -1,0 +1,15 @@
+To find the specific date in November that the Wikipedia article was accessed, I will retrieve the relevant document using its DOI. Let's access the content linked to the DOI `10.2307/j.ctv9b2xdv` to check the endnotes.
+
+```python
+import requests
+
+doi = "10.2307/j.ctv9b2xdv"
+url = f"https://doi.org/{doi}"
+response = requests.get(url)
+
+if response.status_code == 200:
+    content = response.text
+    # Code to parse the content for the specific endnote information will go here
+else:
+    print("Failed to retrieve the document.")
+```

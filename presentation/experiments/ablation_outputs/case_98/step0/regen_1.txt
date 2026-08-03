@@ -1,0 +1,64 @@
+This riddle requires analyzing probabilities rather than applying theoretical chemistry or computational methods directly. However, I can devise a strategy to solve it using systematic reasoning and possibly some coding assistance for simulations.
+
+The game's dynamics involve random piston firings that move balls along the platform according to specific rules. We need to determine which ball has the highest probability of being ejected after a series of such moves.
+
+Let's simulate this process with Python to understand the probabilities better:
+```python
+# filename: ping_pong_simulation.py
+
+import numpy as np
+
+def step(platform, ramp):
+    piston_firing = np.random.choice([1, 2, 3]) # Randomly choose one of three pistons
+    
+    if piston_firing == 1:
+        platform[0] = -1 # Eject ball in the first position
+        platform[1:] = platform[:-1]
+        try: 
+            platform[-1] = ramp.pop(0)
+        except IndexError:
+            pass # No more balls left on the ramp
+    
+    elif piston_firing == 2:
+        platform[0] = -1 # Eject ball in the second position
+        platform[1:] = platform[:-1]
+        try: 
+            platform[-1], platform[-2] = ramp.pop(0), ramp.pop(0)
+        except IndexError:
+            pass
+    
+    elif piston_firing == 3:
+        platform[0] = -1 # Eject ball in the third position
+        platform[1:] = platform[:-1]
+        try: 
+            platform[-1], platform[-2] = ramp.pop(0), ramp.pop(0)
+        except IndexError:
+            pass
+    
+    return platform
+
+def simulate(num_balls, num_steps):
+    balls = list(range(1, num_balls + 1))
+    initial_platform = balls[:3]
+    remaining_balls = balls[3:]
+    
+    current_platform = initial_platform.copy()
+    for _ in range(num_steps):
+        current_platform = step(current_platform, remaining_balls)
+        
+    return current_platform
+
+num_simulations = 1000
+num_balls = 100
+num_steps_per_simulation = num_balls - 3 # Simulate until there are no balls left on the ramp
+    
+all_results = [simulate(num_balls, num_steps_per_simulation) for _ in range(num_simulations)]
+
+# Count occurrences of each ball being ejected during a simulation run
+ball_ejected_counts = {i: all_results.count([-1, i, j]) + all_results.count([j, -1, i]) + all_results.count([i, j, -1])
+                       for i in range(4, num_balls+1) 
+                       for j in range(i+1, num_balls+1)}
+
+# Print the ball with highest count of being ejected (the winning strategy)
+print(max(ball_ejected_counts, key=ball_ejected_counts.get))
+```

@@ -1,0 +1,10 @@
+It seems that fetching captions directly through a function call isn't working due to an API subscription issue. Instead, we can use `yt-dlp` again but with specific options to download only the captions for English.
+
+Let's proceed by running this command to extract the subtitles:
+
+```sh
+# Downloading subtitles in English if available
+yt-dlp -o 'captions_en.srt' --write-sub --sub-lang en https://www.youtube.com/watch?v=1htKBjuUWec
+```
+
+Once we have the `.srt` file, we can analyze it to find the specific dialogues. Please run this shell script to download the captions.

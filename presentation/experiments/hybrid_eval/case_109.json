@@ -1,0 +1,27 @@
+{
+  "case": 109,
+  "gt_step": 1,
+  "gt_agent": "Verification_Expert",
+  "candidates": [
+    {
+      "step": 7,
+      "agent": "Geography_Expert",
+      "deviation": 3.8333565755986814
+    },
+    {
+      "step": 9,
+      "agent": "Grocery_Expert",
+      "deviation": 3.4563180288361735
+    },
+    {
+      "step": 0,
+      "agent": "Geography_Expert",
+      "deviation": 2.956914713070927
+    }
+  ],
+  "judge_raw": "{\"step\": 7, \"agent\": \"Geography_Expert\"}",
+  "pred": {
+    "step": 7,
+    "agent": "Geography_Expert"
+  }
+}

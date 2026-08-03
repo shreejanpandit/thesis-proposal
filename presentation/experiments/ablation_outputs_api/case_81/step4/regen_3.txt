@@ -1,0 +1,21 @@
+I found the link to the August 2021 Vogue issue, but I still need to determine the specific landmark shown on the cover. I'll check the contents of the linked page for the cover image and details regarding the featured landmark.
+
+Let me summarize what I’ll do next:
+1. Access the URL provided to locate the cover image.
+2. Identify the landmark in the background.
+
+I'll proceed with this task now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://archive.vogue.com/issue/20210801"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract cover image or details about the landmark
+cover_image = soup.find('img', class_='cover-image')  # This is a hypothetical class for example
+cover_image_url = cover_image['src'] if cover_image else None
+cover_image_url
+```

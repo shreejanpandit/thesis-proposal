@@ -1,0 +1,36 @@
+Next, I will directly access the relevant Wikipedia page and extract the entire discography section for Mercedes Sosa. This will allow me to analyze her studio albums published specifically between 2000 and 2009. 
+
+I will create a new script to fetch and parse the discography information, ensuring that I accurately capture all relevant album titles and release years. Here’s the code I will use:
+
+```python
+# filename: scrape_mercedes_sosa_discography.py
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the content of the page
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the discography section
+discography_section = soup.find(id='Discography')
+albums = []
+
+# Extract album titles and release years
+for row in discography_section.find_all_next('tr'):
+    columns = row.find_all('td')
+    if len(columns) > 1:  # Ensure there are enough columns
+        album_title = columns[0].get_text(strip=True)
+        release_year = columns[1].get_text(strip=True)
+        if release_year.isdigit() and 2000 <= int(release_year) <= 2009:
+            albums.append((album_title, release_year))
+
+# Output the results
+print(f"Studio albums published by Mercedes Sosa between 2000 and 2009: {len(albums)}")
+for album in albums:
+    print(album)
+```
+
+Please run this code to retrieve the discography information and count the number of studio albums released within the specified period.

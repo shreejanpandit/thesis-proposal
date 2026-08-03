@@ -1,0 +1,21 @@
+## Plan to solve the task:
+1. Search for the correct URL for the USGS Nonindigenous Aquatic Species database to ensure we have the most recent dataset for nonindigenous crocodiles.
+2. Verify the availability of the dataset and its structure.
+3. Once the correct dataset is acquired, ensure it is saved appropriately for further analysis.
+
+## Step 1: Searching for the correct dataset URL from the USGS Nonindigenous Aquatic Species database.
+
+I'll execute a search query to locate the correct link for the dataset.
+
+```python
+import requests
+
+# Search for the USGS Nonindigenous Aquatic Species database
+search_query = "USGS Nonindigenous Aquatic Species database crocodiles Florida dataset"
+url = f"https://www.bing.com/search?q={search_query}"
+
+response = requests.get(url)
+print(response.text)  # Output the search results for review
+```
+
+This will allow us to find the appropriate dataset link to proceed with the analysis.

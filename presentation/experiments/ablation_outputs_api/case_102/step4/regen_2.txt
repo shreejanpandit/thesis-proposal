@@ -1,0 +1,23 @@
+I will now retrieve the IMDB ratings for the two films available on Vudu: "Subway" (1985) and "Diabolique" (1996). 
+
+Let's start by fetching their IMDB ratings.
+
+```python
+import requests
+
+def get_imdb_rating(title):
+    # This function will query the IMDB API (or a similar service) for the film rating
+    response = requests.get(f"https://api.imdb.com/search/title?title={title}")
+    if response.status_code == 200:
+        data = response.json()
+        if data['results']:
+            return data['results'][0]['imdb_rating']
+    return None
+
+# Titles to check
+films = ["Subway", "Diabolique"]
+ratings = {film: get_imdb_rating(film) for film in films}
+ratings
+```
+
+I will execute this code to obtain the ratings for "Subway" and "Diabolique."

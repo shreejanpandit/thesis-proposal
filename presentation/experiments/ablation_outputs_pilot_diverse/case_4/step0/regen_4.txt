@@ -1,0 +1,30 @@
+```python
+import requests
+
+# Define the API endpoint for real estate data
+api_endpoint = "https://api.hawaiirealestate.com/v1/properties/sold"
+
+# Set the parameters for the search based on the addresses provided
+params = {
+    "address": ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"],
+    "year": 2022
+}
+
+# Make a request to the API to get sales data
+response = requests.get(api_endpoint, params=params)
+
+# Parse the JSON response
+sold_homes_data = response.json()
+
+# Extract the sale prices for both properties
+akaikai_price = sold_homes_data['properties'][0]['sale_price']
+komo_mai_price = sold_homes_data['properties'][1]['sale_price']
+
+# Determine which home sold for more
+if akaikai_price > komo_mai_price:
+    result = f"Akaikai Loop sold for {akaikai_price}"
+else:
+    result = f"Komo Mai Drive sold for {komo_mai_price}"
+
+result
+```

@@ -1,0 +1,42 @@
+[Step 8 | Statistics_Expert]
+The attempt to scrape the population data directly from the Wikipedia page was unsuccessful, as the script did not return any population information. This indicates that the population data may not be located in the expected format or section of the page.
+
+To resolve this, I will enhance the scraping logic to target potential alternate locations or formats where the population data might be stored, and include logging to monitor the process closely. Here's the updated script:
+
+```python
+# filename: scrape_greenland_population_updated.py
+import requests
+from bs4 import BeautifulSoup
+
+def get_population_greenland():
+    url = "https://en.wikipedia.org/wiki/Greenland"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Look for the infobox table
+    infobox = soup.find('table', {'class': 'infobox'})
+    
+    if infobox:
+        # Extract rows from the infobox
+        rows = infobox.find_all('tr')
+        
+        for row in rows:
+            header = row.find('th')
+            data = row.find('td')
+            if header and data:
+                print(f"Header: {header.text.strip()}, Data: {data.text.strip()}")  # Debugging output
+                if 'Population' in header.text:
+                    population = data.text.strip()
+                    return population
+    return None
+
+population = get_population_greenland()
+
+if population:
+    print(f"Extracted population data: {population}")
+else:
+    print("Population data not found.")
+
+```
+
+Computer_terminal, please save and execute this updated script. The additional print statements will help us debug the output by displaying each header and corresponding data in the infobox, allowing us to locate the population information more effectively.

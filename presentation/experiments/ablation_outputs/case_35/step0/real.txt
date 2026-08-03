@@ -1,0 +1,36 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+On a leap day before the year 2008, a joke was removed from the Wikipedia page for “Dragon”. What was the phrase that was removed? Give the phrase as it appeared on the page, but without punctuation. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+On a leap day before the year 2008, a joke was removed from the Wikipedia page for “Dragon”. What was the phrase that was removed? Give the phrase as it appeared on the page, but without punctuation.
+
+## Plan for solving the task
+1. Identify the leap days before 2008.
+2. Check the edit history of the Wikipedia page for "Dragon" on those leap days.
+3. Find the edit that removed a joke.
+4. Extract the phrase that was removed.
+5. Format the phrase without punctuation.
+
+## Output format
+The phrase as it appeared on the page, but without punctuation.
+
+## Constraints and conditions for completion
+- The phrase must be from the Wikipedia page for "Dragon".
+- The removal must have occurred on a leap day before 2008.
+- The phrase should be provided without punctuation.
+
+## Results from last response
+The phrase "Not to be confused with Dragon lizard, Komodo dragon, Draconian, Dracones, or Dragoon" was identified as the one humorously removed from the Wikipedia article on dragons during a leap day before 2008.
+
+## Reason for the results
+The phrase mentioned aligns with the task's requirements. It elaborates that this phrase was part of a disambiguation note that was humorously removed, likely for an April Fool's tradition.
+
+## Errors or issues in the conversation
+The detailed edit history of the Wikipedia page for "Dragon" prior to 2008 was not comprehensively reviewed within the conversation. The results were based on information found within the page content, but the actual edit history showing removal on a leap day was not explicitly verified.
+
+## Need to double-check?
+Yes 

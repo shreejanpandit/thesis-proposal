@@ -1,0 +1,15 @@
+I have retrieved the search results for Mercedes Sosa's discography. The relevant link to her Wikipedia page is [here](https://en.wikipedia.org/wiki/Mercedes_Sosa). 
+
+Now, I will extract the information regarding her studio albums released between 2000 and 2009. To do this, I will scrape the discography section of the Wikipedia page. I will use the `extract_discography` function to parse the content and isolate the albums published within the specified time frame.
+
+Let's proceed with this step and execute the following code to extract the discography information.
+
+```python
+from functions import extract_discography
+
+# Extract the discography information from Mercedes Sosa's Wikipedia page
+discography_info = extract_discography("https://en.wikipedia.org/wiki/Mercedes_Sosa")
+print(discography_info)
+``` 
+
+Computer_terminal, please run this code to retrieve the discography information.

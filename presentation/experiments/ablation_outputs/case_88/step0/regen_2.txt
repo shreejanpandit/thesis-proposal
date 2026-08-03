@@ -1,0 +1,1 @@
+To find the first year Apple's stock went above $50 without adjusting for stock splits, I'll use Yahoo Finance API to retrieve historical data and analyze it accordingly. Let’s start by fetching the necessary information from the web service.

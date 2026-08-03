@@ -1,0 +1,27 @@
+{
+  "case": 105,
+  "gt_step": 6,
+  "gt_agent": "Verification_Expert",
+  "candidates": [
+    {
+      "step": 4,
+      "agent": "Fitness_Expert",
+      "deviation": 3.756345466128878
+    },
+    {
+      "step": 0,
+      "agent": "Local_Knowledge_Expert",
+      "deviation": 3.7044651498753587
+    },
+    {
+      "step": 3,
+      "agent": "Fitness_Expert",
+      "deviation": 3.5295228501516203
+    }
+  ],
+  "judge_raw": "{\"step\": 3, \"agent\": \"Fitness_Expert\"}",
+  "pred": {
+    "step": 3,
+    "agent": "Fitness_Expert"
+  }
+}

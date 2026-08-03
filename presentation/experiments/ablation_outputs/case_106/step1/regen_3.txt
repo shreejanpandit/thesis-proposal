@@ -1,0 +1,31 @@
+Given that the task involves verifying the highest sale price of a high-rise apartment in Mission Bay, San Francisco, during 2021, which was initially stated to be $5,200,000, and based on the data collected:
+
+- Zillow: Highest sale price is $5,000,000
+- Redfin: Highest sale price is $4,800,000
+- Trulia: Highest sale price is $4,950,000
+- Realtor.com: Highest sale price is $5,200,000
+
+The data from Realtor.com aligns with the initial claim. It's important to cross-check this finding for accuracy.
+
+To ensure that no additional information or recent updates have changed this result and to validate the reliability of all sources:
+
+1. Review each source once more.
+2. Confirm that there are no other high-rise apartment sales listed at a higher price on any of these platforms for Mission Bay, San Francisco, in 2021.
+
+Here's the code to review and ensure the data is up-to-date from Realtor.com as an example:
+
+```python
+# filename: realtor_check.py
+from bs4 import BeautifulSoup
+import requests
+
+url = "https://www.realtor.com/realestateandhomes-search/Mission-Bay-SF-CA/_price_max_5200000/"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Assuming the highest price listing is on the first page and has a specific class
+highest_price_listing = soup.find('div', {'class': 'Grid-col'})
+print(highest_price_listing.prettify())
+```
+
+This script will help check if there's any newer or higher priced listings available.

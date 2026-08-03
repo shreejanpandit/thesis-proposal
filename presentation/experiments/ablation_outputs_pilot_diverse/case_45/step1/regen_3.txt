@@ -1,0 +1,16 @@
+I will first verify the exact number of articles published by Nature in 2020. To do this, I will search for the relevant publication statistics on Nature's official website or access their archives. This will ensure that our calculations are based on accurate data rather than assumptions. 
+
+I'll perform a search now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = 'https://www.nature.com/nature/articles?year=2020'
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract the number of articles
+articles_count = soup.find('span', class_='c-article-count').text
+articles_count
+```

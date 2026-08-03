@@ -1,0 +1,22 @@
+The date extracted from the Wikipedia edit history indicating when a picture of St. Thomas Aquinas was first added to the Wikipedia page on the Principle of double effect is October 2, 2019. I will now verify this information by checking the Wikipedia edit history for that specific date to ensure accuracy.
+
+```python
+import requests
+from datetime import datetime
+
+# Define the Wikipedia page URL
+url = "https://en.wikipedia.org/w/index.php?title=Principle_of_double_effect&action=history"
+
+# Fetch the page history
+response = requests.get(url)
+if response.status_code == 200:
+    # Check for the presence of the date in the page content
+    if "October 2, 2019" in response.text:
+        print("Date verified: 02/10/2019")
+    else:
+        print("Date not found in the edit history.")
+else:
+    print("Failed to retrieve page history.")
+```
+
+Please execute the above code to verify the date when the picture was added.

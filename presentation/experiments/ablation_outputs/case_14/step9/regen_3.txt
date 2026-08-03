@@ -1,0 +1,17 @@
+Based on the search results for books authored by Cheryl Jamison and her connection to New Mexican cuisine, it appears that specific mentions of Frontier Restaurant in Albuquerque are not readily available.
+
+To further narrow down our search, let's check if any other notable James Beard Award winners associated with New Mexico have published works mentioning this restaurant. We previously identified Mark Kiffin (The Compound) and Fernando Olea (Sazón), who are also highly regarded in the culinary world.
+
+Let's perform a new search focusing on these individuals' books or publications to see if they might include recommendations for Frontier Restaurant.
+
+```python
+from functions import perform_web_search
+
+query = "Mark Kiffin books recommendations Frontier Restaurant"
+results_kiffin = perform_web_search(query)
+
+query = "Fernando Olea books recommendations Frontier Restaurant"
+results_olea = perform_web_search(query)
+```
+
+Let's see if these searches provide any leads.

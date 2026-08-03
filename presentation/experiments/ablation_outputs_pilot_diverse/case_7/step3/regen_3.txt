@@ -1,0 +1,14 @@
+To proceed with the task, I will conduct a broader web search to find any available copies or summaries of the paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" if it is not available on arXiv. This might provide access to the necessary data about the volume of the fish bag.
+
+Let's utilize the `web_search` function for this purpose.
+
+```python
+from functions import web_search
+
+# Searching for the paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" in general web sources
+search_query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet University of Leicester"
+web_results = web_search(search_query, max_results=5)
+print(web_results)
+```
+
+Computer_terminal, please execute the code above to locate additional information regarding the paper.

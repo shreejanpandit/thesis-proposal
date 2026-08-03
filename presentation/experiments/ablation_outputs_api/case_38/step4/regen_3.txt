@@ -1,0 +1,21 @@
+The character played by Bartosz Opania in 'Magda M.' is indeed Piotr. To verify the accuracy of this information, I will cross-reference reliable sources to ensure that Bartosz Opania is correctly associated with the character Piotr Korzecki in the series. 
+
+Let’s conduct a quick search to confirm this association. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for Bartosz Opania and his role in Magda M.
+search_url = "https://www.google.com/search?q=Bartosz+Opania+Magda+M+character"
+response = requests.get(search_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract information from search results
+results = soup.find_all('div', class_='BNeawe iBp4i AP7Wnd')
+for result in results:
+    if 'Piotr Korzecki' in result.text:
+        print(result.text)
+```
+
+I will execute the above code to verify the character played by Bartosz Opania in 'Magda M.' and confirm that it is Piotr.

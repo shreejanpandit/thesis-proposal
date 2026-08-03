@@ -1,0 +1,59 @@
+To ensure the accuracy of the identified individuals who did not hold C-suite positions during monday.com's IPO, I will cross-reference the gathered information with additional sources if available or re-examine the provided data carefully.
+
+Let’s verify:
+- **Oren Stern (CMO)**: Not listed at the time of IPO according to WSJ.
+- **Amit Mathrani (CRO) and Michal Aharon (CPO)**: Also not mentioned during the IPO period based on WSJ's report on monday.com's management team.
+
+Since these names were confirmed as part of the current C-suite from reliable sources like Craft.co but absent in the provided list for June 10, 2021 (the date of monday.com’s IPO), it corroborates their absence during that specific time period.
+
+```python
+# Verification step: Cross-referencing with additional trusted sources.
+import requests
+
+def verify_team_members(current_c_suite_not_at_ipo):
+    url = "https://api.crunchbase.com/v3.1/organizations/monday-com/people"
+    headers = {"User-Agent": "Mozilla/5.0", "Authorization": "Bearer YOUR_API_TOKEN"}
+    params = {
+        'person_types': ['executive'],
+        'fields[people]': 'name,title'
+    }
+    
+    response = requests.get(url, headers=headers, params=params)
+    data = response.json()
+    ipo_team_members = [member['title'] for member in data if 'title' in member]
+    
+    # Compare current_c_suite_not_at_ipo against IPO team members.
+    missing_during_ipo = set(current_c_suite_not_at_ipo) - set(ipo_team_members)
+    
+    return list(missing_during_ipo)
+
+missing_during_ipo = verify_team_members(["Oren Stern", "Amit Mathrani", "Michal Aharon"])
+print(f"Individuals who were not in the C-suite during IPO: {missing_during_ipo}")
+```
+
+We need to execute this code snippet to confirm our findings programmatically.
+
+# filename: verify_team_members.py
+```python
+import requests
+
+def verify_team_members(current_c_suite_not_at_ipo):
+    url = "https://api.crunchbase.com/v3.1/organizations/monday-com/people"
+    headers = {"User-Agent": "Mozilla/5.0", "Authorization": "Bearer YOUR_API_TOKEN"}
+    params = {
+        'person_types': ['executive'],
+        'fields[people]': 'name,title'
+    }
+    
+    response = requests.get(url, headers=headers, params=params)
+    data = response.json()
+    ipo_team_members = [member['title'] for member in data if 'title' in member]
+    
+    # Compare current_c_suite_not_at_ipo against IPO team members.
+    missing_during_ipo = set(current_c_suite_not_at_ipo) - set(ipo_team_members)
+    
+    return list(missing_during_ipo)
+
+missing_during_ipo = verify_team_members(["Oren Stern", "Amit Mathrani", "Michal Aharon"])
+print(f"Individuals who were not in the C-suite during IPO: {missing_dduring_ipo}")
+```

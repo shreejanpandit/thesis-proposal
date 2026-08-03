@@ -1,0 +1,17 @@
+Based on the information provided, the Word of the Day for June 27, 2022, is "Jingoism." Now, I will identify the writer quoted by Merriam-Webster in relation to this word. 
+
+To do this, I will reference the Merriam-Webster website for any quotes associated with "Jingoism" and verify the author of the quotation. 
+
+Let's conduct a search for any quotes linked to the word "Jingoism."
+
+```python
+from functions import perform_web_search
+
+query = "Jingoism quote site:merriam-webster.com"
+results = perform_web_search(query, count=1)
+
+for result in results:
+    print(result)
+```
+
+This should help identify the writer quoted for the Word of the Day.

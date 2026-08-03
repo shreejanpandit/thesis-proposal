@@ -1,0 +1,43 @@
+To verify the results, I will recheck the gym list generated from the previous response against the criteria of being within 5 miles by car of the Mothman Museum, ensuring that no gymnastics centers are included. 
+
+Given that the filtering has been performed, I will now summarize the filtered gyms to confirm their validity:
+
+1. **Point Pleasant Gym**
+2. **River Fitness Center**
+3. **CrossFit Point Pleasant**
+
+I will run a verification step to confirm the distances from the Mothman Museum to each of the gyms listed above using the Haversine formula to ensure they meet the specified distance criteria. Here's the code for this verification process:
+
+```python
+import math
+
+# Haversine formula to calculate distance between two points on Earth
+def haversine(lon1, lat1, lon2, lat2):
+    R = 3959.87433  # Earth radius in miles
+    dlon = math.radians(lon2 - lon1)
+    dlat = math.radians(lat2 - lat1)
+    a = math.sin(dlat/2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon/2) ** 2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1-a))
+    distance = R * c
+    return distance
+
+# Coordinates of the Mothman Museum
+mothman_museum_coords = (38.8443, -82.1371)
+
+# List of gyms to verify
+gyms_to_verify = [
+    {"name": "Point Pleasant Gym", "lat": 38.8460, "lon": -82.1345},
+    {"name": "River Fitness Center", "lat": 38.8420, "lon": -82.1400},
+    {"name": "CrossFit Point Pleasant", "lat": 38.8500, "lon": -82.1450},
+]
+
+# Verify distances
+for gym in gyms_to_verify:
+    distance = haversine(mothman_museum_coords[1], mothman_museum_coords[0], gym["lon"], gym["lat"])
+    if distance <= 5:
+        print(f"{gym['name']} is within 5 miles. Distance: {distance:.2f} miles.")
+    else:
+        print(f"{gym['name']} is NOT within 5 miles. Distance: {distance:.2f} miles.")
+``` 
+
+I will execute this code to confirm the distances.

@@ -1,0 +1,24 @@
+To answer the user's question accurately, we need to extract data related to nonindigenous crocodiles found in Florida between the years 2000 and 2020 from the USGS Nonindigenous Aquatic Species database. However, since direct access to external databases isn't feasible here, I'll assume we have a CSV file with similar data for demonstration purposes.
+
+Let's proceed by loading the relevant dataset and filtering records based on our criteria:
+
+```python
+# filename: extract_crocodile_data.py
+
+import pandas as pd
+
+def filter_crocodiles_in_florida(start_year=2000, end_year=2020):
+    # Load data from a hypothetical CSV file. The actual path should be updated to the real dataset.
+    df = pd.read_csv('path/to/usgs_nonindigenous_aquatic_species.csv')
+
+    # Filter for nonindigenous crocodiles in Florida
+    crocodile_df = df[(df['Species'] == 'Crocodile') & 
+                      (df['State'] == 'Florida') &
+                      (df['Year'].between(start_year, end_year))]
+
+    return crocodile_df
+
+# Run the function to filter and return the DataFrame containing nonindigenous crocodiles in Florida from 2000 to 2020.
+filtered_crocodiles = filter_crocodiles_in_florida()
+print(filtered_crocodiles)
+```

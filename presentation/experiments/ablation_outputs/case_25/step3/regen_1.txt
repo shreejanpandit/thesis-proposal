@@ -1,0 +1,17 @@
+It appears there was an error due to the lack of a specific paper entry for June 2022 in the returned search results. Let's try refining our approach by specifying the exact query to find the AI regulation paper more accurately and then proceed with downloading it to extract the required information manually.
+
+Let me modify the code to ensure we are correctly searching for and retrieving the relevant June 2022 paper on AI regulation from arXiv.
+
+```python
+# Modify search parameters to find papers specifically related to AI regulation in June 2022
+query = "AI regulation submitted:2022-06"
+max_results = 1
+
+search_results = arxiv_search(query, max_results=max_results)
+
+# Filter results for the relevant paper
+june_2022_paper = search_results[0] if search_results else None
+
+# Display information about the found paper
+june_2022_paper
+```

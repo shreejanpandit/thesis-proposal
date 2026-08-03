@@ -1,0 +1,33 @@
+```python
+import requests
+
+# Define the URL for the Wikipedia page on Antidisestablishmentarianism
+url = "https://en.wikipedia.org/w/api.php"
+
+# Set up the parameters for the API call to fetch the page history
+params = {
+    "action": "query",
+    "titles": "Antidisestablishmentarianism",
+    "prop": "revisions",
+    "rvlimit": "max",
+    "rvprop": "timestamp",
+    "format": "json"
+}
+
+# Make the API call to retrieve the revision history
+response = requests.get(url, params=params)
+data = response.json()
+
+# Check if the response contains the desired information
+if "query" in data and "pages" in data["query"]:
+    pages = data["query"]["pages"]
+    page_id = next(iter(pages))
+    revisions = pages[page_id].get("revisions", [])
+    
+    # Count the number of revisions made
+    num_edits = len(revisions)
+else:
+    num_edits = 0
+
+num_edits
+```

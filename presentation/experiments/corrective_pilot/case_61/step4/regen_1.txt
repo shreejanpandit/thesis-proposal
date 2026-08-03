@@ -1,0 +1,26 @@
+Upon reviewing the concatenated output, it appears that the URL does not conform to standard formatting conventions and is likely not valid for fetching C++ source code. Instead of attempting to use the incorrect URL, let's revert to a more reliable method.
+
+I will manually construct the URL based on typical patterns found in Rosetta Code and directly access the sorting algorithms page. The correct URL for the C++ implementation of the Quicksort algorithm on Rosetta Code is:
+
+`https://rosettacode.org/wiki/Sorting_algorithms/Quicksort`
+
+Now, I will outline the next steps:
+1. Fetch the C++ source code from the specified URL.
+2. Compile and run the C++ code against the array `[35, 12, 8, 99, 21, 5]`.
+3. Calculate the sum of the third and fifth integers from the sorted result.
+
+Let's proceed with fetching the C++ code from the correct URL. 
+
+```python
+import requests
+
+# Fetching the C++ source code
+url = 'https://rosettacode.org/wiki/Sorting_algorithms/Quicksort'
+response = requests.get(url)
+cpp_code = response.text  # This is a placeholder for the actual parsing logic to extract the C++ code
+
+# Print the C++ code for verification (this will need to be further processed to isolate the correct segment)
+print(cpp_code)
+```
+
+Please execute this code to retrieve the C++ code. After that, we can move on to compiling and running it.

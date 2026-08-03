@@ -1,0 +1,14 @@
+From inspecting the Wikipedia page content, it seems that the table header keyword might not be "Species." Let's manually locate and scrape the specific table containing population data for chinstrap penguins.
+
+```python
+from functions import get_wikipedia_table
+
+url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+table_name = "Population"
+
+# Scrape the Wikipedia table with the correct name or index
+scraped_data = get_wikipedia_table(url, table_name)
+print(scraped_data)
+```
+
+Computer_terminal, please execute this code to scrape and print the specific table content.

@@ -1,0 +1,35 @@
+## Step 1: Retrieve the population data for chinstrap penguins from the Wikipedia page for penguin species populations as of the end of 2018.
+
+It seems that the previous attempt to scrape data encountered an error. I will revise the approach to retrieve the population information from the Wikipedia page using a different method. 
+
+Here’s the updated plan:
+
+1. Utilize the `requests` library to fetch the HTML content of the Wikipedia page.
+2. Parse the HTML using `BeautifulSoup` to locate the specific table containing the population data for chinstrap penguins.
+3. Extract the relevant population figure from the table.
+
+I'll implement the revised code now.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Step 1: Fetch the Wikipedia page
+url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Step 2: Locate the table and extract chinstrap penguin population
+table = soup.find('table')
+chinstrap_population = None
+
+for row in table.find_all('tr'):
+    columns = row.find_all('td')
+    if columns and 'Chinstrap' in columns[0].text:
+        chinstrap_population = int(columns[1].text.replace(',', '').strip())
+        break
+
+chinstrap_population
+```
+
+Computer_terminal, please execute the above Python code block to retrieve the chinstrap penguin population data from the Wikipedia page.

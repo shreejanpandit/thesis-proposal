@@ -1,0 +1,27 @@
+{
+  "case": 103,
+  "gt_step": 3,
+  "gt_agent": "DataVerification_Expert",
+  "candidates": [
+    {
+      "step": 9,
+      "agent": "DataVerification_Expert",
+      "deviation": 3.6637183386300247
+    },
+    {
+      "step": 3,
+      "agent": "DataVerification_Expert",
+      "deviation": 3.244314919053629
+    },
+    {
+      "step": 1,
+      "agent": "Location-Based_Services_Expert",
+      "deviation": 2.382605149001669
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Location-Based_Services_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "Location-Based_Services_Expert"
+  }
+}

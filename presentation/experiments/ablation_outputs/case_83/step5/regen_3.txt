@@ -1,0 +1,26 @@
+It seems that instead of CSV data, we are seeing an HTML document returned when trying to view the file contents. This suggests there might have been a mistake in downloading or accessing the correct dataset URL. We need to verify and ensure we're downloading the right file from the USGS Nonindigenous Aquatic Species database.
+
+Let's now search for the specific dataset on the USGS website:
+
+```python
+import requests
+
+# Perform an HTTP GET request to the USGS website with a query tailored to find the nonindigenous aquatic species data set.
+response = requests.get("https://nas.er.usgs.gov/", params={"query": "nonindigenous crocodiles Florida 2000-2020"})
+
+print(response.text)
+```
+
+This should provide us with relevant pages or direct links to the dataset we need. We will then confirm the exact filename and download URL before proceeding with data extraction.
+However, note that a GET request might not directly yield the file path as intended due to website architecture. A more targeted approach would involve navigating through the USGS database interface manually via browsing.
+
+To simplify this process, I'll perform an online search for downloading instructions or specific links provided by the USGS database for nonindigenous aquatic species data related to Florida crocodiles:
+
+```python
+import requests
+
+# Bing API request URL with appropriate parameters.
+response = requests.get("https://api.bing.com/v7.0/search", params={"q": "USGS Nonindigenous Aquatic Species Database Crocodile Florida 2000-2020 download", "textDecorations": True, "textFormat": "HTML"})
+
+print(response.json())
+```

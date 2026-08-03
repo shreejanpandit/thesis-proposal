@@ -1,0 +1,50 @@
+To confirm, Michael Jackson's "Thriller" is indeed the fifth single from his sixth studio album, also titled "Thriller," released on November 30, 1982. I will now analyze the lyrics to locate the second chorus and identify the last word before it.
+
+I'll extract the lyrics to find the specific section. 
+
+```python
+# Pseudocode to fetch the lyrics and identify the last word before the second chorus
+def find_last_word_before_second_chorus(song_lyrics):
+    # Split lyrics into lines
+    lines = song_lyrics.split('\n')
+    
+    # Define a variable to track the chorus count
+    chorus_count = 0
+    last_word_before_second_chorus = None
+    
+    for line in lines:
+        # Check if the line indicates the start of a chorus
+        if "chorus" in line.lower():
+            chorus_count += 1
+            if chorus_count == 2:  # Second chorus found
+                break
+            continue
+        
+        # Store the last word from each line before reaching the second chorus
+        if chorus_count == 1:
+            last_word_before_second_chorus = line.split()[-1]
+
+    return last_word_before_second_chorus
+
+# Placeholder for the lyrics of "Thriller"
+thriller_lyrics = """
+[Verse 1]
+It's close to midnight and something evil's lurking in the dark
+...
+[Chorus]
+'Cause this is thriller, thriller night
+...
+[Verse 2]
+You're fighting for your life inside a killer, thriller tonight
+...
+[Chorus]
+'Cause this is thriller, thriller night
+...
+"""
+
+# Call the function with the placeholder lyrics
+last_word = find_last_word_before_second_chorus(thriller_lyrics)
+last_word
+```
+
+Once I execute this analysis, I will confirm the last word before the second chorus. Please hold on.

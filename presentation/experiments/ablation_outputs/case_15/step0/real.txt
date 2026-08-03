@@ -1,0 +1,40 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+I thought we could try a fun word puzzle together :)
+
+I've got a Boggle board here:
+
+ABRL
+EITE
+IONS
+FPEI
+
+I'd like to know the longest word that can be generated from the board. Please find the longest English language word that can be generated from this board. If more than one word of the same length exists at the maximum word length, please report the longest word that comes first, alphabetically. Oh, and I know that there might be different wordlists available for Boggle, so let's please just use the words_alpha dictionary found at https://github.com/dwyl/english-words as the dictionary for our game. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Find the longest English language word that can be generated from the Boggle board:
+```
+ABRL
+EITE
+IONS
+FPEI
+```
+using the `words_alpha` dictionary from https://github.com/dwyl/english-words. If more than one word of the same length exists at the maximum word length, report the longest word that comes first, alphabetically.
+
+## Plan for solving the task
+1. Load the `words_alpha` dictionary.
+2. Represent the Boggle board in a suitable data structure.
+3. Implement a Depth-First Search (DFS) algorithm to explore all possible words from the board.
+4. Validate the generated words against the dictionary.
+5. Track and report the longest valid word, considering alphabetical order if there are ties.
+
+## Output format
+The longest word that can be generated from the Boggle board.
+
+## Constraints and conditions for completion
+- The word must be present in the `words_alpha` dictionary.
+- The word must be formed by traversing adjacent letters on the Boggle board.
+- The same letter cell cannot be used more than once in a single word. 

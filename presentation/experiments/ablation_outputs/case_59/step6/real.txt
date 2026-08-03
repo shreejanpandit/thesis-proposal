@@ -1,0 +1,38 @@
+Given the persistent issues with using Selenium and WebDrivers for both Chrome and Firefox, let's pivot to an alternative method for data extraction using Python requests and BeautifulSoup. This approach doesn't rely on WebDrivers and may be more stable in this environment.
+
+Here’s a complete script using requests and BeautifulSoup to extract the information:
+
+```python
+# filename: extract_neurips_2022_papers.py
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+# Open the NeurIPS 2022 conference page on Openreview.net
+url = 'https://openreview.net/group?id=NeurIPS.cc/2022/Conference'
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract paper information (titles, authors, recommendations)
+papers = []
+paper_elements = soup.find_all('div', class_='note')
+for paper in paper_elements:
+    title = paper.find('h3', class_='title').text.strip()
+    authors = paper.find('div', class_='authors').text.strip()
+    recommendation = paper.find('span', class_='recommendation').text.strip() if paper.find('span', class_='recommendation') else 'No recommendation'
+    papers.append({
+        'title': title,
+        'authors': authors,
+        'recommendation': recommendation
+    })
+
+# Convert the list of papers to a DataFrame
+df = pd.DataFrame(papers)
+
+# Save the DataFrame to a CSV file
+df.to_csv('neurips_2022_papers.csv', index=False)
+
+print("Data extraction complete. Data saved to 'neurips_2022_papers.csv'.")
+```
+
+Please run this script to extract the paper data and save it to `neurips_2022_papers.csv`. Once this is completed successfully, I will proceed with the next steps of filtering and counting the papers authored by Yuri with a "certain" recommendation.

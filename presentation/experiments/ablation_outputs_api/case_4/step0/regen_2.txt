@@ -1,0 +1,16 @@
+To determine which home sold for more in 2022, I will retrieve the sales data for 2072 Akaikai Loop and 2017 Komo Mai Drive in Pearl City, Hawaii. I will compare the sale prices and provide the details accordingly. Let me gather that information now.
+
+```python
+# Assuming we have a function to get sales data for the given addresses
+def get_home_sales_data(addresses):
+    sales_data = {
+        "2072 Akaikai Loop": fetch_sales_data("2072 Akaikai Loop"),
+        "2017 Komo Mai Drive": fetch_sales_data("2017 Komo Mai Drive"),
+    }
+    return sales_data
+
+# List of addresses to check
+addresses = ["2072 Akaikai Loop", "2017 Komo Mai Drive"]
+sales_data = get_home_sales_data(addresses)
+sales_data
+```

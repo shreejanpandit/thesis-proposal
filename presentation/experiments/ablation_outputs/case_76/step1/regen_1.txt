@@ -1,0 +1,55 @@
+Given the task, I will first verify that Taishō Tamai's jersey number as of July 2023 is indeed 19 by cross-referencing with provided links or additional reliable sources if necessary. Then, I'll confirm the names and last names in Roman characters for pitchers with numbers 18 and 20. Let's proceed to gather this information accurately.
+
+# filename: validate_tamai_pitchers.py
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_jersey_number():
+    url = "https://npb.jp/bis/eng/players/91295134.html"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Find the section with Taisho Tamai's jersey number
+    jersey_num_div = soup.find('div', {'class': 'player-stats'})
+    if not jersey_num_div:
+        print("Jersey number div not found")
+        return None
+    
+    # Extract and parse the jersey number from the HTML content
+    jersey_number = jersey_num_div.text.strip().split()[0]
+    
+    # Return the parsed number as an integer to make it easier for comparison
+    return int(jersey_number)
+
+def find_pitchers_with_numbers(number_before, number_after):
+    url = "https://www.npb.jp/modules/cp/players.php?year=2023&month=7"
+    response = requests.get(url)
+    
+    soup = BeautifulSoup(response.text, 'html.parser')
+    players_table = soup.find('table', {'class': 'table'})
+    
+    pitchers_last_names = []
+    
+    for row in players_table.findAll('tr'):
+        columns = row.findAll('td')
+        
+        if len(columns) > 1 and (columns[0].text.strip() == str(number_before) or columns[0].text.strip() == str(number_after)):
+            pitcher_name_in_kanji = columns[3].text
+            pitcher_last_name_romanized = columns[4].text
+            pitchers_last_names.append(pitcher_last_name_romanized)
+    
+    return pitchers_last_names
+
+if __name__ == "__main__":
+    jersey_number_tamai = fetch_jersey_number()
+    print(f"Taisho Tamai's Jersey Number: {jersey_number_tamai}")
+    
+    # Assuming the correct numbers based on previous findings
+    number_before = 18
+    number_after = 20
+    
+    pitchers_last_names = find_pitchers_with_numbers(number_before, number_after)
+    print(f"Pitcher Before: {pitchers_last_names[0]}")
+    print(f"Pitcher After: {pitchers_last_names[1]}")
+```

@@ -1,0 +1,77 @@
+It appears there's a misunderstanding regarding the use of OAuth tokens for accessing the Wikipedia API. Instead of using an `Authorization: Bearer` header, we should be utilizing OAuth 2.0 for authentication.
+
+Let’s correct our approach:
+
+1. **Obtain an Access Token via OAuth**:
+   - Visit the [OAuth playground](https://www.mediawiki.org/wiki/Special:OAuthPlayground) or a similar tool to request access tokens.
+   - Use your Wikimedia API key and secret to authenticate through OAuth.
+
+2. **Update Code for Correct Authentication**:
+
+```python
+import requests
+import json
+
+def get_page_edits(title, start_date, end_date):
+    url = f'https://en.wikipedia.org/w/api.php'
+    
+    # Replace with actual client_id and client_secret from your API key
+    client_id = 'YOUR_CLIENT_ID'
+    client_secret = 'YOUR_CLIENT_SECRET'
+
+    oauth_params = {
+        'client_id': client_id,
+        'client_secret': client_secret,
+        'grant_type': 'client_credentials',
+        'scope': 'read'
+    }
+    
+    # Step 1: Get the access token
+    auth_url = "https://en.wikipedia.org/w/api.php"
+    response = requests.post(auth_url, data=oauth_params)
+    if response.status_code != 200:
+        raise Exception(f"Failed to get OAuth token: {response.text}")
+    
+    oauth_data = json.loads(response.text)
+    access_token = oauth_data['access_token']
+
+    # Step 2: Use the obtained access token for API requests
+    headers = {
+        'Authorization': f'Bearer {access_token}'
+    }
+    
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'titles': title,
+        'prop': 'revisions',
+        'rvdir': 'newer',
+        'rvlimit': 1, # Set to a high value if needed
+        'rvstart': start_date,
+        'rvend': end_date
+    }
+    
+    response = requests.get(url, params=params, headers=headers)
+    if response.status_code != 200:
+        raise Exception(f"Failed to get page revisions: {response.text}")
+    
+    data = json.loads(response.text)
+    
+    # Extract the number of edits from the returned data
+    pages = list(data['query']['pages'].values())[0]
+    total_edits = len(pages.get('revisions', []))
+    
+    return total_edits
+
+# Example usage
+title = 'Antidisestablishmentarianism'
+start_date = '2015-01-01' # Start date for the range of interest
+end_date = '2023-06-30'  # End date for the range of interest
+
+num_edits = get_page_edits(title, start_date, end_date)
+print(f"Total edits on '{title}' from {start_date} to {end_date}: {num_edits}")
+```
+
+Please replace `'YOUR_CLIENT_ID'` and `'YOUR_CLIENT_SECRET'` with your actual API credentials. This script should correctly authenticate using OAuth 2.0 and fetch the number of revisions (edits) for the specified page within the given date range.
+
+Run this updated code to obtain accurate results. If you encounter any issues, ensure that your client ID and secret are correct and properly formatted as described in the documentation provided by MediaWiki.

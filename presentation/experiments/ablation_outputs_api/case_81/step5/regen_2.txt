@@ -1,0 +1,13 @@
+```python
+# filename: image_analysis.py
+from functions import image_qa
+from PIL import Image
+
+# Assuming we have the image downloaded from the Vogue link
+image_path = "path_to_the_image"  # Please ensure the correct path to the image is set
+image = Image.open(image_path)
+question = "What landmark is shown in the background of the image?"
+answer = image_qa(image, question)
+
+print(answer)
+```

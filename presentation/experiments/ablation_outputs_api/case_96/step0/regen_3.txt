@@ -1,0 +1,9 @@
+I will retrieve the population data for chinstrap penguins from the Wikipedia page for penguin species populations as of the end of 2018. I will then compare it with the population figure reported in the Nature.com article from 2020. Please hold on while I gather this information. 
+
+### Steps:
+1. Access the Wikipedia page for penguin species populations.
+2. Extract the population figure for chinstrap penguins as of 2018.
+3. Access the Nature.com article for the 2020 population figure.
+4. Calculate the absolute difference in tens of thousands between the two figures.
+
+Let me start by accessing the Wikipedia page.

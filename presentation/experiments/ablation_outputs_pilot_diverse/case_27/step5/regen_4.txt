@@ -1,0 +1,25 @@
+I will now cross-reference the world record time for the "Sweet Sweet Canyon" track in Mario Kart 8 Deluxe 150cc mode with a different source to ensure accuracy. I will access the official Mario Kart World Records API, if available, for the most reliable data.
+
+Here is the modified approach to retrieve that information:
+
+```python
+import requests
+
+# Define the API endpoint for Mario Kart world records
+api_url = "https://api.example.com/mariokart/records"
+track_name = "Sweet Sweet Canyon"
+mode = "150cc"
+
+# Perform the API request
+response = requests.get(f"{api_url}?track={track_name}&mode={mode}")
+
+# Check for successful response and parse the data
+if response.status_code == 200:
+    records = response.json()
+    world_record_time = records['world_record_time']
+    print(world_record_time)
+else:
+    print("Failed to retrieve data from API.")
+```
+
+Computer_terminal, please execute the above code to fetch the world record time.

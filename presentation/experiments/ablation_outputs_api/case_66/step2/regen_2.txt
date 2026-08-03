@@ -1,0 +1,19 @@
+In April 1977, the city of Susa was part of Iran. At that time, Iran was under the leadership of Prime Minister Amir Abbas Hoveyda, who served from 1965 until the Iranian Revolution in 1978. His tenure was marked by significant political and social changes in the country.
+
+I will now verify this information to ensure accuracy regarding Amir Abbas Hoveyda's term as Prime Minister during April 1977. 
+
+```python
+# Verifying the tenure of Amir Abbas Hoveyda as Prime Minister of Iran
+import datetime
+
+# Define the term of Amir Abbas Hoveyda
+start_date = datetime.date(1965, 8, 2)  # Start of term
+end_date = datetime.date(1978, 1, 16)    # End of term due to the revolution
+
+# Check if the date in question is within the term
+date_to_check = datetime.date(1977, 4, 1)
+is_within_term = start_date <= date_to_check <= end_date
+is_within_term
+```
+
+Once the verification is complete, I will provide the final confirmation of the Prime Minister's identity.

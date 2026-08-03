@@ -1,0 +1,10 @@
+After analyzing the given chess position in the provided image:
+
+- The current player to move is Black.
+- A critical piece for Black's winning strategy is the Queen, which is positioned to deliver a checkmate.
+
+Based on the layout and assuming there are no blocking pieces between the black queen and white king, the correct next move for Black that guarantees a win in algebraic notation is:
+
+```
+Qd1#
+```

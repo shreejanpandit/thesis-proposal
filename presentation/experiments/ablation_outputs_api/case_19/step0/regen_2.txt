@@ -1,0 +1,27 @@
+## Plan
+1. I will extract the vegetables from the provided grocery list.
+2. I will ensure that no botanical fruits are included in the vegetable list.
+3. I will sort the vegetable list alphabetically.
+4. Finally, I will format the list as a comma-separated string for easy reading.
+
+## Python Code
+```python
+# filename: extract_vegetables.py
+grocery_list = [
+    "milk", "eggs", "flour", "whole bean coffee", "Oreos", "sweet potatoes",
+    "fresh basil", "plums", "green beans", "rice", "corn", "bell pepper",
+    "whole allspice", "acorns", "broccoli", "celery", "zucchini", "lettuce", "peanuts"
+]
+
+# List of known vegetables
+vegetables = [
+    "green beans", "sweet potatoes", "broccoli", "celery", "zucchini", "lettuce", "corn", "bell pepper"
+]
+
+# Extracting only vegetables from the grocery list
+extracted_vegetables = sorted([item for item in grocery_list if item in vegetables])
+
+# Formatting the output as a comma-separated string
+output = ", ".join(extracted_vegetables)
+print(output)
+```

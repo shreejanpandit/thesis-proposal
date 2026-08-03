@@ -1,0 +1,40 @@
+Since the previous steps have successfully executed without errors, it indicates that the basic structure of the script is sound. However, we still need to isolate the specific part of the code causing the "unknown language unknown" output.
+
+To proceed, I recommend implementing a more detailed debugging approach by adding specific operations related to your original task. Please modify the debug script to include the specific operations you suspect might be causing the issue. Here’s a refined template you can use:
+
+```python
+# filename: debug_template_detailed.py
+import sys
+
+def main():
+    try:
+        print("Script started")
+        
+        # Place your specific operations related to beluga whales here
+        # For example:
+        language = "unknown"  # Replace with actual variable or data input
+
+        # Simulate checking for valid languages or data processing
+        if language not in ["English", "Spanish", "French"]:  # Adjust as necessary
+            raise ValueError("unknown language unknown")
+
+        print("Script executed successfully")
+        sys.exit(0)
+    except SyntaxError as e:
+        print(f"Syntax Error: {e}")
+        sys.exit(1)
+    except ImportError as e:
+        print(f"Import Error: {e}")
+        sys.exit(1)
+    except ValueError as e:
+        print(f"Value Error: {e}")
+        sys.exit(1)
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
+```
+
+Please adapt this script to your specific context and run it. Pay close attention to where you suspect the issue might be originating. Once you have this ready and executed, provide the output, and we can further refine our approach to identify the problem.

@@ -1,0 +1,64 @@
+The previous steps involved obtaining an API token and setting up the parameters for querying the Wikipedia edit history using the Wikimedia API. To proceed, it's essential to correctly authenticate requests using the obtained API token rather than attempting to use a bearer token as suggested in the provided code snippet.
+
+To fix this issue, we need to:
+1. Correctly set up OAuth authentication.
+2. Ensure that the script uses the proper format for making authenticated API calls with the received credentials.
+3. Verify that edits are correctly filtered and counted according to the specified period (from inception until June 2023).
+
+The earlier code block attempted an incorrect method of accessing the Wikimedia API, leading to unauthorized access errors. Here's a revised approach to properly authenticate using OAuth tokens:
+
+```python
+import requests
+
+def get_page_edits(title, start_date, end_date, token):
+    url = 'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date
+    }
+    
+    # Set up OAuth authentication with the token received from API Portal.
+    auth = requests.auth.HTTPBasicAuth('your_client_id', 'your_client_secret')
+    
+    response = requests.get(url, params=params, auth=auth)
+    
+    # Debugging: Print the status code and error if there is one to understand issues
+    print(f'Status Code: {response.status_code}')
+    if response.status_code != 200:
+        raise ValueError(f'Error fetching data from API. Status code: {response.status_code}. Content: {response.text}')
+
+    data = response.json()
+
+    # Ensure the JSON response has expected keys before proceeding.
+    if 'query' not in data or 'pages' not in data['query']:
+        raise ValueError('API response does not contain expected query and pages key')
+
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'  # Assuming the page exists since at least Jan 1, 2001
+    end_date = '2023-06-30T23:59:59Z'
+    
+    token_details = {'your_client_id': 'YOUR_CLIENT_ID', 
+                     'your_client_secret': 'YOUR_CLIENT_SECRET'}
+    total_edits = get_page_edits(title, start_date, end_date, token_details)
+    
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+Replace `YOUR_CLIENT_ID` and `YOUR_CLIENT_SECRET` with actual values from your API Portal account. The above code uses basic HTTP authentication instead of a bearer token, which is more appropriate for the Wikimedia API setup.
+
+Please execute this code and provide the output so that we can verify if it correctly fetches the edit history and counts the edits accurately.
+# filename: get_page_edits.py

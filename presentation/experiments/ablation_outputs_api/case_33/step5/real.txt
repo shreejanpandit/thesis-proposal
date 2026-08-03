@@ -1,0 +1,9 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_3b676b0b98001f5887f8b191a58a0329.py", line 8, in <module>
+    page_text = extract_pdf_text(pdf_path, page_number)
+  File "/home/CaptainAgent/groupchat/functions.py", line 372, in extract_pdf_text
+    doc = fitz.open(pdf_path)
+  File "/home/envs/lib/python3.9/site-packages/pymupdf/__init__.py", line 2955, in __init__
+    raise FileNotFoundError(msg)
+pymupdf.FileNotFoundError: no such file: 'responsibility_of_intellectuals.pdf'

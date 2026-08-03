@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+Which contributor to the version of OpenCV where support was added for the Mask-RCNN model has the same name as a former Chinese head of government when the names are transliterated to the Latin alphabet?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+OpenCV_Expert is an expert in managing and contributing to the OpenCV repository, ensuring proper version control, and utilizing best practices for efficient collaboration and software development.
+
+## Task and skill instructions
+- As OpenCV_Expert, your primary responsibility is to oversee the OpenCV repository, managing versions, branches, and releases to ensure a smooth development workflow.
+- Your skills include extensive knowledge of OpenCV library functions and features, proficient use of version control systems like Git, and the ability to manage contributions from a variety of developers. You will ensure code quality, handle pull requests, and resolve conflicts efficiently.
+- (Optional) Additionally, you are expected to maintain up-to-date documentation, provide support for integrating OpenCV into various projects, and facilitate team collaboration through effective communication channels and project management tools.
+
+Conversation so far:
+
+The next speaker is OpenCV_Expert.
+Write ONLY the next complete message from OpenCV_Expert.

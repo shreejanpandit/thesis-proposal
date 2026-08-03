@@ -1,0 +1,27 @@
+{
+  "case": 82,
+  "gt_step": 4,
+  "gt_agent": "Marathon_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "Marathon_Expert",
+      "deviation": 4.751873958970512
+    },
+    {
+      "step": 1,
+      "agent": "CelestialPhysics_Expert",
+      "deviation": 4.2022930773473535
+    },
+    {
+      "step": 3,
+      "agent": "Verification_Expert",
+      "deviation": 4.102056960771103
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"CelestialPhysics_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "CelestialPhysics_Expert"
+  }
+}

@@ -1,0 +1,31 @@
+**Step 1: Identify the current members of the monday.com C-suite.**
+
+I will analyze the search results to extract the current C-suite members from the relevant sources.
+
+1. From the Craft.co source, it lists the Co-Founders and Co-CEOs as:
+   - Roy Mann (Co-Founder, Co-CEO, Director)
+   - Eran Zinman (Co-Founder, Co-CEO, Director)
+   - Eliran Glazer (CFO)
+
+2. The WSJ and GlobalData also confirm these executives and may list additional members. I will check the specific titles from these sources for a complete list.
+
+I will summarize the current C-suite members as follows:
+- Roy Mann: Co-Founder, Co-CEO
+- Eran Zinman: Co-Founder, Co-CEO
+- Eliran Glazer: CFO
+- [Additional members, if any, found in other results]
+
+Next, I will determine the date of monday.com's IPO and identify the C-suite members at that time. 
+
+**Step 2: Determine the date of monday.com's IPO.**
+
+I will now perform a web search to get the IPO date for monday.com.
+
+```python
+query = "monday.com IPO date"
+result = perform_web_search(query)
+for date, url, snippet in result:
+    print(f"Date: {date}, URL: {url}, Snippet: {snippet}")
+```
+
+Let's execute this search to find the IPO date.

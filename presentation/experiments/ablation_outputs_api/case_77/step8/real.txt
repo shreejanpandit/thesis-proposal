@@ -1,0 +1,10 @@
+It seems that TensorFlow is not installed. We need to install TensorFlow and any other necessary libraries before proceeding with the identification of bird species in the frames. 
+
+Let's start by installing TensorFlow.
+
+```sh
+# Install TensorFlow
+pip install tensorflow
+```
+
+Please run the command above to install TensorFlow. Once installed, we will re-run the identification script.

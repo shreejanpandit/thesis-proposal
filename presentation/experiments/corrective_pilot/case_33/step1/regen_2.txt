@@ -1,0 +1,20 @@
+To accurately address the task, I will first attempt to locate the book using the DOI 10.2307/j.ctv9b2xdv and specifically search for the endnote mentioned in the second-to-last paragraph of page 11. After retrieving that information, I will extract the date in November when the Wikipedia article was accessed. 
+
+I will now execute a search for the book using the provided DOI.
+
+```python
+import requests
+
+# Define the DOI and search URL
+doi = "10.2307/j.ctv9b2xdv"
+search_url = f"https://doi.org/{doi}"
+
+# Attempt to access the book via DOI
+response = requests.get(search_url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    print("Successfully accessed the book.")
+else:
+    print("Failed to access the book. Status code:", response.status_code)
+```

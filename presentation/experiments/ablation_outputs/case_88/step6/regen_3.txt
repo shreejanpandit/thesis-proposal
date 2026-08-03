@@ -1,0 +1,36 @@
+It seems like there's still an issue with the CSV file not being found in the current working directory. Let’s ensure that you have correctly downloaded and placed `apple_stock_data.csv` in the correct location.
+
+Please follow these steps:
+1. Visit [Google Finance](https://www.google.com/finance/) and download the historical data for Apple Inc (AAPL) as a CSV file.
+2. Save the file with the exact name `apple_stock_data.csv`.
+3. Place this file in your current working directory.
+
+Once you’ve completed these steps, we can try running the Python script again to get the result.
+
+Here is the code once more for convenience:
+```python
+import pandas as pd
+
+# Assuming the file 'apple_stock_data.csv' is in the current directory
+csv_file_path = 'apple_stock_data.csv'
+
+# Load the data into a pandas DataFrame
+df = pd.read_csv(csv_file_path)
+
+# Convert the date column to datetime
+df['Date'] = pd.to_datetime(df['Date'])
+
+# Filter the rows where the closing price is greater than $50
+df_filtered = df[df['Close'] > 50]
+
+# Find the first date where the closing price went above $50
+first_date_above_50 = df_filtered['Date'].min()
+
+# Extract the year from that date
+first_year_above_50 = first_date_above_50.year
+
+# Output the result
+print(f"The first year Apple stock went above $50 was: {first_year_above_50}")
+```
+
+Please confirm when you have placed the file correctly, and we will proceed.

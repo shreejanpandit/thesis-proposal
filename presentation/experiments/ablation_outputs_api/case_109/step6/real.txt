@@ -1,0 +1,7 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/Assist/groupchat/Verifying updated list", line 13, in <module>
+    proximities = {store: verify_geographic_proximity(address) for store, address in addresses.items()}
+  File "/home/Assist/groupchat/Verifying updated list", line 13, in <dictcomp>
+    proximities = {store: verify_geographic_proximity(address) for store, address in addresses.items()}
+NameError: name 'verify_geographic_proximity' is not defined

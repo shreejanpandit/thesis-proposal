@@ -1,0 +1,25 @@
+The longest-lived vertebrate is the Greenland shark, which is indeed named after the region in which it is primarily found. This species has been documented to live for several centuries, with estimates suggesting some individuals may reach ages of over 400 years. The island in question is Greenland, which has a unique and rich marine biodiversity. 
+
+Now, I will verify the population of Greenland as of 2020 according to reliable sources, including Wikipedia. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Fetch the Wikipedia page for Greenland's population
+url = "https://en.wikipedia.org/wiki/Demographics_of_Greenland"
+response = requests.get(url)
+
+# Parse the HTML content
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find the population section
+population_section = soup.find('table', {'class': 'infobox'})
+for row in population_section.find_all('tr'):
+    if 'Population' in row.text:
+        population = row.find('td').text.strip()
+        break
+
+# Output the population for confirmation
+population
+```

@@ -1,0 +1,24 @@
+[Step 2 | WebServing_Expert]
+I will now check the edit history of the Wikipedia page for "Dragon" on February 29, 2004, as it is the most recent leap day prior to 2008. This will help verify the removal of the joke and allow me to extract the exact phrase that was removed.
+
+## Plan for next steps
+1. Access the edit history of the "Dragon" Wikipedia page for February 29, 2004.
+2. Identify the specific edit that removed the joke.
+3. Extract the joke phrase as it appeared before removal.
+
+## Verification
+I will confirm that the joke was indeed removed on the specified leap day and gather the exact phrase.
+
+## Code to access the edit history
+```python
+import requests
+
+url = "https://en.wikipedia.org/w/index.php?title=Dragon&action=history"
+response = requests.get(url)
+edit_history = response.text
+
+# Further processing to find the specific edit from February 29, 2004
+# (Assuming additional parsing is required to filter the relevant edits)
+```
+
+Proceeding with this plan now.

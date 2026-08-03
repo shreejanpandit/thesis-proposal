@@ -1,0 +1,39 @@
+To solve the task, I will write a script that retrieves the relevant information about Mercedes Sosa's studio albums published between 2000 and 2009 from the latest 2022 version of English Wikipedia. I will then count the number of albums in that timeframe. 
+
+Here’s the plan:
+1. Use the `wikipedia-api` library to fetch the relevant page.
+2. Parse the content to extract the discography section.
+3. Filter the albums based on the specified years.
+4. Count and return the number of albums found.
+
+Let's proceed with the implementation.
+
+```python
+# filename: fetch_mercedes_sosa_albums.py
+import wikipediaapi
+
+def count_albums():
+    wiki_wiki = wikipediaapi.Wikipedia('en')
+    page = wiki_wiki.page("Mercedes_Sosa")
+    
+    # Extracting the discography section
+    discography_section = page.section_by_title("Discography")
+    if not discography_section:
+        return 0
+
+    albums = []
+    # Assuming the section is formatted in a list format
+    for line in discography_section.text.splitlines():
+        if "Studio" in line:
+            albums.append(line)
+
+    # Filtering albums between 2000 and 2009
+    filtered_albums = [album for album in albums if any(year in album for year in ['2000', '2001', '2002', '2003', '2004', '2005', '2006', '2007', '2008', '2009'])]
+    
+    return len(filtered_albums)
+
+# Running the function and printing the output
+print(count_albums())
+```
+
+I will run this code to get the number of studio albums published by Mercedes Sosa between 2000 and 2009.

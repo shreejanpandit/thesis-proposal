@@ -1,0 +1,25 @@
+It seems there is an indentation error in the code provided for fetching data from a CSV file. Let's fix the indentation issue and rerun the code. 
+
+Let's also confirm if the file exists and get an initial glimpse of the data, to ensure there are no file path or data format issues.
+
+Here's the corrected code for CSV data fetching and exploration:
+
+```python
+# filename: check_csv_and_explore.py
+import pandas as pd
+
+try:
+    # Read the CSV file
+    weather_data = pd.read_csv('chicago_weather_data.csv')
+    
+    # Display basic information about the CSV file
+    print("CSV File Loaded Successfully!")
+    print("CSV File Shape:", weather_data.shape)
+    print("CSV File Columns:", weather_data.columns)
+    print("First 5 Rows of the CSV File:")
+    print(weather_data.head())
+except FileNotFoundError:
+    print("The specified CSV file was not found.")
+```
+
+Please execute this code to check if the CSV file is available and explore its structure.

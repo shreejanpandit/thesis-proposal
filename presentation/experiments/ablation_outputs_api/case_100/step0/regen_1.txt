@@ -1,0 +1,44 @@
+To determine the highest-rated Daniel Craig movie that meets the criteria of being less than 150 minutes and available on Netflix (US), I will first compile a list of Daniel Craig films along with their IMDb ratings and runtimes. Then, I will filter this list based on the runtime and availability on Netflix. 
+
+Here are some notable Daniel Craig films to consider:
+
+1. **Casino Royale** (2006) - Runtime: 144 minutes
+2. **Skyfall** (2012) - Runtime: 143 minutes
+3. **Knives Out** (2019) - Runtime: 130 minutes
+4. **The Girl with the Dragon Tattoo** (2011) - Runtime: 158 minutes (excluded due to runtime)
+5. **Quantum of Solace** (2008) - Runtime: 106 minutes
+
+Next, I will check the availability of these films on Netflix and their IMDb ratings to find the highest-rated one that fits the criteria. 
+
+Let's proceed with the code to check for availability and ratings:
+
+```python
+import requests
+
+def check_netflix_availability(movie_title):
+    # This is a placeholder function. You would replace this with actual API calls
+    # or database queries to check Netflix availability.
+    available_movies = ["Casino Royale", "Skyfall", "Knives Out"]
+    return movie_title in available_movies
+
+# Movies to check
+movies = {
+    "Casino Royale": {"rating": 8.0, "runtime": 144},
+    "Skyfall": {"rating": 7.8, "runtime": 143},
+    "Knives Out": {"rating": 7.9, "runtime": 130}
+}
+
+# Filter and find the highest rated movie
+highest_rated_movie = None
+highest_rating = 0
+
+for title, info in movies.items():
+    if info["runtime"] < 150 and check_netflix_availability(title):
+        if info["rating"] > highest_rating:
+            highest_rating = info["rating"]
+            highest_rated_movie = title
+
+highest_rated_movie, highest_rating
+```
+
+Now, I will execute this and provide the result.

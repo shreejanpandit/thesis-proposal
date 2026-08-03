@@ -1,0 +1,7 @@
+It appears that the execution failed due to an invalid API key for Google Maps. To proceed, we need a valid API key to access the mapping services for driving distances. 
+
+### Next Steps:
+1. **Acquire a Valid Google Maps API Key**: Ensure that you have a valid key with permissions to access the Directions API.
+2. **Replace the Placeholder in the Code**: Once you have the key, replace `YOUR_GOOGLE_MAPS_API_KEY` in the provided script.
+
+If you can provide a valid API key, we can rerun the script to calculate the driving distances accurately. Alternatively, if you wish to explore other options for obtaining the required distances without using the Google Maps API, please let me know.

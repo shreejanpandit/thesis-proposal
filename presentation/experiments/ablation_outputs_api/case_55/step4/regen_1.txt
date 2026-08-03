@@ -1,0 +1,17 @@
+The paper linked at the bottom of Carolyn Collins Petersen's article is titled "The Population of the Galactic Center Filaments: Position Angle Distribution Reveals a Degree-scale Collimated Outflow from Sgr A* along the Galactic Plane." I will now access this paper to extract the NASA award number for R. G. Arendt's work.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Access the linked paper
+paper_url = "https://iopscience.iop.org/article/10.3847/2041-8213/acd54b"
+response = requests.get(paper_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Search for funding information in the paper
+funding_info = soup.find(text="Funding").find_next().text
+print(funding_info)
+```
+
+I will verify the funding information once I extract the relevant details from the paper. Please hold on.

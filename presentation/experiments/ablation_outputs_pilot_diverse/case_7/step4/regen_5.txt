@@ -1,0 +1,14 @@
+To further investigate the availability of the paper, I will check for any related works on Google Scholar to see if it may be cited or indexed there. This can sometimes yield useful results if the paper is hosted elsewhere or under a different title. 
+
+Let's perform a search on Google Scholar using the paper title.
+
+```python
+from functions import google_scholar_search
+
+# Searching for the paper on Google Scholar
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+results = google_scholar_search(query, max_results=5)
+print(results)
+```
+
+Computer_terminal, please execute this search on Google Scholar.

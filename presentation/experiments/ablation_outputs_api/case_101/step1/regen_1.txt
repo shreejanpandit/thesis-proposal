@@ -1,0 +1,29 @@
+```python
+# Step 1: Gather Information
+# Define daily ticket prices
+adult_daily_price = 12  # Price for adult daily ticket
+child_daily_price = 10   # Price for child daily ticket (age 5)
+toddler_daily_price = 0  # Price for toddler (age 2, usually free)
+
+# Define annual pass prices
+adult_annual_price = 100  # Price for adult annual pass
+child_annual_price = 80    # Price for child annual pass (age 5)
+toddler_annual_price = 0   # Price for toddler (age 2, usually free)
+
+# Step 2: Calculate Total Cost for Daily Tickets
+num_adults = 2
+num_children = 1  # Only the 5-year-old is considered
+num_toddlers = 1  # The 2-year-old is free
+num_visits = 4
+
+daily_ticket_cost = (num_adults * adult_daily_price + 
+                     num_children * child_daily_price + 
+                     num_toddlers * toddler_daily_price) * num_visits
+
+# Step 3: Calculate Total Cost for Annual Passes
+annual_pass_cost = (num_adults * adult_annual_price + 
+                    num_children * child_annual_price + 
+                    num_toddlers * toddler_annual_price)
+
+daily_ticket_cost, annual_pass_cost
+```

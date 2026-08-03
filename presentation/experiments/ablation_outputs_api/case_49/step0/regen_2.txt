@@ -1,0 +1,19 @@
+To determine which employee did not give a gift, we need to analyze the profiles filled out by the employees and identify the one employee who is missing from the list of gift givers. 
+
+Here's the plan:
+1. Collect the names of all twelve employees.
+2. Collect the names of the eleven employees who received gifts.
+3. Compare the two lists to find the employee who is not in the list of gift givers.
+
+I will assume we have a list of employee names and a list of gift recipients. Let's define these lists and implement the code to find the missing employee.
+
+```python
+# filename: find_missing_giver.py
+employees = ["Alice", "Bob", "Charlie", "David", "Eve", "Frank", "Grace", "Heidi", "Ivan", "Judy", "Mallory", "Oscar"]
+gift_recipients = ["Alice", "Bob", "Charlie", "David", "Eve", "Frank", "Grace", "Heidi", "Ivan", "Judy", "Mallory"]  # 11 recipients
+
+missing_giver = set(employees) - set(gift_recipients)
+print(missing_giver)
+```
+
+Now, I will execute this code to find out who did not give a gift.

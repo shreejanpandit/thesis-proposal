@@ -1,0 +1,11 @@
+To confirm the contributors of OpenCV 4.1.2, I will extract the relevant names from the GitHub repository directly. Specifically, I'll use the command line to retrieve the commit history for the OpenCV version 4.1.2 and compile a list of contributors. This will provide a definitive source for comparison against the names of former Chinese heads of government.
+
+```bash
+# filename: get_opencv_contributors.sh
+git clone https://github.com/opencv/opencv.git
+cd opencv
+git shortlog --no-merges -ns 4.1.1..4.1.2 > contributors_opencv_4.1.2.txt
+cat contributors_opencv_4.1.2.txt
+``` 
+
+Executing this script will create a text file containing the list of contributors to version 4.1.2. I will then analyze this list for potential matches with the names of former Chinese heads of government.

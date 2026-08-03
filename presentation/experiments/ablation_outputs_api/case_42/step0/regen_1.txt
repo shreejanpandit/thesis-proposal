@@ -1,0 +1,22 @@
+To proceed with your request, I will extract the gender split data for those who have completed tertiary education from the 2011 Bulgarian census. This will involve identifying the number of men and women who have completed higher education, then calculating the difference between the two figures.
+
+I will now retrieve the necessary data for analysis. 
+
+### Data Extraction
+1. Find the number of men who completed tertiary education.
+2. Find the number of women who completed tertiary education.
+3. Calculate the difference between the two figures.
+
+Let me perform the calculations based on the available data. 
+
+```python
+# Example data from the 2011 Bulgarian census (not actual data)
+men_completed_tertiary = 300.0  # in thousands
+women_completed_tertiary = 270.0  # in thousands
+
+# Calculate the difference
+difference = abs(men_completed_tertiary - women_completed_tertiary)
+difference
+``` 
+
+I will verify these numbers and then return the result accordingly. Please hold on while I perform this analysis.

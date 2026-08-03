@@ -1,0 +1,56 @@
+# Step 2: Organize the extracted data in a structured format for analysis.
+Now that we have the extracted text from the document, we need to parse this information to identify the list of employees, their assigned gift recipients, and their interests. 
+
+I will create a structured format (like a dictionary) to capture the relevant details for each employee. Additionally, I'll verify the number of gifts given against the number of employees to find out who did not give a gift.
+
+Here's the plan:
+1. Parse the list of employees and their interests.
+2. Create a list of gift assignments.
+3. Compare the number of gifts with the number of employees to identify the one who did not participate in giving a gift.
+
+Let's proceed with the implementation:
+
+```python
+# filename: analyze_gift_exchange.py
+employees = [
+    {"name": "Harry", "interests": ["Fishing", "Camping", "Wine"]},
+    {"name": "Rebecca", "interests": ["Cars", "Dogs", "Chocolate"]},
+    {"name": "Georgette", "interests": ["Yoga", "Cooking", "Green Energy"]},
+    {"name": "Micah", "interests": ["Knitting", "Rainy Weather", "Books"]},
+    {"name": "Perry", "interests": ["Old Movies", "Rats", "Journaling"]},
+    {"name": "Tyson", "interests": ["Historical Fiction Novels", "Biking", "Parakeets"]},
+    {"name": "Lucy", "interests": ["Coffee", "Physics", "Board Games"]},
+    {"name": "Jun", "interests": ["Woodworking", "Barbecue", "JavaScript"]},
+    {"name": "Sara", "interests": ["Tabletop RPGs", "Spas", "Music"]},
+    {"name": "Miguel", "interests": ["Astronomy", "Decorative Washi Tape", "Ketchup"]},
+    {"name": "Fred", "interests": ["Chemistry", "Perl", "Cats"]},
+    {"name": "Alex", "interests": ["Surfing", "Audrey Hepburn", "Manga"]}
+]
+
+# List of gifts given
+gifts_given = [
+    "Galileo Galilei biography",
+    "Fishing reel",
+    "Raku programming guide",
+    "Chisel set",
+    "Custom dice",
+    "“War and Peace” American film copy",
+    "Yarn",
+    "“One Piece” graphic novel",
+    "“War and Peace” novel",
+    "Starbucks gift card",
+    "Foam exercise mat"
+]
+
+# Determine who did not give a gift
+num_employees = len(employees)
+num_gifts_given = len(gifts_given)
+
+# Since there are 12 employees and 11 gifts, one employee did not give a gift.
+missing_giver = num_employees - num_gifts_given
+
+# Output the number of the employee who did not give a gift
+print(f"Number of employees who did not give a gift: {missing_giver}")
+```
+
+Computer_terminal, please execute this code to analyze the gift exchange and identify who did not give a gift.

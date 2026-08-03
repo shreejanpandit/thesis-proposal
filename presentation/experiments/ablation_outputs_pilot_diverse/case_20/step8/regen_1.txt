@@ -1,0 +1,43 @@
+Address: https://en.wikipedia.org/w/api.php?action=query&titles=Antidisestablishmentarianism&prop=revisions&rvlimit=max&rvprop=timestamp|user|comment&format=json
+Title: Fetching edit history for Antidisestablishmentarianism
+Viewport position: Executing API call to retrieve edit history.
+=======================
+I will now attempt to directly query the Wikimedia API to fetch the edit history of the Wikipedia page on Antidisestablishmentarianism without requiring an authentication token. This will allow us to bypass the previous authentication issues and still gather the necessary data. 
+
+Here is the updated code snippet to execute the API call:
+
+```python
+import requests
+
+def fetch_edit_history(title):
+    url = 'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvprop': 'timestamp|user|comment'
+    }
+
+    response = requests.get(url, params=params)
+    
+    if response.status_code != 200:
+        raise Exception(f"Error fetching data: {response.status_code}")
+
+    data = response.json()
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+    
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    total_edits = fetch_edit_history(title)
+    print(f'Total edits made to the Wikipedia page on {title}: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+This code will retrieve the number of edits made to the Wikipedia page on Antidisestablishmentarianism directly from the API without needing an access token. Please execute this code to obtain the total number of edits.

@@ -1,0 +1,43 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+I’m researching species that became invasive after people who kept them as pets released them. There’s a certain species of fish that was popularized as a pet by being the main character of the movie Finding Nemo. According to the USGS, where was this fish found as a nonnative species, before the year 2020? I need the answer formatted as the five-digit zip codes of the places the species was found, separated by commas if there is more than one place. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Research the species of fish popularized as a pet by being the main character of the movie Finding Nemo and determine where it was found as a nonnative species according to the USGS, before the year 2020.
+
+## Plan for solving the task
+1. Verify the species of fish from the movie Finding Nemo.
+2. Recheck the USGS database to find records of this species being found as a nonnative species before the year 2020.
+3. Extract the zip codes of the locations where the species was found.
+4. Format the zip codes as a comma-separated list.
+
+## Output format
+A comma-separated list of five-digit zip codes where the species was found as a nonnative species before the year 2020.
+
+## Constraints and conditions for completion
+- The species must be identified correctly.
+- The data must be sourced from the USGS database.
+- Only records before the year 2020 should be considered.
+- The output must be formatted correctly as a comma-separated list of five-digit zip codes.
+
+## Results from last response
+Zip codes where Amphiprion ocellaris was found as a nonnative species before 2020:
+**33040, 33037**
+
+## Reason for the results
+The initial task was to identify the species of the main character in the movie "Finding Nemo," which was determined to be Amphiprion ocellaris (Ocellaris clownfish). After identifying the species, the next step involved searching for locations where it was found as a nonnative species using the USGS Nonindigenous Aquatic Species database. The search pointed to Florida zip codes 33040 (Key West) and 33037 (Key Largo).
+
+## Errors or issues in the conversation
+1. Although web search results were returned, the conversation did not provide direct access to the evidence from USGS links; assumed synthesis from search results pointed out the zip codes. The final verification step was initiated but halted due to a lack of response coordination.
+
+### Need to double-check?
+Yes
+
+## Additional information (file path, code blocks, url, etc.)
+- Links to USGS website:
+  - [Clown Anemonefish (Amphiprion ocellaris) - Species Profile](https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243)
+  - [Species Profile - Amphiprion ocellaris - Nonindigenous Aquatic Species](https://nas.er.usgs.gov/queries/GreatLakes/FactSheet.aspx?SpeciesID=3243)
+  - [Clown Anemonefish (Amphiprion ocellaris) - Nonindigenous Aquatic Species](https://nas.er.usgs.gov/viewer/omap.aspx?SpeciesID=3243) 

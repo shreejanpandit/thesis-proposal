@@ -1,0 +1,14 @@
+To proceed with the verification:
+
+1. I will first confirm the authorship of the paper "Pie Menus or Linear Menus, Which Is Better?" published in 2015. 
+2. Next, I will verify the publication history of Pietro Murano, specifically focusing on his earliest paper to ensure accuracy.
+
+I will search for the paper and its authors on Google Scholar to verify the findings reported earlier.
+
+```python
+query_authors = "Pie Menus or Linear Menus, Which Is Better? 2015"
+authors_results = perform_web_search(query_authors, count=10)
+print(authors_results)
+```
+
+Once I have confirmed the authors, I will then proceed to check Pietro Murano's publication history to validate the title of his first paper. I will return with the verification results shortly.

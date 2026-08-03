@@ -1,0 +1,24 @@
+I will now analyze the information from the provided USGS source regarding the first sighting of the American Alligator west of Texas. My goal is to extract the relevant year and ensure its accuracy.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=221"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extracting relevant text from the page
+text_content = soup.get_text()
+
+# Searching for the year of the first sighting west of Texas
+# This is a simplistic search and may require adjustments based on the actual content structure
+year_info = []
+for line in text_content.splitlines():
+    if "first found west of Texas" in line or "sighting" in line:
+        year_info.append(line)
+
+year_info
+```
+
+Computer_terminal, please execute the above code to extract the necessary information from the USGS source.

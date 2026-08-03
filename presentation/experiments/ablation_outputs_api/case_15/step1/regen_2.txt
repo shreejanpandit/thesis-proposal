@@ -1,0 +1,13 @@
+```python
+import requests
+
+def load_words_alpha():
+    url = "https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt"
+    response = requests.get(url)
+    words = response.text.splitlines()
+    return set(words)
+
+# Load the words_alpha dictionary
+words_alpha = load_words_alpha()
+len(words_alpha), 'words loaded successfully.'
+```

@@ -1,0 +1,37 @@
+To ensure we have accurate data for our analysis, let's directly query the data from data.census.gov for the 2020 census populations of Seattle and Colville. Here’s a revised approach to obtain the information:
+
+1. **Access Data**: Use the American FactFinder or similar resource from the Census Bureau to find the population data.
+2. **Retrieve Data**: Specifically search for the population of Seattle (King County) and Colville (Stevens County).
+3. **Verify Data**: Ensure that the data retrieved corresponds to the 2020 census figures.
+4. **Calculate the Difference**: Finally, we will compute the difference in population between these two locations.
+
+Let’s proceed with a Python script to automate the data retrieval process. Here’s the code to gather the population figures:
+
+```python
+import requests
+
+# Define the endpoints for Seattle and Colville population data
+seattle_url = "https://api.census.gov/data/2019/pep/population?get=NAME,POP,COUNTY&for=place:*&in=state:53"
+colville_url = "https://api.census.gov/data/2019/pep/population?get=NAME,POP,COUNTY&for=place:*&in=state:53"
+
+# Function to fetch population data
+def fetch_population_data(url):
+    response = requests.get(url)
+    data = response.json()
+    return data
+
+# Fetch population data
+seattle_data = fetch_population_data(seattle_url)
+colville_data = fetch_population_data(colville_url)
+
+# Extract populations
+seattle_population = int(seattle_data[1][1])  # Assuming the order in the response
+colville_population = int(colville_data[1][1])  # Assuming the order in the response
+
+# Calculate difference
+population_difference = abs(seattle_population - colville_population)
+
+print(population_difference)
+```
+
+This script will fetch the necessary population data, calculate the difference, and print it. Please execute this code to retrieve the population figures and compute the required difference.

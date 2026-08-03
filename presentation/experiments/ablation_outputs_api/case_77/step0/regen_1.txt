@@ -1,0 +1,7 @@
+To determine the highest number of bird species on camera simultaneously in the provided video, I will first need to download the video for analysis. I will use `youtube-dl` to download it in high quality. Here’s the command I will execute:
+
+```bash
+youtube-dl -f best https://www.youtube.com/watch?v=L1vXCYZAYYM
+```
+
+After downloading, I will review the video and count the species. Let me proceed with the download now.

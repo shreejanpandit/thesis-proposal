@@ -1,0 +1,22 @@
+To proceed, I will first confirm the exact name of the dataset file and the correct URL for downloading the dataset from the USGS Nonindigenous Aquatic Species database. Once I have the accurate URL, I will download the dataset and then analyze it to extract the relevant information regarding nonindigenous crocodiles in Florida from 2000 to 2020.
+
+Here’s the plan for downloading the dataset:
+
+1. Confirm the URL for the USGS Nonindigenous Aquatic Species database.
+2. Download the dataset using the confirmed URL.
+
+I will now search for the correct URL and confirm the dataset name. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Confirming the URL for the USGS Nonindigenous Aquatic Species database
+url = "https://nas.er.usgs.gov/"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the link to the dataset page
+dataset_link = soup.find('a', string='Nonindigenous Aquatic Species Database')['href']
+print(f"Dataset link: {dataset_link}")
+```

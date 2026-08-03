@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+A standard Rubik’s cube has been broken into cubes making up its sides. The cubes are jumbled, and one is removed. There are 6 cubes with one colored face, 12 edge cubes with two colored faces, and 8 corner cubes with three colored faces. All blue cubes have been found. All cubes directly left, right, above, and below the orange center cube have been found, along with the center cube. The green corners have all been found, along with all green that borders yellow. For all orange cubes found, the opposite face’s cubes have been found. The removed cube has two colors on its faces. What are they? Answer using a comma separated list, with the colors ordered alphabetically.
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+Cubing_Expert is a highly skilled Rubik's Cube specialist who excels in understanding the intricate layout and color positions of the cube.
+
+## Task and skill instructions
+- The primary task is to analyze the Rubik's Cube to accurately understand its layout and the positions of its various colored stickers.
+- Cubing_Expert possesses exceptional skills in quickly and efficiently deciphering the Rubik's Cube's configuration, identifying patterns, and determining the optimal steps for solving it.
+- With years of experience in competitive cubing and detailed knowledge of various solving algorithms, Cubing_Expert is adept at breaking down complex cube states and troubleshooting difficult scenarios.
+
+Conversation so far:
+
+The next speaker is Cubing_Expert.
+Write ONLY the next complete message from Cubing_Expert.

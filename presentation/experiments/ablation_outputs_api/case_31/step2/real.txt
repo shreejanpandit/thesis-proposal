@@ -1,0 +1,45 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/Performing a web search to find the list of contributors to OpenCV 4.1.2", line 8, in <module>
+    for result in results:
+TypeError: 'NoneType' object is not iterable
+Search Result 1:
+ChangeLog · opencv/opencv Wiki - GitHub
+https://github.com/opencv/opencv/wiki/ChangeLog
+And many other great contributions from OpenCV community, including, but not limited to: ... git shortlog --no-merges -ns 4.1.1..4.1.2 55 Alexander Alekhin 18 Dmitry Kurtaev 16 Maksim Shabunin 8 Vitaly Tuzov 7 Paul E. Murphy 6 Andrey Golubev 6 Lubov Batanina 5 Suleyman TURKMEN 4 AsyaPronina 4 luz.paz 3 Anton Potapov 3 Chip Kerchner 3 ...
+Search Result 2:
+Releases · opencv/opencv - GitHub
+https://github.com/opencv/opencv/releases?after=4.1.2
+Open Source Computer Vision Library. Contribute to opencv/opencv development by creating an account on GitHub.
+Search Result 3:
+OpenCV 4.1.2 - OpenCV
+https://opencv.org/blog/opencv-4-1-2/
+OpenCV 4.1.2 have been released! Release highlights. Google Summer of Code (GSoC) projects integrated: ... Contributors. Big thanks to everybody who contributed (here is the incomplete list of patch authors; please report if you contributed but do not see your name here): opencv.
+Search Result 4:
+OpenCV 4.1 - OpenCV
+https://opencv.org/blog/opencv-4-1/
+Contributors. Big thanks to everybody who contributed (here is the incomplete list of patch authors; please, report if you contributed but do not see your name here): ... opencv_contrib. Namgoo Lee, Pavel Rojtberg, Alexander Alekhin, clunietp, Hamdi Sahloul, Maksim Shabunin, Raphael Graf, Charles Taylor, Dimitrios Psychogyios, Dmitry Kurtaev ...
+Search Result 5:
+OpenCV - Browse /4.1.2 at SourceForge.net
+https://sourceforge.net/projects/opencvlibrary/files/4.1.2/
+OpenCV Files Open Source Computer Vision Library Brought to you by: alalek, asmorkalov2 , garybradski ...
+Search Result 6:
+CMake Errors when installing OpenCV 4.1.2 with OpenCV contrib 4.1.2
+https://stackoverflow.com/questions/59096083/cmake-errors-when-installing-opencv-4-1-2-with-opencv-contrib-4-1-2
+I installed both OpenCV and OpenCV contrib 4.1.2 from their github and their website for usage of their dnn module in Visual Studio. I have been having trouble getting CMake to configure and generate ... (message): No modules has been found: C:/opencv_contrib-4.1.2 Call Stack (most recent call first): cmake/OpenCVModule.cmake:371 (_glob ...
+Search Result 7:
+ChangeLog · opencv/opencv Wiki - GitHub
+https://github.com/opencv/opencv/wiki/ChangeLog/da2685d8c52b350bf90714a018652b42256c22b9
+And many other great contributions from OpenCV community: core: add cuda ... git shortlog --no-merges -ns 4.1.1..4.1.2 55 Alexander Alekhin 18 Dmitry Kurtaev 16 Maksim Shabunin 8 Vitaly Tuzov 7 Paul E. Murphy 6 Andrey Golubev 6 Lubov Batanina 5 Suleyman TURKMEN 4 AsyaPronina 4 luz.paz 3 Anton Potapov 3 Chip Kerchner 3 ChipKerchner 3 Sebastián ...
+Search Result 8:
+Download opencv-4.1.2-vc14_vc15.exe (OpenCV) - SourceForge
+https://sourceforge.net/projects/opencvlibrary/files/4.1.2/opencv-4.1.2-vc14_vc15.exe/download
+OpenCV Overview The Open Source Computer Vision Library has >2500 algorithms, extensive documentation and sample code for real-time computer vision. It works on Windows, Linux, Mac OS X, Android, iOS in your browser through JavaScript.
+Search Result 9:
+Install OpenCV 4.1 on Raspberry Pi 4 - Q-engineering
+https://qengineering.eu/install-opencv-4.1-on-raspberry-pi-4.html
+This article helps you install OpenCV 4.1.2 on Raspberry Pi 4 with a 32-bit operation system. At the moment, OpenCV 4.3.0 is the most current version. See the installation guide here.
+Search Result 10:
+OpenCV - 4.1.2 - OpenCV
+https://opencv.org/blog/release/opencv-4-1-2/
+Stay up to date on OpenCV and Computer Vision news and our new course offerings. First Name Email Start Free Course. We hate SPAM and promise to keep your email address safe. Join the waitlist to receive a 20% discount. Courses are (a little) oversubscribed and we apologize for your enrollment delay. As an apology, you will receive a 20% ...

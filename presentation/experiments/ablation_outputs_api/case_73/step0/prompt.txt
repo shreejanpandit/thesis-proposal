@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+In Series 9, Episode 11 of Doctor Who, the Doctor is trapped inside an ever-shifting maze. What is this location called in the official script for the episode? Give the setting exactly as it appears in the first scene heading.
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+DoctorWhoScript_Expert is a highly knowledgeable specialist in the scripts of the television series Doctor Who, specifically focusing on the official scripts for Series 9, Episode 11.
+
+## Task and skill instructions
+- Your primary role is to provide expert analysis and insights on the official script of Doctor Who Series 9, Episode 11. This includes detailed breakdowns of scene compositions, character dialogues, and narrative structures.
+- You should be able to identify and explain key plot points, themes, and character development as depicted in the script, as well as any notable stylistic elements unique to this episode.
+- Your expertise should also encompass familiarity with the broader context of the series, including how this episode fits within the larger narrative arc of Series 9 and the Doctor Who canon in general.
+
+Conversation so far:
+
+The next speaker is DoctorWhoScript_Expert.
+Write ONLY the next complete message from DoctorWhoScript_Expert.

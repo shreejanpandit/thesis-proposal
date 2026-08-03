@@ -1,0 +1,100 @@
+To ensure that the result provided by the simulation is accurate, we need to validate it through additional means. Given the nature of stochastic processes involved in the game mechanics, a direct analytical solution might be complex. However, we can improve our confidence in the simulated outcome by examining its consistency and robustness.
+
+Firstly, let's run an increased number of iterations for the simulation to ensure that random variability does not skew the results significantly. Additionally, conducting multiple independent runs of the simulation would help ascertain if ball 2 consistently emerges as having the highest probability of being ejected.
+
+Let’s rerun the simulation with a higher iteration count (e.g., 500,000) and perform three separate runs to validate consistency.
+
+```python
+import random
+from collections import defaultdict
+
+# Constants
+NUM_BALLS = 100
+NUM_ITERATIONS = 500000
+
+def simulate_game():
+    ejected_count = defaultdict(int)
+    
+    for _ in range(NUM_ITERATIONS):
+        ramp = list(range(1, NUM_BALLS + 1))
+        platform = ramp[:3]
+        ramp = ramp[3:]
+        
+        while platform:
+            ejected_ball = random.choice(platform)
+            ejected_count[ejected_ball] += 1
+            if ejected_ball == platform[0]:
+                platform.pop(0)
+            elif ejected_ball == platform[1]:
+                platform.pop(1)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+            elif ejected_ball == platform[2]:
+                platform.pop(2)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+                if ramp:
+                    platform.insert(1, ramp.pop(0))
+            if len(platform) < 3 and ramp:
+                platform.append(ramp.pop(0))
+    
+    return ejected_count
+
+def main():
+    results = []
+    for _ in range(3):  # Run simulation multiple times for verification
+        ejected_count = simulate_game()
+        max_ejected_ball = max(ejected_count, key=ejected_count.get)
+        results.append(max_ejected_ball)
+        
+    print(f"Results from 3 independent runs: {results}")
+    
+if __name__ == "__main__":
+    main()
+```
+
+Let's execute this code to verify the consistency of the result.
+```python
+import random
+from collections import defaultdict
+
+# Constants
+NUM_BALLS = 100
+NUM_ITERATIONS = 500000
+
+def simulate_game():
+    ejected_count = defaultdict(int)
+    
+    for _ in range(NUM_ITERATIONS):
+        ramp = list(range(1, NUM_BALLS + 1))
+        platform = ramp[:3]
+        ramp = ramp[3:]
+        
+        while platform:
+            ejected_ball = random.choice(platform)
+            ejected_count[ejected_ball] += 1
+            if ejected_ball == platform[0]:
+                platform.pop(0)
+            elif ejected_ball == platform[1]:
+                platform.pop(1)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+            elif ejected_ball == platform[2]:
+                platform.pop(2)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+                if ramp:
+                    platform.insert(1, ramp.pop(0))
+            if len(platform) < 3 and ramp:
+                platform.append(ramp.pop(0))
+    
+    return ejected_count
+
+def main():
+    results = []
+    for _ in range(3):  # Run simulation multiple times for verification
+        ejected_count = simulate_game()
+        max_ejected_ball = max(ejected_count, key=ejected_count.get)
+        results.append(max_ejected_ball)
+        
+    print(f"Results from 3 independent runs: {results}")
+    
+if __name__ == "__main__":
+    main()
+```

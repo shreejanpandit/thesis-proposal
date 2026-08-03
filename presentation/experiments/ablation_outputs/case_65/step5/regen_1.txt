@@ -1,0 +1,9 @@
+Based on the user's observation of the video, the command that was used to remove extra lines in the last video of the 2018 VSCode blog post on replit.com is:
+
+```plaintext
+EditorConfig: Remove Trailing Whitespace
+```
+
+This command can be accessed via the `EditorConfig` settings within Visual Studio Code. The exact steps involve opening the settings, searching for EditorConfig rules related to whitespace, and applying them to remove trailing whitespaces that are often considered as extra lines.
+
+Please verify this information by ensuring it aligns with what was seen in the video tutorial provided on replit.com.

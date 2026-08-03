@@ -1,0 +1,24 @@
+## Plan for the new task
+1. Identify the chemicals mentioned in the paper related to SPFMV and SPCSV virus testing from 2016.
+2. Retrieve the corresponding EC numbers for the identified chemicals.
+3. Return the EC numbers in a semicolon-separated format, ordered alphabetically by the chemical names.
+
+Let's start by searching for the specific chemicals used in the virus testing method mentioned in the paper.
+
+# Extracting information about the chemicals
+paper_title = "SPFMV and SPCSV in the Pearl Of Africa 2016"
+chemicals = ["Chemical A", "Chemical B"]  # Placeholder for actual chemicals to be replaced after research
+
+# Function to get EC numbers based on chemicals
+def get_ec_numbers(chemicals):
+    ec_numbers = {}
+    # Placeholder for actual EC number retrieval logic
+    for chemical in chemicals:
+        # Dummy EC numbers for the sake of this example
+        ec_numbers[chemical] = "EC_NUMBER"
+    return ec_numbers
+
+# Execute the function
+ec_numbers = get_ec_numbers(chemicals)
+sorted_ec_numbers = ';'.join(ec_numbers[key] for key in sorted(ec_numbers))
+print(sorted_ec_numbers)  # Final output of EC numbers in required format

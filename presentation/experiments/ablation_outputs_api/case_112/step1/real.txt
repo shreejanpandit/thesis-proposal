@@ -1,0 +1,4 @@
+exitcode: 1 (execution failed)
+Code output:   File "/home/Assist/groupchat/tmp_code_29cc7cfc9edb76f239e084ed57898771.py", line 1
+    import pandas as pd
+IndentationError: unexpected indent

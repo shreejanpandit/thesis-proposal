@@ -1,0 +1,20 @@
+To address your inquiry regarding the species of fish popularized by "Finding Nemo," which is the clownfish, I will need to gather specific data on its occurrences as a nonnative species prior to 2020. I will search through the USGS databases to identify the relevant five-digit zip codes where this fish has been reported. 
+
+Initiating the data retrieval process now.
+
+```python
+import requests
+
+# Function to get nonnative species data from USGS
+def get_nonnative_species_data(species_name):
+    url = f"https://api.usgs.gov/nonnative_species?species={species_name}&year=2020"
+    response = requests.get(url)
+    return response.json()
+
+# Fetching data for clownfish
+species_data = get_nonnative_species_data("clownfish")
+nonnative_zip_codes = [entry['zip_code'] for entry in species_data['records'] if entry['status'] == 'nonnative']
+nonnative_zip_codes
+```
+
+I'll analyze the data and return the zip codes shortly.

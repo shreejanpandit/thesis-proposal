@@ -1,0 +1,12 @@
+Since the search on arXiv did not yield the desired paper, I will now search for the paper using Google Scholar to see if it is available through that platform. This will provide a broader search capability for academic papers.
+
+```python
+from functions import google_scholar_search
+
+# Searching for the paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" on Google Scholar
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+results = google_scholar_search(query, max_results=1)
+print(results)
+```
+
+Computer_terminal, please execute the code above to locate the paper on Google Scholar.

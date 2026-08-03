@@ -1,0 +1,20 @@
+To accurately gather the number of images from the latest 2022 Lego English Wikipedia article, I will instead utilize the `scrape_wikipedia_images` function. This function is specifically designed to extract all image URLs from the Wikipedia page, which will allow us to count them effectively.
+
+I will implement the following code to retrieve the images from the Lego Wikipedia article:
+
+```python
+# filename: scrape_legos_images.py
+from functions import scrape_wikipedia_images
+
+# URL of the Lego Wikipedia page
+url = "https://en.wikipedia.org/wiki/Lego"
+
+# Scrape the images from the page
+images = scrape_wikipedia_images(url)
+
+# Count the number of images
+image_count = len(images)
+print(image_count)
+```
+
+This approach will ensure we get a precise count of all images, including those in various sections of the article. Let’s execute this code to find the number of images.

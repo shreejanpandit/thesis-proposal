@@ -1,0 +1,24 @@
+To proceed, I will conduct a search to identify the correct URL for the USGS Nonindigenous Aquatic Species database where the dataset for nonindigenous crocodiles can be found. 
+
+### Plan:
+1. Use the Bing Search API to find the correct URL for the USGS Nonindigenous Aquatic Species database.
+2. Ensure the link leads to a downloadable CSV file containing the relevant data.
+
+Here is the search query I will use:
+
+```python
+import requests
+
+# Bing Search API query to find the correct URL for the USGS Nonindigenous Aquatic Species database
+search_query = "USGS Nonindigenous Aquatic Species database crocodiles Florida"
+response = requests.get(f"https://api.bing.microsoft.com/v7.0/search?q={search_query}",
+                        headers={"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"})
+
+# Assuming the response contains relevant URLs
+results = response.json()
+# Print the URLs found in the search results
+urls = [result["url"] for result in results["webPages"]["value"]]
+print(urls)
+```
+
+This code will help identify potential URLs to access the correct dataset. After executing it, I will analyze the results for the most appropriate link to download the data.

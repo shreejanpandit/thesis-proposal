@@ -1,0 +1,6 @@
+[Step 4 | Chess_Expert]
+Upon analyzing the chess position, it is clear that the best move for black to guarantee a win is to play **Qb1**. This move puts the white king in checkmate as it cannot escape to any adjacent squares due to the placement of black's pieces. 
+
+Therefore, the optimal move in algebraic notation is: **Qb1#**. 
+
+This move ensures black's victory as it fulfills the conditions of checkmate, leaving white with no legal moves to escape.

@@ -1,0 +1,27 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+How many High Energy Physics - Lattice articles listed in January 2020 on Arxiv had ps versions available? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Determine the number of High Energy Physics - Lattice articles listed in January 2020 on Arxiv that had ps versions available.
+
+## Plan for solving the task
+1. Extract the list of High Energy Physics - Lattice articles from Arxiv for January 2020.
+2. Analyze the extracted data to identify which articles have ps versions available.
+3. Count the number of articles with ps versions available.
+
+## Output format
+The output should be a single integer representing the number of articles with ps versions available.
+
+## Constraints and conditions for completion
+- The data should be accurately extracted from Arxiv for the specified category and time period.
+- The analysis should correctly identify and count the articles with ps versions available.
+
+## Results from last response
+0
+
+## Reason for the results
+No High Energy Physics - Lattice articles were found for January 2020 on Arxiv, and thus none of these articles had ps versions available. 

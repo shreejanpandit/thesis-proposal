@@ -1,0 +1,11 @@
+To correct the syntax error in the previous code, let's ensure that the population figures are properly formatted as integers. Here’s the revised code snippet for calculating the population difference between Seattle and Colville:
+
+```python
+population_seattle = 737015  # Corrected to remove the comma
+population_colville = 4965    # Corrected to remove the comma
+
+population_difference = population_seattle - population_colville
+print(population_difference)
+```
+
+Please execute this code to obtain the population difference. After that, we can validate the results together.

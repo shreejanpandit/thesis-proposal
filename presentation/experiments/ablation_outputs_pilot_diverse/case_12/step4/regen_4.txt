@@ -1,0 +1,16 @@
+To further enhance the information, I will now gather details about service frequency and peak hours for the Franklin-Foxboro line as of May 2023. This will provide a more comprehensive overview for commuters traveling between South Station and Windsor Gardens. I will reference the MBTA API for the latest schedule data.
+
+```python
+import requests
+
+# Fetching schedule information for the Franklin-Foxboro line
+url = "https://api.mbta.com/v3/schedules?filter[route]=Franklin-Foxboro"
+response = requests.get(url)
+schedule_data = response.json()
+
+# Extracting relevant frequency information
+frequency_info = schedule_data['data']
+print(frequency_info)
+```
+
+Let's execute this code to obtain the service frequency details.

@@ -1,0 +1,24 @@
+Next, I will attempt to search for the paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" on Google Scholar to see if it is available through that platform. This will allow us to directly access the paper or its citation details, potentially revealing the information we need about the volume of the fish bag. 
+
+Let’s proceed with the search on Google Scholar.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Searching Google Scholar for the paper
+search_url = "https://scholar.google.com/scholar?q=Can+Hiccup+Supply+Enough+Fish+to+Maintain+a+Dragon%E2%80%99s+Diet"
+response = requests.get(search_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting titles and links from search results
+results = []
+for item in soup.select('.gs_ri'):
+    title = item.select_one('.gs_rt').text
+    link = item.select_one('.gs_rt a')['href'] if item.select_one('.gs_rt a') else None
+    results.append({'title': title, 'link': link})
+
+print(results)
+```
+
+Computer_terminal, please execute the above code to search for the paper on Google Scholar and retrieve any available links or details.

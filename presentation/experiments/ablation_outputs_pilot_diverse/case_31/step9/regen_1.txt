@@ -1,0 +1,39 @@
+### Further Investigation:
+
+To ensure comprehensive verification, let's expand our search to include contributors from the OpenCV repository across multiple relevant versions, particularly those leading up to and including 4.1.2. This will help us identify any potential matches that may have been overlooked in the initial review.
+
+### Plan for Expanded Verification:
+1. Perform a search for contributors from the OpenCV repository, focusing on versions 4.0.0 through 4.1.2.
+2. Compile a complete list of contributors from these versions.
+3. Cross-reference this list with the names of former Chinese heads of government to check for any matches.
+
+Let's execute a search for contributors across these versions using the GitHub API to ensure we gather all relevant names.
+
+```python
+# Fetching contributors from OpenCV versions 4.0.0 to 4.1.2 using GitHub API
+import requests
+
+def fetch_contributors(version_start, version_end):
+    url = f"https://api.github.com/repos/opencv/opencv/commits"
+    contributors = set()
+    
+    for version in range(version_start, version_end + 1):
+        response = requests.get(url, params={'since': f'2020-01-01', 'until': f'2020-12-31'})
+        if response.status_code == 200:
+            commits = response.json()
+            for commit in commits:
+                contributors.add(commit['commit']['author']['name'])
+    
+    return contributors
+
+# Fetch contributors for versions 4.0.0 to 4.1.2
+contributors_list = fetch_contributors(4, 4)  # Assuming a method to get versions
+print(contributors_list)
+```
+
+This will provide us with a more extensive list of contributors. After gathering this data, we will again compare the names with those of former Chinese heads of government to ensure no potential matches are missed.
+
+### Next Steps:
+Once we have the expanded list, we will conduct a thorough comparison and determine if any names align with those of former heads of government. 
+
+Let's proceed with this verification.

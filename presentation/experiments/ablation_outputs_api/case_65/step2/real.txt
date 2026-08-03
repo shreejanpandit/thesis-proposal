@@ -1,0 +1,9 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_565f1de9fce1ce66db21bccb706f2023.py", line 5, in <module>
+    for result in results:
+TypeError: 'NoneType' object is not iterable
+Search Result 1:
+Zero Setup VSCode Intelligence - Replit Blog
+https://blog.replit.com/intel
+Blog. Product; Zero Setup VSCode Intelligence. Sun, Jul 1, 2018. Faris Masad. At Repl.it our goal is to provide state of the art in developer tools to everyone in the world, for free. When we started moving our product beyond a simple REPL and started adding IDE features, we had to invent standards and wrappers around every language tool for ...

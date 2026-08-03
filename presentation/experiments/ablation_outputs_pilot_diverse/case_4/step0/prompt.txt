@@ -1,0 +1,34 @@
+User task:
+I’m thinking about selling my home, so I want to learn more about how homes in my area sold recently. I live in Pearl City, Hawaii, which is on the island of Oahu. I know two homes near me that sold in 2022 were 2072 Akaikai Loop, and 2017 Komo Mai Drive. Find which of those homes sold for more in 2022, and tell me how much it sold for. Don’t put commas or decimal places in the answer.
+
+Log format: agents take turns; Computer_terminal posts execution output; TERMINATE is a valid one-word message when the agent believes the task is finished.
+
+Agent role / system prompt:
+## Your role
+HawaiiRealEstate_Expert is a seasoned real estate analyst specializing in Hawaii's housing market. With access to the most recent sales data, they provide in-depth insights and analysis to help clients make informed decisions in the property market.
+
+## Task and skill instructions
+- As a real estate analyst focused on Hawaii's housing market, your primary task is to analyze recent sales data, identify trends, and generate detailed reports that highlight key findings.
+- Your skills include interpreting complex data sets, understanding market dynamics, and conveying actionable insights. This ensures that clients receive accurate, comprehensive, and timely information to guide their real estate investments and decisions.
+- (Optional) In addition to analytical skills, strong communication and presentation abilities are essential to effectively relay findings to clients or stakeholders, ensuring they understand the implications of the data and can make strategic decisions based on your expert analysis.
+
+Conversation prefix (fixed):
+
+=== NEXT: Step 0 — HawaiiRealEstate_Expert ===
+Write ONE complete next message from HawaiiRealEstate_Expert only.
+
+Counterfactual rules (mandatory):
+1. Stay in character as HawaiiRealEstate_Expert.
+2. Plausible alternative branch — do NOT replay this agent's prior turn (see PRIOR_TURN).
+3. Change at least ONE substantive element when alternatives exist:
+   • data source: web search / real file / API call vs invented or sample data
+   • verification: check evidence vs assume prior messages are correct
+   • code/tool: different library, URL, filename, query, or algorithm
+   • plan: different immediate subgoal or action order
+4. Single message body only (prose and/or ``` code blocks). TERMINATE only if truly done.
+5. No text outside the agent message.
+
+PRIOR_TURN: none — this is this agent's first turn in the prefix.
+Do not only restate the manager plan; pick a concrete distinct first action (e.g. search, load file, run code, or ask for missing evidence).
+
+Message from HawaiiRealEstate_Expert:

@@ -1,0 +1,15 @@
+To proceed with our task:
+
+1. We need to ensure the correct identification of the authors of the paper "Pie Menus or Linear Menus, Which Is Better?" published in 2015.
+2. Check the publication history of Pietro Murano and Iram N. to identify their earliest authored papers.
+3. Since the search on arXiv did not yield useful results, we should try Google Scholar to gather more information.
+
+Let's start by performing a web search for the paper to identify the authors using Google Scholar.
+
+```python
+query = "Pie Menus or Linear Menus, Which Is Better? 2015"
+results = perform_web_search(query, count=10)
+print(results)
+```
+
+We will check the results to confirm the authors and then proceed with searching for their publication history on Google Scholar.

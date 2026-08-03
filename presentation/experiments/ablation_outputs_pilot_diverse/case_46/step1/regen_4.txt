@@ -1,0 +1,17 @@
+To analyze the villagers' statements more deeply, I'll employ a different approach by considering the implications of their claims about the number of vampires. Since every villager claimed, "At least one of us is a human," we need to dissect what this means regarding their identities.
+
+If there are 0 vampires in the village, then all residents are human, and the statement holds true. If there is 1 vampire, then that vampire must be lying, as the statement would be a direct contradiction of their nature. With 2 or more vampires, they would also need to be lying about the presence of at least one human, which again contradicts their statements.
+
+Thus, if even a single vampire exists among the villagers, the statement cannot hold true, leading us to deduce that there must be at least one human in order for the villagers to truthfully affirm the existence of humans.
+
+Therefore, my next step will be to conclude that since the villagers cannot all be vampires (as that would cause their statements to be false), there must be exactly 99 humans and 1 vampire. This leads to the final determination: 
+
+There is 1 resident of Șirnea who has been turned into a vampire. 
+
+In summary:
+- If all are humans, the statement holds.
+- If there’s one vampire, their lie contradicts the truth.
+- With two or more vampires, they would still lie.
+Thus, the logical conclusion is that 1 resident is a vampire. 
+
+TERMINATE

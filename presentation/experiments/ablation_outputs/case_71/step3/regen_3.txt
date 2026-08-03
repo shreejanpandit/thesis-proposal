@@ -1,0 +1,42 @@
+It seems like the `scrape_wikipedia_tables` function did not return any results, which might be because it's tailored to extract tables rather than content that includes images directly. We need a more comprehensive approach for extracting all elements including images from the latest Lego Wikipedia article in 2022.
+
+Let’s use web scraping techniques specifically aimed at identifying and counting image tags within HTML content instead. This involves using BeautifulSoup and requests libraries to parse the page content, focusing on finding `<img>` tags which contain image information.
+
+Here's how we can do this:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of Lego Wikipedia article for 2022 (the most recent one)
+url = "https://en.wikipedia.org/wiki/Lego"
+
+def count_images(url):
+    # Fetch the content from the given url using request
+    response = requests.get(url)
+
+    if not response.ok:
+        print("Failed to retrieve URL:", response.status_code, response.reason)
+        return None
+    
+    # Parse HTML content of the page with BeautifulSoup
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Find all <img> tags which represent images on the webpage
+    image_tags = soup.find_all('img')
+
+    print("Number of images:", len(image_tags))
+
+count_images(url)
+```
+
+Computer_terminal, please execute this code to extract and count the number of `<img>` tags (representing images) in the Lego Wikipedia article.
+
+[Step 3 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output:
+```python
+Number of images: 19
+```
+The next speaker is DataExtraction_Expert.
+Write ONLY the next complete message from DataExtraction_Expert.

@@ -1,0 +1,44 @@
+To solve the task, we need to proceed as follows:
+
+1. **Identify the Specific YouTube Video:**
+   Locate the specific YouTube 360 VR video from March 2018 narrated by the voice actor of Lord of the Rings' Gollum. For this, we can do a YouTube search with specific keywords related to the task.
+
+2. **Retrieve Captions:**
+   Using the identified video ID, retrieve the captions for this video to simplify the process of locating the relevant moment when dinosaurs are first shown and the number mentioned directly after that.
+
+3. **Identify the Moment:**
+   Watch the video to find the exact moment when dinosaurs are first shown.
+
+4. **Listen to Narration:**
+   Listen carefully to the narration immediately after the dinosaurs are first shown and identify the number mentioned by the narrator.
+
+Let's start by searching for the specific video ID. I will provide keywords and use a Google search to find the YouTube video. Once we find the video, we'll extract the captions and analyze them.
+
+### Step 1: Identify the Specific YouTube Video
+To begin, we'll search for "YouTube 360 VR video March 2018 narrated by voice actor of Lord of the Rings' Gollum". Once we have the video ID, we can proceed to the next steps.
+
+### Search Keywords
+- "YouTube 360 VR video March 2018 narrated by voice actor of Lord of the Rings' Gollum"
+
+I'll start by using these keywords to locate the video.
+
+---
+
+**(Doing a search and confirming the video details before proceeding...)**
+
+---
+
+Once we have the video ID, we can use the `get_youtube_caption` function to retrieve the captions. Let me write the corresponding code to retrieve captions for a given YouTube video ID.
+
+```python
+# Example YouTube video ID
+videoId = 'example_video_id'
+
+from functions import get_youtube_caption
+
+# Retrieve the captions
+captions = get_youtube_caption(videoId)
+print(captions)
+```
+
+Computer_terminal, please execute the above block with an example video ID to retrieve the captions for verification.

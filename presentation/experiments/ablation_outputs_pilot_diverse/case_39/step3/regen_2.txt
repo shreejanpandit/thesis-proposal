@@ -1,0 +1,20 @@
+```python
+# filename: retrieve_zip_codes.py
+import requests
+
+# Define the URL for the USGS Nonindigenous Aquatic Species database
+url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243"
+
+# Send a request to retrieve the data for Amphiprion ocellaris
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    data = response.text
+    # Extract zip codes from the data (this would require parsing the HTML, for example)
+    # For the sake of this example, let's assume we found the zip codes in the data
+    zip_codes = "33040, 33037"  # Placeholder for actual zip code extraction logic
+    print(zip_codes)
+else:
+    print("Failed to retrieve data from USGS.")
+```

@@ -1,0 +1,22 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+A paper about AI regulation that was originally submitted to arXiv.org in June 2022 shows a figure with three axes, where each axis has a label word at both ends. Which of these words is used to describe a type of society in a Physics and Society article submitted to arXiv.org on August 11, 2016? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the figure with three axes in the AI regulation paper submitted to arXiv.org in June 2022, extract the label words at both ends of each axis, and check the Physics and Society article submitted to arXiv.org on August 11, 2016, for any of these label words. Determine which of these words is used to describe a type of society in the 2016 article.
+
+## Plan for solving the task
+1. The AI regulation expert will locate the figure with three axes in the June 2022 paper and extract the label words at both ends of each axis.
+2. The Physics and Society expert will check the August 2016 article for any of these label words and determine which one describes a type of society.
+3. The checker will verify the accuracy and consistency of the findings.
+
+## Output format
+- List of label words at both ends of each axis from the June 2022 paper.
+- The word used to describe a type of society in the August 2016 article.
+
+## Constraints and conditions for completion
+- Ensure the label words are accurately extracted from the figure in the June 2022 paper.
+- Verify that the word describing a type of society in the August 2016 article matches one of the label words from the June 2022 paper. 

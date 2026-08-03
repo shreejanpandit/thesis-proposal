@@ -1,0 +1,17 @@
+Given that one box contains at least 2 coins, and another condition specifies that one box has 6 more coins than another, let's denote the number of coins in the boxes as A, B, and C where without loss of generality we assume \(A \leq B \leq C\). The conditions translate to:
+
+1. One of the boxes contains at least 2 coins.
+2. There exists a pair (say, A and B) such that \(B = A + 6\) or another valid permutation satisfying these constraints.
+
+To solve this problem, we need to determine all feasible distributions of coins among the three boxes under these conditions, then deduce an optimal strategy for Bob based on those configurations. Let's first identify potential values for \(A\), \(B\), and \(C\).
+
+Starting with \(A \geq 2\) (since one box must have at least two coins) and considering the constraint that one box has exactly six more than another, we can list out possible pairs:
+
+- If A = 2, then B = 8 (minimum to satisfy B=A+6), C would be whatever is left: \(C=30-(A+B)=14\).
+- If A = 1, this does not work as A must have at least 2 coins.
+
+Thus valid combinations include:
+- (2, 8, 14) - summing to 24 with remaining 6
+- Other possible sets need to be ruled out due to minimum coin condition for each box.
+  
+Next we will calculate the optimal guesses Bob should make given these distributions.

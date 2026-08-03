@@ -1,0 +1,4 @@
+## FinancialData_Expert
+It appears we are still unable to proceed due to the absence of the `apple_stock_data.csv` file in the current working directory. Please confirm that you have downloaded the historical Apple stock data from Google Finance and saved it correctly as `apple_stock_data.csv`. 
+
+Once the file is in place, we can execute the code to determine the first year Apple stock went above $50. If there are any issues with the download process or file naming, let me know so we can address them promptly. Thank you for your cooperation!

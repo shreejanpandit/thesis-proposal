@@ -1,0 +1,26 @@
+To determine how many residents of Șirnea have been turned into vampires, we can analyze the statement made by the villagers: "At least one of us is a human." 
+
+Since humans always tell the truth and vampires always lie, the implications of their responses can lead us to the solution. 
+
+1. If there is at least one vampire among the villagers, the statement can still hold true since the humans would be truthful and the vampires would be lying.
+2. However, if all villagers were vampires, the statement would be false, which contradicts the rule that vampires always lie.
+
+Given that there are 100 residents, if there were 99 vampires and 1 human, the human's truthful statement would still be valid. If there were 100 vampires, then the statement would not hold. 
+
+This means there must be at least one human among the 100 residents. 
+
+Next, I will calculate the maximum number of vampires possible under these conditions. If there is 1 human, there can be 99 vampires. Let's run the following analysis in Python to confirm this logic and validate the findings. 
+
+```python
+# filename: vampire_analysis.py
+def analyze_villagers(total_residents):
+    # Assume there's at least 1 human
+    max_vampires = total_residents - 1
+    return max_vampires
+
+total_residents = 100
+max_vampires = analyze_villagers(total_residents)
+print(f"Maximum number of vampires in Șirnea: {max_vampires}")
+```
+
+I will now execute this code to verify the maximum number of vampires. Computer_terminal, please run the script.

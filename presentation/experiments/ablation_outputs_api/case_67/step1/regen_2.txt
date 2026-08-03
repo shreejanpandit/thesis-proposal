@@ -1,0 +1,26 @@
+To find the maximum length in meters of #9 in the first National Geographic short on YouTube, I will proceed as follows:
+
+1. Search for the first National Geographic short on YouTube to identify the content.
+2. Analyze the video's content to determine what #9 refers to (likely a specific marine species or object).
+3. Access the Monterey Bay Aquarium website to find the maximum length information for #9.
+
+I will begin by searching for the first National Geographic short on YouTube.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to find the first National Geographic short on YouTube
+def find_first_national_geographic_short():
+    search_url = "https://www.youtube.com/results?search_query=national+geographic+short"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Assuming the first video link is present in the search results
+    first_video = soup.find('a', {'href': True})
+    return first_video['href'] if first_video else None
+
+first_short_link = find_first_national_geographic_short()
+print(first_short_link)
+```
+
+I will run this code to get the link to the first National Geographic short.

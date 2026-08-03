@@ -1,0 +1,59 @@
+It seems there's a misunderstanding regarding the use of an API token for this particular Wikipedia API call. For most public data requests, especially historical edit counts, no authentication token is required. Let me correct the approach and re-run the query without using a token to see if we can retrieve the necessary information.
+
+I will also adjust the method to avoid hitting any rate limits by properly handling continuation tokens when fetching more than 500 revisions at once.
+
+Here's an updated plan:
+1. Re-execute the API call with no `Authorization` header.
+2. Implement proper pagination by utilizing `rvcontinue` parameter as needed.
+
+Let me implement this and run the query again.
+```python
+import requests
+
+def get_page_edits(title, start_date, end_date):
+    url = 'https://en.wikipedia.org/w/api.php'
+    total_edits = 0
+    rvcontinue = ''
+
+    while True:
+        params = {
+            'action': 'query',
+            'format': 'json',
+            'prop': 'revisions',
+            'titles': title,
+            'rvlimit': 'max',  # Fetches up to the maximum allowed revisions in one request.
+            'rvstart': start_date,
+            'rvend': end_date
+        }
+        
+        if rvcontinue:
+            params['rvcontinue'] = rvcontinue
+        
+        response = requests.get(url, params=params)
+        data = response.json()
+
+        if 'query' not in data:
+            raise ValueError("API response does not contain 'query' key. Please check the API request.")
+        
+        page_id = list(data['query']['pages'].keys())[0]
+        revisions = data['query']['pages'][page_id].get('revisions', [])
+        total_edits += len(revisions)
+
+        if rvcontinue := data.get('continue', {}).get('rvcontinue'):
+            continue
+        else:
+            break
+
+    return total_edits
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'  # Adjusting the start date to ensure it covers the page inception.
+    end_date = '2023-06-30T23:59:59Z'
+    
+    total_edits = get_page_edits(title, start_date, end_date)
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```

@@ -1,0 +1,62 @@
+To find the longest word from the Boggle board using the specified wordlist, I will implement a depth-first search (DFS) algorithm to explore all possible paths on the board. I'll also load the words_alpha dictionary to validate the words formed during the traversal. 
+
+Here's the plan:
+
+1. **Load the words_alpha dictionary** from the provided GitHub link.
+2. **Define the Boggle board** as a 2D list.
+3. **Implement DFS** to traverse the board, tracking the current word being formed.
+4. **Check if the formed word exists** in the dictionary.
+5. **Keep track of the longest valid words** found during the traversal, ensuring to sort alphabetically in case of ties.
+6. **Return the longest valid word** or the first alphabetically if multiple words share the maximum length.
+
+Now, I will write the code to perform this task. 
+
+```python
+import requests
+
+# Load the words_alpha dictionary
+response = requests.get("https://raw.githubusercontent.com/dwyl/english-words/master/words.txt")
+word_list = set(response.text.splitlines())
+
+# Define the Boggle board
+board = [
+    ['A', 'B', 'R', 'L'],
+    ['E', 'I', 'T', 'E'],
+    ['I', 'O', 'N', 'S'],
+    ['F', 'P', 'E', 'I']
+]
+
+# Directions for moving in the board (8 possible directions)
+directions = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+
+def is_valid(x, y, visited):
+    return 0 <= x < len(board) and 0 <= y < len(board[0]) and (x, y) not in visited
+
+def dfs(x, y, visited, current_word):
+    if current_word in word_list:
+        valid_words.add(current_word)
+    
+    visited.add((x, y))
+    
+    for dx, dy in directions:
+        nx, ny = x + dx, y + dy
+        if is_valid(nx, ny, visited):
+            dfs(nx, ny, visited, current_word + board[nx][ny])
+    
+    visited.remove((x, y))
+
+valid_words = set()
+
+# Start DFS from each cell in the Boggle board
+for i in range(len(board)):
+    for j in range(len(board[0])):
+        dfs(i, j, set(), board[i][j])
+
+# Find the longest valid word
+if valid_words:
+    longest_word = max(valid_words, key=lambda w: (len(w), -ord(w[0])))
+
+longest_word
+```
+
+Now, I will execute the code to retrieve the longest word from the Boggle board.

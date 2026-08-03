@@ -1,0 +1,32 @@
+To verify which logical statement among the given ones does not logically equivalent to the rest, we can write a Python script using SymPy package to test the equivalence of these expressions.
+
+Let's define each expression and check their mutual equivalences.
+```python
+from sympy import symbols, Not, And, Or, Implies
+
+# Define symbols
+A, B = symbols('A B')
+
+# Define logical statements
+statement1 = Not(And(A, B)) - (Not(A) | Not(B))
+statement2 = Not(Or(A, B)) - (Not(A) & Not(B))
+statement3 = Implies(A, B) - (Not(B) >> Not(A))
+statement4 = Implies(A, B) - (Not(A) | B)
+statement5 = Implies(Not(A), B) - (A | Not(B))
+statement6 = Not(Implies(A, B)) - (A & Not(B))
+
+# Check equivalences
+equivalence_list = [
+    statement1,
+    statement2,
+    statement3,
+    statement4,
+    statement5,
+    statement6
+]
+
+for i in range(len(equivalence_list)):
+    for j in range(i+1, len(equivalence_list)):
+        if equivalence_list[i].simplify() != equivalence_list[j].simplify():
+            print(f"Statements {i+1} and {j+1} are not equivalent.")
+```

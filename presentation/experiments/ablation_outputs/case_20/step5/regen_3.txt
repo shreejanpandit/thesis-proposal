@@ -1,0 +1,56 @@
+Based on the error message and the code provided by WebServing_Expert, it seems like there was an authentication issue (`401 Unauthorized`). This suggests that the API token might not be correctly formatted or used in the request headers.
+
+The documentation suggests using OAuth 2.0 credentials for accessing Wikimedia APIs. It's important to ensure that the token is a personal access token and not some other type of credential which would explain why the current method isn't working as expected.
+
+Before proceeding, I will modify the code provided by WebServing_Expert to correctly use an OAuth 2.0 Personal API Token (replacing `'Bearer'` with just the plain text token).
+
+```python
+import requests
+
+def get_page_edits(title, start_date, end_date, access_token):
+    url = 'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date
+    }
+    
+    headers = {'User-Agent': 'YourUsername (user@example.com)', 
+               'Authorization': f'OAuth {access_token}'}
+
+    response = requests.get(url, headers=headers, params=params)
+    
+    # Debugging: Print the status code and response content to understand the issue
+    print(f'Status Code: {response.status_code}')
+    print(f'Response Content: {response.text}')
+    
+    if 'query' not in response.json():
+        raise ValueError("API response does not contain 'query' key. Please check the API request and token.")
+    
+    page_id = list(response.json()['query']['pages'].keys())[0]
+    revisions = response.json()['query']['pages'][page_id].get('revisions', [])
+    
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+    access_token = 'YOUR_PERSONAL_API_TOKEN'  # Replace this with your actual API token
+
+    total_edits = get_page_edits(title, start_date, end_date, access_token)
+    
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+Replace `'YOUR_PERSONAL_API_TOKEN'` with your actual API token and run this code. This should correctly authenticate requests using OAuth tokens rather than Bearer tokens.
+
+The next speaker is Computer_terminal.
+Write ONLY the next complete message from Computer_terminal.

@@ -1,0 +1,31 @@
+To validate the results obtained, I will verify the accuracy of the statistics regarding the player identified as Player_D, who had the most walks in the 1977 regular season. This will involve checking the player’s at bats alongside their walk count to ensure consistency with historical records.
+
+## Plan for validation
+1. Confirm the identity of Player_D and their walk statistics from a reliable historical database.
+2. Retrieve the number of at bats for Player_D in the 1977 regular season.
+3. Cross-reference this data to ensure that the reported number of at bats (375) is accurate.
+
+## Next steps
+I will write a Python script to query an appropriate data source for the necessary statistics of Player_D in the 1977 season.
+
+```python
+# filename: validate_player_statistics.py
+import pandas as pd
+
+# Load the historical data for the 1977 Yankees
+url = 'https://example.com/yankees_1977_statistics.csv'  # Replace with the actual URL
+data = pd.read_csv(url)
+
+# Filter for Player_D
+player_name = 'Player_D'  # Use the actual name of the player
+player_stats = data[data['Player'] == player_name]
+
+# Extract relevant information
+walks = player_stats['Walks'].values[0]
+at_bats = player_stats['At_Bats'].values[0]
+
+# Output results
+print(f"Player: {player_name}, Walks: {walks}, At Bats: {at_bats}")
+```
+
+Please execute this script to validate the statistics for Player_D.

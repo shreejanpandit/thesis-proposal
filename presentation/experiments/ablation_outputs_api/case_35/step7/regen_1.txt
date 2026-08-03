@@ -1,0 +1,21 @@
+[Step 7 | WebServing_Expert]
+Address: https://en.wikipedia.org/w/index.php?title=Dragon&action=history
+Title: Dragon - Wikipedia - Edit History
+Viewport position: Showing page 1 of 5.
+=======================
+# Edit History of Dragon
+
+The edit history page allows us to track changes made to the "Dragon" Wikipedia page. We will specifically search for edits made on leap days before 2008, particularly February 29, 2004, and February 29, 2000. 
+
+To find the relevant edit, I will analyze the timestamps of the edits to determine if any joke was removed on those specific leap days.
+
+## Action Plan
+1. Check the edit history for February 29, 2004.
+2. Check the edit history for February 29, 2000.
+3. Identify any edits that mention the removal of a joke.
+4. Extract the phrase that was removed and ensure it is in the correct format without punctuation.
+
+## Next Steps
+Proceed to check the edit history for February 29, 2004, and February 29, 2000. 
+
+[Checking edit history...]

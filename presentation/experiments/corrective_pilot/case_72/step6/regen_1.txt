@@ -1,0 +1,23 @@
+To address the error regarding the missing import statement, let’s ensure we check for the labels again correctly. Here’s the complete code with the necessary imports and structure to fetch the labels from the numpy/numpy repository:
+
+```python
+# filename: fetch_labels.py
+import requests
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+
+# GitHub API endpoint for fetching labels
+labels_url = f"https://api.github.com/repos/{owner}/{repo}/labels"
+
+# Fetch all labels
+response = requests.get(labels_url)
+labels = response.json()
+
+# Print all available labels
+for label in labels:
+    print(label['name'])
+```
+
+Computer_terminal, please execute the code above to list all available labels in the numpy/numpy repository. This will help us verify if the "Regression" label exists or if there was a mistake in the previous search.

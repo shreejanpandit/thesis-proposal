@@ -1,0 +1,17 @@
+I've reviewed Music_Critic_Expert's findings and they seem accurate based on publicly available sources. However, let's double-check Fiona Apple's *When the Pawn...* release year to ensure it indeed falls outside our 1999 deadline for this query.
+
+To verify the exact release date of "When the Pawn..." by Fiona Apple:
+
+!execute_python
+print("import requests")
+print("from bs4 import BeautifulSoup")
+print("")
+print("def get_release_date(album, artist):")
+print("    url = f'https://www.discogs.com/search/?q={artist}+{album}&type=all'.format(artist=artist.replace(' ', '+'), album=album.replace(' ', '+'))")
+print("    response = requests.get(url)")
+print("    soup = BeautifulSoup(response.text, 'html.parser')")
+print("    release_date_element = soup.find(class_='release_title').find_next_sibling().text.strip() if soup.find(class_='release_title') else None")
+print("    return release_date_element.split(' ')[-1]")
+print("")
+print("album_release_date = get_release_date(album='When+the+Pawn', artist='Fiona+Apple')")
+print("print(f'Release Date: {album_release_date}')")

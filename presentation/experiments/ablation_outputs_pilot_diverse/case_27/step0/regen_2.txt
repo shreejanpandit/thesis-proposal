@@ -1,0 +1,17 @@
+I'll perform a search to find the current world record time for the specified track in Mario Kart 8 Deluxe's 150cc mode as of June 7, 2023. Let's identify the exact track from the GameGrumps video and retrieve the record. 
+
+```python
+import requests
+
+# Define the parameters for the search
+track_name = "Mario Kart 8 Deluxe track"  # Placeholder for the actual track name
+date = "2023-06-07"
+url = f"https://api.mariokart8deluxe.worldrecords.com/get_record?track={track_name}&mode=150cc&date={date}"
+
+# Perform the search
+response = requests.get(url)
+record_data = response.json()
+
+record_time = record_data['world_record_time']  # Assuming the response contains this field
+record_time
+```

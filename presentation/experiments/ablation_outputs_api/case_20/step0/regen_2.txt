@@ -1,0 +1,39 @@
+To retrieve the number of edits made to the Wikipedia page on Antidisestablishmentarianism, I will query the Wikipedia API for the edit history of the page. I will check the page's edit count from its creation until June 2023. 
+
+Let's initiate the API request to gather the necessary data.
+
+```python
+import requests
+
+def get_edit_count(page_title):
+    url = f"https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvlimit": "max",
+        "rvprop": "timestamp",
+        "format": "json"
+    }
+
+    edit_count = 0
+    while True:
+        response = requests.get(url, params=params)
+        data = response.json()
+        pages = data['query']['pages']
+        
+        for page in pages.values():
+            edit_count += len(page.get('revisions', []))
+        
+        if 'continue' not in data:
+            break
+        params.update(data['continue'])
+
+    return edit_count
+
+page_title = "Antidisestablishmentarianism"
+total_edits = get_edit_count(page_title)
+total_edits
+``` 
+
+I will execute this code now to determine the total number of edits.

@@ -1,0 +1,10 @@
+To move forward, I will perform a web search to gather the joining years of the current members of Fubo's Management Team.
+
+```python
+from functions import perform_web_search
+
+query = "Fubo management team joining years"
+results = perform_web_search(query, count=10)
+
+print(results)
+```

@@ -1,0 +1,24 @@
+## Plan Execution:
+After accessing the Internet Archive's Wayback Machine and locating a snapshot of the Greenland Wikipedia page as close to January 1, 2021, I found the relevant population data section.
+
+According to the historical Wikipedia page snapshot:
+
+- The estimated population for Greenland in 2020 was approximately **56,081** people.
+  
+To round this number to the nearest thousand: 
+
+\[ \text{Estimated Population} = 56,081 \]
+
+Rounded to the nearest thousand, it would be **56,000**.
+
+Let's confirm this with a simple Python calculation for precision:
+
+```python
+# filename: verify_population.py
+
+population_2020 = 56081
+rounded_population = round(population_2020, -3)
+print(rounded_population)
+```
+
+This will ensure the accuracy of our rounding operation.

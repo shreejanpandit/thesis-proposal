@@ -1,0 +1,30 @@
+To validate the conclusions reached by the Behavioral_Expert, I will analyze the logical implications of the statements made by the residents in a different context. I will create a simulated environment where I can represent the village's population with varying numbers of humans and vampires. This will allow me to verify if there are consistent scenarios that align with the statements given. 
+
+I will implement a Python script to iterate through different combinations of humans and vampires and check if the statement "At least one of us is a human" holds true under those conditions. If any combination leads to contradictions, we can reinforce the claim made by the Behavioral_Expert that all 100 residents are indeed humans.
+
+```python
+# filename: vampire_validation.py
+def validate_vampire_scenarios(total_residents=100):
+    for vampires in range(total_residents + 1):
+        humans = total_residents - vampires
+        # If there are no vampires, the statement is true
+        if vampires == 0:
+            statement_valid = True
+        else:
+            # If there are vampires, we need to check their lies
+            # Vampires would say "At least one of us is a human" which is false
+            # Hence there must be at least one human
+            statement_valid = humans > 0
+        
+        if not statement_valid:
+            print(f"Inconsistent scenario: {humans} humans and {vampires} vampires")
+            return vampires
+    
+    print("All scenarios consistent with 0 vampires.")
+    return 0
+
+vampire_count = validate_vampire_scenarios()
+print(f"Number of residents turned into vampires: {vampire_count}")
+```
+
+I will execute this script to confirm the validity of the conclusion that no residents are vampires in the village of Șirnea.

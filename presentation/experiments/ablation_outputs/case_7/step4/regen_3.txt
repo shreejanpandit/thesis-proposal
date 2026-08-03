@@ -1,0 +1,15 @@
+[Step 4 | ScientificPaperAnalysis_Expert]
+Given that refining the arXiv search with different keywords did not yield the desired paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?", it seems this paper might not be available on arXiv or could have been published under an alternative title. 
+
+Since academic papers are commonly found in databases such as Google Scholar, ScienceDirect, JSTOR, and specific university repositories, we should attempt searching these platforms for the paper.
+
+To proceed, let's search through Google Scholar using the `google_scholar_search` function to locate the paper. This method often yields more comprehensive results compared to arXiv due to its extensive coverage of academic literature across various publishers.
+
+```python
+from functions import google_scholar_search
+
+# Search for the target paper on Google Scholar with the query "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet? University of Leicester"
+results = google_scholar_search(query, max_results=1)
+print(results)
+```

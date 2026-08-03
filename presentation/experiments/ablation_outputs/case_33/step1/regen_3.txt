@@ -1,0 +1,11 @@
+To proceed, I will construct a precise query to locate the endnote found in the second-to-last paragraph of page 11 within the book identified by the DOI 10.2307/j.ctv9b2xdv and retrieve the specific date when the Wikipedia article was accessed.
+
+Let's start by executing a search with Bing using the constructed query:
+```python
+import bing_search_api
+
+# Assuming the API function exists and is correctly set up elsewhere.
+query = "DOI:10.2307/j.ctv9b2xdv endnote second-to-last paragraph page 11"
+results = bing_search_api.search(query)
+print(results)
+```

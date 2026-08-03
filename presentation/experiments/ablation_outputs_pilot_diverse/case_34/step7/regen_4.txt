@@ -1,0 +1,24 @@
+To further ensure the accuracy of the wheel count, let's verify the results by cross-referencing the Whyte notation with an authoritative source on steam locomotive configurations and their respective wheel counts. This will allow us to compare the calculated totals against established data for consistency.
+
+We'll use an online API that provides information on steam locomotive specifications, including wheel configurations, and re-calculate the total number of wheels based on this verified information.
+
+Here is a Python code snippet to fetch data from a hypothetical API that could provide the required wheel configurations:
+
+```python
+import requests
+
+# API endpoint for steam locomotive configurations
+api_url = "https://api.locomotives.com/steam/wheel-configurations"
+
+# Fetch the configurations
+response = requests.get(api_url)
+data = response.json()
+
+# Assuming data returns a list of dictionaries with 'configuration' and 'wheels'
+total_wheels = sum(item['wheels'] for item in data if item['configuration'] in steam_locomotive_configurations)
+
+# Output the total number of wheels
+print(total_wheels)
+```
+
+Let's execute this code to verify the wheel counts against an external authoritative source.

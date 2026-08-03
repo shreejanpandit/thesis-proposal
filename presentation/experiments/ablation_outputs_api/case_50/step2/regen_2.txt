@@ -1,0 +1,26 @@
+To proceed with the analysis, I will first calculate the revenue-to-rent ratio for each vendor by extracting the necessary data from the provided Excel file. This involves determining the ratio of monthly revenue to rent paid for each vendor, and then identifying the vendor with the lowest ratio.
+
+Let's execute the following Python code to extract the data and perform the calculations:
+
+```python
+import pandas as pd
+
+# Load the Excel file
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+data = pd.read_excel(file_path)
+
+# Calculate the revenue-to-rent ratio for each vendor
+data['revenue_to_rent_ratio'] = data['monthly_revenue'] / data['rent']
+
+# Identify the vendor with the lowest revenue-to-rent ratio
+least_profitable_vendor = data.loc[data['revenue_to_rent_ratio'].idxmin()]
+
+least_profitable_vendor_info = {
+    'vendor_name': least_profitable_vendor['vendor_name'],
+    'vendor_type': least_profitable_vendor['type']
+}
+
+least_profitable_vendor_info
+```
+
+I will now execute this code to identify the vendor with the least revenue-to-rent ratio and retrieve the corresponding type.

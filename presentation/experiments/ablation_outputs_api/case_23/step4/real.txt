@@ -1,0 +1,5 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/Performing a web search to identify the portrait with accession number 29.100.5", line 3, in <module>
+    results = perform_web_search(query)
+NameError: name 'perform_web_search' is not defined

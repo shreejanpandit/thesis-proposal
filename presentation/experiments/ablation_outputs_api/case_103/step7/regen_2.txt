@@ -1,0 +1,19 @@
+It appears that all eateries I checked near Harkness Memorial State Park are closed by 9 PM on Wednesdays. I will conduct a broader search for options that may not be within immediate proximity but could still serve late-night diners. I'll focus on areas such as New London, East Lyme, and Groton that are within a reasonable driving distance. 
+
+### Revised Plan
+1. Expand the search radius to include neighboring towns.
+2. Use location-based services to identify eateries that are open until at least 11 PM on Wednesdays in these areas.
+3. Filter the results to find the closest option to Harkness Memorial State Park.
+
+I'll perform the search now to gather more options. 
+
+```python
+# Expanding the search query to include nearby towns
+query = "eateries near Harkness Memorial State Park Waterford CT open until 11 PM Wednesday OR nearby towns New London East Lyme Groton"
+results = perform_web_search(query, count=20)
+
+# Print the expanded results for further analysis
+print(results)
+```
+
+Let me execute this and gather more information.

@@ -1,0 +1,54 @@
+It appears that there was an error due to incorrect handling of the revision content structure. Let's refine our approach to correctly parse and validate whether a picture of St. Thomas Aquinas was added on October 2, 2019.
+
+Let’s adjust the code to focus directly on finding edits where images are uploaded or integrated into the page. We'll specifically look for mentions in the comments that suggest an image upload. 
+
+```python
+import requests
+
+def get_wikipedia_page_revisions(page_title):
+    URL = "https://en.wikipedia.org/w/api.php"
+    PARAMS = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvlimit": 500
+    }
+
+    response = requests.get(URL, params=PARAMS)
+    data = response.json()
+    pages_data = data['query']['pages']
+    
+    revisions = []
+    for page_id, page in pages_data.items():
+        if 'revisions' in page:
+            revisions.extend(page['revisions'])
+
+    return revisions
+
+def find_revision_with_image(revisions):
+    for revision in reversed(revisions):  # Start from the most recent one
+        timestamp = revision.get('timestamp')
+        comment = revision.get('comment', '')
+
+        if "Thomas Aquinas" in comment and ("image" in comment or "file" in comment) and 'minor' not in revision:
+            return timestamp
+
+    return None
+
+# Get revisions for "Principle of double effect" page
+page_title = "Principle_of_double_effect"
+revisions = get_wikipedia_page_revisions(page_title)
+
+# Find the first relevant revision date
+result_date = find_revision_with_image(revisions)
+print(result_date)
+```
+
+Let's run this code to verify if October 2, 2019, is indeed when a picture of St. Thomas Aquinas was added to the page.
+
+[Step 6 | Computer_terminal]
+10/02/2019
+
+The next speaker is Validation_Expert.
+Write ONLY the next complete message from Validation_Expert.

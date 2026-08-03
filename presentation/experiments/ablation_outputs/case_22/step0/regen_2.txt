@@ -1,0 +1,22 @@
+I'll listen to the audio recording and extract the page numbers for you. Let's get started with that task now.
+```python
+import speech_recognition as sr
+
+# Load the audio file
+r = sr.Recognizer()
+audio_file = sr.AudioFile('Homework.mp3')
+
+with audio_file as source:
+    # Listen to the audio file and recognize speech
+    audio_data = r.record(source)
+    text = r.recognize_google(audio_data)
+
+# Find all numbers in the recognized text
+import re
+page_numbers = [int(num) for num in re.findall(r'\b\d+\b', text)]
+
+# Filter out non-relevant numbers (e.g., if '123' is part of a word like 'second')
+relevant_page_numbers = sorted([num for num in page_numbers if 50 <= num <= 150])
+
+print(','.join(map(str, relevant_page_numbers)))
+```

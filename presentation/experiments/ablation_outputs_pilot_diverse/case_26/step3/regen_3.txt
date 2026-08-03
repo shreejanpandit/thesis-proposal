@@ -1,0 +1,17 @@
+To establish the timeline for the decrease in the percentage of women in computer science from 37% to 24%, I will re-evaluate the data gathered from Girls Who Code and confirm the exact years during which this decline occurred. The sources indicate that the starting point was in 1995, with the current percentage reported in 2022. 
+
+The change spans from 1995 to 2022, which is 27 years. Therefore, I will proceed to summarize this calculation:
+
+```python
+start_year = 1995
+end_year = 2022
+years_taken = end_year - start_year
+years_taken
+```
+
+Let’s execute this calculation to determine the precise number of years it took for the percentage to change by 13%. 
+
+```python
+years_taken = 2022 - 1995
+print(years_taken)
+```

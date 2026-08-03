@@ -1,0 +1,14 @@
+To address the user’s query regarding the unknown language article under DDC 633 in Bielefeld University Library's BASE, I will first extract the relevant data from the database. I will query the system to identify articles categorized under DDC 633 and filter those with unique flags, as well as check their language and country of origin. 
+
+Here is the SQL code I will use:
+
+```sql
+SELECT country, language, flag 
+FROM articles 
+WHERE ddc = '633' 
+AND language IS NOT NULL 
+GROUP BY country, language, flag 
+HAVING COUNT(flag) = 1;
+```
+
+I will execute this query and verify the results to find the specific country associated with the unique flag. Please hold on while I perform this action.

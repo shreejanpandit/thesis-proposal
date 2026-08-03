@@ -1,0 +1,20 @@
+```python
+# filename: filter_hikes.py
+import pandas as pd
+
+# Load the data
+hikes_data = pd.read_csv('yellowstone_hikes.csv')
+
+# Filter hikes based on the conditions
+filtered_hikes = hikes_data[
+    (hikes_data['recommendations'] >= 3) & 
+    (hikes_data['average_rating'] >= 4.5) & 
+    (hikes_data['number_of_reviews'] >= 50)
+]
+
+# Select relevant columns for output
+output_hikes = filtered_hikes[['hike_name', 'average_rating', 'number_of_reviews']]
+
+# Print the resulting hikes
+print(output_hikes)
+```

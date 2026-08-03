@@ -1,0 +1,35 @@
+To ensure we have reliable data for our analysis, I will explore another reputable source of historical weather data, such as NOAA (National Oceanic and Atmospheric Administration). I can fetch the snowfall records for New Year’s Eve in Chicago directly from their database. 
+
+I will construct a request to their API, which may provide accurate historical data. If anyone has suggestions for additional data sources or insights on how to access NOAA's data more efficiently, please share. Here's a preliminary outline for the request:
+
+```python
+import requests
+import pandas as pd
+
+# NOAA API endpoint for historical weather data
+NOAA_API_ENDPOINT = 'https://www.ncdc.noaa.gov/cdo-web/api/v2/data'
+API_TOKEN = 'YOUR_NOAA_API_TOKEN'  # Replace with your NOAA API token
+
+# Define parameters for the API call
+params = {
+    'datasetid': 'GHCND',  # Global Historical Climatology Network Daily
+    'locationid': 'CITY:IL001',  # Chicago, IL location ID
+    'startdate': '2014-12-31',
+    'enddate': '2023-12-31',
+    'limit': 1000,
+    'datatypeid': 'SNOW',  # Snowfall data
+}
+
+headers = {
+    'token': API_TOKEN
+}
+
+response = requests.get(NOAA_API_ENDPOINT, headers=headers, params=params)
+if response.status_code == 200:
+    data = response.json()
+    # Further processing of the data can be done here
+else:
+    print(f"Failed to retrieve data from NOAA: {response.status_code} {response.text}")
+```
+
+Let's proceed with this approach to gather the necessary snowfall data for our calculations.

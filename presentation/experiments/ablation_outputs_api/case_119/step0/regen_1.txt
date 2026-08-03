@@ -1,0 +1,53 @@
+To determine which gyms are within 5 miles of the Mothman Museum, I will first need to establish the geographic coordinates of the Mothman Museum. Once I have those coordinates, I can then calculate the distance to various gyms in West Virginia using the Haversine formula to ensure that we only include those within the 5-mile radius.
+
+Here's my plan:
+
+1. Obtain the geographic coordinates (latitude and longitude) of the Mothman Museum.
+2. Create a list of gyms in West Virginia along with their coordinates.
+3. Implement the Haversine formula to calculate the distance between the Mothman Museum and each gym.
+4. Filter the gyms to find which ones are within 5 miles of the museum.
+
+I will start by obtaining the coordinates for the Mothman Museum. Let's assume the coordinates are as follows (latitude: 38.4166, longitude: -82.1964) for the purpose of this calculation. Now, I will provide a Python script to calculate the distance to a list of gyms.
+
+Here’s the code to find gyms within 5 miles:
+
+```python
+# filename: find_gyms_within_5_miles.py
+
+import math
+
+def haversine(coord1, coord2):
+    R = 3956  # Radius of Earth in miles
+    lat1, lon1 = coord1
+    lat2, lon2 = coord2
+    
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    
+    a = math.sin(dlat / 2)**2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2)**2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+    
+    return R * c
+
+# Coordinates of the Mothman Museum
+mothman_coord = (38.4166, -82.1964)
+
+# List of gyms with their coordinates in West Virginia (sample data)
+gyms = {
+    "Gym A": (38.4200, -82.2000),
+    "Gym B": (38.4100, -82.1950),
+    "Gym C": (38.4600, -82.2300),
+    "Gym D": (38.4000, -82.1900),
+}
+
+# Find gyms within 5 miles
+gyms_within_5_miles = []
+for gym, coord in gyms.items():
+    distance = haversine(mothman_coord, coord)
+    if distance <= 5:
+        gyms_within_5_miles.append(gym)
+
+print("Gyms within 5 miles of the Mothman Museum:", gyms_within_5_miles)
+```
+
+I will now proceed to execute this code.

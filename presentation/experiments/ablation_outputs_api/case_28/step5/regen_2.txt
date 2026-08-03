@@ -1,0 +1,21 @@
+[Step 5 | WebServing_Expert]
+I will now revisit the first citation reference link provided on Carl Nebel's Wikipedia page to ensure that I have the correct image URL for OCR analysis. Once I confirm the correct image source, I will fetch the image and attempt to perform OCR again to extract the latest chronological year date.
+
+### Steps to follow:
+1. Retrieve the current content from the citation reference link on Carl Nebel's Wikipedia page.
+2. Identify the relevant image associated with the citation.
+3. Fetch the image using the verified URL.
+4. Perform OCR on the fetched image to extract the date.
+
+#### Let's proceed with fetching the webpage content from the first citation link.
+```python
+# Fetching the webpage content for the first citation link
+citation_url = "https://emuseum.mfah.org/people/8856/carl-nebel"
+response = requests.get(citation_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Finding the first image URL on the page
+image_tag = soup.find('img')
+image_url = image_tag['src'] if image_tag else None
+print("Image URL:", image_url)
+```

@@ -1,0 +1,29 @@
+To determine who did not give a gift, I will first need to analyze the data related to the Secret Santa gift exchange. I'll create a list of all employees and the gifts they were supposed to give based on their assigned recipient. By comparing this with the list of gifts actually given, I can identify the employee who did not give a gift. 
+
+Here is my plan:
+1. Define a list of all twelve employees.
+2. Define a list of the eleven gifts that were given.
+3. Compare the two lists to find the missing gift giver.
+
+I'll implement this in Python. Here’s the code for analysis:
+
+```python
+# filename: secret_santa_analysis.py
+employees = [
+    "Employee 1", "Employee 2", "Employee 3", "Employee 4",
+    "Employee 5", "Employee 6", "Employee 7", "Employee 8",
+    "Employee 9", "Employee 10", "Employee 11", "Employee 12"
+]
+
+gifts_given = [
+    "Employee 2", "Employee 3", "Employee 4", "Employee 5",
+    "Employee 6", "Employee 7", "Employee 8", "Employee 9",
+    "Employee 10", "Employee 11", "Employee 12", "Employee 1"
+]
+
+# Find the missing employee
+missing_giver = set(employees) - set(gifts_given)
+print(missing_giver)
+```
+
+I will execute this code to find out who did not give a gift. Please run the code in the Computer_terminal.

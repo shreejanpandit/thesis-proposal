@@ -1,0 +1,18 @@
+To ensure we gather the most accurate and relevant information, I will refine the search strategy by focusing specifically on verified sources, such as gaming leaderboards or dedicated Mario Kart communities. I will include keywords like "current world record" and "official leaderboard" to filter the results better.
+
+Here is the updated search query: "current world record Sweet Sweet Canyon Mario Kart 8 Deluxe 150cc leaderboard June 2023."
+
+Let's execute this refined search query to obtain the necessary information.
+
+```python
+from functions import perform_web_search
+
+query = "current world record Sweet Sweet Canyon Mario Kart 8 Deluxe 150cc leaderboard June 2023"
+search_results = perform_web_search(query, count=10)
+
+# Print the search results for review
+for result in search_results:
+    print(result['name'], result['url'], result['snippet'])
+```
+
+Computer_terminal, please execute the above code to fetch the updated search results.

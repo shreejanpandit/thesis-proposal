@@ -1,0 +1,52 @@
+To further validate our findings, I will cross-check the revision count with a secondary source to ensure consistency. I will query the Wikipedia API again specifically for the revision history of the "God of War" page, focusing on a different method of extraction to see if the results align.
+
+Here’s a modified Python script that fetches revisions based on specific conditions:
+
+```python
+import requests
+from datetime import datetime
+
+def fetch_revision_history(title):
+    url = "https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": title,
+        "rvprop": "timestamp",
+        "rvlimit": "max",
+        "continue": ""
+    }
+    
+    revisions_list = []
+    
+    while True:
+        response = requests.get(url, params=params)
+        data = response.json()
+        
+        page = next(iter(data["query"]["pages"].values()))
+        if "revisions" in page:
+            revisions_list.extend(page["revisions"])
+        
+        if "continue" not in data:
+            break
+        params['continue'] = data['continue']['continue']
+    
+    return revisions_list
+
+def count_revisions_before_release(revisions, release_date):
+    release_datetime = datetime.strptime(release_date, "%Y-%m-%d")
+    count = sum(1 for rev in revisions if datetime.strptime(rev["timestamp"], "%Y-%m-%dT%H:%M:%SZ") < release_datetime)
+    return count
+
+title = "God of War (2018 video game)"
+release_date = "2018-04-20"
+revisions = fetch_revision_history(title)
+revision_count = count_revisions_before_release(revisions, release_date)
+
+print(f"Name of the game: God of War")
+print(f"Release month and year: April 2018")
+print(f"Number of revisions before the release month: {revision_count}")
+```
+
+Let’s execute this code to verify the number of revisions once more.

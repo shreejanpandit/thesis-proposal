@@ -1,0 +1,24 @@
+To ensure the accuracy of the provided sales data for the homes in Pearl City, Hawaii, I will conduct a web search for real estate sales records from 2022 specifically for the addresses 2072 Akaikai Loop and 2017 Komo Mai Drive. I will then compare these findings to the reported figures.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_real_estate_sales(address):
+    # URL of the real estate website (example)
+    url = f"https://www.realestatewebsite.com/search?address={address.replace(' ', '+')}&year=2022"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Parsing the sale price from the page (this will depend on the website's structure)
+    sale_price = soup.find("span", class_="sale-price").text.strip()
+    return sale_price
+
+# Addresses to check
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+sales_data = {address: fetch_real_estate_sales(address) for address in addresses}
+
+print(sales_data)
+```
+
+After executing this code, I will verify the sales prices for both addresses and compare them to determine which home sold for more.

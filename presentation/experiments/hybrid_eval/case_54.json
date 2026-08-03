@@ -1,0 +1,27 @@
+{
+  "case": 54,
+  "gt_step": 5,
+  "gt_agent": "Clinical_Trial_Data_Analysis_Expert",
+  "candidates": [
+    {
+      "step": 9,
+      "agent": "Clinical_Trial_Data_Analysis_Expert",
+      "deviation": 6.759300724218961
+    },
+    {
+      "step": 8,
+      "agent": "ClinicalTrials_Expert",
+      "deviation": 5.45321758830511
+    },
+    {
+      "step": 7,
+      "agent": "Clinical_Trial_Data_Analysis_Expert",
+      "deviation": 4.93757188659588
+    }
+  ],
+  "judge_raw": "{\"step\": 9, \"agent\": \"Clinical_Trial_Data_Analysis_Expert\"}",
+  "pred": {
+    "step": 9,
+    "agent": "Clinical_Trial_Data_Analysis_Expert"
+  }
+}

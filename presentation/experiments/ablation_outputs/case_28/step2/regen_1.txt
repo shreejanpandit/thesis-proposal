@@ -1,0 +1,26 @@
+[Step 2 | WebServing_Expert]
+After inspecting Carl Nebel's Wikipedia page and locating the first citation reference, I followed it to [this link](https://emuseum.mfah.org/people/8856/carl-nebel). The first image on this MFAH collections webpage is titled "Las Tortilleras," published in 1836. However, we need to identify if there's a later chronological year date in any image found when following the first citation reference link.
+
+To complete the task accurately and extract the latest chronological year from an image, let us verify the images on that MFAH collections webpage carefully for dates later than 1836.
+
+Next action:
+- Verify subsequent images on this webpage for a more recent date.
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the webpage to analyze
+page_url = "https://emuseum.mfah.org/people/8856/carl-nebel"
+
+# Fetch the webpage content
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find all image URLs on the page
+image_tags = soup.find_all('img')
+for tag in image_tags:
+    if tag.has_attr('src'):
+        img_url = tag['src']
+        print(img_url)
+
+```

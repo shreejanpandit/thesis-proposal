@@ -1,0 +1,25 @@
+I will conduct a search to confirm the sales prices of the two homes using a real estate API to ensure that the data is accurate and up-to-date. This will help verify the prices provided earlier.
+
+```python
+import requests
+
+# Define the API endpoint and the addresses for the homes
+api_endpoint = "https://api.realestate.com/v1/sales"
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+
+# Initialize a dictionary to store sale prices
+sale_prices = {}
+
+# Fetch sales data for each address
+for address in addresses:
+    response = requests.get(f"{api_endpoint}?address={address}")
+    if response.status_code == 200:
+        data = response.json()
+        # Assuming the API returns a 'sale_price' field
+        sale_prices[address] = data['sale_price']
+
+# Print the sale prices for validation
+print(sale_prices)
+```
+
+This code will retrieve the latest sale prices for both homes from a real estate API, which will allow us to verify the initial data provided. Once I have the updated sale prices, I will compare them and ensure accuracy in our results.

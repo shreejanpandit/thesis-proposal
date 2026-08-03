@@ -1,0 +1,84 @@
+Great, the `googlemaps` package has been installed successfully. Now, let's re-run the verification steps.
+
+### Step 1: Verify proximity to Washington Square Park using Google Maps
+
+```python
+# filename: verify_proximity.py
+import googlemaps
+
+def verify_proximity(restaurants):
+    gmaps = googlemaps.Client(key='YOUR_API_KEY') # Replace 'YOUR_API_KEY' with a valid API key
+    results = []
+    washington_square_park_coords = (40.730823, -73.997332) # Coordinates of Washington Square Park
+    for name, address in restaurants:
+        geocode_result = gmaps.geocode(address)
+        if geocode_result:
+            restaurant_coords = geocode_result[0]['geometry']['location']
+            distance = gmaps.distance_matrix(
+                washington_square_park_coords,
+                (restaurant_coords['lat'], restaurant_coords['lng']),
+                mode='walking'
+            )['rows'][0]['elements'][0]['distance']['value']
+            if distance <= 160:  # Approximately 1 block
+                results.append((name, address))
+    return results
+
+restaurants = [
+    ("By Chloe", "185 Bleecker Street, New York, NY 10012"),
+    ("Saigon Shack", "114 MacDougal Street, New York, NY 10012"),
+    ("Greenwich Village Bistro", "13 Carmine Street, New York, NY 10014"),
+    ("Peacefood Cafe", "41 E 11th Street, New York, NY 10003"),
+    ("Murray's Falafel & Grill", "261 6th Avenue, New York, NY 10014"),
+    ("Mamouns Falafel", "119 MacDougal Street, New York, NY 10012")
+]
+
+proximity_verified_restaurants = verify_proximity(restaurants)
+print(proximity_verified_restaurants)
+```
+
+### Step 2: Confirm the restaurants are not takeaway only using Yelp
+
+```python
+# filename: check_dine_in_option.py
+import requests
+from bs4 import BeautifulSoup
+
+def check_dine_in_option(restaurant_list):
+    verified_restaurants = []
+    for name, address in restaurant_list:
+        yelp_search_url = f'https://www.yelp.com/search?find_desc={name}&find_loc={address}'
+        response = requests.get(yelp_search_url)
+        if response.status_code == 200:
+            soup = BeautifulSoup(response.text, 'html.parser')
+            if "Dine-In" in soup.text:
+                verified_restaurants.append((name, address))
+    return verified_restaurants
+
+dine_in_verified_restaurants = check_dine_in_option(proximity_verified_restaurants)
+print(dine_in_verified_restaurants)
+```
+
+### Step 3: Check the vegan menu items and pricing
+
+```python
+# filename: check_vegan_dishes_and_pricing.py
+import requests
+from bs4 import BeautifulSoup
+
+def check_vegan_dishes_and_pricing(restaurant_list):
+    vegan_under_15 = []
+    for name, address in restaurant_list:
+        # Use an appropriate way to fetch the menu details, e.g., using BeautifulSoup, scraping, etc.
+        menu_url = f'https://www.{name.replace(" ", "").lower()}.com/menu'  # Assumes a standard format for menu URL
+        response = requests.get(menu_url)
+        if response.status_code == 200:
+            soup = BeautifulSoup(response.text, 'html.parser')
+            if "Vegan" in soup.text and any(int(price.replace('$', '')) < 15 for price in soup.find_all('span', class_='price')):
+                vegan_under_15.append((name, address))
+    return vegan_under_15
+
+vegan_dish_verified_restaurants = check_vegan_dishes_and_pricing(dine_in_verified_restaurants)
+print(vegan_dish_verified_restaurants)
+```
+
+Let's execute the above scripts step by step and review the verified results.

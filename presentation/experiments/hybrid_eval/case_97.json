@@ -1,0 +1,27 @@
+{
+  "case": 97,
+  "gt_step": 2,
+  "gt_agent": "WikipediaHistory_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "WikipediaHistory_Expert",
+      "deviation": 4.001935685182845
+    },
+    {
+      "step": 9,
+      "agent": "Wikipedia_Editor_Expert",
+      "deviation": 3.5791993265480544
+    },
+    {
+      "step": 1,
+      "agent": "Wikipedia_Editor_Expert",
+      "deviation": 2.955573053821925
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Wikipedia_Editor_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "Wikipedia_Editor_Expert"
+  }
+}

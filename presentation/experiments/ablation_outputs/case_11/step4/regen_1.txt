@@ -1,0 +1,15 @@
+Based on the search results, we need to visit Mercedes Sosa's Wikipedia page directly and extract her discography information manually since the Bing Search API did not yield a direct link to her discography page.
+
+Let's proceed with scraping the main Wikipedia page for Mercedes Sosa to find her studio albums released between 2000 and 2009. I will use the `get_wikipedia_text` function to retrieve the text content of her main Wikipedia page first.
+
+[Step 4 | DataAnalysis_Expert]
+```python
+from functions import get_wikipedia_text
+
+# Retrieve the text content of Mercedes Sosa's main Wikipedia page
+mercedes_sosa_page = "Mercedes_Sosa"
+wiki_content = get_wikipedia_text(mercedes_sosa_page)
+print(wiki_content)
+```
+
+Computer_terminal, please run this code to retrieve the text content for Mercedes Sosa's main Wikipedia page.

@@ -1,0 +1,17 @@
+# filename: population_difference_validation.py
+```python
+import pandas as pd
+
+# Load the population data from the provided CSV file path
+file_path = 'path_to_population_data.csv'  # Placeholder for the actual path to the CSV file
+population_data = pd.read_csv(file_path)
+
+# Assuming the CSV has columns named 'County_Seat' and 'Population'
+largest_county_seat = population_data.loc[population_data['Population'].idxmax()]
+smallest_county_seat = population_data.loc[population_data['Population'].idxmin()]
+
+# Calculate the population difference
+population_difference = largest_county_seat['Population'] - smallest_county_seat['Population']
+
+print(int(population_difference))
+```

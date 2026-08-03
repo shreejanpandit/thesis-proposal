@@ -1,0 +1,19 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for the Wikipedia page of the 2019 BAFTA Games Awards winner
+search_query = "2019 BAFTA Games Awards winner"
+search_url = f"https://en.wikipedia.org/w/index.php?search={search_query.replace(' ', '+')}"
+response = requests.get(search_url)
+
+# Parse the search results to find the correct page link
+soup = BeautifulSoup(response.text, 'html.parser')
+page_link = soup.find('a', href=True, text=lambda x: x and 'BAFTA' in x)
+
+if page_link:
+    game_page_url = "https://en.wikipedia.org" + page_link['href']
+    print(game_page_url)
+else:
+    print("Game page not found.")
+```

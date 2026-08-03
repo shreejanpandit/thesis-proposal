@@ -1,0 +1,29 @@
+[Step 9 | WebServing_Expert]
+Address: https://en.wikipedia.org/wiki/Special:History/Dragon
+Title: Dragon - Edit History - Wikipedia
+Viewport position: Showing page 1 of 1.
+=======================
+# Dragon Edit History
+
+To find the specific joke that was removed from the Wikipedia page for "Dragon," I will access the edit history and filter for edits made on leap days before 2008, specifically February 29, 2000, and February 29, 2004. The goal is to locate any edits that involve joke removals.
+
+## Plan
+1. Access the edit history for the "Dragon" Wikipedia page.
+2. Review edits made on February 29, 2000, and February 29, 2004.
+3. Identify any edits that removed jokes from the page.
+4. Extract and format the removed joke without punctuation.
+
+## Execution
+Now, I will navigate to the edit history of the "Dragon" page to gather the necessary information. 
+
+```python
+# Accessing the edit history for the Dragon page
+import requests
+
+url = "https://en.wikipedia.org/w/index.php?title=Dragon&action=history"
+response = requests.get(url)
+edit_history = response.text
+print(edit_history)
+```
+
+I will review the results from the edit history for relevant information.

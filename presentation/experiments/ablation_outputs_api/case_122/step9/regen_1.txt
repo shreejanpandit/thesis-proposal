@@ -1,0 +1,21 @@
+Based on the calculated distances from Mummers Museum to each of the identified bars, we have the following results:
+
+- **Grace and Proper**: 1023.17 meters
+- **2nd Street Brew House**: 950.91 meters
+- **O'Jung's Tavern Bar**: 791.65 meters
+- **Garage Passyunk**: 1264.25 meters
+
+From these distances, the closest bar to Mummers Museum is **O'Jung's Tavern Bar** at a distance of approximately **791.65 meters**.
+
+Next, I will verify the wheelchair accessibility of **O'Jung's Tavern Bar** to ensure it meets the requirements stated in the user query. 
+
+I'll search for confirmation regarding the wheelchair accessibility of O'Jung's Tavern Bar.
+
+```python
+# Searching for wheelchair accessibility of O'Jung's Tavern Bar
+query = "O'Jung's Tavern Bar wheelchair accessibility Philadelphia"
+result = perform_web_search(query)
+print(result)
+``` 
+
+Let's execute this search to confirm the accessibility.

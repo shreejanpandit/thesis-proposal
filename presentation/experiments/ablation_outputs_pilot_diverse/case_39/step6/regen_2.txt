@@ -1,0 +1,40 @@
+To enhance the accuracy of our findings, I will utilize an alternative data source, specifically the Global Biodiversity Information Facility (GBIF), to cross-reference the occurrences of Amphiprion ocellaris as a nonnative species. This will allow us to confirm the zip codes and potentially identify any additional locations where this species may have been reported.
+
+### New Verification Steps:
+1. **Access GBIF Database:**
+   - Search for Amphiprion ocellaris in the GBIF database to find records of its occurrences globally, focusing on nonnative sightings.
+2. **Filter for U.S. Locations:**
+   - Narrow down the results to U.S. locations and extract relevant zip codes.
+3. **Compile Findings:**
+   - List all unique zip codes identified from the GBIF records, ensuring they are formatted as required.
+
+### Initiating the Search
+I will now proceed to access the GBIF database and search for Amphiprion ocellaris. This will help us validate our previous findings and ensure comprehensive coverage of the species' reported occurrences.
+
+```python
+import requests
+
+# GBIF API endpoint for searching species occurrences
+gbif_url = "https://api.gbif.org/v1/occurrence/search"
+params = {
+    "scientificName": "Amphiprion ocellaris",
+    "country": "US",
+    "limit": 100
+}
+
+response = requests.get(gbif_url, params=params)
+data = response.json()
+
+# Extract unique zip codes from the occurrence data
+zip_codes = set()
+for occurrence in data.get('results', []):
+    if 'zip' in occurrence['installationKey']:
+        zip_codes.add(occurrence['zip'])
+
+# Format the zip codes
+formatted_zip_codes = ', '.join(sorted(zip_codes))
+formatted_zip_codes
+```
+
+### Next Steps
+After running the search, I will compile the results and present the zip codes accordingly. This will ensure that we have a comprehensive understanding of Amphiprion ocellaris as a nonnative species in the United States before 2020.

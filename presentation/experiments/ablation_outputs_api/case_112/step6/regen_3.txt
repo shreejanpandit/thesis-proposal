@@ -1,0 +1,43 @@
+## Plan
+Since we have encountered a series of errors while attempting to fetch data from the API, we need to reassess our approach. The 404 errors indicate that the endpoint may not be valid for the requested dates or there could be an issue with the parameters being sent. To resolve this, we should:
+
+1. Verify the API endpoint to ensure it is correct.
+2. Check the API documentation for the correct parameters needed for the request.
+3. If the API is not accessible, we may need to explore other sources for obtaining historical weather data for Chicago.
+
+For now, let's assume we will continue with the API method. I will provide an updated code snippet to include error handling for when the response does not contain the expected data structure:
+
+```python
+# filename: fetch_weather_data_api_v2.py
+import requests
+import pandas as pd
+
+API_KEY = 'YOUR_API_KEY'
+LOCATION = 'Chicago,IL'
+START_YEAR = 2014
+END_YEAR = 2023
+API_ENDPOINT = 'http://example.com/api/weather'  # Replace with actual API endpoint
+
+data = []
+for year in range(START_YEAR, END_YEAR + 1):
+    date = f'{year}-12-31'
+    response = requests.get(f'{API_ENDPOINT}?date={date}&location={LOCATION}&key={API_KEY}')
+    if response.status_code == 200:
+        weather_data = response.json()
+        snowfall = weather_data.get('snowfall', 0)
+        data.append({'Date': date, 'Snowfall': snowfall})
+    else:
+        print(f"Failed to retrieve data for {date}. Status Code: {response.status_code}")
+
+if data:
+    # Create a DataFrame only if we have collected data
+    weather_df = pd.DataFrame(data)
+    snowfall_occurrences = weather_df[weather_df['Snowfall'] > 0].shape[0]
+    total_years = weather_df.shape[0]
+    probability = (snowfall_occurrences / total_years) * 100
+    print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+else:
+    print("No data was collected for the specified date range.")
+```
+
+Please ensure that the API endpoint and key are valid before executing this code. If this approach fails again, we will need to consider alternative methods for obtaining the historical weather data.

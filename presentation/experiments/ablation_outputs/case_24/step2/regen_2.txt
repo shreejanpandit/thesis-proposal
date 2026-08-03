@@ -1,0 +1,35 @@
+Since there has been no code provided yet for execution and we are tasked with finding out which universities held by former US Secretaries of Homeland Security (before April 2019) have bachelor's degrees, excluding acting positions, I will start by formulating a plan to retrieve this information from available data sources such as Wikipedia or similar reliable web resources. Once collected, I'll filter the list for those who fit the criteria and then find out their respective universities' locations.
+
+Step 2: Suggest code for Computer_terminal to scrape or fetch relevant biographical details of US Secretaries of Homeland Security before April 2019 from a trusted source like Wikipedia or an API. Then parse this data to extract the necessary information about degrees and university affiliations.
+
+# filename: secretary_data_scraper.py
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = 'https://en.wikipedia.org/wiki/List_of_United_States_Secretaries_of_Homeland_Security'
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+secretary_info = []
+
+table = soup.find('table', {'class': 'wikitable'})
+rows = table.find_all('tr')
+for row in rows[1:]:  # Skip the header
+    cols = row.find_all('td')
+    if len(cols) > 0:
+        name, term_start, term_end, party, previous_office, education = [col.get_text(strip=True) for col in cols[:6]]
+        
+        # Filter to get those before April 2019 and not acting positions
+        if term_end != 'Incumbent' and term_start < 'April 2019':
+            secretary_info.append({
+                "name": name,
+                "term_start": term_start,
+                "education": education.split("B.A.")[1] if "B.A." in education else "",
+                # Parse the relevant part of education for bachelor's degree
+                # ... (continue parsing logic here)
+                
+print(secretary_info)  # Print collected information to verify correctness and completeness.
+```
+
+The next step is execution by Computer_terminal to gather data about US Secretaries of Homeland Security meeting our criteria.

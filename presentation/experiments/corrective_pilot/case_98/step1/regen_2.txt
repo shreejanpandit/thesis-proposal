@@ -1,0 +1,5 @@
+Instead of running a full simulation, I will analyze the game mechanics logically. The key observation is that the first ball ejected is always one of the three currently on the platform, which are balls 1, 2, or 3. 
+
+If we choose ball 1, it can only be ejected if the first piston fires. If we choose ball 2, it can be ejected if either the first or second piston fires. Choosing ball 3 allows for ejection if any of the three pistons fire.
+
+To maximize the odds of winning, I recommend choosing ball 3. This ball has the highest probability of being ejected since all three pistons can result in its ejection. Therefore, I will select ball 3 as my choice.

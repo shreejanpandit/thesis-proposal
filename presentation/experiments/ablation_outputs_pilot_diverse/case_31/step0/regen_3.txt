@@ -1,0 +1,9 @@
+To identify the contributor related to the version of OpenCV that added support for the Mask-RCNN model, I will search the OpenCV GitHub repository commit history for relevant contributions. Specifically, I will look for commits that mention Mask-RCNN and cross-reference the contributors' names with notable former Chinese heads of government. 
+
+I will execute a search on the OpenCV GitHub repository:
+
+```bash
+git log --grep="Mask-RCNN" --pretty=format:"%an"
+``` 
+
+This will help me gather the names of contributors associated with this feature. After that, I can analyze the results for any matches.

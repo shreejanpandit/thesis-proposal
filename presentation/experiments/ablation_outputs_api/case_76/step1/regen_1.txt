@@ -1,0 +1,43 @@
+## Plan
+I will verify the accuracy of the identified jersey numbers 18 and 20 by checking the data from reliable sources. This will involve searching for the names of the pitchers associated with these jersey numbers.
+
+## Execution
+I will write a Python script that scrapes the necessary data from the provided URLs to find the last names of the pitchers who wear jersey numbers 18 and 20.
+
+```python
+# filename: scrape_pitchers.py
+import requests
+from bs4 import BeautifulSoup
+
+# Function to get pitcher names based on jersey numbers
+def get_pitcher_names(jersey_numbers):
+    url = 'https://npb.jp/bis/eng/players/'
+    pitchers = {}
+    
+    for number in jersey_numbers:
+        response = requests.get(url)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # Locate the table containing player data
+        table = soup.find('table', {'class': 'table table-bordered'})
+        for row in table.find_all('tr')[1:]:  # Skip header row
+            cols = row.find_all('td')
+            if len(cols) > 0:
+                player_number = int(cols[0].text.strip())
+                player_name = cols[1].text.strip().split()[-1]  # Get last name
+                if player_number in jersey_numbers:
+                    pitchers[player_number] = player_name
+                    
+    return pitchers
+
+# Define the jersey numbers to check
+jersey_numbers = [18, 20]
+pitcher_names = get_pitcher_names(jersey_numbers)
+print(pitcher_names)
+```
+
+## Verification
+I will need to run this script in the Computer_terminal to get the names of the pitchers corresponding to jersey numbers 18 and 20. After obtaining the results, I will verify their accuracy against the initial findings.
+
+## Output format
+The expected output should be a dictionary with jersey numbers as keys and last names as values. I will ensure to format the final result as "Pitcher Before, Pitcher After" based on the gathered data.

@@ -1,0 +1,18 @@
+```plaintext
+# Step 2 | YouTubeDownload_Expert
+I will proceed to install `yt-dlp` and download the video from the provided link to ensure the correct file path for the frame extraction.
+
+## Installation of yt-dlp
+```bash
+pip install yt-dlp
+```
+
+## Downloading the Video
+Next, I will use `yt-dlp` to download the video.
+
+```bash
+yt-dlp -o "/path/to/your/downloaded/video.mp4" https://www.youtube.com/watch?v=L1vXCYZAYYM
+```
+
+After downloading, I will verify the file path and confirm the successful download before proceeding with frame extraction.
+```

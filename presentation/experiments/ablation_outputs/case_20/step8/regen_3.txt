@@ -1,0 +1,72 @@
+It appears there was an error due to incorrect authentication method used (`Bearer` token) instead of OAuth 2.0 access token for making API requests.
+
+Let's correct this by following the proper OAuth 2.0 authorization process as per documentation:
+
+1. Use `OAuthClientCredentialsGrant` (client credentials flow) for non-user specific API calls.
+2. Use a valid client ID and secret to obtain an Access Token via OAuth endpoint first.
+3. Include this access token in the request's Authorization header with "Bearer" scheme.
+
+To proceed, I need to guide on how to retrieve and utilize OAuth 2.0 access tokens correctly:
+
+```python
+import requests
+
+client_id = 'YOUR_CLIENT_ID'
+client_secret = 'YOUR_CLIENT_SECRET'
+
+# Step 1: Obtain an Access Token via Client Credentials Grant flow.
+token_url = "https://meta.wikimedia.org/w/rest.php/oauth2/token"
+response = requests.post(token_url, auth=(client_id, client_secret), data={'grant_type': 'client_credentials'})
+access_token = response.json().get('access_token')
+
+# Step 2: Use the access token to authenticate API calls.
+headers = {
+    'Authorization': f'Bearer {access_token}',
+}
+
+def get_page_edits(title, start_date, end_date):
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',  # Fetch maximum possible revisions (up to 500 per request)
+        'rvstart': start_date,
+        'rvend': end_date
+    }
+    
+    response = requests.get(url, headers=headers, params=params)
+    print(f'Status Code: {response.status_code}')
+    data = response.json()
+    
+    if 'query' not in data:
+        raise ValueError("API response does not contain 'query' key. Please check the API request and token.")
+        
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+    
+    return len(revisions)
+
+# Example usage
+title = 'Antidisestablishmentarianism'
+start_date = '2001-01-01T00:00:00Z'
+end_date = '2023-06-30T23:59:59Z'
+
+total_edits = 0
+more_pages = True
+
+while more_pages:
+    count = get_page_edits(title, start_date, end_date)
+    total_edits += count
+    
+    # If there are no revisions left or less than max (indicating all revisions fetched), exit loop.
+    if count < 500: 
+        more_pages = False
+
+print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+```
+
+Replace `'YOUR_CLIENT_ID'` and `'YOUR_CLIENT_SECRET'` with your actual credentials from the API keys dashboard.
+
+Please execute this updated code and share the result. This approach ensures proper authentication using OAuth 2.0 access tokens, which should resolve the previous `mwoauth-invalid-authorization` error.

@@ -1,0 +1,18 @@
+It appears that the DataFrame does not contain a column named 'Platform', which suggests that we need to re-examine the structure of the spreadsheet. I will adjust the approach to inspect the first few rows of the DataFrame to identify the correct column names and their corresponding data. 
+
+Here's the updated code to check the contents of the DataFrame:
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame
+df = pd.read_excel(file_path)
+
+# Display the first few rows of the DataFrame to understand its structure
+print(df.head())
+```
+
+After reviewing the output, I will determine the appropriate column for filtering the Blu-Ray entries and continue with the task.

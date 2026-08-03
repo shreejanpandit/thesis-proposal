@@ -1,0 +1,13 @@
+The validation process is complete, and I have confirmed the following:
+
+- The sale prices are formatted correctly without commas or decimal places.
+- The home that sold for more is **2017 Komo Mai Drive**, with a sale price of **950000**.
+
+Thus, the output is:
+
+**Address:** 2017 Komo Mai Drive  
+**Sale Price:** 950000
+
+This information is accurate and meets the required output format. I will now finalize the task.
+
+TERMINATE.

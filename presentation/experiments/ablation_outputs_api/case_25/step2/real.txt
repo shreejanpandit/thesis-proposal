@@ -1,0 +1,55 @@
+exitcode: 1 (execution failed)
+Code output: Entry id: http://arxiv.org/abs/2412.14173v1
+Title: AniDoc: Animation Creation Made Easier
+Authors: Yihao Meng, Hao Ouyang, Hanlin Wang, Qiuyu Wang, Wen Wang, Ka Leong Cheng, Zhiheng Liu, Yujun Shen, Huamin Qu
+DOI: None
+Published: 2024-12
+Entry id: http://arxiv.org/abs/2412.14161v1
+Title: TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks
+Authors: Frank F. Xu, Yufan Song, Boxuan Li, Yuxuan Tang, Kritanjali Jain, Mengxue Bao, Zora Z. Wang, Xuhui Zhou, Zhitong Guo, Murong Cao, Mingyang Yang, Hao Yang Lu, Amaad Martin, Zhe Su, Leander Maben, Raj Mehta, Wayne Chi, Lawrence Jang, Yiqing Xie, Shuyan Zhou, Graham Neubig
+DOI: None
+Published: 2024-12
+Entry id: http://arxiv.org/abs/2412.14141v1
+Title: LLMs can realize combinatorial creativity: generating creative ideas via LLMs for scientific research
+Authors: Tianyang Gu, Jingjin Wang, Zhihao Zhang, HaoHong Li
+DOI: None
+Published: 2024-12
+Entry id: http://arxiv.org/abs/2412.14085v1
+Title: Future Research Avenues for Artificial Intelligence in Digital Gaming: An Exploratory Report
+Authors: Markus Dablander
+DOI: None
+Published: 2024-12
+Entry id: http://arxiv.org/abs/2412.14077v1
+Title: Dialogue with the Machine and Dialogue with the Art World: Evaluating Generative AI for Culturally-Situated Creativity
+Authors: Rida Qadri, Piotr Mirowski, Aroussiak Gabriellan, Farbod Mehr, Huma Gupta, Pamela Karimi, Remi Denton
+DOI: None
+Published: 2024-12
+Entry id: http://arxiv.org/abs/2412.14076v1
+Title: Compositional Generalization Across Distributional Shifts with Sparse Tree Operations
+Authors: Paul Soulos, Henry Conklin, Mattia Opper, Paul Smolensky, Jianfeng Gao, Roland Fernandez
+DOI: None
+Published: 2024-12
+Entry id: http://arxiv.org/abs/2412.14062v1
+Title: Understanding and Evaluating Trust in Generative AI and Large Language Models for Spreadsheets
+Authors: Simon Thorne
+DOI: None
+Published: 2024-12
+Entry id: http://arxiv.org/abs/2412.14060v1
+Title: EOM Minimum Point Bias Voltage Estimation for Application in Quantum Computing
+Authors: Frank Obernosterer, Raimund Meyer, Robert Koch, Gerd Kilian, Ewald Hedrich, Christian Kelm
+DOI: None
+Published: 2024-12
+Entry id: http://arxiv.org/abs/2412.14056v1
+Title: A Review of Multimodal Explainable Artificial Intelligence: Past, Present and Future
+Authors: Shilin Sun, Wenbin An, Feng Tian, Fang Nan, Qidong Liu, Jun Liu, Nazaraf Shah, Ping Chen
+DOI: None
+Published: 2024-12
+Entry id: http://arxiv.org/abs/2412.14048v1
+Title: Evidential Deep Learning for Probabilistic Modelling of Extreme Storm Events
+Authors: Ayush Khot, Xihaier Luo, Ai Kagawa, Shinjae Yoo
+DOI: None
+Published: 2024-12
+Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_826f5f8687fc20f961d19b91a172ce6f.py", line 4, in <module>
+    paper_id = june_2022_paper['entry_id'].split('/')[-1]
+NameError: name 'june_2022_paper' is not defined

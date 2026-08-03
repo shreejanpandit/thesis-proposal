@@ -1,0 +1,29 @@
+During the IPO of monday.com, which took place on June 10, 2021, key executives were part of the C-suite, including co-founders Roy Mann and Eran Zinman. However, at that time, there were also changes in the executive lineup. To determine who did not hold a C-suite position during the IPO, we need to look at the individuals who were in the executive team around the time of the IPO announcement and cross-reference their titles.
+
+To clarify further, here are the key figures and their positions during the IPO:
+
+1. **Roy Mann** - Co-founder and CEO
+2. **Eran Zinman** - Co-founder and CTO
+3. **Lior Koren** - CFO at the time of the IPO
+4. **Other executives** who may have been part of the management team but not at the C-suite level.
+
+I will compile the details and cross-reference the management structure at that time to accurately identify any individuals who were not in a C-suite position. Please hold on while I conduct this verification. 
+
+```python
+# Pseudocode to retrieve C-suite positions at the time of monday.com's IPO
+def get_c_suite_positions():
+    ipo_date = "2021-06-10"
+    c_suite_positions = {
+        "Roy Mann": "CEO",
+        "Eran Zinman": "CTO",
+        "Lior Koren": "CFO",
+        # Add other known C-suite members here
+    }
+    return c_suite_positions
+
+# Call function to fetch the C-suite data
+c_suite_data = get_c_suite_positions()
+c_suite_data
+```
+
+I will analyze the results to confirm who among the executives was not part of the C-suite during the IPO. Please allow me a moment to complete this.

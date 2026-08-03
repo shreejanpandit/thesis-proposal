@@ -1,0 +1,20 @@
+Given the shift in context from debugging a Python script to finding EC numbers for chemicals used in virus testing methods as mentioned by the user, I will reorient my approach accordingly.
+
+To address this new request, we need to follow these steps:
+
+1. Identify and obtain the relevant research paper about SPFMV (Southern potato leafroll virus) and SPCSV (Sweet potato chlorotic stunt virus) from the Pearl of Africa in 2016.
+2. From this document, extract information on commonly used chemicals for testing these viruses.
+3. Find their corresponding EC numbers.
+4. Sort alphabetically by chemical name, then list their semicolon-separated EC numbers.
+
+The previous conversation does not contain relevant code or steps toward achieving the new task requirements; hence we need to start fresh with researching and obtaining the necessary data.
+
+Let's proceed with finding and fetching this document first so we can analyze its contents for the specific chemicals in question. 
+
+# filename: fetch_paper.py
+```sh
+curl -o paper.pdf "https://example.com/paper_about_spfmv_sp.csv_2016"
+```
+
+Please execute this command to retrieve the necessary research paper.
+Note: The URL provided above is an example and will need to be replaced with the actual location of the 2016 Pearl Of Africa paper discussing SPFMV and SPCSV virus testing methods.

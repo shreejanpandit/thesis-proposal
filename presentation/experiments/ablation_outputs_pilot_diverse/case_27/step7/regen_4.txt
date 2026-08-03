@@ -1,0 +1,18 @@
+Let's further investigate to ensure that we have captured the most updated and accurate world record time for the "Sweet Sweet Canyon" track in Mario Kart 8 Deluxe 150cc mode. I'll conduct an additional search with a more focused query to cross-verify the results. 
+
+The new search query will be: "current world record Sweet Sweet Canyon Mario Kart 8 Deluxe 150cc as of June 2023." 
+
+I'll proceed with this search to confirm our findings.
+
+```python
+from functions import perform_web_search
+
+query = "current world record Sweet Sweet Canyon Mario Kart 8 Deluxe 150cc as of June 2023"
+search_results = perform_web_search(query, count=10)
+
+# Print the search results for review
+for result in search_results:
+    print(result['name'], result['url'], result['snippet'])
+``` 
+
+Computer_terminal, please execute the above code to fetch the updated search results.

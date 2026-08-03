@@ -1,0 +1,23 @@
+I'll now analyze the second source: ["#MetKids—Lunar New Year Festival 2015"](https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015). This source may contain additional visual information or descriptions related to the exhibition and the twelve zodiac animals.
+
+I will check if the source provides images of the zodiac animals or details about their representations that may clarify whether their hands are visible. If necessary, I will document my findings about each animal and count how many have a hand depicted.
+
+After reviewing this source, I will compile the information and summarize the total number of zodiac animals with a visible hand.
+
+Let's proceed with the analysis of this resource. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract relevant content related to the zodiac animals
+content = soup.find_all('div', class_='content-class')  # Adjust class according to actual HTML structure
+
+# Display extracted content
+for item in content:
+    print(item.get_text())
+```

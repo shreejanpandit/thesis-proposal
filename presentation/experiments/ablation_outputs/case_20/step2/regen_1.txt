@@ -1,0 +1,10 @@
+[Step 1 | Computer_terminal]
+Based on the documentation provided by Wikimedia, it's clear that OAuth 2.0 should be used for authentication rather than attempting to use a bearer token with an endpoint URL. The steps to get started are as follows:
+
+1. Register your application at https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration to obtain `client_id` and `client_secret`.
+2. Use these credentials to authenticate via OAuth 2.0.
+3. Fetch the edit history using the revisions query after receiving an access token.
+
+Let's adjust our code accordingly to make use of OAuth 2.0 for authentication and proceed with fetching the edit count properly.
+
+First, let’s register the application at `https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration` and obtain necessary credentials (client_id & client_secret). Then we will implement OAuth 2.0 authentication in our Python script to fetch edits accurately. Please provide these details or I can proceed with a mock example using placeholders for security reasons.

@@ -1,0 +1,79 @@
+It seems that the code encountered an `AttributeError`, indicating that it tried to access a text property on a `None` object, which happens when the expected HTML element was not found.
+
+Let's modify the scraping logic to handle cases where certain elements are not present and provide more robust checks before attempting to extract data. We should also log error messages for better debugging information. 
+
+### Updated Plan
+1. **Scrape Review Pages**:
+   Ensure we can access review pages correctly by handling possible HTTP errors.
+   
+2. **Extract Information**:
+   Extract number of reviews, average rating, and mentions of accessibility only if the elements exist.
+
+3. **Verify Criteria**:
+   Verify that trails have more than 1000 reviews, an average rating >= 4.5, and at least three mentions of wheelchair accessibility.
+
+### Updated Python Code:
+
+```python
+# filename: yosemite_trail_scraper.py
+
+import requests
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
+
+def get_trail_info(trail_url):
+    try:
+        response = requests.get(trail_url)
+        if not response.ok:
+            print(f"Failed to fetch {trail_url}, status code: {response.status_code}")
+            return None
+        
+        soup = BeautifulSoup(response.content, 'html.parser')
+        
+        # Find the number of reviews and average rating
+        review_count_tag = soup.find('span', class_='reviewCount')
+        if review_count_tag:
+            number_of_reviews = int(review_count_tag.text.replace(',', ''))
+        else:
+            print(f"Could not find number of reviews for {trail_url}")
+            return None
+        
+        avg_rating_tag = soup.find('span', class_='ui_bubble_rating')['alt']
+        if avg_rating_tag and "bubble rating" in avg_rating_tag.lower():
+            average_rating = float(avg_rating_tag.split()[0])
+        else:
+            print(f"Could not find average rating for {trail_url}")
+            return None
+        
+        # Find mentions of "wheelchair accessible" in the reviews
+        accessibility_mentions = 0
+        review_containers = soup.find_all('div', class_='review-container')
+        if review_containers:
+            accessibility_mentions = sum(1 for review in review_containers if 'wheelchair accessible' in review.text.lower())
+        
+        return {
+            "number_of_reviews": number_of_reviews,
+            "average_rating": average_rating,
+            "accessibility_mentions": accessibility_mentions
+        }
+    except Exception as e:
+        print(f"Error processing {trail_url}: {e}")
+        return None
+
+# List of potential trail URLs to check
+trail_urls = [
+    "https://www.tripadvisor.com/Attractions-g61000-Activities-c61-t87-Yosemite_National_Park_California.html",
+    "https://www.tripadvisor.com/Attractions-g61000-Activities-c57-t95-Yosemite_National_Park_California.html",
+    "https://www.tripadvisor.com/Attraction_Review-g61000-d483482-Reviews-Mist_Trail-Yosemite_National_Park_California.html"
+]
+
+trail_data = []
+for url in trail_urls:
+    data = get_trail_info(url)
+    if data is not None:
+        trail_data.append(data)
+
+print(trail_data)
+```
+
+Please execute this updated code to gather the information more reliably.

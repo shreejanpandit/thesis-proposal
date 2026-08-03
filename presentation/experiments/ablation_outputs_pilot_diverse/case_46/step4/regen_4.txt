@@ -1,0 +1,41 @@
+To explore a different angle, let’s gather statistical information from the village regarding the demographics of residents. I will implement a simulation that assigns a proportion of humans and vampires to the 100 residents, then analyzes how their statements would vary based on their nature. This will help in verifying if the observed behavior aligns with our conclusions.
+
+### Plan:
+1. Simulate a village of 100 residents with varying proportions of humans and vampires.
+2. Analyze the responses based on their nature.
+3. Check how many vampires can be inferred based on their statements.
+
+Here's the code to perform this simulation:
+
+```python
+import numpy as np
+
+# Parameters
+total_residents = 100
+vampire_ratios = np.arange(0, 1.1, 0.1)  # Varying ratios of vampires (0% to 100%)
+
+def analyze_villagers(vampire_ratio):
+    num_vampires = int(total_residents * vampire_ratio)
+    num_humans = total_residents - num_vampires
+    
+    # Statement logic
+    if num_vampires > 0:
+        # Vampires would lie, hence the statement must be false
+        statement = "At least one of us is a human"  # This statement would be true
+    else:
+        # All are humans
+        statement = "At least one of us is a human"  # All would tell the truth
+    
+    return num_vampires, statement
+
+results = []
+for ratio in vampire_ratios:
+    num_vampires, statement = analyze_villagers(ratio)
+    results.append((ratio, num_vampires, statement))
+
+# Output results
+for ratio, num_vampires, statement in results:
+    print(f"Vampire Ratio: {ratio:.1f}, Number of Vampires: {num_vampires}, Statement: '{statement}'")
+```
+
+This will simulate various scenarios of vampire presence in the village and their statements. Let's run this code to observe the outcomes.

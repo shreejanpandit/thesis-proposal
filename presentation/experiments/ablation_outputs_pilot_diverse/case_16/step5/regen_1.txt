@@ -1,0 +1,27 @@
+To verify the number mentioned by the narrator, I will check the official YouTube transcript for the video "Dinosaurs in VR - Narrated by Andy Serkis (360 VR | March 2018)" using the YouTube Data API. This will allow us to confirm the accuracy of the identified number "65 million" as stated in the narration.
+
+### Step 1: Retrieve the Video ID
+Based on our previous findings, I will search for the video ID of the identified video.
+
+### Step 2: Use the YouTube Data API to Get the Transcript
+Once we have the video ID, I will retrieve the transcript of the video to locate the specific section where the number is mentioned.
+
+Here is the code to retrieve the transcript:
+
+```python
+# Assuming we have found the video ID
+videoId = 'actual_video_id_here'  # Replace with the actual video ID
+
+import requests
+
+def get_youtube_transcript(video_id):
+    api_key = 'YOUR_API_KEY'  # Replace with your actual API key
+    url = f'https://www.googleapis.com/youtube/v3/captions?videoId={video_id}&key={api_key}'
+    response = requests.get(url)
+    return response.json()
+
+transcript = get_youtube_transcript(videoId)
+print(transcript)
+```
+
+Computer_terminal, please execute the code block above with the actual video ID to retrieve the transcript for verification.

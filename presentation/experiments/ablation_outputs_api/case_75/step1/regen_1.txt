@@ -1,0 +1,38 @@
+[Step 1 | Data_Collection_Expert]
+I will now proceed to collect the data on the number of Reference Works in each Life Science domain and Health Sciences as of 2022 from ScienceDirect. I will focus on retrieving accurate and relevant datasets that contain the required information. 
+
+Let's initiate the data collection process by searching the ScienceDirect database for the specified data.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def collect_reference_works_data():
+    url = 'https://www.sciencedirect.com'
+    search_query = 'Reference Works Life Sciences 2022'
+    response = requests.get(f"{url}/search?qs={search_query}")
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # This is a placeholder for actual data extraction logic
+    # Extract relevant data from the search results
+    life_science_data = extract_data(soup)
+    
+    search_query_health = 'Reference Works Health Sciences 2022'
+    response_health = requests.get(f"{url}/search?qs={search_query_health}")
+    soup_health = BeautifulSoup(response_health.content, 'html.parser')
+    
+    # Extract health sciences data
+    health_science_data = extract_data(soup_health)
+    
+    return life_science_data, health_science_data
+
+def extract_data(soup):
+    # Placeholder for data extraction logic
+    # This would parse the soup object to find relevant counts
+    return []
+
+life_science_data, health_science_data = collect_reference_works_data()
+life_science_data, health_science_data
+```
+
+Once I have collected the data, I will share it for further analysis.

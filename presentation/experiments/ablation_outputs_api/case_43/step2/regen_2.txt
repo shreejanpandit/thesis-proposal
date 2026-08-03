@@ -1,0 +1,9 @@
+```sql
+-- Query to find the scheduled arrival time of the train with the most passengers on May 27, 2019
+SELECT ts.scheduled_arrival_time
+FROM passenger_data pd
+JOIN train_schedule ts ON pd.train_id = ts.train_id
+WHERE ts.station = 'Pompano Beach' AND ts.arrival_date = '2019-05-27'
+ORDER BY pd.passengers DESC
+LIMIT 1;
+```

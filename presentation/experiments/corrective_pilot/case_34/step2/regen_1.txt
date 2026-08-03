@@ -1,0 +1,16 @@
+To accurately count the wheels on the steam locomotives, I will first filter out the configurations that follow the Whyte notation. The valid configurations identified from the output are: `['0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', '2-8-4']`. 
+
+Next, I will calculate the total number of wheels for each of these configurations as follows:
+
+- `0-4-0`: 4 wheels
+- `4-4-0`: 8 wheels
+- `2-6-0`: 8 wheels
+- `2-8-0`: 10 wheels
+- `2-6-4`: 12 wheels
+- `2-8-4`: 14 wheels
+
+Now, I will sum these values to get the total number of wheels for the listed steam locomotives. The total is calculated as:
+
+4 + 8 + 8 + 10 + 12 + 14 = 56 wheels.
+
+I will now confirm and finalize this calculation.

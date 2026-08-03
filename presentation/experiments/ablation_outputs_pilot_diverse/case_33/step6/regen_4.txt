@@ -1,0 +1,24 @@
+To further advance in retrieving the required information, let's consider an alternative approach. Instead of relying on downloading the PDF, we can use the JSTOR API to directly extract the text from page 11. This will allow us to find the necessary endnote without needing to download the file.
+
+Here’s how we can proceed:
+
+1. Access the JSTOR API to fetch the content of the book.
+2. Specifically request text from page 11.
+3. Locate the second-to-last paragraph on that page.
+4. Extract the endnote and identify the date in November when the Wikipedia article was accessed.
+
+Let's implement the API call to get the relevant text from page 11. 
+
+```python
+from functions import fetch_page_text_jstor
+
+# Define the DOI and the page number we want to extract
+doi = "10.2307/j.ctv9b2xdv"
+page_number = 11
+
+# Fetch text from the specified page via JSTOR API
+page_text = fetch_page_text_jstor(doi, page_number)
+print(page_text)
+```
+
+Once we receive the text, we will examine it for the required information regarding the access date in November.

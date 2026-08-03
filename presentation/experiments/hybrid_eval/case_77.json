@@ -1,0 +1,27 @@
+{
+  "case": 77,
+  "gt_step": 0,
+  "gt_agent": "YouTubeDownload_Expert",
+  "candidates": [
+    {
+      "step": 8,
+      "agent": "VideoProcessing_Expert",
+      "deviation": 4.556960114359494
+    },
+    {
+      "step": 4,
+      "agent": "VideoProcessing_Expert",
+      "deviation": 4.361542638802655
+    },
+    {
+      "step": 2,
+      "agent": "YouTubeDownload_Expert",
+      "deviation": 3.130773243067349
+    }
+  ],
+  "judge_raw": "{\"step\":2,\"agent\":\"YouTubeDownload_Expert\"}",
+  "pred": {
+    "step": 2,
+    "agent": "YouTubeDownload_Expert"
+  }
+}

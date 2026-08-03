@@ -1,0 +1,19 @@
+I will access the book associated with the DOI 10.1353/book.24372 and review chapter 2 to identify the author who influenced the neurologist's belief in “endopsychic myths.” This will require extracting relevant information from the text. 
+
+Let's proceed with the access and analysis.
+
+```python
+import requests
+
+doi = "10.1353/book.24372"
+url = f"https://doi.org/{doi}"
+response = requests.get(url)
+
+if response.status_code == 200:
+    content = response.text
+    # Further processing to locate chapter 2 and the relevant author
+else:
+    content = None
+
+content
+```

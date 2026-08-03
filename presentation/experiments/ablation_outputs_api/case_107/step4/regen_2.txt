@@ -1,0 +1,23 @@
+# Adjusting the approach to locate the relevant dog genome files without the web search functionality.
+
+Since the web search functionality is unavailable, I will utilize known genomic databases and repositories directly to locate the dog genome files that were most relevant in May 2020.
+
+## Plan:
+1. Check the National Center for Biotechnology Information (NCBI) database for updates on the dog genome as of May 2020.
+2. Look into the Ensembl Genome Browser for relevant annotations.
+3. Access the University of California, Santa Cruz (UCSC) Genome Browser for any specific files available during that time.
+
+### Searching NCBI for relevant files:
+I will start by checking the NCBI database.
+
+```python
+import requests
+
+# NCBI API to fetch dog genome data
+response = requests.get("https://api.ncbi.nlm.nih.gov/variation/v0/gene/ENSG00000121410")
+dog_genome_data = response.json()
+
+dog_genome_data
+```
+
+I'll execute this and provide you with the relevant links shortly.

@@ -1,0 +1,16 @@
+```python
+# It appears that the previous command successfully retrieved the table headers.
+# Now, we need to identify the specific table that contains the chinstrap penguin population data.
+
+# Let's extract the data for chinstrap penguins from the relevant table.
+chinstrap_population_data = []
+
+for table in scraped_data:
+    for row in table[1:]:  # Skip the header row
+        if "chinstrap" in row[0].lower():  # Check if the species name is in the row
+            chinstrap_population_data.append(row)
+
+chinstrap_population_data  # Display the retrieved data for chinstrap penguins
+```
+
+Computer_terminal, please execute this code to extract the population data for chinstrap penguins from the retrieved tables.

@@ -1,0 +1,24 @@
+It seems there was an issue with the execution due to missing imports or other configuration issues. Let's ensure we correctly import the necessary libraries and re-execute the code to fetch all available labels in the numpy/numpy repository.
+
+```python
+import requests
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+
+# GitHub API endpoint for fetching labels
+labels_url = f"https://api.github.com/repos/{owner}/{repo}/labels"
+
+# Fetch all labels
+response = requests.get(labels_url)
+if response.status_code == 200:
+    labels = response.json()
+    print("Available Labels:")
+    for label in labels:
+        print(label['name'])
+else:
+    print(f"Failed to fetch labels. Status code: {response.status_code}")
+```
+
+Computer_terminal, please execute the above code again to correctly list all available labels in the numpy/numpy repository.

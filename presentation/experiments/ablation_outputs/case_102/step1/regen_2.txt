@@ -1,0 +1,35 @@
+I will begin by compiling a list of feature films starring Isabelle Adjani and their runtimes, focusing on those that are less than 2 hours long. Then I'll check Vudu's availability for these titles and gather their IMDB ratings to find the highest rated one meeting all criteria. Let me start with gathering the filmography data now.
+Computer_terminal: Please proceed with retrieving the necessary information using Python or shell commands if required, following standard conventions from previous interactions.
+Write your code snippet here to fetch the initial list of films and relevant details:
+```python
+# Code to fetch Isabelle Adjani's filmography including titles and runtimes for feature films less than 2 hours
+import requests
+
+def get_filmography(actor_name):
+    url = f"https://api.themoviedb.org/3/search/person?query={actor_name}&include_adult=false"
+    response = requests.get(url)
+    actor_id = response.json()['results'][0]['id']
+    
+    # Fetching filmography for the actor
+    filmography_url = f"https://api.themoviedb.org/3/person/{actor_id}/movie_credits?language=en-US"
+    films_response = requests.get(filmography_url)
+    films_data = films_response.json()['cast']
+
+    return films_data
+
+# Filter out feature films with runtime less than 2 hours
+def filter_films(films, min_runtime=1):
+    filtered_films = []
+    for film in films:
+        if 'runtime' in film and film['runtime'] > min_runtime:
+            filtered_films.append(film)
+    return filtered_films
+
+# Example usage with Isabelle Adjani's name
+actor_name = "Isabelle Adjani"
+films_data = get_filmography(actor_name)
+filtered_films = filter_films(films_data, 120) # Filtering out films less than 2 hours (120 minutes)
+
+for film in filtered_films:
+    print(f"Title: {film['title']}, Runtime: {film['runtime']} mins")
+```

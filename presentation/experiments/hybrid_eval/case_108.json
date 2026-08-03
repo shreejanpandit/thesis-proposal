@@ -1,0 +1,27 @@
+{
+  "case": 108,
+  "gt_step": 8,
+  "gt_agent": "Corporate_Governance_Expert",
+  "candidates": [
+    {
+      "step": 9,
+      "agent": "Corporate_Governance_Expert",
+      "deviation": 5.6195260206174815
+    },
+    {
+      "step": 0,
+      "agent": "Corporate_Governance_Expert",
+      "deviation": 3.64976751579165
+    },
+    {
+      "step": 2,
+      "agent": "Corporate_Governance_Expert",
+      "deviation": 3.0828773953997013
+    }
+  ],
+  "judge_raw": "{\"step\":9,\"agent\":\"Corporate_Governance_Expert\"}",
+  "pred": {
+    "step": 9,
+    "agent": "Corporate_Governance_Expert"
+  }
+}

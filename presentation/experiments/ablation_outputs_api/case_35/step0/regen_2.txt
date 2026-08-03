@@ -1,0 +1,22 @@
+I will search the archived versions of the Wikipedia page for "Dragon" before 2008 to identify the specific phrase that was removed on a leap day. This may involve utilizing the Wayback Machine or a similar service to locate the relevant version of the page. 
+
+Initiating search for archived page versions...
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to get archived versions of a Wikipedia page
+def get_archived_versions(url):
+    # Using Wayback Machine's API to get archived versions
+    wayback_url = f"http://archive.org/wayback/available?url={url}"
+    response = requests.get(wayback_url)
+    return response.json()
+
+# URL of the Wikipedia page for "Dragon"
+url = "https://en.wikipedia.org/wiki/Dragon"
+archived_data = get_archived_versions(url)
+archived_data
+```
+
+I will analyze the results to find the version that contains the joke prior to the removal. Please hold on.

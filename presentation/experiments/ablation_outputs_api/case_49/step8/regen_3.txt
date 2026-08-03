@@ -1,0 +1,105 @@
+[Step 8 | DataExtraction_Expert]
+It seems that the gift assignments were not extracted correctly from the document, as the list is currently empty. 
+
+Let's analyze the content of the `extracted_text` more carefully to ensure we capture the gift assignments correctly. The previous code assumed a particular format that may not match the document's structure.
+
+I will modify the `structure_data` function to include a more accurate method for identifying the gift assignments. 
+
+Here’s the updated code to properly extract the gift assignments from the text:
+
+```python
+# filename: structure_data_v2.py
+import re
+
+def structure_data_v2(extracted_text):
+    data = {
+        "employees": [],
+        "gift_assignments": [],
+        "profiles": {},
+        "gifts": []
+    }
+
+    lines = extracted_text.split('\n')
+    section = None
+
+    for line in lines:
+        line = line.strip()
+        if line == "Employees":
+            section = "employees"
+        elif line == "Gift Assignments":
+            section = "gift_assignments"
+        elif line == "Profiles":
+            section = "profiles"
+        elif line == "Gifts":
+            section = "gifts"
+        elif line:
+            if section == "employees":
+                data[section].append(line)
+            elif section == "gift_assignments":
+                # Assuming the gift assignments are in a specific format which needs to be captured
+                match = re.match(r"([A-Za-z]+):\s*([A-Za-z\s]+)", line)
+                if match:
+                    data["gift_assignments"].append({"giver": match.group(1).strip(), "recipient": match.group(2).strip()})
+            elif section == "profiles":
+                match = re.match(r"([^:]+):\s*(.+)", line)
+                if match:
+                    data[section][match.group(1).strip()] = [hobby.strip() for hobby in match.group(2).split(',')]
+            elif section == "gifts":
+                data[section].append(line)
+
+    return data
+
+# Using the previously extracted text
+extracted_text = """
+Employees
+
+Harry
+Rebecca
+Georgette
+Micah
+Perry
+Tyson
+Lucy
+Jun
+Sara
+ Miguel
+ Fred
+ Alex
+
+Gift Assignments
+
+Profiles
+
+Harry: Fishing, Camping, Wine
+Rebecca: Cars, Dogs, Chocolate
+Georgette: Yoga, Cooking, Green Energy
+Micah: Knitting, Rainy Weather, Books
+Perry: Old Movies, Rats, Journaling
+Tyson: Historical Fiction Novels, Biking, Parakeets
+Lucy: Coffee, Physics, Board Games 
+Jun: Woodworking, Barbecue, JavaScript
+Sara: Tabletop RPGs, Spas, Music
+Miguel: Astronomy, Decorative Washi Tape, Ketchup
+Fred: Chemistry, Perl, Cats
+Alex: Surfing, Audrey Hepburn, Manga
+
+Gifts:
+
+Galileo Galilei biography
+Fishing reel
+Raku programming guide
+Chisel set
+Custom dice
+“War and Peace” American film copy
+Yarn
+“One Piece” graphic novel
+“War and Peace” novel
+Starbucks gift card
+Foam exercise mat
+"""
+
+structured_data_v2 = structure_data_v2(extracted_text)
+print(structured_data_v2)
+```
+
+Computer_terminal, please execute this code to accurately extract the gift assignments and structure the data for analysis.

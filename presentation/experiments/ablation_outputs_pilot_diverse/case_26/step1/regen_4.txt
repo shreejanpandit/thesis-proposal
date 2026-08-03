@@ -1,0 +1,21 @@
+```python
+# filename: search_query.py
+import requests
+
+def search_girls_who_code():
+    query = "percentage of women in computer science change over time site:girlswhocode.com"
+    url = f"https://api.bing.microsoft.com/v7.0/search?q={query}&count=10"
+    headers = {"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"}
+
+    response = requests.get(url, headers=headers)
+    if response.status_code == 200:
+        return response.json()
+    else:
+        return None
+
+results = search_girls_who_code()
+if results:
+    print(results)
+else:
+    print("Error fetching data.")
+```

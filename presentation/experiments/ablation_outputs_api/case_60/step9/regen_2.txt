@@ -1,0 +1,17 @@
+Now that we have the counts for both shows, we found that there are 67 unique winners for the American version of Survivor and 14 winners for American Idol. 
+
+Next, I will calculate the difference between these two counts to determine how many more unique winners Survivor has compared to American Idol.
+
+Here’s the calculation:
+
+```python
+# Given counts
+survivor_winners_count = 67
+american_idol_winners_count = 14
+
+# Calculate the difference
+difference = survivor_winners_count - american_idol_winners_count
+print(difference)
+```
+
+Let’s execute this code to find the difference in the number of unique winners between Survivor and American Idol.

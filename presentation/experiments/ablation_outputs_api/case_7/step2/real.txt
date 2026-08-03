@@ -1,0 +1,7 @@
+exitcode: 0 (execution succeeded)
+Code output: Entry id: http://arxiv.org/abs/1903.05202v2
+Title: Continual Learning in Practice
+Authors: Tom Diethe, Tom Borchert, Eno Thereska, Borja Balle, Neil Lawrence
+DOI: None
+Published: 2019-03
+[{'title': 'Continual Learning in Practice', 'authors': 'Tom Diethe, Tom Borchert, Eno Thereska, Borja Balle, Neil Lawrence', 'summary': 'This paper describes a reference architecture for self-maintaining systems\nthat can learn continually, as data arrives. In environments where data\nevolves, we need architectures that manage Machine Learning (ML) models in\nproduction, adapt to shifting data distributions, cope with outliers, retrain\nwhen necessary, and adapt to new tasks. This represents continual AutoML or\nAutomatically Adaptive Machine Learning. We describe the challenges and\nproposes a reference architecture.', 'entry_id': 'http://arxiv.org/abs/1903.05202v2', 'doi': None, 'published': '2019-03'}]

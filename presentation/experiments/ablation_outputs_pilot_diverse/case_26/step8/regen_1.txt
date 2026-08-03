@@ -1,0 +1,29 @@
+To further validate the data regarding the percentage of women in computer science, I will analyze the historical trends and changes in women's representation in this field. I'll utilize a dataset from a reliable educational or governmental source that tracks the participation of women in computer science over the years. 
+
+I will perform a data analysis using the Pandas library to examine the changes in percentage from 1995 to 2022. This will help confirm the accuracy of the reported figures and provide a clearer picture of the trends over time.
+
+Here’s the plan:
+1. Load a dataset that contains historical data on the percentage of women in computer science.
+2. Filter the data for the years 1995 and 2022.
+3. Calculate the percentage change over the years.
+
+Assuming I have access to a CSV file named `women_in_cs_data.csv` that contains this information, I will write the code to analyze it.
+
+```python
+# filename: analyze_women_in_cs.py
+import pandas as pd
+
+# Load the dataset
+data = pd.read_csv('women_in_cs_data.csv')
+
+# Filter for the years of interest
+data_filtered = data[data['Year'].isin([1995, 2022])]
+
+# Calculate the percentage change
+percentage_change = data_filtered['Percentage'].diff().iloc[-1]
+
+# Output the results
+print(f"The percentage change from 1995 to 2022 is: {percentage_change}%")
+```
+
+Let's execute this code to analyze the dataset and confirm the percentage change in women's representation in computer science.

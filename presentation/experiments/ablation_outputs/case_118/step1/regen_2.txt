@@ -1,0 +1,17 @@
+Since the historical weather data has already been collected by WeatherData_Expert, I will proceed with analyzing this data to find out how many days in June for each year (2020-2023) had a maximum temperature exceeding 95°F and then calculate the overall percentage.
+
+Let's load the dataset and filter it to include only the relevant time period and location. Then, we will count the number of days where the max temperature exceeded 95°F for each year and compute the average percentage over these four years. I'll start by loading the data into a Pandas DataFrame.
+
+```python
+import pandas as pd
+
+# Load historical weather data
+weather_data = pd.read_csv('houston_weather_2020_to_2023.csv')
+
+# Filter data for June in Houston, Texas from 2020 to 2023
+filtered_data = weather_data[(weather_data['Year'].isin([2020, 2021, 2022, 2023])) & 
+                             (weather_data['Month'] == 'June')]
+
+# Display the filtered data
+print(filtered_data.head())
+```

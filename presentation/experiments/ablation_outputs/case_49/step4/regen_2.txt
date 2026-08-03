@@ -1,0 +1,15 @@
+It appears that there was an error while attempting to use OCR on a document file, likely because the provided path specifies a .docx file instead of an image format which would be suitable for OCR.
+
+Let's take another approach by using Python libraries such as `python-docx` to read and extract text from the Word document. This will allow us to correctly parse the content rather than treating it like an image file.
+
+```python
+from docx import Document
+
+doc_path = "../2023/validation/cffe0e32-c9a6-4c52-9877-78ceb4aaa9fb.docx"
+document = Document(doc_path)
+
+# Extract text from document paragraphs.
+text_from_paragraphs = "\n".join([para.text for para in document.paragraphs])
+
+print(text_from_paragraphs)
+```

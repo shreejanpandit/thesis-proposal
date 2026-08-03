@@ -1,0 +1,28 @@
+# filename: fetch_mercedes_sosa_albums.py
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Fetching the Wikipedia page for Mercedes Sosa
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Finding the discography section
+discography_section = soup.find(id='Discography')
+albums = []
+
+# Extracting the list of studio albums
+for sibling in discography_section.find_next_siblings():
+    if sibling.name == 'h2':
+        break
+    if sibling.name == 'ul':
+        albums = [li.text for li in sibling.find_all('li')]
+
+# Filtering albums released between 2000 and 2009
+studio_albums = [album for album in albums if any(year in album for year in ['2000', '2001', '2002', '2003', '2004', '2005', '2006', '2007', '2008', '2009'])]
+
+# Counting the number of studio albums
+number_of_albums = len(studio_albums)
+print(number_of_albums)
+```

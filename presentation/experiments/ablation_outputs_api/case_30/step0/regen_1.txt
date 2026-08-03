@@ -1,0 +1,30 @@
+# filename: extract_ingredients.py
+```python
+import speech_recognition as sr
+
+# Load the audio file
+audio_file = "Strawberry pie.mp3"
+
+# Initialize recognizer
+recognizer = sr.Recognizer()
+
+# Extract ingredients from audio
+with sr.AudioFile(audio_file) as source:
+    audio_data = recognizer.record(source)
+    text = recognizer.recognize_google(audio_data)
+
+# Process the recognized text to extract ingredients
+# Assuming ingredients are in a specific format in the text
+ingredients = []
+for line in text.split('\n'):
+    # Basic extraction logic (to be refined as necessary)
+    if "ingredient" in line.lower():
+        ingredient = line.split("ingredient")[-1].strip()
+        ingredients.append(ingredient)
+
+# Remove duplicates and sort
+unique_ingredients = sorted(set(ingredients))
+
+# Output the result
+print(", ".join(unique_ingredients))
+```

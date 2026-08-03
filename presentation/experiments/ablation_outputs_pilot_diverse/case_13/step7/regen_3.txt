@@ -1,0 +1,16 @@
+Let's gather additional images directly from the exhibition or related materials to analyze the visibility of hands for each of the twelve zodiac animals. I will perform a web search specifically targeting images from the 2015 Metropolitan Museum of Art exhibition to extract relevant visual data.
+
+Here is the updated code to conduct the search for images:
+
+```python
+from functions import perform_web_search
+
+query = "2015 Metropolitan Museum of Art Year of the Goat exhibition images"
+results = perform_web_search(query, count=10)
+
+# Display the search results to identify relevant image sources
+for result in results:
+    print(result['name'], result['url'], result['snippet'])
+```
+
+Let me execute this code block to find images related to the exhibition. This will help us verify which animals have a hand visible.

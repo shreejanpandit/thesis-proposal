@@ -1,0 +1,16 @@
+Before we finalize the information, I will cross-check the records from additional sources to ensure consistency and accuracy. Specifically, I will search for any updates or confirmations from reliable gaming or record-keeping websites to verify that the time of 1:48.585 by Pii remains valid as of June 7, 2023. This will help us ensure that we are relying on the most authoritative data available. 
+
+Let's execute a more focused search to confirm this world record time and gather any additional context or details regarding any recent changes. I'll use a search query: "Mario Kart 8 Deluxe Sweet Sweet Canyon 150cc world record June 2023."
+
+```python
+from functions import perform_web_search
+
+query = "Mario Kart 8 Deluxe Sweet Sweet Canyon 150cc world record June 2023"
+search_results = perform_web_search(query, count=10)
+
+# Print the search results for review
+for result in search_results:
+    print(result['name'], result['url'], result['snippet'])
+```
+
+Computer_terminal, please execute the above code to fetch updated search results for verification.

@@ -1,0 +1,62 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+In the video https://www.youtube.com/watch?v=L1vXCYZAYYM, what is the highest number of bird species to be on camera simultaneously? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Download the video from the link https://www.youtube.com/watch?v=L1vXCYZAYYM and extract frames from the video using the provided Python script.
+
+## Plan for solving the task
+1. **Install yt-dlp**: Ensure `yt-dlp` is installed.
+2. **Download Video**: Use `yt-dlp` to download the video from the provided link.
+3. **Frame Extraction**: Update the Python script with the correct path to the downloaded video and extract frames.
+
+## Output format
+- Confirmation of successful video download.
+- Confirmation of successful frame extraction with the number of frames extracted.
+
+## Constraints and conditions for completion
+- The task requires successful download of the video from the provided link.
+- The task requires successful extraction of frames from the downloaded video.
+- The output should confirm the number of frames extracted.
+
+## Updated Python Script for Frame Extraction
+```python
+import cv2
+import os
+
+def extract_frames(video_path, output_folder, interval=1):
+    if not os.path.exists(output_folder):
+        os.makedirs(output_folder)
+    
+    cap = cv2.VideoCapture(video_path)
+    
+    if not cap.isOpened():
+        print(f"Error: Cannot open video file at {video_path}")
+        return
+    
+    frame_count = 0
+    saved_count = 0
+    while True:
+        ret, frame = cap.read()
+        
+        if not ret:
+            break
+        
+        if frame_count % interval == 0:
+            frame_filename = f"{output_folder}/frame_{saved_count:04d}.jpg"
+            cv2.imwrite(frame_filename, frame)
+            saved_count += 1
+        
+        frame_count += 1
+
+    cap.release()
+    print(f"Extracted {saved_count} frames from the video.")
+
+# Update the video_path with the correct path to the downloaded video
+video_path = "/path/to/your/downloaded/video.mp4"  # e.g., "/home/user/Downloads/video.mp4"
+output_folder = "extracted_frames"
+extract_frames(video_path, output_folder)
+``` 

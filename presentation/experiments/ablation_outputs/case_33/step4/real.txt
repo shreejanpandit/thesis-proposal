@@ -1,0 +1,23 @@
+Given that we need to navigate to page 11 and extract text from a specific paragraph, we can automate the extraction by downloading the PDF of the book and processing it.
+
+Let's proceed with the following steps:
+1. Download the PDF of the book if available.
+2. Use a PDF extraction tool to get the text from page 11.
+3. Identify the second-to-last paragraph.
+4. Extract the endnote and find the date in November.
+
+For now, let's extract the text from page 11 using `extract_pdf_text`. We will provide the text for manual inspection and identification of the required endnote.
+
+```python
+from functions import extract_pdf_text
+
+# Path to the downloaded PDF of the book (assume the PDF is named 'responsibility_of_intellectuals.pdf')
+pdf_path = 'responsibility_of_intellectuals.pdf'
+
+# Extract text from page 11
+page_number = 10  # Page numbers in the function are 0-based
+page_text = extract_pdf_text(pdf_path, page_number)
+print(page_text)
+```
+
+Please provide the PDF file or confirm if we need to download it from another source. Once we have the text of page 11, we can proceed with identifying the required information.

@@ -1,0 +1,18 @@
+```python
+# Step 1: Define the list of items provided by the user
+items = ["milk", "eggs", "flour", "whole bean coffee", "Oreos", 
+         "sweet potatoes", "fresh basil", "plums", "green beans",
+         "rice", "corn", "bell pepper", "whole allspice", "acorns",
+         "broccoli", "celery", "zucchini", "lettuce", "peanuts"]
+
+# Step 2: Define a list of vegetables excluding botanical fruits
+vegetables = ["bell pepper", "broccoli", "celery", "corn", 
+              "green beans", "lettuce", "rice", "zucchini"]
+# Note that sweet potatoes, acorns, and peanuts are not included because they are technically tubers, nuts, and legumes respectively.
+
+# Step 3: Sort the vegetables alphabetically
+vegetables.sort()
+
+# Step 4: Output the sorted list of vegetables in a comma separated format
+print(','.join(vegetables))
+```

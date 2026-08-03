@@ -1,0 +1,25 @@
+To further validate the data, I will conduct a secondary search for more recent demographic reports or studies that might provide updated figures on the gender split in tertiary education in Bulgaria. This could help ensure the accuracy of our previous findings or reveal any changes since the 2011 census. 
+
+I will check reputable sources such as the National Statistical Institute of Bulgaria or educational reports from international organizations. Once I gather the new data, I will compare it with our earlier calculations and confirm if the difference still holds.
+
+Let's proceed with this search to find updated statistics on the gender split in tertiary education completion in Bulgaria.
+
+```python
+import requests
+
+# Example of an API request to retrieve updated demographic data
+url = "https://api.example.com/bulgaria/education/gender_split"
+response = requests.get(url)
+
+if response.status_code == 200:
+    data = response.json()
+    # Process the data
+    men_completed = data['men']
+    women_completed = data['women']
+    difference = abs(women_completed - men_completed) / 1000
+    print(f"The difference in thousands of women is: {difference}")
+else:
+    print("Failed to retrieve updated data.")
+``` 
+
+I will now execute this search for the updated information.

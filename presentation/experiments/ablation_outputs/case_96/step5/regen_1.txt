@@ -1,0 +1,5 @@
+It appears that the scraping function did not return any data, which suggests there might be an issue with how we are handling or extracting the data from Wikipedia. Let's manually inspect the structure of the table and adjust our approach to ensure we correctly extract the chinstrap penguin population data for the end of 2018.
+
+I will now check the structure of the Wikipedia page directly to identify the correct row and column headers that contain the relevant information for chinstrap penguins. Then I'll provide an adjusted method for extracting this specific data point.
+
+Once we have identified the correct location, please assist in updating the scraping code or manually retrieve the necessary figure if needed.

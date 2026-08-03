@@ -1,0 +1,14 @@
+To resolve the issue with downloading the video, I will provide a new approach using the `yt-dlp` command-line tool directly. This will allow us to retrieve the video and its captions without relying on the undefined function. 
+
+Here’s the updated plan:
+1. Use `yt-dlp` to download the video and captions.
+2. Analyze the captions to find the specific question "Isn't that hot?" and Teal'c's response.
+
+I will construct the command for `yt-dlp` and execute it.
+
+```sh
+# filename: download_video.sh
+yt-dlp -f best --write-auto-sub --skip-download "https://www.youtube.com/watch?v=1htKBjuUWec"
+```
+
+Let's execute this command to download the video and captions.

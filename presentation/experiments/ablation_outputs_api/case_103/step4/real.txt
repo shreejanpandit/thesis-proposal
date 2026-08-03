@@ -1,0 +1,11 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/Assist/groupchat/tmp_code_92ba2efe6ce1d1566b3123f2c869ec84.py", line 29, in <module>
+    if check_operating_hours(eatery['name']):
+  File "/home/Assist/groupchat/tmp_code_92ba2efe6ce1d1566b3123f2c869ec84.py", line 7, in check_operating_hours
+    for result in results:
+TypeError: 'NoneType' object is not iterable
+Search Result 1:
+Ballo Italian Restaurant
+https://www.balloitalian.com/
+Ballo Italian Restaurant and Social Club will bring John Tunney’s same passion to the Italian experience with intense design combinations, exceptional service and a fresh, authentic menu of Italian favorites and new creations. ... KITCHEN HOURS. Please note the bar always stays open later! Monday-Thurs. 4pm-10pm. Friday. 4pm-11pm. Saturday ...

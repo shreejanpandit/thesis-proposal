@@ -1,0 +1,24 @@
+```python
+# filename: fetch_sklearn_changelog.py
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_changelog():
+    url = 'https://scikit-learn.org/stable/whats_new/v0.19.html'  # URL for the changelog
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Find the relevant section for July 2017
+    changelog_section = soup.find('h2', string='Version 0.19').find_next('ul')
+    commands_with_bug_fixes = []
+
+    for li in changelog_section.find_all('li'):
+        if 'bug' in li.text.lower():
+            commands_with_bug_fixes.append(li.text)
+
+    return commands_with_bug_fixes
+
+# Execute the function and print the results
+bug_fixed_commands = fetch_changelog()
+print(bug_fixed_commands)
+```

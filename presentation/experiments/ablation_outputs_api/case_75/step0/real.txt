@@ -1,0 +1,23 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+On ScienceDirect, what is the difference to 3 decimal places in the sample standard deviations of the number of Reference Works in each Life Science domain compared to Health Sciences as of 2022? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Determine the difference to three decimal places in the sample standard deviations of the number of Reference Works in each Life Science domain compared to Health Sciences as of 2022 on ScienceDirect.
+
+## Plan for solving the task
+1. The Data Collection Expert will gather the data on the number of Reference Works in each Life Science domain and Health Sciences as of 2022 from ScienceDirect.
+2. The Data Analysis Expert will calculate the sample standard deviations for both Life Science domains and Health Sciences.
+3. The Checker will verify the accuracy of the data collection and calculations.
+4. Finally, the difference between the sample standard deviations will be calculated to three decimal places.
+
+## Output format
+- The difference in sample standard deviations to three decimal places.
+
+## Constraints and conditions for completion
+- Accurate data collection from ScienceDirect.
+- Correct calculation of sample standard deviations.
+- Verification of data and calculations. 

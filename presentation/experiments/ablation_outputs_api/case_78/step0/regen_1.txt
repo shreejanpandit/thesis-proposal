@@ -1,0 +1,18 @@
+To identify the author who influenced the neurologist's belief in "endopsychic myths" as discussed in chapter 2 of the book with DOI 10.1353/book.24372, I will access the text and analyze the relevant chapter. Please hold on while I retrieve the necessary information.
+
+```python
+import requests
+
+# Accessing the book using the DOI
+doi = "10.1353/book.24372"
+url = f"https://doi.org/{doi}"
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    content = response.text
+else:
+    content = None
+
+content
+```

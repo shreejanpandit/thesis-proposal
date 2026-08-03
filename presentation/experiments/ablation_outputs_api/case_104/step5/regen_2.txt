@@ -1,0 +1,13 @@
+Let's proceed by establishing a clearer understanding of the operations in your original code that lead to the exit code 1 and the "unknown language unknown" message. 
+
+I recommend using the template provided previously and integrating the specific segment of your code that is suspected to cause the issue. This will allow us to isolate the error effectively.
+
+If you haven't already, make sure to follow these steps:
+
+1. Identify the specific code section that produces the error.
+2. Integrate that section into the `try` block of the provided template.
+3. Execute the modified script and carefully observe the output.
+
+This targeted approach will yield more detailed error messages, helping us identify the underlying issue. Once you run the updated script, please share the output. This will enable us to assist you more effectively. 
+
+If you're ready to proceed with this plan, please confirm, or let me know if you have a specific code snippet you'd like to analyze directly.

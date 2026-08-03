@@ -1,0 +1,5 @@
+The execution of the corrected code returned the expected output, indicating that the handling of unsupported languages is functioning as intended. The error message "Error: unsupported language provided." confirms that the code gracefully manages inputs that are not within the predefined list of supported languages.
+
+Given the successful execution and correct handling of the error, I will document this result and conclude the validation process as the task is completed satisfactorily.
+
+TERMINATE.

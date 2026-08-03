@@ -1,0 +1,25 @@
+```python
+import requests
+
+# Define the search query
+query = "Girls Who Code percentage of women computer scientists change over time"
+
+# Execute the search
+response = requests.get(f"https://api.bing.microsoft.com/v7.0/search?q={query}",
+                        headers={"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"})
+
+# Parse the response
+data = response.json()
+
+# Extract relevant information
+results = data.get('webPages', {}).get('value', [])
+years_taken = None
+
+# Look for specific data in the results
+for result in results:
+    if 'years' in result['snippet']:
+        years_taken = result['snippet']
+        break
+
+print(years_taken)
+```

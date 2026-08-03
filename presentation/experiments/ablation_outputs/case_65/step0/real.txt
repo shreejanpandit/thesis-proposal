@@ -1,0 +1,20 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+In the 2018 VSCode blog post on replit.com, what was the command they clicked on in the last video to remove extra lines? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the command clicked on in the last video of the 2018 VSCode blog post on replit.com to remove extra lines.
+
+## Plan for solving the task
+1. Analyze the 2018 VSCode blog post on replit.com.
+2. Watch the last video in the blog post carefully.
+3. Identify and note down the command clicked on to remove extra lines.
+
+## Output format
+Provide the exact command clicked on in the last video to remove extra lines.
+
+## Constraints and conditions for completion
+- The command must be accurately identified from the last video in the 2018 VSCode blog post on replit.com. 

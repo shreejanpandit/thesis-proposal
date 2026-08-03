@@ -1,0 +1,27 @@
+Based on the information provided by the BiblicalScholar_Expert and MiddleEasternHistory_Expert, we have identified that Susa is the first place mentioned by name in the Book of Esther (NIV) and Amir-Abbas Hoveyda was the Prime Minister of Iran in April 1977. To verify this result, I will cross-reference these facts with historical records.
+
+Let's proceed to validate this information.
+I will use a Python script with requests library to search for reliable sources that confirm Mr. Amir-Abbas Hoveyda served as the Prime Minister of Iran from January 1965 until August 1977.
+
+```python
+# filename: verify_historian_info.py
+import requests
+
+base_url = 'https://en.wikipedia.org/w/api.php'
+
+params = {
+    'action': 'query',
+    'format': 'json',
+    'prop': 'revisions',
+    'titles': 'Amir-Abbas_Hoveyda',
+    'rvprop': 'content'
+}
+
+response = requests.get(base_url, params=params)
+data = response.json()
+
+pages = list(data['query']['pages'].values())[0]
+page_content = pages['revisions'][0]['*']
+
+print(page_content)
+```

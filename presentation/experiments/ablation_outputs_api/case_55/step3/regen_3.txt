@@ -1,0 +1,19 @@
+[Step 3 | WebServing_Expert]
+Accessing the linked paper referenced in the Universe Today article to confirm the NASA award number for R. G. Arendt. 
+
+# Action
+1. Locate the link to the research paper at the bottom of the article.
+2. Open the link to review the acknowledgments or funding section for the NASA award number.
+
+# Code to fetch the paper link
+import requests
+from bs4 import BeautifulSoup
+
+# Fetch the article
+url = "https://www.universetoday.com/161812/there-are-hundreds-of-mysterious-filaments-at-the-center-of-the-milky-way/"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the paper link
+paper_link = soup.find('a', text='link to the paper')['href'] if soup.find('a', text='link to the paper') else None
+paper_link

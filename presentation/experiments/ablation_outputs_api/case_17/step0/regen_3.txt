@@ -1,0 +1,19 @@
+The longest-lived vertebrate is the Greenland shark, which is indeed named after Greenland. Research indicates that these sharks can live for several centuries, with estimates suggesting some individuals may be over 400 years old. 
+
+To proceed with the user’s request regarding the 2020 estimated population of Greenland, I will now look up the latest population data. This involves verifying the latest figures available for the population of Greenland as of January 1, 2021, to the nearest thousand. 
+
+Let's execute a search for the 2020 population data for Greenland. 
+
+```python
+import requests
+
+def get_greenland_population():
+    url = "https://restcountries.com/v3.1/name/greenland"
+    response = requests.get(url)
+    data = response.json()
+    population = data[0]['population']
+    return round(population / 1000) * 1000  # rounding to the nearest thousand
+
+greenland_population = get_greenland_population()
+greenland_population
+```

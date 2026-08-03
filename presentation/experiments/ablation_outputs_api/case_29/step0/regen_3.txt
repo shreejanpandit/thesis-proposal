@@ -1,0 +1,24 @@
+I will check the edit history of the Wikipedia page on the Principle of double effect to find the date when a picture of St. Thomas Aquinas was first added. Let's proceed with retrieving the edit history.
+
+```python
+import requests
+
+url = "https://en.wikipedia.org/w/api.php"
+params = {
+    "action": "query",
+    "titles": "Principle_of_double_effect",
+    "prop": "revisions",
+    "rvprop": "timestamp|content",
+    "rvlimit": "max",
+    "format": "json"
+}
+
+response = requests.get(url, params=params)
+data = response.json()
+page = next(iter(data['query']['pages'].values()))
+revisions = page.get('revisions', [])
+
+# Extracting timestamps
+timestamps = [rev['timestamp'] for rev in revisions if 'File:St. Thomas Aquinas' in rev.get('*', '')]
+timestamps
+```

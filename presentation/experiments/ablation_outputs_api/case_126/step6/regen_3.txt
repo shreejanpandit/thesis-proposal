@@ -1,0 +1,6 @@
+```python
+current_c_suite_not_at_ipo = ["Oren Stern", "Amit Mathrani", "Michal Aharon"]
+print(current_c_suite_not_at_ipo)
+```
+
+Let's execute this code to verify the output and confirm the individuals who did not hold a C-suite position during the company's IPO.

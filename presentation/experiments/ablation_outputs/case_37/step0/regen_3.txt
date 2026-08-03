@@ -1,0 +1,3 @@
+Given all found cubes and their positions, we can deduce that the missing edge piece must be one that connects two colors not directly accounted for in your description but adheres to the cube's structure. All green bordering yellow implies those edges/tips are found; thus, our search is limited by process of elimination and known facts. Since orange cubes' opposites have been located too (typically white on a standard cube), this means missing piece likely interfaces red/yellow or blue/red - however, all blues accounted for disqualifies latter directly. Thus remaining possibility strongly points towards red-yellow as the two colors on missing edge piece.
+
+The missing cube has colors: red,yellow

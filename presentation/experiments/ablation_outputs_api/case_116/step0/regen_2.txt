@@ -1,0 +1,16 @@
+```python
+# filename: analyze_housing_data.py
+import pandas as pd
+
+# Load the dataset
+data = pd.read_csv('queen_anne_housing_data.csv')
+
+# Filter for Single Family houses sold in January 2023
+january_sales = data[(data['Property Type'] == 'Single Family') & 
+                     (data['Sale Date'].str.startswith('2023-01'))]
+
+# Find the lowest sale price
+lowest_price = january_sales['Sale Price'].min()
+
+print(lowest_price)
+```

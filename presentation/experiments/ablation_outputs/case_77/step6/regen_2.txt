@@ -1,0 +1,67 @@
+Given that we have successfully downloaded and extracted frames from the video, the next step is to analyze these frames for bird species detection. However, analyzing all 3014 frames manually would be impractical and time-consuming. Instead, I will suggest a Python script utilizing image processing libraries like OpenCV or TensorFlow with pre-trained models for object detection.
+
+The plan involves:
+- Loading each frame.
+- Using an AI model to detect birds in each frame.
+- Keeping track of the number of unique bird species detected simultaneously across frames.
+- Outputting the highest number of bird species detected at once.
+
+I'll provide a Python script that automates this process. Let's proceed with this plan:
+
+```python
+# filename: bird_species_detector.py
+import cv2
+from tensorflow.keras.applications import MobileNetV2, imagenet_utils
+from tensorflow.keras.preprocessing.image import img_to_array
+from imutils.object_detection import non_max_suppression as nms
+
+# Load the pre-trained model for object detection
+model = MobileNetV2(weights="imagenet")
+
+def detect_birds(image_path):
+    # Preprocess image and make predictions
+    image = cv2.imread(image_path)
+    image_copy = image.copy()
+    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    image = cv2.resize(image, (224, 224))
+    image = img_to_array(image)
+    
+    # Scale input and make predictions
+    image /= 255.0
+    preds = model.predict(img_to_array([image]))
+    results = imagenet_utils.decode_predictions(preds)[0]
+    
+    birds_detected = []
+    for (_, label, prob) in results:
+        if "bird" in label.lower():
+            birds_detected.append((label, prob))
+    
+    return image_copy, birds_detected
+
+def analyze_frames(folder_path):
+    species_count = {}
+    max_species_on_camera = 0
+    
+    # Iterate through each frame
+    for filename in os.listdir(folder_path):
+        filepath = os.path.join(folder_path, filename)
+        
+        if not os.path.isfile(filepath) or not filepath.endswith('.jpg'):
+            continue
+        
+        image, detected_birds = detect_birds(filepath)
+        
+        unique_species = set()
+        for species, _ in detected_birds:
+            unique_species.add(species.lower())
+            
+        # Update the maximum number of bird species
+        max_species_on_camera = max(max_species_on_camera, len(unique_species))
+    
+    return max_species_on_camera
+
+# Define path to extracted frames folder and run analysis
+frames_folder_path = "extracted_frames"
+max_birds = analyze_frames(frames_folder_path)
+print(f"The highest number of bird species detected simultaneously is {max_birds}.")
+```

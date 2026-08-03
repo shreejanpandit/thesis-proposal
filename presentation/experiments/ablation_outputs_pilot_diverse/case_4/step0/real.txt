@@ -1,0 +1,22 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+I’m thinking about selling my home, so I want to learn more about how homes in my area sold recently. I live in Pearl City, Hawaii, which is on the island of Oahu. I know two homes near me that sold in 2022 were 2072 Akaikai Loop, and 2017 Komo Mai Drive. Find which of those homes sold for more in 2022, and tell me how much it sold for. Don’t put commas or decimal places in the answer. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Find out which of the two homes, 2072 Akaikai Loop or 2017 Komo Mai Drive in Pearl City, Hawaii, sold for more in 2022, and provide the sale price without commas or decimal places.
+
+## Plan for solving the task
+1. The real estate analyst will gather recent sales data for the two specified homes in Pearl City, Hawaii.
+2. The data analyst will extract and verify the sales data for accuracy.
+3. The checker will ensure the accuracy of the information and confirm which home sold for more and the exact sale price.
+
+## Output format
+- The address of the home that sold for more.
+- The sale price of the home that sold for more without commas or decimal places.
+
+## Constraints and conditions for completion
+- The information must be accurate and verified.
+- The sale price should be provided without commas or decimal places. 

@@ -1,0 +1,12 @@
+From the search result, it's clear that Fubo went public in 2020. Let me proceed to gather information about the joining years of the current members of Fubo's Management Team.
+
+Next step: Gather the names and joining years of the current members of Fubo's Management Team who joined in 2020 or close to it, specifically focusing on those who might have joined exactly during the IPO year. I will perform another web search for this information.
+
+```python
+from functions import perform_web_search
+
+query = "Fubo management team joining dates"
+results = perform_web_search(query, count=1)
+
+print(results)
+```

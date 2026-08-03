@@ -1,0 +1,29 @@
+It seems that there are no entries for Blu-Rays in the DataFrame based on the current filtering criteria, which led to an out-of-bounds error when attempting to access the first entry of the filtered DataFrame.
+
+Let's adjust our approach to ensure we correctly identify and filter Blu-Ray entries before proceeding with finding the oldest one. I will provide the updated code block for this purpose:
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame, skipping the first two rows and using the third row as the header
+df = pd.read_excel(file_path, skiprows=2)
+
+# Display all column names to understand the structure of the DataFrame
+print(df.columns)
+
+# Filter the DataFrame to include only Blu-Ray entries with non-null year values
+blu_ray_df = df[(df['Platform'] == 'Blu-Ray') & (pd.notnull(df['Year']))]
+
+# Sort the filtered records by 'Year' to find the oldest Blu-Ray
+oldest_blu_ray = blu_ray_df.sort_values(by='Year').iloc[0] if not blu_ray_df.empty else None
+
+if oldest_blu_ray is not None:
+    # Extract the title of the oldest Blu-Ray
+    oldest_blu_ray_title = oldest_blu_ray['Title']
+    print("The title of the oldest Blu-Ray recorded in the inventory is:", oldest_blu_ray_title)
+else:
+    print("There are no Blu-Ray entries with a valid year.")
+```

@@ -1,0 +1,37 @@
+To ensure we have thoroughly verified the data regarding Amphiprion ocellaris as a nonnative species, I will create a Python script that automates the retrieval of the zip codes from the USGS database. This will allow us to confirm the accuracy of the previously identified locations and potentially uncover any additional zip codes. 
+
+Here’s the plan for the script:
+1. Access the USGS API or scrape the necessary web pages to gather information on Amphiprion ocellaris.
+2. Filter the data for occurrences before the year 2020.
+3. Extract and compile the zip codes into a list.
+4. Print the results in the required format.
+
+I will now provide the code for this task. 
+
+```python
+# filename: fetch_nonnative_zipcodes.py
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_zip_codes():
+    url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Assuming there is a section in the HTML that contains the zip codes
+    zip_codes = []
+    for row in soup.find_all("tr"):  # Adjust based on actual HTML structure
+        cells = row.find_all("td")
+        if len(cells) > 0:
+            date = cells[0].get_text()
+            if "before 2020" in date:  # Placeholder for actual date check
+                zip_code = cells[1].get_text()  # Adjust index based on actual structure
+                zip_codes.append(zip_code)
+    
+    return list(set(zip_codes))  # Remove duplicates
+
+zip_codes = fetch_zip_codes()
+print(', '.join(zip_codes))
+```
+
+Please execute this code to gather the necessary zip code information. This will help us ensure our findings are accurate and complete.

@@ -1,0 +1,29 @@
+We need to fetch the C++ source code from the URL: `https://rosettacode.org/wiki/Sorting_algorithms/Quicksort`
+
+Next steps:
+1. Fetch the C++ code from the given URL.
+2. Compile and run the C++ code with the array [35, 12, 8, 99, 21, 5].
+3. Return the sum of the third and fifth integers in the sorted list.
+
+Let's proceed to fetch the C++ code first. Here’s a Python script to do that.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate the C++ code segment
+code_section = soup.find('pre', class_='cpp')
+cpp_code = code_section.get_text()
+
+# Save the C++ code to a file
+with open('quicksort.cpp', 'w') as file:
+    file.write(cpp_code)
+
+print("C++ code fetched and saved to quicksort.cpp")
+```
+
+Let’s execute this script to fetch and save the C++ code to a file.

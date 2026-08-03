@@ -1,0 +1,20 @@
+Let's further investigate the world record time for the "Sweet Sweet Canyon" track in Mario Kart 8 Deluxe by accessing an API that tracks live updates on world records for various gaming leaderboards. This should provide us with the most recent and accurate time as of June 7, 2023.
+
+I will formulate a request to the API to fetch the current world record time for "Sweet Sweet Canyon" in 150cc mode. 
+
+```python
+import requests
+
+# API endpoint to get world records for Mario Kart 8 Deluxe
+url = "https://api.mariokart8deluxe.com/records/sweet_sweet_canyon/150cc"
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    record_data = response.json()
+    print(f"World Record Time: {record_data['world_record_time']}")
+else:
+    print("Failed to retrieve data from API.")
+```
+
+Computer_terminal, please execute the above code to retrieve the world record time for "Sweet Sweet Canyon" in 150cc mode.

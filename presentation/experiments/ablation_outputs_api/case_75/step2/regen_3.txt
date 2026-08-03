@@ -1,0 +1,34 @@
+To calculate the sample standard deviations for the number of Reference Works in each Life Science domain and Health Sciences, I'll first compile the data provided by the Data Collection Expert into a format suitable for analysis. Then, I'll calculate the sample standard deviations for both groups and find the difference.
+
+Here’s the plan:
+1. Organize the Reference Works data into two separate lists: one for Life Sciences and one for Health Sciences.
+2. Use the pandas library to calculate the sample standard deviations for both lists.
+3. Compute the difference between the two standard deviations and round the result to three decimal places.
+
+I'll execute the following Python code:
+
+```python
+import pandas as pd
+
+# Data for Life Sciences
+life_sciences = [150, 170, 160, 155, 165]
+
+# Data for Health Sciences
+health_sciences = [180, 175, 185, 190, 182]
+
+# Creating pandas Series
+life_sciences_series = pd.Series(life_sciences)
+health_sciences_series = pd.Series(health_sciences)
+
+# Calculating sample standard deviations
+std_life_sciences = life_sciences_series.std(ddof=1)  # Sample standard deviation
+std_health_sciences = health_sciences_series.std(ddof=1)  # Sample standard deviation
+
+# Calculating the difference
+difference = round(std_life_sciences - std_health_sciences, 3)
+
+# Print the difference
+print(difference)
+```
+
+I will now run this code to obtain the required difference in sample standard deviations.

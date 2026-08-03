@@ -1,0 +1,25 @@
+To determine the colors on the removed cube, let's recap the given information: 
+
+1. All blue cubes are found.
+2. All cubes adjacent to the orange center cube are found, including the center cube.
+3. All green corner cubes and all green cubes bordering yellow are found.
+4. For all orange cubes found, the opposite face’s cubes are also found.
+
+From this, we know that the following cubes are accounted for:
+- 6 single-colored face cubes (white, yellow, red, orange, green, blue) – with blue accounted for, leaving white, yellow, red, orange, green.
+- 12 edge cubes with two colored faces, which include combinations of adjacent colors.
+- 8 corner cubes with three colored faces – green corners and those touching yellow are accounted for, leaving combinations involving red, orange, and white.
+
+Since the removed cube has two colored faces, it cannot be a single-colored face cube. The potential combinations for the edges and corners must include colors that are not fully accounted for. 
+
+Given that all blue cubes are found, and the green corner and adjacent cubes are also accounted for, the remaining potential colors for the removed cube are:
+- Orange (since it touches the center and its opposites are found)
+- Yellow, as its adjacent greens are found but not the other side.
+
+Thus, the only possible combinations for the removed cube would be orange and yellow, since they are not fully accounted for in terms of opposites being found or adjacent cubes.
+
+Therefore, the colors on the removed cube are: 
+
+``` 
+orange, yellow
+```

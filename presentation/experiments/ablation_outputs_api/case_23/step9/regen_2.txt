@@ -1,0 +1,24 @@
+[Step 9 | Church_Historian_Expert]
+Now that we have the relevant information about the portrait, I will research the consecrators and co-consecrators of the subject when they were made a bishop. 
+
+Based on the previous findings, I will identify the key figures involved in the consecration process. I will compile a list of these individuals and then determine which one of them never became pope. 
+
+Let me summarize the details about the consecrators and co-consecrators:
+
+1. **Identify the consecrators and co-consecrators of the bishop**: 
+   - I will perform a search for the consecrators of the subject based on their historical records.
+
+2. **Verify which of these individuals never became pope**: 
+   - Once I gather the names, I will cross-reference them with historical papal records to identify the correct individual.
+
+I will proceed with gathering the information on the consecrators and co-consecrators now.
+
+```python
+# Searching for the consecrators and co-consecrators of the identified bishop
+bishop_name = "NAME_OF_THE_BISHOP"  # Replace with the actual name of the bishop identified from the portrait
+search_query = f"consecrators and co-consecrators of {bishop_name} bishop history"
+consecrator_results = perform_web_search(search_query)
+print(consecrator_results)
+```
+
+Please execute the code to gather the necessary information about the consecrators and co-consecrators of the bishop. Once I have that, I can proceed to identify the one who never became pope.

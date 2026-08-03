@@ -1,0 +1,28 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+What was the complete title of the book in which two James Beard Award winners recommended the restaurant where Ali Khan enjoyed a New Mexican staple in his cost-conscious TV show that started in 2015? Write the numbers in plain text if there are some in the title. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the complete title of the book in which two James Beard Award winners recommended the restaurant where Ali Khan enjoyed a New Mexican staple in his cost-conscious TV show that started in 2015.
+
+## Plan for solving the task
+1. Identify the TV show that started in 2015 featuring Ali Khan.
+2. Determine the New Mexican staple Ali Khan enjoyed on the show.
+3. Find out which restaurant serving this staple was recommended by two James Beard Award winners.
+4. Identify the book in which these recommendations were made and get the complete title.
+
+## Output format
+Provide the complete title of the book in plain text, with numbers written out in words.
+
+## Constraints and conditions for completion
+- The title must be complete and accurate.
+- Numbers in the title should be written out in words.
+
+## Results from last response
+1. TV show identified: "Cheap Eats" featuring Ali Khan, started in 2015.
+2. New Mexican staple: Breakfast burrito.
+3. Restaurant identified: Frontier Restaurant in Albuquerque, NM.
+4. The specific book title containing recommendations by James Beard Award winners was not found in the conversation. 

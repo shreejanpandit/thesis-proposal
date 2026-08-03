@@ -1,0 +1,27 @@
+{
+  "case": 99,
+  "gt_step": 2,
+  "gt_agent": "Verification_Expert",
+  "candidates": [
+    {
+      "step": 4,
+      "agent": "Ticket_Pricing_Expert",
+      "deviation": 4.35585047827549
+    },
+    {
+      "step": 0,
+      "agent": "Ticket_Pricing_Expert",
+      "deviation": 3.5099559310343333
+    },
+    {
+      "step": 2,
+      "agent": "Verification_Expert",
+      "deviation": 2.9424197843240205
+    }
+  ],
+  "judge_raw": "{\"step\": 0, \"agent\": \"Ticket_Pricing_Expert\"}",
+  "pred": {
+    "step": 0,
+    "agent": "Ticket_Pricing_Expert"
+  }
+}

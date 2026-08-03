@@ -1,0 +1,13 @@
+# filename: data_extraction.py
+import pandas as pd
+
+# Load the Excel file into a DataFrame
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+df = pd.read_excel(file_path)
+
+# Extract necessary columns: vendor name, monthly revenue, rent, and type
+required_columns = ['Vendor Name', 'Monthly Revenue', 'Rent', 'Type']
+data = df[required_columns]
+
+# Display the first few rows of the DataFrame to verify extraction
+print(data.head())

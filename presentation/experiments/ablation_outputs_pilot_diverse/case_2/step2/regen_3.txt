@@ -1,0 +1,16 @@
+```python
+import pandas as pd
+
+# Load the dataset of athletes participating in the 1928 Summer Olympics
+# Assuming there is a CSV file named 'olympics_1928_athletes.csv' with columns: 'Country' and 'Athletes'
+data = pd.read_csv('olympics_1928_athletes.csv')
+
+# Finding the country with the least number of athletes
+least_athletes = data.loc[data['Athletes'].idxmin()]
+
+# If there are ties, sort alphabetically and select the first
+country_with_least_athletes = data[data['Athletes'] == least_athletes['Athletes']].sort_values(by='Country').iloc[0]
+
+# Outputting the IOC code of that country
+print(country_with_least_athletes['Country'])
+```

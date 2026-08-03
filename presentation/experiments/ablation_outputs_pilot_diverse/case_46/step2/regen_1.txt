@@ -1,0 +1,28 @@
+To validate the conclusion drawn by the Behavioral_Expert, I will simulate a scenario where the responses of the residents are recorded and analyzed programmatically. This will help ensure the logical reasoning is sound. I will create a Python script that models the residents' responses and checks for consistency based on the number of assumed vampires. 
+
+```python
+# filename: validate_vampire_count.py
+
+def validate_vampire_count(resident_count, vampire_count):
+    # All residents claim "At least one of us is a human."
+    # If there are vampires, their statement should be false.
+    humans = resident_count - vampire_count
+    
+    if vampire_count > 0:
+        # If there are vampires, the statement must be false
+        if humans < 1:
+            return "Inconsistent: Vampires cannot say there are humans."
+    else:
+        # If there are no vampires, the statement is true
+        return "Consistent: All are humans."
+
+    return "Validation complete."
+
+# Test with 100 residents and 0 vampires
+result = validate_vampire_count(100, 0)
+print(result)
+```
+
+I will execute this script to confirm the validity of the conclusion that there are no vampires in the village of Șirnea. The expected outcome should reinforce the claim made by the Behavioral_Expert. 
+
+Please execute the code to validate the findings.

@@ -1,0 +1,63 @@
+[Step 1 | Computer_terminal]
+Following the instructions provided, obtaining an API token for accessing the Wikimedia API involves setting up OAuth 2.0 credentials on meta.wikimedia.org as mentioned in the search results. However, for simplicity and direct access without setting up OAuth 2.0 credentials, we can use a Personal API Token.
+
+Let's proceed to obtain a Personal API Token via Special:OAuthTool.
+Go to https://en.wikipedia.org/w/index.php?title=Special%3AOAuthTools&action=login
+
+Please log in with your Wikipedia account and then visit the link provided above to generate a personal access token. Once you have the token, please replace `'YOUR_ACCESS_TOKEN'` in the code with your actual token.
+
+After obtaining the token, rerun the updated script:
+```python
+import requests
+import json
+
+def get_page_edits(title, start_date, end_date, token):
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date
+    }
+    
+    # Use the token for authentication
+    headers = {
+        'Authorization': f'Bearer {token}'
+    }
+
+    response = requests.get(url, headers=headers, params=params)
+    if not response.ok:
+        raise ValueError(f"Error in API request: Status code {response.status_code}. Response text: {response.text}")
+
+    data = response.json()
+
+    if 'query' not in data:
+        raise ValueError("API response does not contain 'query' key. Please check the API request and token.")
+
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+    token = 'YOUR_ACCESS_TOKEN'  # Replace this with your actual API token
+
+    total_edits = 0
+    more_edits = True
+    while more_edits:
+        count = get_page_edits(title, start_date, end_date, token)
+        total_edits += count
+        if count < 500:  # If less than 500 edits are fetched, there are no more edits.
+            more_edits = False
+
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```

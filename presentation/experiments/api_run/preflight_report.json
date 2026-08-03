@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-07-27T15:32:27.296834+00:00",
+  "mode": "full",
+  "prompt_version": "1.0",
+  "model": "gpt-4o-mini",
+  "budget_usd": 4.5,
+  "issues": [],
+  "counts": {
+    "cases": 126,
+    "agent_steps": 796,
+    "terminal_steps": 303,
+    "api_calls": 3297
+  },
+  "cost_estimate": {
+    "calls": 3297,
+    "input_tokens_est": 8367219,
+    "output_tokens_est": 978631,
+    "cost_usd_est": 1.84
+  },
+  "ok": true
+}

@@ -1,0 +1,31 @@
+[Step 2 | WebServing_Expert]
+Now that we have located the first citation reference link on Carl Nebel's Wikipedia page, I will follow the link to the Museum of Fine Arts, Houston (MFAH) collection page. I will check for the relevant image and confirm that it is suitable for Optical Character Recognition (OCR). 
+
+Executing the following steps to ensure we gather the correct image:
+
+1. Fetch the webpage content from the MFAH collection page.
+2. Locate the image associated with Carl Nebel on that page.
+3. Verify that the image URL points directly to a valid image file for OCR.
+
+Here is the code to fetch the webpage and extract the image URL:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the MFAH collection page
+page_url = "https://emuseum.mfah.org/people/8856/carl-nebel"
+
+# Fetch the webpage content
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first image URL on the page (assuming it's the required image)
+image_tag = soup.find('img')
+
+# Print the image source URL
+image_url = image_tag['src'] if image_tag else None
+print(image_url)
+```
+
+Let's execute this code to retrieve the image URL.

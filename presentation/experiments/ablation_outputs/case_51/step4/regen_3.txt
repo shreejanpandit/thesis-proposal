@@ -1,0 +1,37 @@
+Given the new task, I need to find and return EC numbers for two specific chemicals used in virus testing methods mentioned in a paper from 2016 about SPFMV and SPCSV in Pearl Of Africa.
+
+To accomplish this task, I will:
+1. Look up scholarly articles or databases containing information relevant to the query.
+2. Identify the correct paper that discusses these viruses and their testing methods within the context of the Pearl Of Africa from 2016.
+3. Extract the EC numbers of chemicals used for virus testing as stated in this document.
+
+Since I lack direct access to external documents, I'll need to proceed with writing code to automate data processing if relevant details are provided in a structured format such as CSV or JSON. In cases like these where we need specific information from an external source (like a database or PDF file), the Computer_terminal would usually fetch that information first.
+
+Let me assume for now that all necessary information is provided and start preparing code to extract EC numbers based on given criteria.
+```sh
+# Assuming that relevant data is available in structured format, e.g., CSV or JSON:
+# filename: chemicals.csv
+
+import pandas as pd
+
+def get_ec_numbers(filename):
+    # Load the dataset
+    df = pd.read_csv(filename)
+    
+    # Filter rows with specific virus names and year
+    filtered_df = df[(df['Virus'].isin(['SPFMV', 'SPCSV'])) & (df['Year'] == 2016)]
+    
+    # Get unique chemicals used for testing in the region "Pearl Of Africa"
+    chemicals_used = set(filtered_df[filtered_df['Region'] == 'Pearl Of Africa']['Chemical'])
+    
+    # Order chemicals alphabetically
+    sorted_chemicals = sorted(list(chemicals_used))
+    
+    # Extract EC numbers of these chemicals
+    ec_numbers = [str(df[df['Chemical'] == chem]['EC_Number'].values[0]) for chem in sorted_chemicals]
+    
+    return ';'.join(ec_numbers)
+
+# Assuming the file 'chemicals.csv' exists and contains necessary columns.
+print(get_ec_numbers('chemicals.csv'))
+```

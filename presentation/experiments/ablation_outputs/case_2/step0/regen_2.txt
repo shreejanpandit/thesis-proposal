@@ -1,0 +1,20 @@
+To address this question accurately, I will load the CSV file containing data about athletes at the 1928 Summer Olympics and filter it to extract information on country-wise athlete participation. Subsequently, I'll identify the country with the least number of athletes, considering alphabetical order in case of a tie. Let's proceed by fetching the required dataset.
+
+Let me assume we have a CSV file named `athletes_1928.csv` available locally or accessible through an URL for this purpose. Here’s how I plan to execute the analysis:
+
+1. Load the dataset.
+2. Filter down to entries relevant for 1928 Summer Olympics.
+3. Count athletes per country, using IOC codes.
+4. Identify countries with minimum count and sort alphabetically if there's a tie.
+
+Let's start by loading the data from `athletes_1928.csv`:
+
+```python
+import pandas as pd
+
+# Load dataset into DataFrame
+df = pd.read_csv('athletes_1928.csv')
+
+# Displaying first few rows to understand structure
+print(df.head())
+```

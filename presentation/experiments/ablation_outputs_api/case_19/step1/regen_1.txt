@@ -1,0 +1,23 @@
+```python
+# filename: categorize_vegetables.py
+
+# List of items provided by the user
+items = [
+    "milk", "eggs", "flour", "whole bean coffee", "Oreos", 
+    "sweet potatoes", "fresh basil", "plums", "green beans", 
+    "rice", "corn", "bell pepper", "whole allspice", "acorns", 
+    "broccoli", "celery", "zucchini", "lettuce", "peanuts"
+]
+
+# List of vegetables based on botanical classifications
+vegetables = [
+    "sweet potatoes", "green beans", "corn", "bell pepper", 
+    "broccoli", "celery", "zucchini", "lettuce"
+]
+
+# Extracting the vegetables from the provided items
+vegetable_list = sorted([item for item in items if item in vegetables])
+
+# Printing the result
+print(", ".join(vegetable_list))
+```

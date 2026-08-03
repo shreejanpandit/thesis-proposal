@@ -1,0 +1,31 @@
+# filename: sales_data_query.py
+```python
+import requests
+
+# Define the addresses and the year for the sales data query
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+year = 2022
+
+# URL for a hypothetical real estate API that provides sales data
+api_url = "https://api.realestate.com/sales_data"
+
+# Query the API for sales data
+response = requests.get(api_url, params={"addresses": addresses, "year": year})
+
+# Check if the response is successful
+if response.status_code == 200:
+    sales_data = response.json()
+    # Extract the sale prices for the specified addresses
+    sale_price_akaikai = sales_data['data'][0]['sale_price']
+    sale_price_komo_mai = sales_data['data'][1]['sale_price']
+    
+    # Determine which home sold for more
+    if sale_price_akaikai > sale_price_komo_mai:
+        print("2072 Akaikai Loop")
+        print(sale_price_akaikai)
+    else:
+        print("2017 Komo Mai Drive")
+        print(sale_price_komo_mai)
+else:
+    print("Error retrieving sales data.")
+```

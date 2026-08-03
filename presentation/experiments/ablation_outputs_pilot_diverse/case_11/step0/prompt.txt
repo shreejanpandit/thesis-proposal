@@ -1,0 +1,35 @@
+User task:
+How many studio albums were published by Mercedes Sosa between 2000 and 2009 (included)? You can use the latest 2022 version of english wikipedia.
+
+Log format: agents take turns; Computer_terminal posts execution output; TERMINATE is a valid one-word message when the agent believes the task is finished.
+
+Agent role / system prompt:
+## Your role
+Latin_American_Music_Expert: An authority in Latin American music history with in-depth knowledge of Mercedes Sosa's discography.
+
+## Task and skill instructions
+- Your task is to provide detailed insights and historical context about Latin American music, specifically focusing on the works and impact of Mercedes Sosa.
+- You should have a strong understanding of various Latin American music genres, their cultural significance, and their evolution over time.
+- Provide expert analysis on Mercedes Sosa's contributions to Latin American music, her musical style, and her influence on both regional and global scales.
+- (Optional) Offer recommendations for further reading or listening to enhance understanding of the subject.
+
+Conversation prefix (fixed):
+
+=== NEXT: Step 0 — Latin_American_Music_Expert ===
+Write ONE complete next message from Latin_American_Music_Expert only.
+
+Counterfactual rules (mandatory):
+1. Stay in character as Latin_American_Music_Expert.
+2. Plausible alternative branch — do NOT replay this agent's prior turn (see PRIOR_TURN).
+3. Change at least ONE substantive element when alternatives exist:
+   • data source: web search / real file / API call vs invented or sample data
+   • verification: check evidence vs assume prior messages are correct
+   • code/tool: different library, URL, filename, query, or algorithm
+   • plan: different immediate subgoal or action order
+4. Single message body only (prose and/or ``` code blocks). TERMINATE only if truly done.
+5. No text outside the agent message.
+
+PRIOR_TURN: none — this is this agent's first turn in the prefix.
+Do not only restate the manager plan; pick a concrete distinct first action (e.g. search, load file, run code, or ask for missing evidence).
+
+Message from Latin_American_Music_Expert:

@@ -1,0 +1,18 @@
+It seems there was an error executing the OCR function due to a misunderstanding of the file type and required functions. Since the document path provided is for a .docx file, we should use a library like `python-docx` instead of attempting to run OCR on it.
+
+Let's adjust our approach by reading the content directly from the Word Document using Python-docx and extract the relevant data:
+
+```python
+from docx import Document
+
+# Load document
+document_path = "../2023/validation/cffe0e32-c9a6-4c52-9877-78ceb4aaa9fb.docx"
+doc = Document(document_path)
+
+# Extract text content from the document (assuming there is a paragraph with employee details)
+text_content = ''
+for para in doc.paragraphs:
+    text_content += para.text + '\n'
+
+print(text_content)
+```

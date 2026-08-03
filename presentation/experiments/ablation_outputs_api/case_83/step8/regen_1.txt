@@ -1,0 +1,27 @@
+# Step 2: Confirming the correct URL for the USGS Nonindigenous Aquatic Species database.
+
+I will locate the correct URL for the USGS Nonindigenous Aquatic Species database and download the dataset. The dataset should be in CSV format and contain the relevant data regarding nonindigenous crocodiles in Florida. 
+
+### Plan:
+1. Find the correct URL for the dataset.
+2. Download the dataset using the confirmed URL.
+
+Here's the code to download the dataset directly:
+
+```python
+import requests
+
+# URL for the USGS Nonindigenous Aquatic Species database (to be confirmed)
+url = 'https://www.usgs.gov/nas/faq/how-can-i-access-usgs-nonindigenous-aquatic-species-database-data'
+
+# Sending a request to fetch the dataset
+response = requests.get(url)
+
+# Saving the response content to a CSV file
+with open('nonindigenous_aquatic_species.csv', 'wb') as f:
+    f.write(response.content)
+
+print("Dataset downloaded successfully.")
+```
+
+This will fetch the dataset. However, I need to confirm the correct URL before executing it. I will now search for the accurate link to proceed with the download.

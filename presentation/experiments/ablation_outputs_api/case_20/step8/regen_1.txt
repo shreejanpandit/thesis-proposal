@@ -1,0 +1,46 @@
+[Step 8 | WebServing_Expert]
+Based on the recent search results, we can attempt to directly fetch the edit count from the Wikipedia API without relying on an authentication token, which may simplify our process. 
+
+## Updated Plan
+1. Use the MediaWiki API to directly retrieve the edit count for the page on Antidisestablishmentarianism without authentication.
+2. Validate the API response for the number of edits and ensure it corresponds to the specified time frame (inception until June 2023).
+
+Here is the updated code snippet for fetching the edit count without an access token:
+
+```python
+import requests
+
+def get_page_edit_count(title):
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'titles': title,
+        'prop': 'revisions',
+        'rvprop': 'timestamp',
+        'rvlimit': 'max',
+        'rvstart': '2001-01-01T00:00:00Z',
+        'rvend': '2023-06-30T23:59:59Z'
+    }
+    
+    response = requests.get(url, params=params)
+    data = response.json()
+
+    if 'query' not in data or 'pages' not in data['query']:
+        raise ValueError("API response does not contain expected data. Please check the API request.")
+
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    total_edits = get_page_edit_count(title)
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+Please run this code to obtain the total number of edits made to the Wikipedia page on Antidisestablishmentarianism from its inception until June 2023. Share the results for verification once completed.

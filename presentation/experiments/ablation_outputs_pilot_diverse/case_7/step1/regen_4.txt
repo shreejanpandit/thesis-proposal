@@ -1,0 +1,22 @@
+I will now access the paper directly to analyze it for the specific section where the volume of the fish bag is calculated. This will allow me to extract the relevant data and assumptions used in the calculation. I'll be looking for equations or values associated with the volume measurement in cubic meters (m³). 
+
+Let's proceed by opening the document and locating the necessary calculations.
+
+```python
+import PyPDF2
+
+# Open the PDF file of the paper
+file_path = "Can_Hiccup_Supply_Enough_Fish_to_Maintain_a_Dragons_Diet.pdf"
+
+# Read the PDF to extract text
+with open(file_path, "rb") as file:
+    reader = PyPDF2.PdfReader(file)
+    # Extract text from all pages
+    text = ""
+    for page in reader.pages:
+        text += page.extract_text()
+
+# Now I will search for the section regarding the fish bag volume calculation
+volume_section = [line for line in text.splitlines() if "volume" in line.lower() or "fish bag" in line.lower()]
+volume_section
+```

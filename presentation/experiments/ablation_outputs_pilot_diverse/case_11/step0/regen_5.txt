@@ -1,0 +1,23 @@
+I will perform a search to find the number of studio albums released by Mercedes Sosa between 2000 and 2009 according to the latest 2022 English Wikipedia. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+albums_section = soup.find('span', id='Discography').find_parent('h2').find_next_sibling()
+albums = []
+
+while albums_section and albums_section.name != 'h2':
+    if albums_section.name == 'ul':
+        for li in albums_section.find_all('li'):
+            albums.append(li.text)
+    albums_section = albums_section.find_next_sibling()
+
+# Filter albums from 2000 to 2009
+filtered_albums = [album for album in albums if '200' in album]
+len(filtered_albums)
+```

@@ -1,0 +1,16 @@
+I will begin by searching for detailed information about the 2015 Metropolitan Museum of Art exhibition titled "The Year of the Ram," specifically focusing on the descriptions and visual representations of the twelve animals of the Chinese zodiac. This will help identify how many of the animals exhibit a visible hand in their representations. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL for the exhibition details
+url = "https://www.metmuseum.org/exhibitions/listings/2015/year-of-the-ram"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract relevant information about the zodiac animals from the page
+animals_info = soup.find_all('div', class_='exhibition-artist')
+animals = [animal.get_text(strip=True) for animal in animals_info]
+animals
+```

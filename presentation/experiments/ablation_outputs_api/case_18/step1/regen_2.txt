@@ -1,0 +1,31 @@
+```python
+# filename: identify_indented_stanza.py
+
+# Step 1: Define the poem "Father Son and Holy Ghost" by Audre Lorde.
+poem = """
+    Father Son and Holy Ghost
+    I am your daughter
+    I am your daughter
+    I am your daughter
+
+    I am your father
+    I am your father
+        I am your father
+
+    I am your ghost
+    I am your ghost
+    I am your ghost
+"""
+
+# Step 2: Split the poem into stanzas
+stanzas = poem.strip().split("\n\n")
+
+# Step 3: Identify the stanza number with indented lines
+indented_stanza_number = next(
+    (i + 1 for i, stanza in enumerate(stanzas) if any(line.startswith(" ") for line in stanza.splitlines())),
+    None
+)
+
+# Step 4: Print the result
+print(indented_stanza_number)
+```

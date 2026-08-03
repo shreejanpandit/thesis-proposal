@@ -1,0 +1,35 @@
+To find the smallest \( n \) where using Newton's Method \( n = n + 1 \) after rounding to four decimal places, we will need to implement the Newton's method algorithm. The first step is to define the function \( f(x) \) and its derivative \( f'(x) \). Then, we will iterate using the Newton's method until the stopping criteria based on the rounding condition is satisfied.
+
+Here is the plan:
+1. Define the function \( f(x) \) and its derivative \( f'(x) \).
+2. Initialize \( x_0 = -5 \) and set \( n = 0 \).
+3. Apply Newton's method iteratively, updating \( x_n \) until the rounded result converges to a stable value.
+4. Return the value of \( n \) when the condition is met.
+
+I will write and execute the Python code to implement this. 
+
+```python
+# filename: newtons_method.py
+import numpy as np
+
+# Define the function and its derivative
+def f(x):
+    return x**3 + 4*x**2 - 3*x + 8
+
+def df(x):
+    return 3*x**2 + 8*x - 3
+
+# Initialize variables
+x_n = -5
+n = 0
+
+# Apply Newton's method
+while True:
+    x_next = x_n - f(x_n) / df(x_n)
+    n += 1
+    if round(x_next, 4) == round(x_n, 4):
+        break
+    x_n = x_next
+
+print(n)
+```

@@ -1,0 +1,17 @@
+Let's start by accessing Eva Draconis's personal website through her YouTube page. To do this, we need to perform a web search to find her YouTube page and then locate the link to her personal website.
+
+I'll initiate a web search to find Eva Draconis's YouTube page.
+
+```python
+# Perform web search to find Eva Draconis's YouTube page
+from functions import perform_web_search
+
+search_query = "Eva Draconis YouTube page"
+results = perform_web_search(search_query)
+
+# Display the first few results to locate her YouTube page
+for result in results:
+    print(result)
+```
+
+Let's run this search and find the YouTube page link first.

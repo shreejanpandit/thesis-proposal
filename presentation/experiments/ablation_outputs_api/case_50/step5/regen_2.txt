@@ -1,0 +1,19 @@
+It seems that there was an error while trying to extract the specified columns from the Excel file, indicating that the column names may not match those I provided. I will first check the actual column names in the DataFrame to identify the correct ones.
+
+Let me modify the code to read the file and print the column names for verification:
+
+```python
+# filename: check_column_names.py
+import pandas as pd
+
+# Load the Excel file
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+
+# Read the Excel file
+df = pd.read_excel(file_path)
+
+# Print the column names for verification
+print(df.columns.tolist())
+```
+
+Computer_terminal, please execute the above code to check the column names in the DataFrame. Once I have the correct names, I can proceed with extracting the necessary data.

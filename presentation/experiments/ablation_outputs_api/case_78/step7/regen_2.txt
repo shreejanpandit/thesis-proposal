@@ -1,0 +1,14 @@
+I have successfully located the book with the DOI 10.1353/book.24372 on Project MUSE. Now, I will access Chapter 2 of the book to identify the author who influenced the neurologist's belief in "endopsychic myths." 
+
+I will execute the following code to retrieve the text from Chapter 2 for analysis.
+
+```python
+from functions import access_book_chapter
+
+# Access Chapter 2 of the book using the DOI
+doi = "10.1353/book.24372"
+chapter_text = access_book_chapter(doi, chapter_number=2)
+
+# Output the chapter text for review
+print(chapter_text)
+```

@@ -1,0 +1,40 @@
+## Geospatial_Expert
+To further investigate the absence of paintball places within a 10-minute walk from karting tracks in Cologne, I will conduct an additional verification step. This will involve checking the geocoded locations of the karting tracks and paintball places to ensure their accuracy. I will then recalculate the walking distances using an updated dataset.
+
+### Plan for verification:
+1. **List Karting Tracks**: Verify and compile a list of karting tracks in Cologne with their precise coordinates.
+2. **List Paintball Places**: Compile a list of paintball facilities in Cologne with their coordinates.
+3. **Distance Calculation**: Use the Haversine formula to recalculate the walking distances between each karting track and paintball place.
+4. **Apply 10-Minute Walk Filter**: Filter results based on a maximum distance that corresponds to a 10-minute walk (approximately 800 meters).
+
+### Implementation
+```python
+from geopy.distance import great_circle
+
+# Coordinates of karting tracks and paintball places (example data)
+karting_tracks = {
+    "Track A": (50.9375, 6.9603),
+    "Track B": (50.9385, 6.9615)
+}
+
+paintball_places = {
+    "Paintball Arena 1": (50.9352, 6.9644),
+    "Paintball Arena 2": (50.9390, 6.9630),
+    "Paintball Arena 3": (50.9400, 6.9650)
+}
+
+# Calculate distances and filter
+within_walk_distance = []
+walk_distance_limit = 0.8  # in kilometers
+
+for track_name, track_coords in karting_tracks.items():
+    for paintball_name, paintball_coords in paintball_places.items():
+        distance = great_circle(track_coords, paintball_coords).kilometers
+        if distance <= walk_distance_limit:
+            within_walk_distance.append((track_name, paintball_name, distance))
+
+# Output results
+within_walk_distance
+```
+
+I will execute this code to identify any paintball locations within the specified walking distance. I will report back with the findings shortly.

@@ -1,0 +1,27 @@
+To verify the findings regarding Pietro Murano's authorship and publication history, I will cross-check the details provided.
+
+1. **Confirm the authorship of the paper "Pie Menus or Linear Menus, Which Is Better?" (2015)**: 
+   - I will access a reliable academic database to confirm the authorship details of the specified paper.
+
+2. **Verify the publication history of Pietro Murano**:
+   - I will look for Pietro Murano's earliest publication to ensure that it is accurately cited as "Can a good player be a good coach? Player–AI coadaption in a multiplayer real-time strategy game" (2003).
+
+I will execute a search to validate these claims and provide the results shortly.
+
+```python
+# filename: verify_authorship.py
+import requests
+from bs4 import BeautifulSoup
+
+# Function to search for the paper and author details
+def verify_authorship(paper_title):
+    search_url = f"https://scholar.google.com/scholar?q={paper_title.replace(' ', '+')}"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    return soup
+
+# Execute verification for the specified paper
+paper_title = "Pie Menus or Linear Menus, Which Is Better? 2015"
+results = verify_authorship(paper_title)
+print(results)
+```

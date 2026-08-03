@@ -1,0 +1,33 @@
+From the search results, no specific eateries are mentioned as being open until 11 PM on Wednesdays near Harkness Memorial State Park. We need to manually check each restaurant's operating hours for Wednesdays.
+
+Let's start with some of the top-rated restaurants listed in the search results from Tripadvisor and Yelp:
+
+### Restaurants Near Harkness Memorial State Park, Waterford
+- **On the Waterfront**
+  - Address: East Lyme, CT (nearby town)
+  
+- **374 Kitchen & Cocktails**
+  - Address: 315 Main St, Mystic, CT
+  
+- **Captain Scott's Lobster Dock**
+  - Address: 825 Montauk Ave, Noank, CT
+
+### Step-by-step Verification Plan
+For each restaurant:
+1. Check their website.
+2. Look up online reviews for operating hours.
+
+Let me begin with "On the Waterfront" and verify its operating hours.
+
+```python
+from functions import perform_web_search
+
+# Restaurant Name
+restaurant = 'On the Waterfront'
+url = f'https://www.google.com/search?q={restaurant.replace(" ", "+")}'
+
+# Perform web search to find operating hours for Wednesday at 11 PM.
+results = perform_web_search(url, count=5)
+
+print(results)
+```

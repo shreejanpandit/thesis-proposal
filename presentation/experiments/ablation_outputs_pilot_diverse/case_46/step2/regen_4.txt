@@ -1,0 +1,25 @@
+To ensure the solution is valid, I will conduct a logical analysis using a different method by verifying the consistency of statements using a hypothetical scenario. This involves simulating a small subset of residents to validate the conclusions.
+
+Let's consider a smaller village sample of 5 residents and examine various combinations of humans and vampires. The goal is to establish whether the conclusions about the larger group can be confirmed through logical reasoning.
+
+I will write a Python script that tests different scenarios with varying numbers of humans and vampires while checking the consistency of the statements provided by the residents. 
+
+```python
+# filename: vampire_investigation_validation.py
+
+def validate_vampire_scenarios(num_residents):
+    for num_vampires in range(num_residents + 1):
+        num_humans = num_residents - num_vampires
+        # All humans state the truth: "At least one of us is a human"
+        # If there are any vampires, they must lie and cannot state this truthfully
+        if num_vampires > 0:
+            # Vampires would falsely claim there is at least one human, which would create a contradiction
+            print(f'Scenario: {num_humans} humans, {num_vampires} vampires - Inconsistent')
+        else:
+            print(f'Scenario: {num_humans} humans, {num_vampires} vampires - Consistent')
+
+# Test with 5 residents
+validate_vampire_scenarios(5)
+```
+
+I will execute this code to observe the outputs for scenarios involving up to 5 residents and verify the logical consistency of the statements. This will help reinforce the findings for the larger group of 100 residents.

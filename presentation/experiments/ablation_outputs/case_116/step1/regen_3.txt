@@ -1,0 +1,20 @@
+To solve this task, I need to filter the dataset for Single Family houses in Queen Anne that were sold in January 2023, then find the lowest sale price among these filtered records.
+
+Let's start by filtering the data:
+
+```python
+# Load necessary libraries and dataset
+import pandas as pd
+
+# Assuming the dataset is available at 'real_estate_transactions.csv'
+df = pd.read_csv('real_estate_transactions.csv')
+
+# Filter for Single Family houses in Queen Anne sold in January 2023
+single_family_queen_anna_january = df[(df['property_type'] == 'Single Family') & 
+                                       (df['neighborhood'] == 'Queen Anne') &
+                                       (pd.to_datetime(df['sale_date']).dt.year == 2023) & 
+                                       (pd.to_datetime(df['sale_date']).dt.month == 1)]
+
+# Display filtered data
+print(single_family_queen_anna_january[['property_type', 'neighborhood', 'price']])
+```

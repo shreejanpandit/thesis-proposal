@@ -1,0 +1,19 @@
+```python
+from PIL import Image
+import requests
+from io import BytesIO
+from functions import optical_character_recognition
+
+# URL of the image to analyze
+image_url = "https://upload.wikimedia.org/wikipedia/commons/8/89/Tortilleras_Nebel.jpg"
+
+# Fetch the image
+response = requests.get(image_url)
+img = Image.open(BytesIO(response.content))
+
+# Perform OCR on the image
+extracted_text = optical_character_recognition(img)
+print(extracted_text)
+```
+
+I will analyze the image of "Las Tortilleras" to extract the latest chronological year date from the text. Let's proceed with the OCR extraction.

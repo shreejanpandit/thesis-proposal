@@ -1,0 +1,30 @@
+To ensure thorough verification of the professional histories of Apple’s Board members, I will conduct a detailed search for each remaining board member: Andrea Jung, Monica Lozano, Ronald D. Sugar, and Susan L. Wagner. 
+
+### Next steps:
+1. I will execute searches for the professional history of each board member to confirm whether any of them did not hold C-suite positions prior to joining Apple's Board.
+2. I will focus on cross-referencing with reliable sources, including their official biographies, to confirm the findings.
+
+I'll begin with the search queries for the remaining members:
+
+```python
+# Python code to perform detailed searches for remaining board members
+from functions import perform_web_search
+
+# Queries for the remaining board members
+remaining_queries = [
+    "Andrea Jung professional history",
+    "Monica Lozano professional history",
+    "Ronald D. Sugar professional history",
+    "Susan L. Wagner professional history"
+]
+
+# Perform searches and output results
+for query in remaining_queries:
+    results = perform_web_search(query)
+    print(f"Results for '{query}':")
+    for result in results:
+        print(result)
+    print("\n" + "="*50 + "\n")
+```
+
+Computer_terminal, please execute the above Python code to verify the remaining board members' professional histories.

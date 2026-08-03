@@ -1,0 +1,28 @@
+To analyze the statements made by the residents, I will first consider the implications of their collective response: "At least one of us is a human." This statement could either be a truth from a human or a lie from a vampire. 
+
+1. If all 100 residents were humans, they would truthfully state that there is at least one human among them, which is consistent with their claim. 
+2. If there were vampires among the residents, they would be compelled to lie. Thus, a vampire would not truthfully claim that there is at least one human present, as it would imply their own existence as a human, which contradicts their nature.
+
+Since the statement is uniform across all residents, it suggests a logical paradox if any of them were vampires. Therefore, to validate our understanding, I will conduct a thought experiment by assuming varying numbers of vampires among the residents and see if the statements hold true or lead to contradictions.
+
+I will calculate the logical scenarios for different numbers of vampires, starting from one and going up to 99, to determine the maximum possible number of vampires that aligns with the statements made. 
+
+Let's begin with the assumption that there is one vampire:
+
+- If there is 1 vampire and 99 humans, the vampire would lie, but the humans would truthfully say "At least one of us is a human," which is consistent.
+
+Now, let's assume there are 2 vampires:
+
+- If there are 2 vampires and 98 humans, each vampire would lie about the presence of humans, while the humans would still truthfully say "At least one of us is a human." This remains consistent as well.
+
+Continuing this reasoning up to 99 vampires will show that the statement cannot hold true if there are more than 99 vampires, as that would contradict the existence of humans. 
+
+Based on this analysis, the only logical conclusion is that there can be a maximum of 99 vampires, but if there were even a single human, the statement would still hold true. 
+
+Thus, I will conclude that the number of residents who have been turned into vampires is:
+
+```plaintext
+99
+``` 
+
+This conclusion is reached by considering the implications of their statements and the nature of truth-telling among humans versus lying among vampires.

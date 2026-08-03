@@ -1,0 +1,50 @@
+Given the current situation, let's explore the possibility of gathering the necessary polygon information through an alternative method. I will suggest using an online image analysis API to extract text from the image instead of relying on local OCR tools that are not available in our environment. 
+
+Here’s a plan to use an online OCR service to fetch the necessary details about the polygon:
+
+1. Use an API like the Google Cloud Vision API or a similar service to analyze the image.
+2. Extract the text that contains the polygon type and side lengths.
+3. Confirm the details from the extracted text before proceeding with the area calculation.
+
+I will now outline the necessary Python code that utilizes the Google Cloud Vision API for this task. Ensure you have set up your Google Cloud project and have access to the Vision API. Replace `<YOUR_API_KEY>` with your actual API key.
+
+```python
+import requests
+import json
+
+# Function to extract text from image using Google Cloud Vision API
+def extract_text_from_image(image_path):
+    api_url = 'https://vision.googleapis.com/v1/images:annotate?key=<YOUR_API_KEY>'
+    
+    with open(image_path, 'rb') as image_file:
+        image_content = image_file.read()
+    
+    # Prepare the request payload
+    payload = {
+        "requests": [
+            {
+                "image": {
+                    "content": image_content.decode('ISO-8859-1')
+                },
+                "features": [
+                    {
+                        "type": "TEXT_DETECTION"
+                    }
+                ]
+            }
+        ]
+    }
+    
+    response = requests.post(api_url, json=payload)
+    return response.json()
+
+# Call the function
+image_path = '../2023/validation/6359a0b1-8f7b-499b-9336-840f9ab90688.png'
+result = extract_text_from_image(image_path)
+
+# Output the result
+print("Extracted text from the image:")
+print(json.dumps(result, indent=2))
+```
+
+This code will send the image to the Google Cloud Vision API and retrieve the detected text. After executing the code, please share the extracted information so we can accurately identify the polygon type and side lengths for further calculations.

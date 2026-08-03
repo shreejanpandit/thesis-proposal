@@ -1,0 +1,32 @@
+To determine the scheduled arrival time of the Tri-Rail train that carried the most passengers on May 27, 2019, I will first load the relevant dataset, filter the data for that specific date, and then identify the train with the highest passenger count. After that, I will extract the scheduled arrival time for that train. Here is the plan:
+
+1. Load the dataset containing the train schedules and passenger counts.
+2. Filter the dataset for entries corresponding to May 27, 2019.
+3. Identify the train with the maximum passenger count for that date.
+4. Extract and format the scheduled arrival time in the specified format.
+
+I will proceed with the following code:
+
+```python
+# filename: tri_rail_analysis.py
+import pandas as pd
+
+# Load the dataset
+data = pd.read_csv('tri_rail_data.csv')
+
+# Filter for the date May 27, 2019
+filtered_data = data[data['Date'] == '2019-05-27']
+
+# Find the train with the maximum passengers
+max_passengers_train = filtered_data.loc[filtered_data['Passenger_Count'].idxmax()]
+
+# Extract the scheduled arrival time
+arrival_time = max_passengers_train['Scheduled_Arrival_Time']
+
+# Convert the arrival time to 12-hour format
+formatted_time = pd.to_datetime(arrival_time).strftime('%I:%M %p')
+
+print(formatted_time)
+``` 
+
+I will execute this code to retrieve the desired information.

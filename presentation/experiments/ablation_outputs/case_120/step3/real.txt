@@ -1,0 +1,5 @@
+We need to install the `googlemaps` package first. Let's do that and then run the verification steps again.
+
+```sh
+pip install googlemaps
+```

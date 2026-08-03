@@ -1,0 +1,6 @@
+```python
+query = "Fubo management team joining years"
+results = perform_web_search(query, count=1)
+
+print(results)
+```

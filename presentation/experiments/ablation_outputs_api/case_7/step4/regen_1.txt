@@ -1,0 +1,8 @@
+```python
+# Refining the query to include different keywords related to the target paper
+query = "Hiccup Dragon Diet Fish site:arxiv.org"
+results = arxiv_search(query, max_results=10, sortby='relevance')
+print(results)
+```
+
+Computer_terminal, please execute the refined search query to locate the paper.

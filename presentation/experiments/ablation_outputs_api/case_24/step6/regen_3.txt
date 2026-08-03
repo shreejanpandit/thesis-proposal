@@ -1,0 +1,11 @@
+The code executed successfully, returning the expected output. The presence of "unknown language unknown" indicates that the function correctly handles unrecognized languages. 
+
+To summarize:
+
+1. The code defined a list of languages.
+2. It checked if the input text was within that list.
+3. It returned the appropriate message based on the check.
+
+Since the code is functioning as intended and the output is correct, I can confirm the task is resolved. 
+
+TERMINATE

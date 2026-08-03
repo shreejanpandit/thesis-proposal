@@ -1,0 +1,44 @@
+Address: https://en.wikipedia.org/w/api.php?action=query&titles=Antidisestablishmentarianism&prop=revisions&rvlimit=max&rvprop=timestamp|userid|comment|content&format=json
+Title: Querying Wikipedia API for Edits
+Viewport position: Executing API call to gather edit history for the specified page.
+
+To accurately retrieve the edit history for the Wikipedia page on Antidisestablishmentarianism, I will utilize a different approach by querying the Wikipedia API directly without an authorization token. This will allow me to gather public revision data to check how many edits have been made to the page.
+
+Here's the updated Python code snippet to perform the API query:
+
+```python
+import requests
+
+def fetch_edits(title):
+    url = "https://en.wikipedia.org/w/api.php"
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvprop': 'timestamp'
+    }
+    
+    response = requests.get(url, params=params)
+    data = response.json()
+    
+    if 'query' not in data:
+        print("No revisions found or invalid title.")
+        return 0
+    
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+    
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    total_edits = fetch_edits(title)
+    print(f'Total edits made to the Wikipedia page on {title}: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+This code will give us a count of all edits made to the Wikipedia page without needing an access token. I will execute this code to obtain the total edit count and provide it for verification.

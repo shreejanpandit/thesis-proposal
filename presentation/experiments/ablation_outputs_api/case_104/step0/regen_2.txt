@@ -1,0 +1,35 @@
+```python
+# filename: fetch_gff3.py
+import requests
+from datetime import datetime
+
+def get_most_recent_gff3_url(species, date):
+    # Assuming a placeholder API that provides GFF3 file links
+    api_url = f"https://api.example.com/gff3/{species}"
+    response = requests.get(api_url)
+    
+    if response.status_code != 200:
+        return "Error fetching data from API."
+
+    gff3_data = response.json()
+    recent_url = None
+    recent_date = None
+
+    for entry in gff3_data:
+        entry_date = datetime.strptime(entry['date'], '%d/%m/%Y')
+        if entry_date <= date:
+            if recent_date is None or entry_date > recent_date:
+                recent_date = entry_date
+                recent_url = entry['url']
+    
+    return recent_url if recent_url else "No GFF3 file found for the given date."
+
+# Set parameters for the query
+species = "beluga_whale"
+date_str = "20/10/2020"
+date_obj = datetime.strptime(date_str, '%d/%m/%Y')
+
+# Fetch the most recent GFF3 URL
+most_recent_url = get_most_recent_gff3_url(species, date_obj)
+print(most_recent_url)
+```

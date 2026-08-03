@@ -1,0 +1,32 @@
+Based on the output, it seems that the DataFrame structure is different than initially anticipated. The column names are not immediately clear due to the presence of NaN values and a row containing labels like "Title" instead of actual headers.
+
+Let's re-examine the structure more carefully by focusing on identifying the correct columns for filtering Blu-Ray entries based on their platform (Blu-Ray) and determining the oldest entry from the available data. The relevant fields seem to be in rows that contain data rather than row 1 or 2 which have labels mixed with data.
+
+Here's a revised plan:
+- Skip the first two rows, as they don't appear to hold consistent headers.
+- Use the next row (index=2) as headers for column names.
+- Load and process the DataFrame using these headers to find Blu-Ray entries by their platform and sort them by 'Year' to identify the oldest one.
+
+Let's execute this approach with updated code:
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame, skipping rows 0 and 1 for proper header assignment
+df = pd.read_excel(file_path, skiprows=2)
+
+# Display all column names to understand the structure of the DataFrame after adjustment
+print(df.columns)
+
+# Filter the DataFrame to include only Blu-Ray entries based on Platform column
+blu_ray_df = df[df['Platform'] == 'Blu-Ray']
+
+# Sort the filtered records by Year in ascending order to find the oldest Blu-Ray entry
+oldest_blu_ray = blu_ray_df.sort_values(by='Year').iloc[0]
+
+# Extract and display the title of the oldest Blu-Ray recorded in the inventory
+print("The title of the oldest Blu-Ray is:", oldest_blu_ray['Title'])
+```

@@ -1,0 +1,45 @@
+To determine the number of edits made to the Wikipedia page on Antidisestablishmentarianism from its inception until June of 2023, I will utilize the Wikipedia API to fetch the page's edit history. I will specifically query for the total number of revisions within the specified date range. 
+
+Here’s the plan:
+
+1. Use the Wikipedia API endpoint for revisions.
+2. Set the parameters to retrieve edits from the creation date of the page until June 30, 2023.
+3. Count the number of edits returned in the response.
+
+I'll proceed with the code to execute this. 
+
+```python
+import requests
+
+def get_wikipedia_edits(page_title, start_date, end_date):
+    url = "https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvstart": start_date,
+        "rvend": end_date,
+        "rvprop": "timestamp",
+        "format": "json",
+        "rvlimit": "max"
+    }
+    
+    response = requests.get(url, params=params)
+    data = response.json()
+    
+    page_id = next(iter(data['query']['pages']))
+    if page_id == "-1":
+        return 0  # Page not found
+    
+    edits = data['query']['pages'][page_id].get('revisions', [])
+    return len(edits)
+
+page_title = "Antidisestablishmentarianism"
+start_date = "1832-01-01T00:00:00Z"  # Approximate inception
+end_date = "2023-06-30T23:59:59Z"
+
+number_of_edits = get_wikipedia_edits(page_title, start_date, end_date)
+number_of_edits
+```
+
+Let me run this code to get the number of edits.

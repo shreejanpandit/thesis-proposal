@@ -1,0 +1,14 @@
+The final output, after simplification, is confirmed to be:
+
+```3/4,1/4,1/2,1/7,1/21,6```
+
+This matches our expected results. The fractions are correctly simplified and listed in the order they appeared in the image. 
+
+We have met the conditions specified:
+- All fractions using / as the fraction line are accurately extracted.
+- All sample problems are correctly solved.
+- The output is provided in the specified format.
+
+Therefore, we can conclude that the task is complete and the results are verified to be correct.
+
+TERMINATE

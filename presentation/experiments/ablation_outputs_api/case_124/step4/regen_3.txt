@@ -1,0 +1,13 @@
+[Step 4 | Research_Expert]
+The IPO year for Fubo was confirmed to be 2020. Next, I will gather information on the current members of Fubo's Management Team and their respective joining years. 
+
+I will perform a web search to find details about the current management team members and when they joined the company.
+
+Query: "FuboTV current management team members joining years"
+
+```python
+query = "FuboTV current management team members joining years"
+results = perform_web_search(query, count=5)
+
+print(results)
+```

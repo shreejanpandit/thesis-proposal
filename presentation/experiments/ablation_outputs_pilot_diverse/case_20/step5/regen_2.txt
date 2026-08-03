@@ -1,0 +1,51 @@
+To proceed with obtaining the edit count for the Wikipedia page on Antidisestablishmentarianism, I will first create a Python script that interacts with the Wikimedia API to authenticate using OAuth 2.0 and then fetch the edit history. This will ensure we are correctly authenticated and can retrieve the necessary data. I will use the `requests` library to handle the HTTP requests.
+
+Here is the code that will handle the authentication and fetch the edit history:
+
+```python
+import requests
+
+def get_edit_count(title, token):
+    url = 'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvprop': 'timestamp|user|comment',
+        'continue': ''
+    }
+    headers = {
+        'Authorization': f'Bearer {token}'
+    }
+
+    total_edits = 0
+    while True:
+        response = requests.get(url, headers=headers, params=params)
+        data = response.json()
+
+        page_id = next(iter(data['query']['pages'].values()))
+        revisions = page_id.get('revisions', [])
+        total_edits += len(revisions)
+
+        if 'continue' not in data:
+            break
+        params['continue'] = data['continue']['continue']
+
+    return total_edits
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    token = 'YOUR_ACCESS_TOKEN'  # Replace with your actual token
+
+    total_edits = get_edit_count(title, token)
+    print(f'Total edits made to the Wikipedia page on {title}: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+This script will authenticate using the provided token, retrieve the edit history, and count the total number of edits. Please ensure to replace `'YOUR_ACCESS_TOKEN'` with the actual token obtained from the Wikimedia API Portal. 
+
+Next, I will verify the token and make sure it is valid before executing the script.

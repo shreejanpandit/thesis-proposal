@@ -1,0 +1,59 @@
+As the Validation Expert, it is my duty to ensure the accuracy and reliability of the provided information. The WebServing_Expert has identified the date as October 2, 2019, but we need to verify this date carefully before concluding.
+
+To validate the information, we should inspect the edit history of the Wikipedia page for "Principle of double effect." This involves fetching the revision history and identifying the specific change where the image of St. Thomas Aquinas was first included.
+
+Here's a plan to validate this information:
+1. Retrieve the edit history of the Wikipedia page.
+2. Identify the revision where an image of St. Thomas Aquinas was first added.
+3. Confirm that the date is accurate by examining the content change in the revision.
+
+Let's perform the necessary steps using Python to interact with Wikipedia's API and retrieve the edit history for validation.
+
+```python
+import requests
+
+def get_wikipedia_page_revisions(page_title, limit=500):
+    URL = "https://en.wikipedia.org/w/api.php"
+    PARAMS = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvprop": "timestamp|ids|comment|content",
+        "rvlimit": limit
+    }
+
+    response = requests.get(URL, params=PARAMS)
+    data = response.json()
+    revisions = data['query']['pages'].popitem()[1]['revisions']
+    
+    return revisions
+
+def find_revision_with_image(revisions, image_keyword):
+    for revision in revisions:
+        if 'comment' in revision and image_keyword in revision['comment']:
+            return revision['timestamp'], revision['comment']
+        elif 'slots' in revision['slots']:
+            content = revision['slots']['main']['*']
+            if image_keyword in content:
+                return revision['timestamp'], revision['comment']
+    
+    return None
+
+# Get revisions for "Principle of double effect" page
+page_title = "Principle_of_double_effect"
+revisions = get_wikipedia_page_revisions(page_title)
+
+# Keyword to identify image addition
+image_keyword = "Thomas Aquinas"
+
+# Find the first revision where the image was added
+result = find_revision_with_image(revisions, image_keyword)
+
+if result:
+    print(f"First revision with image of St. Thomas Aquinas: {result[0]} with comment: {result[1]}")
+else:
+    print("Image of St. Thomas Aquinas not found in the revision history.")
+```
+
+Let's execute this code and validate if the date of October 2, 2019, is accurate.

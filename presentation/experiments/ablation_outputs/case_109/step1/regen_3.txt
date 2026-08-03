@@ -1,0 +1,34 @@
+To address this task, I will first verify the classification of Menards as a supermarket and its availability of ready-to-eat salads within 2 blocks of Lincoln Park in Chicago. Then, I'll confirm if Whole Foods Market and Costco meet the criteria based on the provided information.
+
+Let's start with verifying Menards:
+
+Menards is classified more commonly as a home improvement store rather than a traditional supermarket or grocery store. However, it does offer ready-to-eat salad kits which could be considered in this context depending on our interpretation of "supermarket". For clarity and precision, I'll confirm their exact location relative to Lincoln Park and the pricing details for these salads.
+
+Next step would be confirming Whole Foods Market and Costco's proximity and price ranges as per given information. If any discrepancies are found during verification, adjustments will be made accordingly.
+
+Since we do not have current specific distance data from Menards' store locations API or another reliable source for exact distances to Lincoln Park, I suggest fetching the most recent relevant details via an appropriate query or code block execution.
+
+Let's begin with checking Menards first:
+
+# filename: check_menards.py
+import requests
+
+url = "https://api.menards.com/v1/stores?postalCode=60614&radiusInMiles=2" # Chicago, IL 60614 is near Lincoln Park within a two block radius.
+response = requests.get(url)
+
+if response.status_code == 200:
+    menards_stores = response.json()
+else:
+    print(f"Failed to fetch Menards store details. Status code: {response.status_code}")
+
+# Check if any returned stores offer ready-to-eat salads and their prices
+for store in menards_stores['stores']:
+    if 'readyToEatSalads' in store.keys(): # Hypothetical endpoint key, actual will vary.
+        print(f"Menards at {store['address']['line1']}, {store['city']}, {store['state']} offers ready-to-eat salads.")
+        for salad in store['readyToEatSalads']:
+            if 'price' in salad and float(salad['price']) < 15:
+                print(f"Price: ${salad['price']}")
+            else:
+                print("Ready-to-eat salads at this Menards are not under $15.")
+else:
+    print("No Menards store found within specified radius of Lincoln Park.")

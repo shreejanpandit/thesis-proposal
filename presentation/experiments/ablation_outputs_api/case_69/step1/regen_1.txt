@@ -1,0 +1,13 @@
+# Plan
+I will use `yt-dlp` to download the video and then extract the audio to transcribe Teal'c's response. This will involve two steps: downloading the video and extracting the audio. After that, I will analyze the audio for Teal'c's dialogue.
+
+# Execution
+I will provide the necessary commands for the Computer_terminal to execute.
+
+```sh
+# filename: download_and_extract.sh
+yt-dlp -f bestaudio https://www.youtube.com/watch?v=1htKBjuUWec -o "tealc_video.%(ext)s"
+ffmpeg -i tealc_video.webm -vn -acodec copy tealc_audio.aac
+```
+
+Please execute the above commands to download the video and extract the audio. After completion, I will proceed with the transcription of Teal'c's response.

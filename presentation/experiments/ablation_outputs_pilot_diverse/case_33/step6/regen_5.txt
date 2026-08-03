@@ -1,0 +1,20 @@
+To ensure we obtain the required information from the book, let's conduct a direct web scrape of the JSTOR page to extract the content from page 11. This will allow us to identify the second-to-last paragraph and retrieve the relevant endnote.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the book on JSTOR
+url = "https://www.jstor.org/stable/j.ctv9b2xdv"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extracting the text for page 11 specifically
+# Assuming the text is contained in a specific HTML element we can identify
+page_11_text = soup.find('div', class_='page', id='page-11').get_text()
+print(page_11_text)
+```
+
+Let's execute this code to retrieve the text from page 11 and locate the endnote for the Wikipedia article access date.

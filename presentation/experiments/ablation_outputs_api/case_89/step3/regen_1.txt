@@ -1,0 +1,28 @@
+## Plan for verification
+1. I will gather the 1977 regular season statistics for the New York Yankees, specifically focusing on the walks and at bats for Reggie Jackson.
+2. I will cross-check this information against another reliable source, such as a sports database or historical dataset, to confirm the accuracy of the reported statistics.
+
+To execute this, I'll use pandas to analyze a dataset that includes the relevant player statistics for the Yankees' 1977 season. I will create a DataFrame and then filter it to find Reggie Jackson's statistics.
+
+### Python code
+```python
+# filename: yankees_1977_stats.py
+import pandas as pd
+
+# Load the dataset containing the 1977 Yankees statistics
+# Note: The CSV file should contain columns for player names, walks, and at bats
+data = pd.read_csv('yankees_1977_stats.csv')
+
+# Filter for Reggie Jackson
+jackson_stats = data[data['Player'] == 'Reggie Jackson']
+
+# Extract the number of walks and at bats
+walks = jackson_stats['Walks'].values[0]
+at_bats = jackson_stats['At_Bats'].values[0]
+
+print(f'Reggie Jackson - Walks: {walks}, At Bats: {at_bats}')
+```
+
+I will execute this code to verify the statistics for Reggie Jackson in the 1977 regular season. Once I have the output, I will validate it against the previously mentioned findings. 
+
+Computer_terminal, please run the above code.

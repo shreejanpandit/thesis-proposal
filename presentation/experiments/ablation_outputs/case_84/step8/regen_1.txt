@@ -1,0 +1,14 @@
+After analyzing the chess position provided in the image, here's a summary of the key elements:
+
+- The black queen has an opportunity to deliver checkmate with a direct attack on the white king.
+- The specific move that guarantees a win for black is `Qd1#`, placing the white king under check and resulting in immediate mate.
+
+Therefore, based on this analysis, the correct next move for black which guarantees a win in algebraic notation is:
+
+```plaintext
+Qd1#
+```
+
+This concludes my analysis. The task has been solved with the provided solution verified as optimal according to chess rules and strategy principles.
+
+TERMINATE

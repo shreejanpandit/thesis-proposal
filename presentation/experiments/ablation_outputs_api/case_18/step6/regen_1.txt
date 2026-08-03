@@ -1,0 +1,24 @@
+Based on the search results, I found multiple sources that contain the text of Audre Lorde's poem "Father Son and Holy Ghost." I will extract the text from one of the reliable sources to analyze it for the stanza with indented lines. I will use the first search result from The Poetry Foundation, as it is a reputable source.
+
+Here is the plan:
+
+1. Access the text from the link provided in Search Result 1.
+2. Analyze the text to identify the stanza number with indented lines.
+
+Let me proceed with this step now.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Accessing the text from The Poetry Foundation website
+url = "https://www.poetryfoundation.org/poems/46462/father-son-and-holy-ghost"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the poem text
+poem_text = soup.find('div', class_='o-poem').get_text()
+print(poem_text)
+```
+
+Computer_terminal, please execute the above code to retrieve the poem text.

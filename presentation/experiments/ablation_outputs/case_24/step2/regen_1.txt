@@ -1,0 +1,19 @@
+To address this task effectively, I need to first gather information about former U.S. secretaries of homeland security who have a bachelor's degree excluding those in an acting capacity prior to April 2019 and then determine the westernmost and easternmost universities based on their locations.
+
+Let's start by fetching details about these individuals.
+I suggest that Computer_terminal fetches data from Wikipedia or any relevant source to identify former U.S. secretaries of homeland security who have a bachelor's degree excluding those in an acting capacity prior to April 2019 using the following Python code snippet:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = 'https://en.wikipedia.org/wiki/List_of_United_States_secretaries_of_Homeland_Security'
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Parse relevant data here...
+```
+# filename: fetch_data.py
+```sh
+python fetch_data.py
+```

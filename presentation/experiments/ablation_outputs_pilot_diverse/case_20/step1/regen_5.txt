@@ -1,0 +1,59 @@
+```python
+import requests
+import json
+from time import sleep
+
+def get_page_edits(title, token):
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvprop': 'timestamp|user|comment'
+    }
+    headers = {
+        'Authorization': f'Bearer {token}'
+    }
+
+    revisions = []
+    while True:
+        response = requests.get(url, headers=headers, params=params)
+        
+        # Check for API response errors
+        if response.status_code != 200:
+            print(f'Error: Received status code {response.status_code}')
+            break
+        
+        data = response.json()
+        
+        if 'query' not in data:
+            print("API response does not contain 'query' key. Exiting.")
+            break
+        
+        page_id = list(data['query']['pages'].keys())[0]
+        page_revisions = data['query']['pages'][page_id].get('revisions', [])
+        revisions.extend(page_revisions)
+
+        # Check if there are more revisions
+        if len(page_revisions) < 500:
+            break
+        
+        # Set the continue parameter for pagination
+        params['rvcontinue'] = data['continue']['continue']
+
+        sleep(1)  # Respect API rate limits
+
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    token = 'YOUR_ACCESS_TOKEN'  # Replace this with your actual API token
+
+    total_edits = get_page_edits(title, token)
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```

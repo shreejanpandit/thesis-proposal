@@ -1,0 +1,15 @@
+It appears that the headers weren't printed, possibly due to an issue with the code's logic. Let's modify our approach to ensure we can inspect the headers properly. We'll print the first few rows of each table to better understand the content.
+
+```python
+from functions import scrape_wikipedia_tables
+
+url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+# Scrape the Wikipedia tables without specifying header keyword to inspect the headers
+scraped_data = scrape_wikipedia_tables(url, "")
+
+# Print the first few rows of each table to inspect the content
+for table in scraped_data:
+    print(table[:5])  # Print the first 5 rows of each table to inspect
+```
+
+Computer_terminal, please execute this code to retrieve and inspect the table headers and content.

@@ -1,0 +1,35 @@
+To solve this task, I will follow these steps:
+
+1. Obtain the minimum perigee distance between the Earth and the Moon from a reliable source like Wikipedia.
+2. Use Eliud Kipchoge's marathon record pace to calculate how long it would take him to run that distance.
+3. Convert the time into thousand hours and round to the nearest 1000 hours.
+
+Let me start by finding the exact value for the minimum perigee of the Moon from Wikipedia. Then I'll proceed with calculating Eliud Kipchoge's pace in kilometers per hour using his record marathon time, and then calculate how long it would take him to run that distance at this pace.
+Based on the task description provided, let's move forward with the calculation by first identifying the required data points: 
+
+- Minimum perigee distance of the Moon from Earth is 363,104 km (source: Wikipedia).
+- Eliud Kipchoge’s world record marathon time is approximately 2 hours and 1 minute which is roughly 2.0167 hours.
+- The length of a standard marathon is 42.195 kilometers.
+
+With these values, we can proceed to calculate the pace (km/h) for Eliud Kipchoge’s world record marathon time. Afterward, we will use this pace to compute how long it would take him to cover the distance between Earth and Moon at its closest approach in hours. Finally, converting the result into thousand hours rounded to nearest 1000 hours.
+
+Let's start with calculating Eliud Kipchoge’s pace using Python.
+```python
+# marathon length (km)
+marathon_km = 42.195
+
+# world record time for a marathon in hours (approximate)
+world_record_time_hours = 2 + 1/60
+
+# Calculate pace in km/h
+pace_kmph = marathon_km / world_record_time_hours
+
+# Minimum perigee distance between Earth and Moon in kilometers
+min_perigee_km = 363104
+
+# Calculate time to run the minimum perigee distance at Kipchoge's pace
+time_hr = min_perigee_km / pace_kmph
+
+# Round result into thousand hours and round to nearest 1000 hours
+result_thousand_hours = round(time_hr / 1000)
+```

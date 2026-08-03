@@ -1,0 +1,16 @@
+[Step 9 | WebServing_Expert]
+Now that we have all necessary information about obtaining a valid Wikimedia API token and the error messages encountered, we should ensure that the token is correctly applied in our API requests.
+
+1. **Verify Token Validity**: Make sure that the token you generated is still valid and has the appropriate permissions for accessing the Wikipedia API.
+
+2. **Run the Code Again**: After ensuring the token is valid, replace it in the code and execute it again to retrieve the edit history.
+
+Here is the relevant section of the code to double-check your token usage:
+
+```python
+token = 'YOUR_ACCESS_TOKEN'  # Replace this with your actual API token
+```
+
+3. **Check for Errors**: If you encounter further errors, ensure that the token has not expired and that you have selected the correct scopes for the API access.
+
+Once you have verified the token and executed the code, please provide the output for further analysis. If everything is set correctly, we should be able to get the number of edits made to the Wikipedia page on Antidisestablishmentarianism from its inception until June 2023.

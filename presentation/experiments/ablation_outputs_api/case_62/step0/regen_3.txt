@@ -1,0 +1,23 @@
+To verify the quoted text from the in-line citation against the original article by David Greetham, I will need to access the article on Project MUSE and compare the specific excerpt provided. I will extract the text from pages 45-46 of the cited work to ascertain accuracy. 
+
+Let's proceed with the following code to fetch the relevant content:
+
+```python
+import requests
+
+# Define the DOI and the URL for the article
+doi = "10.2979/tex.2008.3.1.44"
+url = f"https://doi.org/{doi}"
+
+# Fetch the article content
+response = requests.get(url)
+
+if response.status_code == 200:
+    article_content = response.text
+else:
+    article_content = None
+
+article_content
+```
+
+I will run this code and analyze the content to confirm whether the quoted text accurately reflects the original article. Please hold on while I complete this verification.

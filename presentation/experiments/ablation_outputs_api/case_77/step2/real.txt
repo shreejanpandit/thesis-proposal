@@ -1,0 +1,13 @@
+To download the video and extract frames, we need to follow the steps as mentioned in the plan. Let's start by ensuring `yt-dlp` is installed and then proceed to download the video.
+
+I will provide the shell script to install `yt-dlp` and download the video:
+
+```sh
+# Install yt-dlp
+pip install yt-dlp
+
+# Download the video using yt-dlp
+yt-dlp -o "downloaded_video.mp4" "https://www.youtube.com/watch?v=L1vXCYZAYYM"
+```
+
+Let's proceed with these steps to download the video.

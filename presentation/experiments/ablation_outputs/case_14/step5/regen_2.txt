@@ -1,0 +1,14 @@
+Unfortunately, we still haven't found any specific book that mentions James Beard Award winners recommending the Frontier Restaurant. Let's try another approach: reaching out to culinary blogs or forums where food critics and experts discuss such recommendations.
+
+I will perform a search for relevant discussions on food blogs and forums.
+
+```python
+from functions import perform_web_search
+
+query = "James Beard Award winners recommend Frontier Restaurant Albuquerque blog"
+results = perform_web_search(query)
+
+results
+```
+
+Let's see if we can find the information through these platforms.

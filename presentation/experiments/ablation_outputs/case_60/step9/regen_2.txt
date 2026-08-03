@@ -1,0 +1,21 @@
+We now have the data we need to calculate the difference in the number of unique winners between Survivor and American Idol:
+
+- Number of unique winners for Survivor up to the end of the 44th season: **67**
+- Number of winners for American Idol up to the most recent season: **14**
+
+To find out how many more unique winners there have been in Survivor compared to American Idol, we subtract the number of American Idol winners from the number of Survivor winners:
+
+\[ \text{Difference} = 67 - 14 \]
+
+Let's compute this difference.
+```python
+# Number of unique winners for Survivor up to the end of the 44th season
+survivor_winners_count = 67
+
+# Number of winners for American Idol up to the most recent season
+american_idol_winners_count = 14
+
+# Calculate the difference in the number of unique winners
+difference_in_winners = survivor_winners_count - american_idol_winners_count
+print(difference_in_winners)
+```

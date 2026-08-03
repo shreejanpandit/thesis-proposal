@@ -1,0 +1,24 @@
+{
+  "case": 39,
+  "gt_step": 1,
+  "gt_agent": "GIS_DataAnalysis_Expert",
+  "candidates": [
+    {
+      "step": 8,
+      "agent": "Scientific_Verification_Expert",
+      "deviation": 5.420129473784939
+    },
+    {
+      "step": 4,
+      "agent": "AquaticEcosystems_InvasiveSpecies_Expert",
+      "deviation": 5.284679157977284
+    },
+    {
+      "step": 6,
+      "agent": "GIS_DataAnalysis_Expert",
+      "deviation": 5.230951102414761
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"AquaticEcosystems_InvasiveSpecies_Expert\"}",
+  "pred": null
+}

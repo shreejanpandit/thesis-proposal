@@ -1,0 +1,47 @@
+[Step 3 | Boggle_Board_Expert]
+Now that we have successfully loaded the `words_alpha` dictionary, I will represent the Boggle board in a suitable data structure. The board will be represented as a 2D list for easier traversal during the word generation process.
+
+Following that, I will implement a Depth-First Search (DFS) algorithm to explore all possible words that can be formed from the board. Here’s how I will represent the board and set up the DFS algorithm:
+
+```python
+# Python code to represent the Boggle board and implement DFS
+
+# Representing the Boggle board
+board = [
+    ['A', 'B', 'R', 'L'],
+    ['E', 'I', 'T', 'E'],
+    ['I', 'O', 'N', 'S'],
+    ['F', 'P', 'E', 'I']
+]
+
+# Function to perform DFS and find all valid words
+def dfs(board, x, y, visited, path, words_found):
+    if path in dictionary:
+        words_found.add(path)
+    
+    # Directions for moving in the board
+    directions = [(-1, -1), (-1, 0), (-1, 1), 
+                  (0, -1),         (0, 1), 
+                  (1, -1), (1, 0), (1, 1)]
+    
+    for dx, dy in directions:
+        nx, ny = x + dx, y + dy
+        if 0 <= nx < len(board) and 0 <= ny < len(board[0]) and (nx, ny) not in visited:
+            visited.add((nx, ny))
+            dfs(board, nx, ny, visited, path + board[nx][ny], words_found)
+            visited.remove((nx, ny))
+
+# Starting the DFS from each cell in the board
+def find_words(board):
+    words_found = set()
+    for i in range(len(board)):
+        for j in range(len(board[0])):
+            dfs(board, i, j, {(i, j)}, board[i][j], words_found)
+    return words_found
+
+# Find all valid words from the board
+all_valid_words = find_words(board)
+print(f"Total valid words found: {len(all_valid_words)}")
+```
+
+Next, I will execute this code to find all valid words that can be generated from the Boggle board. After that, I will validate these words against the dictionary and track the longest valid word. Let's proceed with this step.

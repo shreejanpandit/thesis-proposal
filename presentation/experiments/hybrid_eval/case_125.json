@@ -1,0 +1,27 @@
+{
+  "case": 125,
+  "gt_step": 5,
+  "gt_agent": "MartialArts_Expert",
+  "candidates": [
+    {
+      "step": 5,
+      "agent": "MartialArts_Expert",
+      "deviation": 5.7722380407666165
+    },
+    {
+      "step": 6,
+      "agent": "MartialArts_Expert",
+      "deviation": 5.002485180445527
+    },
+    {
+      "step": 1,
+      "agent": "MartialArts_Expert",
+      "deviation": 4.506484361469548
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"MartialArts_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "MartialArts_Expert"
+  }
+}

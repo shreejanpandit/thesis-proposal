@@ -1,0 +1,27 @@
+To find the closest eatery to Harkness Memorial State Park that remains open at 11pm on Wednesdays, I will first identify the eateries in the area and then filter them based on their hours of operation. 
+
+Let's execute a search for eateries near Harkness Memorial State Park with operating hours extending past 11pm on Wednesdays.
+
+```python
+import requests
+
+def find_eateries_near_park(park_location, open_time):
+    # Placeholder URL for an API that provides eatery information
+    api_url = "https://api.eateries.com/search"
+    params = {
+        'location': park_location,
+        'open_time': open_time,
+        'day': 'Wednesday'
+    }
+    response = requests.get(api_url, params=params)
+    return response.json()
+
+# Park location coordinates (latitude, longitude)
+park_location = "41.2762,-72.0856"
+open_time = "23:00"
+
+eateries_info = find_eateries_near_park(park_location, open_time)
+eateries_info
+```
+
+I will now check the results to see which eateries fit the criteria. Please hold on.

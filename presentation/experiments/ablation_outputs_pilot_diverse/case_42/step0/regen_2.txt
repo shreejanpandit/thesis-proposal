@@ -1,0 +1,18 @@
+To obtain the gender split data from the 2011 Bulgarian census regarding those who have completed tertiary education, I will perform a web search for the official census results. This will ensure I have the most accurate and up-to-date figures for both men and women who completed higher education.
+
+```python
+import requests
+
+# Perform a web search to find the 2011 Bulgarian census data
+url = "https://www.nsi.bg/en/content/6380/census-2011"
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    census_data = response.text
+    # Further processing to extract the relevant statistics would go here
+else:
+    print("Failed to retrieve data.")
+```
+
+I will analyze the returned data for the number of men and women who completed tertiary education. After that, I will calculate the difference between the two figures.

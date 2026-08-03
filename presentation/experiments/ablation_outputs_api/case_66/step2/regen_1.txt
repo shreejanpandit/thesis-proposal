@@ -1,0 +1,20 @@
+In April 1977, Susa was part of Iran. At that time, the Prime Minister of Iran was Amir Abbas Hoveyda, who served from 1965 until 1977. Hoveyda was a significant political figure during the reign of Shah Mohammad Reza Pahlavi. 
+
+To ensure the accuracy of this information, I will verify the dates of Hoveyda's tenure and cross-check with historical records to confirm his position in April 1977. 
+
+Let's proceed with the verification. 
+
+```python
+# Verification code snippet
+import datetime
+
+# Check the tenure of Amir Abbas Hoveyda
+start_date = datetime.datetime(1965, 1, 1)  # Starting year of his term
+end_date = datetime.datetime(1977, 11, 6)    # End of his term in 1977
+
+# Check if April 1977 falls within the tenure
+april_1977 = datetime.datetime(1977, 4, 1)
+is_valid = start_date <= april_1977 <= end_date
+
+is_valid
+```

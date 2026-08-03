@@ -1,0 +1,26 @@
+The issue seems to be related to file handling, as evidenced by the "File not found" error when attempting to read from 'data.txt'. This suggests that either the file does not exist in the expected location or there was an attempt to access it before ensuring its existence.
+
+To resolve this, we should verify the presence of the required files and ensure that any operations dependent on external files are only executed if these files actually exist. We need to confirm whether 'data.txt' exists at the expected path before running file I/O scripts like `file_io_example.py`.
+
+Let's check for the existence of 'data.txt':
+
+```sh
+# Check if data.txt exists in the current directory
+ls -l data.txt
+```
+
+This command will list details about 'data.txt', or indicate that it doesn't exist. If missing, we should create this file with the correct content before running the script again.
+
+Let's proceed to verify whether the file is present and run necessary corrections if needed.
+```sh
+# Check for existence of data.txt
+if [ ! -f "data.txt" ]; then
+    echo "Creating data.txt..."
+    echo "Nowak 2160" > data.txt
+fi
+
+# Run the Python script with corrected setup
+python file_io_example.py
+```
+
+Running this ensures 'data.txt' is present and contains the expected content before executing `file_io_example.py`.

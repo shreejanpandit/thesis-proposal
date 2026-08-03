@@ -1,0 +1,22 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+What's the smallest house (based on square footage) that has at least 2 beds and 2 baths and was sold in Prince Edward Island between June 1, 2022 and May 15 2024 according to Zillow? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Verify the correctness of the sample dataset and the function used to find the smallest house with at least 2 beds and 2 baths sold in Prince Edward Island between June 1, 2022, and May 15, 2024, according to Zillow.
+
+## Plan for solving the task
+1. Review the sample dataset and ensure it is representative of the real data.
+2. Verify the function used to find the smallest house and ensure it correctly filters and identifies the smallest house based on the specified criteria.
+
+## Output format
+- Confirmation of the dataset's representativeness
+- Verification of the function's correctness
+- Any identified issues or errors
+
+## Constraints and conditions for completion
+- Ensure the sample dataset is representative of the real data.
+- Ensure the function correctly identifies the smallest house based on the specified criteria. 

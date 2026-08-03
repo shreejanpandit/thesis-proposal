@@ -1,0 +1,43 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URLs for the Wayback Machine snapshots
+url = "https://www.virtuerestaurant.com/menu"
+date_1 = "20210322"
+date_2 = "20210421"
+
+# Function to retrieve the archived page content
+def retrieve_menu(date):
+    wayback_url = f"http://archive.org/wayback/available?url={url}&timestamp={date}"
+    response = requests.get(wayback_url)
+    data = response.json()
+    if data['archived_snapshots']:
+        snapshot_url = data['archived_snapshots']['closest']['url']
+        return snapshot_url
+    return None
+
+# Retrieve the menus for the two dates
+menu_march = retrieve_menu(date_1)
+menu_april = retrieve_menu(date_2)
+
+# Function to parse the menu and extract main courses
+def parse_menu(menu_url):
+    if menu_url:
+        response = requests.get(menu_url)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        # Assuming main courses are listed under a specific HTML tag, e.g., <li> within a <ul class="main-course">
+        main_courses = soup.find_all("ul", class_="main-course")
+        return [course.get_text() for ul in main_courses for course in ul.find_all("li")]
+    return []
+
+# Extract main courses from both menus
+main_courses_march = parse_menu(menu_march)
+main_courses_april = parse_menu(menu_april)
+
+# Identify the main course present in March but not in April
+unique_main_courses = set(main_courses_march) - set(main_courses_april)
+unique_main_course = list(unique_main_courses)
+
+unique_main_course
+```

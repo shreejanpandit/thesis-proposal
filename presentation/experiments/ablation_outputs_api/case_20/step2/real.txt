@@ -1,0 +1,97 @@
+Address: https://api.wikimedia.org/wiki/Managing_API_keys
+Title: Managing API keys - API Portal
+Viewport position: Showing page 1 of 2.
+=======================
+Managing API keys - API Portal
+
+[Jump to content](#content)
+
+[Wikimedia
+API Portal](/wiki/Main_Page "Visit the main page")
+
+[Learn](/wiki/Learn)
+[API catalog](/wiki/API_catalog)
+[Maintainers](/wiki/Maintainers)
+[Community](/wiki/Community)
+
+[Log in](/w/index.php?title=Special:UserLogin&returnto=Managing+API+keys)
+
+[Jump to content](#content)
+
+[Learn](/wiki/Learn)
+[API catalog](/wiki/API_catalog)
+[Maintainers](/wiki/Maintainers)
+[Community](/wiki/Community)
+
+[Wikimedia
+API Portal](/wiki/Main_Page "Visit the main page")
+
+[Log in](/w/index.php?title=Special:UserLogin&returnto=Managing+API+keys)
+
+Managing API keys
+=================
+
+[Discussion](/wiki/Talk:Managing_API_keys)
+[Updated 11 July 2023](/w/index.php?title=Managing_API_keys&action=history)
+ 
+
+The [API keys dashboard](/wiki/Special:AppManagement "Special:AppManagement") lets you create and manage OAuth 2.0 credentials for use with the Wikimedia API.
+
+Create a key
+------------
+
+To create an API key, select **Create key**, and complete the registration form.
+
+### Create app credentials
+
+App credentials let you build an app to publish and share. Wikimedia API requests are rate limited based on client ID, so you should create one set of credentials per app. To create credentials, select an app type, and provide a redirect URL.
+
+* **Name**: Choose a unique name to help identify your app.
+* **Description**: Admins use this field to evaluate your client, so include a description of how your app uses Wikimedia content.
+* **Redirect URI** is used by the OAuth authentication server to return users to your app after approval.
+
+App credentials with edit permissions must be approved by Wikimedia OAuth administrators before they can be used. You can see the status of your client on the [API keys dashboard](/wiki/Special:AppManagement "Special:AppManagement"). Once your app is approved, you'll receive an email from wiki@wikimedia.org.
+
+### Create a personal API token
+
+A personal API token is tied to your Wikimedia account. It should only be used by you and should not be published or shared. To create a personal API token, select the **API token** key type. After submitting the form, you'll be shown a client ID, client secret, and access token. Remember to store your access token in a secure place; you won't be able to access it again through the API Portal. Personal API tokens are approved automatically.
+
+Key status
+----------
+
+The [API keys dashboard](/wiki/Special:AppManagement "Special:AppManagement") displays the status of each key.
+
+* **Approved** keys are ready to use.
+* **Approval pending** keys are waiting for review and approval by Wikimedia OAuth admins. Approval usually occurs within two weeks.
+* **Rejected** keys have been rejected by Wikimedia OAuth admins. This is usually due to security concerns or missing or unclear information. If your key is rejected, you should receive an email from wiki@wikimedia.org with the rejection reason and steps to re-submit your key.
+* **Expired** keys have not been approved within 30 days. If your key is expired, please re-create the key.
+* **Disabled** keys have been disabled by Wikimedia OAuth admins due to security concerns or risky behavior.
+
+Reset secrets
+-------------
+
+To reset a client secret, select **View details** for the key on the [API keys dashboard](/wiki/Special:AppManagement "Special:AppManagement"), and select **Reset client secret**. This resets all provided secrets for the key, including a personal API token. Resetting a secret does not invalidate existing secrets.
+
+  
+
+  
+
+![](https://login.wikimedia.org/wiki/Special:CentralAutoLogin/start?useformat=desktop&type=1x1&usesul3=0)
+Retrieved from "<https://api.wikimedia.org/w/index.php?title=Managing_API_keys&oldid=1865>"
+
+The Wikimedia Foundation, Inc is a nonprofit charitable organization dedicated to encouraging the growth, development and distribution of free, multilingual content, and to providing the full content of these wiki-based projects to the public free of charge.
+
+[Contact](https://wikimediafoundation.org/about/contact/)
+[About Wikimedia](https://wikimediafoundation.org/about/)
+
+### Wikimedia Projects
+
+[Wikipedia](https://www.wikipedia.org/)[Wikibooks](https://www.wikibooks.org/)[Wikiversity](https://www.wikiversity.org/)[Wikinews](https://www.wikinews.org/)[Wiktionary](https://www.wiktionary.org/)[Wikisource](https://www.wikisource.org/)[Wikiquote](https://www.wikiquote.org/)[Wikivoyage](https://www.wikivoyage.org/)[Wikimedia Commons](https://commons.wikimedia.org/)[Wikidata](https://www.wikidata.org/)[Wikispecies](https://species.wikimedia.org/)[MediaWiki](https://www.mediawiki.org/)
+
+### Movement affiliates
+
+[Wikimedia Chapters](https://meta.wikimedia.org/wiki/Wikimedia_chapters)[Wikimedia Thematic Organizations](https://meta.wikimedia.org/wiki/Wikimedia_thematic_organizations)[Wikimedia User Groups](https://meta.wikimedia.org/wiki/Wikimedia_user_groups)
+
+### OTHER
+
+[Terms of use](https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use)[Privacy policy](https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy)[Disclaimers](https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:General_disclaimer)[Accessibility 

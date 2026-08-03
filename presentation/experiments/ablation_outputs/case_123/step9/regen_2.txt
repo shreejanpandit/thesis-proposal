@@ -1,0 +1,35 @@
+Now that we have verified and geocoded the addresses of the karting tracks in Cologne, let's proceed to do the same for the paintball places in Cologne.
+
+Here is a Python script to geocode the paintball place addresses using OpenStreetMap's Nominatim service:
+
+```python
+import requests
+
+def geocode_address_osm(address):
+    url = f"https://nominatim.openstreetmap.org/search?q={address}&format=json&limit=1"
+    response = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'})
+    if response.status_code == 200:
+        data = response.json()
+        if data:
+            return (data[0]['lat'], data[0]['lon'])
+        else:
+            return None
+    else:
+        return None
+
+paintball_addresses = [
+    "Dieselstr. 30, 50735 Cologne",
+    "Mathias-Brüggen-Str. 10, 50829 Cologne",
+    "Buschweg 15, 51149 Cologne"
+]
+
+paintball_coordinates = []
+
+for address in paintball_addresses:
+    coordinates = geocode_address_osm(address)
+    paintball_coordinates.append(coordinates)
+
+print("Paintball coordinates:", paintball_coordinates)
+```
+
+Let's execute this script to get the coordinates of the paintball places.

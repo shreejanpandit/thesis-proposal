@@ -1,0 +1,11 @@
+To continue with our analysis, we need to obtain the historical weather data for Seattle for the first week of September from 2020 to 2023. Since the `seattle_weather.csv` file was not found, I suggest using one of the sources mentioned earlier. 
+
+Please download the dataset from one of the following options:
+
+1. **NOAA Climate Data Online**: [NOAA](https://www.ncdc.noaa.gov/cdo-web/)
+2. **Weather Underground**: [Weather Underground](https://www.wunderground.com/history)
+3. **Meteostat**: [Meteostat](https://meteostat.net/en/)
+
+Once you have the data, please save it as `seattle_weather.csv` in the current working directory. After that, I will be able to run the analysis again and provide the probability of hitting a rainy day in Seattle during the first week of September.
+
+If you have any questions about how to access or download the data, feel free to ask!

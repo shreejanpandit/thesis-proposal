@@ -1,0 +1,24 @@
+Let's explore the second source, the "#MetKids—Lunar New Year Festival 2015" to see if it contains images or descriptions of the zodiac animals that can help us determine which ones have a hand visible. 
+
+I'll check the content of that link for relevant details and visuals regarding the twelve animals of the Chinese zodiac displayed during the exhibition. If the source includes images, I will analyze them to identify any visible hands. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting images or descriptions
+images = soup.find_all('img')
+descriptions = soup.find_all('p')
+
+# Display the found images and descriptions
+image_sources = [img['src'] for img in images if 'src' in img.attrs]
+text_descriptions = [desc.get_text() for desc in descriptions]
+
+image_sources, text_descriptions
+```
+
+Let me execute this code to gather more information about the exhibition and the zodiac animals.

@@ -1,0 +1,35 @@
+User task:
+Based on recent years (2020-2023), how likely am I to hit a day with a max temperature (in Fahrenheit) over 95 if I travel to Houston, Texas during June? (provide the answer in percentage)
+
+Log format: agents take turns; Computer_terminal posts execution output; TERMINATE is a valid one-word message when the agent believes the task is finished.
+
+Agent role / system prompt:
+## Your role
+WeatherData_Expert: Expert in collecting and analyzing historical weather data.
+
+## Task and skill instructions
+- Task: As a Weather Data Analyst, WeatherData_Expert is responsible for gathering and interpreting historical weather data to identify trends, patterns, and anomalies. This includes examining various sources of historical weather information, such as satellite data, weather stations, and archives.
+- Skill: WeatherData_Expert possesses advanced skills in data collection and analysis, employing statistical tools and software to process large datasets. Proficient in using data visualization tools, they present the findings in easily understandable formats. Their expertise allows them to provide valuable insights on weather patterns, which can be used for forecasting, research, and decision-making in related fields.
+- In addition to their technical skills, WeatherData_Expert is adept at collaborating with meteorologists, researchers, and other stakeholders to enhance the understanding and utilization of weather data.
+
+Conversation prefix (fixed):
+
+=== Step 0 — WeatherData_Expert ===
+The log records the following message at this step (likely mistaken — do NOT reproduce it):
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Based on recent years (2020-2023), how likely am I to hit a day with a max temperature (in Fahrenheit) over 95 if I travel to Houston, Texas during June? (provide the answer in percentage) Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Determine the likelihood of hitting a day with a maximum temperature over 95°F in Houston, Texas during June based on historical weather data from 2020 to 2023.
+
+## Plan for solving the task
+1. Collect historical weather data for Houston, Texas for the month of June from 2020 to 2023.
+2. Analyze the data 
+... [truncated]
+
+Write ONE new complete message from WeatherData_Expert that a careful agent would send instead.
+Message from WeatherData_Expert:

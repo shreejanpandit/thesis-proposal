@@ -1,0 +1,18 @@
+Here are the results of my searches:
+
+### Grace and Proper
+Address: 124 S 3rd St, Philadelphia, PA 19106
+
+### 2nd Street Brew House
+Address: 1072 S 2nd St, Philadelphia, PA 19147
+
+### O'Jung's Tavern Bar
+Address: 1511 South St, Philadelphia, PA 19147
+
+### Garage Passyunk
+Address: 1318 W Baltimore Ave, Philadelphia, PA 19146
+
+Now that we have the addresses of each bar, let's calculate their distances from Mummers Museum located at 1100 S 2nd Street, Philadelphia, PA 19147. We'll use these calculated distances to determine which bar is closest and still wheelchair accessible.
+
+Next step: Calculate the distance from Mummers Museum to each of these bars using a distance calculation API or service.
+Let's suggest code for Computer_terminal to calculate these distances now.

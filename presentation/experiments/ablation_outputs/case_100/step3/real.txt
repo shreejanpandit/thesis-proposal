@@ -1,0 +1,25 @@
+I will start by verifying the availability of these movies on Netflix (US). 
+
+To do this efficiently, I'll perform a web search to confirm the availability for each movie.
+
+Here is the list of searches to perform:
+1. "Layer Cake 2004 Netflix US availability"
+2. "Road to Perdition 2002 Netflix US availability"
+3. "Enduring Love 2004 Netflix US availability"
+4. "The Mother 2003 Netflix US availability"
+5. "Infamous 2006 Netflix US availability"
+6. "The Jacket 2005 Netflix US availability"
+7. "Flashbacks of a Fool 2008 Netflix US availability"
+8. "Dream House 2011 Netflix US availability"
+9. "Spectre 2015 Netflix US availability"
+
+I'll start with "Layer Cake" which we already have the result for. Next, I'll verify the availability of "Road to Perdition".
+
+```python
+from functions import perform_web_search
+
+# Verify availability of Road to Perdition (2002) on Netflix US
+result_road_to_perdition = perform_web_search("Road to Perdition 2002 Netflix US availability")
+
+print(result_road_to_perdition)
+```

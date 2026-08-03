@@ -1,0 +1,26 @@
+To ensure the accuracy of our findings regarding the world record for the "Sweet Sweet Canyon" track in Mario Kart 8 Deluxe 150cc mode, I will perform a secondary verification using a different reliable source. Specifically, I will query the MKLeaderboards API for the most recent records for this track, particularly focusing on results around June 7, 2023.
+
+Here is the search query I will use: "Sweet Sweet Canyon MK8 Deluxe 150cc world record as of June 7, 2023."
+
+Let's execute this query to gather further confirmation.
+
+```python
+import requests
+
+# Define the API endpoint for MKLeaderboards
+url = "https://www.mkleaderboards.com/api/v1/world_records"
+params = {
+    "track": "Sweet Sweet Canyon",
+    "mode": "150cc",
+    "date": "2023-06-07"
+}
+
+# Fetch the world record time
+response = requests.get(url, params=params)
+record_data = response.json()
+
+# Print the record data for review
+print(record_data)
+``` 
+
+Computer_terminal, please execute the above code to retrieve the world record information.

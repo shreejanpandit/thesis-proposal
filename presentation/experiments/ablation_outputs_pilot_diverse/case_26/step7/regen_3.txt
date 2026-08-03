@@ -1,0 +1,18 @@
+To further substantiate our findings, I will look for reports or publications directly from Girls Who Code or related organizations that detail the historical changes in the percentage of women in computer science. This will help us confirm the year 2022 as the most recent data point.
+
+I will search for the latest report or publication from Girls Who Code that discusses the percentage of women in computer science over the years. 
+
+The search query I will use is:
+```
+"Girls Who Code report percentage of women in computer science 2022"
+```
+
+I'll execute this search to gather authoritative data directly from Girls Who Code or similar sources.
+
+```python
+from functions import perform_web_search
+
+query = "Girls Who Code report percentage of women in computer science 2022"
+search_results = perform_web_search(query)
+print(search_results)
+```

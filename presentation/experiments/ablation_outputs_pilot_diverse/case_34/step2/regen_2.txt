@@ -1,0 +1,27 @@
+```python
+# Now that we have the unique wheel configurations, we will calculate the total number of wheels for each steam locomotive configuration.
+# The wheel count based on the Whyte notation is as follows:
+# - 0-4-0: 4 wheels
+# - 4-4-0: 8 wheels
+# - 2-6-0: 8 wheels
+# - 2-8-0: 10 wheels
+# - 2-6-4: 12 wheels
+# - 2-8-4: 14 wheels
+
+wheel_count = {
+    '0-4-0': 4,
+    '4-4-0': 8,
+    '2-6-0': 8,
+    '2-8-0': 10,
+    '2-6-4': 12,
+    '2-8-4': 14
+}
+
+total_wheels = 0
+
+for config in wheel_configurations:
+    if config in wheel_count:
+        total_wheels += wheel_count[config]
+
+total_wheels
+```

@@ -1,0 +1,47 @@
+To verify the accuracy of the information provided regarding the identified restaurants and their vegan main dishes priced under $15, I will proceed with the following steps:
+
+1. **Confirm proximity**: I will check the exact locations of each restaurant to ensure they are within 1 block of Washington Square Park.
+2. **Validate menu items**: I will verify the availability of vegan main dishes for each restaurant and confirm the prices to ensure they meet the under $15 criterion.
+3. **Cross-reference**: I will cross-reference multiple sources to ensure that the information is current and accurate for the year 2023.
+
+I will begin by confirming the addresses of the identified restaurants relative to Washington Square Park.
+
+# Python code to verify proximity to Washington Square Park
+```python
+# filename: verify_restaurants.py
+import requests
+
+# Define the locations of Washington Square Park and the restaurants
+washington_square_park = (40.7308, -73.9973)  # latitude and longitude
+restaurants = {
+    "By Chloe": (40.7335, -74.0006),
+    "Saigon Shack": (40.7307, -73.9983),
+    "Greenwich Village Bistro": (40.7301, -74.0005),
+    "Peacefood Cafe": (40.7340, -73.9957),
+    "Murray's Falafel & Grill": (40.7332, -73.9992),
+    "Mamouns Falafel": (40.7309, -73.9981),
+}
+
+# Function to calculate distance between two coordinates
+def haversine(coord1, coord2):
+    from math import radians, sin, cos, sqrt, atan2
+
+    R = 6371  # Radius of the Earth in km
+    lat1, lon1 = coord1
+    lat2, lon2 = coord2
+
+    dlat = radians(lat2 - lat1)
+    dlon = radians(lon2 - lon1)
+    a = sin(dlat / 2) ** 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(dlon / 2) ** 2
+    c = 2 * atan2(sqrt(a), sqrt(1 - a))
+    distance = R * c  # Distance in km
+    return distance
+
+# Check if each restaurant is within 1 block (approx. 0.1 km) of Washington Square Park
+within_one_block = {name: (haversine(washington_square_park, coords) < 0.1) for name, coords in restaurants.items()}
+
+# Output the results
+print(within_one_block)
+```
+
+I will execute this code to confirm which restaurants are indeed within 1 block of Washington Square Park.

@@ -1,0 +1,9 @@
+```sh
+# Installing ffmpeg
+sudo apt-get install ffmpeg
+
+# Extracting audio from the video
+ffmpeg -i downloaded_video.mp4 -q:a 0 -map a downloaded_audio.mp3
+```
+
+Please run this shell script to install ffmpeg and extract the audio from the downloaded video. Once we have the audio, we can proceed with the transcription.

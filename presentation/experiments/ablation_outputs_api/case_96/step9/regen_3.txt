@@ -1,0 +1,13 @@
+```python
+# It seems we have successfully retrieved the headers of the tables. 
+# Now we can look for the specific table that contains the population data for chinstrap penguins.
+
+# Let's filter the tables to find the one related to penguin populations.
+penguin_population_table = [table for table in scraped_data if "chinstrap" in table[0].lower()]
+
+# Display the filtered table for chinstrap penguins
+for row in penguin_population_table:
+    print(row)
+``` 
+
+Computer_terminal, please execute this code to filter and display the relevant table for chinstrap penguins.

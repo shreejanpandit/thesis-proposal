@@ -1,0 +1,25 @@
+[Step 1 | WebServing_Expert]
+I will revisit the article by Carolyn Collins Petersen published on June 6, 2023, in Universe Today, and locate the correct link to the research paper. After obtaining the link, I will access the paper and review the acknowledgments or funding section to find the NASA award number for R. G. Arendt.
+
+# Action: 
+1. Search for the Universe Today article by Carolyn Collins Petersen dated June 6, 2023.
+2. Identify and extract the link to the research paper mentioned in the article.
+
+# Execute the search
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Universe Today article
+url = "https://www.universetoday.com/2023/06/06/"
+
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the link to the paper from the article
+paper_link = None
+for link in soup.find_all('a'):
+    if "research paper" in link.text.lower() or "published" in link.text.lower():
+        paper_link = link.get('href')
+        break
+
+paper_link

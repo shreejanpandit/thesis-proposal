@@ -1,0 +1,27 @@
+{
+  "case": 14,
+  "gt_step": 2,
+  "gt_agent": "Culinary_Awards_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "Ali_Khan_Shows_and_New_Mexican_Cuisine_Expert",
+      "deviation": 3.585151817906442
+    },
+    {
+      "step": 5,
+      "agent": "Culinary_Awards_Expert",
+      "deviation": 3.3845666259363085
+    },
+    {
+      "step": 7,
+      "agent": "Ali_Khan_Shows_and_New_Mexican_Cuisine_Expert",
+      "deviation": 3.371737933177386
+    }
+  ],
+  "judge_raw": "{\"step\": 5, \"agent\": \"Culinary_Awards_Expert\"}",
+  "pred": {
+    "step": 5,
+    "agent": "Culinary_Awards_Expert"
+  }
+}

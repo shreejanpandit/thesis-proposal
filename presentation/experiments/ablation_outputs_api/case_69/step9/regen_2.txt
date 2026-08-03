@@ -1,0 +1,12 @@
+```sh
+# It appears that ffmpeg is not installed on the system. Let's install it first using the package manager.
+# Assuming a Debian-based system, we will use apt to install ffmpeg.
+
+sudo apt update
+sudo apt install ffmpeg -y
+
+# Now, let's extract the audio from the downloaded video.
+ffmpeg -i downloaded_video.mp4 -q:a 0 -map a downloaded_audio.mp3
+```
+
+Please run this shell script to install ffmpeg and then extract the audio from the video. Once we have the audio file, we can proceed with the transcription.

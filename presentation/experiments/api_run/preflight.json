@@ -1,0 +1,10 @@
+{
+  "model": "gpt-4o-mini",
+  "datasets": [
+    "alg"
+  ],
+  "api_calls": 2388,
+  "cost_usd_est": 0.85,
+  "budget_usd": 5.0,
+  "ok": true
+}

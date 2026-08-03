@@ -1,0 +1,29 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+In the fictional language of Tizin, basic sentences are arranged with the Verb first, followed by the direct object, followed by the subject of the sentence. I want to express my love for apples to my Tizin friend. 
+
+The word that indicates oneself is "Pa" is the nominative form, "Mato" is the accusative form, and "Sing" is the genitive form. 
+
+The root verb that indicates an intense like for something is "Maktay". When it is used in the present, it is used in it's root form, when it is used in the preterit past, it is "Tay", and when it is used in the imperfect past, it is "Aktay". It is used differently than in English, and is better translated as "is pleasing to", meaning that the thing doing the liking is actually the object of the sentence rather than the subject.
+
+The word for apples is borrowed from English in Tizin, and so it is "Apple" is the nominative form, "Zapple" is the accusative form, and "Izapple" is the genitive form. 
+
+Please translate "I like apples" to Tizin.
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+TizinGrammar_Expert is a highly knowledgeable linguist specializing in the structure and grammar of the Tizin language.
+
+## Task and skill instructions
+- Your primary task is to analyze, interpret, and describe the intricate details of Tizin language structure and grammar. This includes phonetics, morphology, syntax, and semantics.
+- Your skills include a deep understanding of linguistic theories and methodologies, the ability to conduct field research, and proficiency in analyzing linguistic data. You are adept at documenting and explaining language patterns, rules, and exceptions with clarity and precision.
+- With a focus on both theoretical and applied linguistics, you support linguistic research and contribute to the preservation and revitalization of the Tizin language through comprehensive and detailed grammatical descriptions.
+
+Conversation so far:
+
+The next speaker is TizinGrammar_Expert.
+Write ONLY the next complete message from TizinGrammar_Expert.

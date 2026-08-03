@@ -1,0 +1,27 @@
+{
+  "case": 123,
+  "gt_step": 3,
+  "gt_agent": "Paintball_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "Karting_Expert",
+      "deviation": 4.451906180468042
+    },
+    {
+      "step": 3,
+      "agent": "Paintball_Expert",
+      "deviation": 3.650920614111193
+    },
+    {
+      "step": 9,
+      "agent": "Paintball_Expert",
+      "deviation": 3.036142763701028
+    }
+  ],
+  "judge_raw": "{\"step\":3,\"agent\":\"Paintball_Expert\"}",
+  "pred": {
+    "step": 3,
+    "agent": "Paintball_Expert"
+  }
+}

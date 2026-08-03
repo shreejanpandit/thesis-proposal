@@ -1,0 +1,27 @@
+{
+  "case": 46,
+  "gt_step": 1,
+  "gt_agent": "Behavioral_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "LogicExpert",
+      "deviation": 4.978104665355462
+    },
+    {
+      "step": 2,
+      "agent": "Validation_Expert",
+      "deviation": 4.222990474012191
+    },
+    {
+      "step": 1,
+      "agent": "Behavioral_Expert",
+      "deviation": 3.253273352992977
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"Validation_Expert\"}",
+  "pred": {
+    "step": 2,
+    "agent": "Validation_Expert"
+  }
+}

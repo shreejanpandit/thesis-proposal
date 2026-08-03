@@ -1,0 +1,12 @@
+Based on the information gathered, Cheryl Alters Jamison has authored several cookbooks that celebrate New Mexican cuisine. Notably, her work "The Border Cookbook" focuses on the culinary traditions of the American Southwest, which may include recommendations for restaurants like the Frontier Restaurant. However, we need to confirm whether it explicitly mentions the Frontier Restaurant.
+
+I will now check the contents of "The Border Cookbook" and other notable cookbooks by Cheryl Jamison to see if there are any direct references to the Frontier Restaurant.
+
+```python
+from functions import perform_web_search
+
+query = "The Border Cookbook contents Frontier Restaurant"
+results = perform_web_search(query)
+
+results
+```

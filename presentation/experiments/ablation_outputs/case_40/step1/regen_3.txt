@@ -1,0 +1,37 @@
+To solve this task, I will follow these steps:
+
+1. Define the function \( f(x) = x^3 + 4x^2 - 3x + 8 \).
+2. Calculate its derivative \( f'(x) = 3x^2 + 8x - 3 \).
+3. Implement Newton's Method with an initial guess of \( x_0 = -5 \).
+4. Iterate using the method until \( x_n \) converges to four decimal places.
+5. Determine and report the smallest \( n \) where convergence occurs.
+
+Let's start by implementing this plan in Python code for execution.
+
+```python
+# Define function f(x)
+def f(x):
+    return x**3 + 4*x**2 - 3*x + 8
+
+# Define derivative of function f'(x)
+def fp(x):
+    return 3*x**2 + 8*x - 3
+
+# Initialize the initial guess and tolerance
+x_n = -5.0
+tolerance = 1e-4
+n = 0
+
+while True:
+    x_next = x_n - (f(x_n) / fp(x_n))
+    
+    # Check for convergence to four decimal places
+    if abs(round(x_next, 4) - round(x_n, 4)) <= tolerance:
+        break
+    
+    n += 1
+    x_n = x_next
+
+print(f"Smallest n where the value of x converges to four decimal places: {n}")
+print(f"The value of x_{n} after convergence: {x_n:.4f}")
+```

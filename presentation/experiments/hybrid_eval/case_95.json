@@ -1,0 +1,24 @@
+{
+  "case": 95,
+  "gt_step": 5,
+  "gt_agent": "AcademicPublication_Expert",
+  "candidates": [
+    {
+      "step": 9,
+      "agent": "Verification_Expert",
+      "deviation": 5.931879714445627
+    },
+    {
+      "step": 0,
+      "agent": "AcademicPublication_Expert",
+      "deviation": 4.871524498437115
+    },
+    {
+      "step": 6,
+      "agent": "PublicationAnalysis_Expert",
+      "deviation": 4.639220884849189
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Verification_Expert\"}",
+  "pred": null
+}

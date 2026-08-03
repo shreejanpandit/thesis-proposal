@@ -1,0 +1,18 @@
+To further verify the accuracy of the data regarding the percentage of women in computer science, I will search for additional authoritative sources that confirm the statistics from Girls Who Code. This will help ensure that the year 2022 is indeed the latest year reported for this demographic change.
+
+I will perform a web search with the following query:
+```
+"latest statistics women in computer science percentage 2022 Girls Who Code"
+```
+
+Here's the code to execute this search:
+
+```python
+from functions import perform_web_search
+
+query = "latest statistics women in computer science percentage 2022 Girls Who Code"
+search_results = perform_web_search(query)
+print(search_results)
+```
+
+Let the Computer_terminal execute this code to gather more relevant information.

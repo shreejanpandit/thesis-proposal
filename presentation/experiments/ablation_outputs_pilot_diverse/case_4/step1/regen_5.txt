@@ -1,0 +1,17 @@
+I will begin by searching for recent sales data for the two homes, 2072 Akaikai Loop and 2017 Komo Mai Drive, in Pearl City, Hawaii, specifically for the year 2022. This will involve querying a real estate database or property sales API to retrieve the necessary sale information. 
+
+```python
+import requests
+
+# API URL for real estate data (example URL)
+api_url = "https://api.example.com/properties/sales"
+params = {
+    "address": ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"],
+    "year": 2022
+}
+
+# Fetching the sales data for the specified addresses
+response = requests.get(api_url, params=params)
+sales_data = response.json()
+sales_data
+```

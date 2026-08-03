@@ -1,0 +1,18 @@
+To address the task effectively, I will first conduct a search for the historical data on the percentage of women in computer science, particularly looking for information regarding the 13% increase from the initial 37%. I will use reputable sources such as research articles and reports from organizations like Girls Who Code.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for historical data on women in computer science
+search_query = "percentage of women in computer science history site:girlswhocode.com"
+response = requests.get(f"https://www.google.com/search?q={search_query}")
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract relevant information from search results
+results = soup.find_all('h3')
+for result in results:
+    print(result.text)  # Display titles of the search results for context
+```
+
+This will provide a clearer understanding of the timeframe for the change in percentages of women in the field, enabling me to present a well-supported response.

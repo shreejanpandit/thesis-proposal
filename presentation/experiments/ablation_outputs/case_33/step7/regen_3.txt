@@ -1,0 +1,17 @@
+Once the PDF has been manually downloaded and saved as `responsibility_of_intellectuals.pdf`, we can now extract the relevant text.
+
+Let's proceed with extracting the text from page 11 of the book, which is page number 10 in zero-based indexing used by our extraction function. 
+
+```python
+from functions import extract_pdf_text
+
+# Path to the downloaded PDF of the book
+pdf_path = 'responsibility_of_intellectuals.pdf'
+
+# Extract text from page 11 (page_number 10 for 0-based index)
+page_number = 10  # Page numbers in the function are 0-based
+page_text = extract_pdf_text(pdf_path, page_number)
+print(page_text)
+```
+
+Once you execute this code and provide the output, I will assist with identifying the endnote from the second-to-last paragraph on that page.

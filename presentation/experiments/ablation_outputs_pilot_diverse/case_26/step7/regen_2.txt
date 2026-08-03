@@ -1,0 +1,18 @@
+To further verify the accuracy of the data regarding the percentage of women in computer science, I will consult the official Girls Who Code website directly, as it is likely to provide the most authoritative and updated statistics. I will look for their latest report or any official publications that detail the trends over the years. 
+
+I will perform the following search query:
+```
+"site:girlswhocode.com percentage of women in computer science report"
+```
+
+Executing this search will help us find the specific documentation or reports published by Girls Who Code that outline the changes in the percentage of women in the field. 
+
+```python
+from functions import perform_web_search
+
+query = "site:girlswhocode.com percentage of women in computer science report"
+search_results = perform_web_search(query)
+print(search_results)
+``` 
+
+Let the Computer_terminal execute this code to gather more reliable data from the official source.

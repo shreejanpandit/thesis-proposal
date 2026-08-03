@@ -1,0 +1,40 @@
+To ensure the accuracy of the information obtained, I will analyze the search results for the joining years of Fubo's Management Team. I will compile the names and their respective joining years based on the findings. 
+
+First, I will extract the relevant data regarding the management team members from the search results, focusing on their joining years. Then, I will compare these years with Fubo's IPO year (2020) to identify which members joined in the same year.
+
+Let's process the results from the leadership team links provided.
+
+```python
+# The following code will extract the names and joining years of the management team members from the provided URLs.
+from bs4 import BeautifulSoup
+import requests
+
+def extract_management_data(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    members = []
+    
+    # Example parsing logic (this will depend on the actual structure of the HTML)
+    for member in soup.find_all('div', class_='member-info'):
+        name = member.find('h3').text.strip()  # Assuming the name is in an <h3> tag
+        joining_year = member.find('span', class_='joining-year').text.strip()  # Example for joining year
+        members.append((name, joining_year))
+    
+    return members
+
+# URLs from the search results
+urls = [
+    "https://careers.fubo.tv/leadership-team/",
+    "https://ir.fubo.tv/governance/management-team/default.aspx"
+]
+
+management_data = []
+for url in urls:
+    management_data.extend(extract_management_data(url))
+
+print(management_data)
+```
+
+This code snippet will scrape the relevant management team data from the provided URLs. Once I have the names and joining years, I can verify and identify the members who joined in 2020. 
+
+I will now execute this code to gather the necessary data.

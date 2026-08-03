@@ -1,0 +1,27 @@
+To ensure the accuracy of the sales data provided, I will perform a web search to cross-verify the sale prices of the two homes, 2072 Akaikai Loop and 2017 Komo Mai Drive, in Pearl City, Hawaii for the year 2022. I will utilize a real estate API to retrieve the most current and accurate sales data.
+
+Here is the plan:
+1. Use a real estate API to fetch the sales data for both addresses for the year 2022.
+2. Compare the results from the API with the previously provided sales prices.
+3. Confirm which home sold for more and provide the sale price formatted correctly.
+
+Now, I will execute the API call to retrieve the required sales information.
+
+```python
+import requests
+
+def fetch_sales_data(addresses):
+    api_url = "https://api.realestate.com/sales"
+    results = {}
+    for address in addresses:
+        response = requests.get(f"{api_url}?address={address}&year=2022")
+        if response.status_code == 200:
+            results[address] = response.json().get('sale_price')
+    return results
+
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+sales_data = fetch_sales_data(addresses)
+print(sales_data)
+```
+
+I will run this code to retrieve the sales prices and validate the previous information. Once I have the new data, I will confirm which home sold for more.

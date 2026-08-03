@@ -1,0 +1,27 @@
+```python
+# filename: verify_language_detection.py
+
+def detect_language(text):
+    try:
+        from langdetect import detect
+        language = detect(text)
+        return language
+    except ImportError:
+        return "unknown language"
+    except Exception as e:
+        return "unknown language unknown"
+
+# Test the function with different inputs
+texts = [
+    "Hello, world!",  # English
+    "Bonjour tout le monde!",  # French
+    "Hola, mundo!",  # Spanish
+    "こんにちは、世界！",  # Japanese
+]
+
+for text in texts:
+    language = detect_language(text)
+    print(f"Detected language for '{text}': {language}")
+```
+
+This code defines a function to detect languages and tests it with various sample texts. Let's execute this code to verify the language detection functionality and ensure that it handles different inputs correctly.

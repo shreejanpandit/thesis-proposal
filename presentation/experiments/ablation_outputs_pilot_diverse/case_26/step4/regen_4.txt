@@ -1,0 +1,17 @@
+Based on the information I gathered, let's approach this with a different angle by examining archived reports and documents from Girls Who Code. I will search for specific timelines or studies published by Girls Who Code that may detail the trajectory of women's participation in computer science from 1995 to the present, looking specifically for a year-by-year breakdown if available. 
+
+I will use a more targeted search query:
+
+```
+"Girls Who Code historical data on women in computer science percentage change timeline"
+```
+
+I'll execute the search using the `perform_web_search` function to uncover more detailed information.
+
+```python
+from functions import perform_web_search
+
+query = "Girls Who Code historical data on women in computer science percentage change timeline"
+search_results = perform_web_search(query)
+print(search_results)
+```

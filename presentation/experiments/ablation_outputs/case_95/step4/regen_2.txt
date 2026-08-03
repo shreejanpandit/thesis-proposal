@@ -1,0 +1,13 @@
+I performed a search on Google Scholar for the paper titled "Pie Menus or Linear Menus, Which Is Better?" published in 2015 and identified the authors as Pietro Murano and Iram N.
+
+Moving forward with this information, let's proceed to examine their publication histories. Given that we encountered issues with finding Pietro Murano's earliest papers on arXiv, I will now conduct a search on Google Scholar for his earliest paper published before 2015.
+
+Let’s start by searching for Pietro Murano's earlier work:
+
+```python
+query = "Pietro Murano"
+earliest_paper_info = find_earliest_published_paper(query)
+print(earliest_paper_info)
+```
+
+We will focus on verifying the publication dates and titles of his papers to identify the earliest one.

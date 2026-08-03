@@ -1,0 +1,20 @@
+I will start by searching for the gender split data from the 2011 Bulgarian census regarding those who have completed tertiary education. This will ensure that we have the most accurate and relevant information for our calculations. 
+
+```python
+import requests
+
+# URL for the 2011 Bulgarian census data
+url = "https://api.example.com/bulgaria/census/2011/tertiary-education-gender-split"
+
+# Fetching the data
+response = requests.get(url)
+data = response.json()
+
+# Assuming the JSON structure has 'men' and 'women' fields
+men_count = data['men']
+women_count = data['women']
+
+# Calculate the difference
+difference = abs(men_count - women_count) / 1000  # in thousands
+print(difference)
+```

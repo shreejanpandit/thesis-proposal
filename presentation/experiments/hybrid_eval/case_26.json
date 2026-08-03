@@ -1,0 +1,27 @@
+{
+  "case": 26,
+  "gt_step": 3,
+  "gt_agent": "WomenInComputerScienceHistory_Expert",
+  "candidates": [
+    {
+      "step": 4,
+      "agent": "WomenInComputerScienceHistory_Expert",
+      "deviation": 6.14661182147575
+    },
+    {
+      "step": 0,
+      "agent": "WomenInComputerScienceHistory_Expert",
+      "deviation": 6.016288309052685
+    },
+    {
+      "step": 7,
+      "agent": "WomenInComputerScienceHistory_Expert",
+      "deviation": 5.430021806818701
+    }
+  ],
+  "judge_raw": "{\"step\": 4, \"agent\": \"WomenInComputerScienceHistory_Expert\"}",
+  "pred": {
+    "step": 4,
+    "agent": "WomenInComputerScienceHistory_Expert"
+  }
+}

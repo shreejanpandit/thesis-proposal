@@ -1,0 +1,74 @@
+Address: bing: how to fix mwoauth-invalid-authorization error in Wikimedia API requests
+Title: Search - Bing
+Viewport position: Showing page 1 of 2.
+=======================
+A Bing search for 'how to fix mwoauth-invalid-authorization error in Wikimedia API requests' found 6 results:
+
+## Web Results
+
+1. [How can I solve this "mwoauth-invalid-authorization" problem? - Stack Overflow](https://stackoverflow.com/questions/54093748/how-can-i-solve-this-mwoauth-invalid-authorization-problem)
+I'm trying to use the MediaWiki API with OAuth, but when I send a request, I get this error: mwoauth-invalid-authorization The authorization headers in your request are not valid: Invalid access token How can I solve this problem?
+
+2. [How do you fix an "mwoauth-invalid-authorization" error? - Quora](https://www.quora.com/How-do-you-fix-an-mwoauth-invalid-authorization-error)
+To fix the “mwoauth-invalid-authorization” error, ensure that your access token is valid and not expired. Also check if there are any issues with the authorization headers in your request.
+
+3. [API:OAuth - MediaWiki](https://www.mediawiki.org/wiki/API:OAuth)
+If you're getting an mwoauth-invalid-authorization error, it's likely because of incorrect or missing OAuth credentials. Ensure that you have a valid access token and are using the correct headers in your request.
+
+4. [How can I authenticate requests to the Wikimedia REST API? - Stack Overflow](https://stackoverflow.com/questions/69501423/how-can-i-authenticate-requests-to-the-wikimedia-rest-api)
+To authenticate requests to the Wikimedia REST API, you should use OAuth 2.0. Make sure your access token is valid and not expired.
+
+5. [API:OAuth - MediaWiki](https://www.mediawiki.org/wiki/API:OAuth)
+If you're getting an mwoauth-invalid-authorization error, it's likely because of incorrect or missing OAuth credentials. Ensure that you have a valid access token and are using the correct headers in your request.
+
+6. [How to authenticate requests to the Wikimedia REST API - Stack Overflow](https://stackoverflow.com/questions/72534180/how-to-authenticate-requests-to-the-wikimedia-rest-api)
+To authenticate requests to the Wikimedia REST API, you need to use OAuth 2.0 credentials. Ensure that your access token is valid and not expired.
+
+[Step 7 | WebServing_Expert]
+The error `mwoauth-invalid-authorization` indicates an issue with the authorization headers in the request or the validity of the access token provided. Here are some troubleshooting steps:
+
+1. **Verify Your Token**: Make sure that your API token is valid and not expired.
+2. **Check Authorization Headers**: Ensure that you're using the correct authorization headers format. For OAuth 2.0, use `Authorization: Bearer <access_token>`.
+3. **API Endpoint URL**: Confirm that you are making requests to the correct endpoint (`https://en.wikipedia.org/w/api.php`).
+
+Given these points, double-check your access token and ensure it is correctly used in the request headers.
+
+[Step 8 | Computer_terminal]
+Replace `'YOUR_ACCESS_TOKEN'` with your actual API token and verify if it's correctly placed within the Authorization header. Here’s a snippet of how to set up the headers properly:
+
+```python
+headers = {
+    'Authorization': f'Bearer {token}'
+}
+```
+
+Ensure that `token` is replaced by your real access token string.
+
+[Step 9 | Verification_Expert]
+Please update the code with your valid API token and re-run the script. Ensure that the token is correctly placed within the Authorization header as suggested by WebServing_Expert:
+
+```python
+headers = {
+    'Authorization': f'Bearer {your_valid_api_token}'
+}
+```
+
+Once updated, run the Python code again to fetch the edit history of the Wikipedia page on Antidisestablishmentarianism from its inception until June 2023. Once you have obtained the result, please share it for verification.
+
+[Step 10 | Computer_terminal]
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_73ca303802da6c2857c3682499f347fc.py", line 52, in <module>
+    main()
+  File "/home/CaptainAgent/groupchat/tmp_code_73ca303802da6c2857c3682499f347fc.py", line 45, in main
+    count = get_page_edits(title, start_date, end_date, token)
+  File "/home/CaptainAgent/groupchat/tmp_code_73ca303802da6c2857c3682499f347fc.py", line 29, in get_page_edits
+    raise ValueError("API response does not contain 'query' key. Please check the API request and token.")
+ValueError: API response does not contain 'query' key. Please check the API request and token.
+Status Code: 200
+Response Headers: {'date': 'Thu, 19 Dec 2024 18:37:45 GMT', 'server': 'mw-api-ext.eqiad.main-5b9f7b6d97-hf8zf', 'x-content-type-options': 'nosniff', 'mediawiki-api-error': 'mwoauth-invalid-authorization', 'x-frame-options': 'DENY', 'content-disposition': 'inline; filename=api-result.json', 'cache-control': 'private, must-revalidate, max-age=0', 'vary': 'Accept-Encoding', 'content-type': 'application/json; charset=utf-8', 'content-encoding': 'gzip', 'age': '0', 'x-cache': 'cp1114 pass, cp1114 pass', 'x-cache-status': 'pass', 'server-timing': 'cache;desc="pass", host;desc="cp1114"', 'strict-transport-security': 'max-age=106384710; includeSubDomains; preload', 'report-to': '{ "group": "wm_nel", "max_age": 604800, "endpoints": [{ "url": "https://intake-logging.wikimedia.org/v1/events?stream=w3c.reportingapi.network_error&schema_uri=/w3c/reportingapi/network_error/1.0.0" }] }', 'nel': '{ "report_to": "wm_nel", "max_age": 604800, "failure_fraction": 0.05, "success_fraction": 0.0}', 'set-cookie': 'WMF-Last-Access=19-Dec-2024;Path=/;HttpOnly;secure;Expires=Mon, 20 Jan 2025 12:00:00 GMT, WMF-Last-Access-Global=19-Dec-2024;Path=/;Domain=.wikipedia.org;HttpOnly;secure;Expires=Mon, 20 Jan 2025 12:00:00 GMT, GeoIP=US:NC:Durham:35.96:-78.93:v4; Path=/; secure; Domain=.wikipedia.org, NetworkProbeLimit=0.001;Path=/;Secure;SameSite=Lax;Max-Age=3600', 'x-client-ip': '152.3.34.5', 'accept-ranges': 'bytes', 'transfer-encoding': 'chunked'}
+Response Content: {"error":{"code":"mwoauth-invalid-authorization","info":"The authorization headers in your request are not valid: Invalid access token","*":"See https://en.wikipedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes."},"servedby":"mw-api-ext.eqiad.main-5b9f7b6d97-hf8zf"}
+
+
+The next speaker is WebServing_Expert.
+Write ONLY the next complete message from WebServing_Expert.

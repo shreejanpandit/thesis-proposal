@@ -1,0 +1,32 @@
+[Step 1 | AcademicPublication_Expert]
+To accurately identify Pietro Murano's first authored paper prior to 2015, I will conduct a targeted search using Google Scholar, which often provides comprehensive publication histories for authors. 
+
+### Search Query
+- Author: Pietro Murano
+- Filter: Publications prior to 2015
+
+### Execution
+I will proceed with the search and retrieve the relevant results.
+
+```python
+# Example code to illustrate the search process
+import scholarly
+
+# Search for Pietro Murano's publications
+author_search = scholarly.search_author("Pietro Murano")
+author = next(author_search)
+publications = author.publications
+
+# Filter for publications before 2015
+prior_publications = [pub for pub in publications if pub.bib['pub_year'] < '2015']
+
+# Extract the first authored paper's title
+if prior_publications:
+    first_paper_title = prior_publications[-1].bib['title']  # Last one in the filtered list is the first authored
+else:
+    first_paper_title = None
+
+first_paper_title
+```
+
+I will now execute this search and check the results.

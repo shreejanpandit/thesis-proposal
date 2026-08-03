@@ -1,0 +1,19 @@
+[Step 2 | WebServing_Expert]
+Now that we have located relevant resources on obtaining a valid Wikimedia API token, the next step is to summarize the process of acquiring this token so we can proceed with our task.
+
+## Summary of Steps to Obtain a Valid Wikimedia API Token
+1. **Create a Wikimedia Account**: If you don't already have one, create an account on the Wikimedia website.
+2. **Access API Keys Dashboard**: Navigate to the [API keys dashboard](https://api.wikimedia.org/wiki/Managing_API_keys) to manage your API keys.
+3. **Create a New API Key**: Select the option to create a new key. Choose "Personal API token" as the type.
+4. **Complete the Registration Form**: Fill in the required fields to generate your API token.
+5. **Secure Your Token**: Store your token in a secure location, as it should not be shared publicly.
+
+Once the token is obtained, I will implement the API call again to fetch the edit history of the Wikipedia page on Antidisestablishmentarianism. 
+
+Next, I will proceed to execute the code with the newly acquired token. 
+
+## Action Plan for Next Steps
+- Obtain the token and replace `YOUR_ACCESS_TOKEN` in the script.
+- Re-run the script to fetch and count the edits made to the page.
+
+I will now pause for you to obtain the token. Please let me know when you are ready, and I will assist you with executing the code.

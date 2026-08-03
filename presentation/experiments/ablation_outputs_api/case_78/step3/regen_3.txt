@@ -1,0 +1,10 @@
+To continue, I will attempt to access the book with the DOI 10.1353/book.24372 through a different method, possibly using a direct link or a library database. This will help me navigate to Chapter 2 and extract the relevant information regarding the author who influenced the neurologist's belief in "endopsychic myths." 
+
+I will check if there's an alternative access method available. 
+
+```python
+# Attempting to access the book directly through a library database or an alternative DOI resolver.
+doi = "10.1353/book.24372"
+alternative_access = f"https://doi.org/{doi}"
+print(f"Accessing the book via: {alternative_access}")
+```

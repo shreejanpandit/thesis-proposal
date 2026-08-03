@@ -1,0 +1,23 @@
+To proceed with this task, we need to follow the plan provided:
+
+1. **Analyze the 2018 VSCode blog post on replit.com:**
+   - We need to locate the 2018 VSCode blog post on replit.com. This might require performing a web search to find the specific blog post.
+
+2. **Watch the last video in the blog post carefully:**
+   - We need to analyze the content of the last video in the blog post.
+
+3. **Identify and note down the command clicked on to remove extra lines:**
+   - During the video analysis, we should identify the exact command used to remove extra lines.
+
+Let's start by finding the specific blog post first. I will perform a web search for the 2018 VSCode blog post on replit.com.
+
+I will suggest a query for the Computer_terminal to perform the web search.
+
+```python
+from functions import perform_web_search
+
+query = "2018 VSCode blog post site:replit.com"
+results = perform_web_search(query, count=1)
+for result in results:
+    print(result)
+```

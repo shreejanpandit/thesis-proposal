@@ -1,0 +1,37 @@
+[Step 3 | WebServing_Expert]
+After following the first citation reference link on Carl Nebel's Wikipedia page, which leads to the Museum of Fine Arts, Houston (MFAH) collection page, I have identified that there is an image titled "Las Tortilleras" from 1836. The MFAH webpage for this artwork includes a high-resolution view and historical context about it.
+
+To verify the latest chronological year date written in the image itself, I need to analyze the specific content within the image, as my current analysis only provides the metadata associated with it.
+
+Next step involves fetching and analyzing the actual content of the "Las Tortilleras" image directly from MFAH's collection webpage to ascertain any dates embedded within the image content. This requires further investigation into Optical Character Recognition (OCR) tools or manual review since there may not be an easily identifiable date in metadata alone. 
+
+Moving forward, I will attempt a direct analysis of the "Las Tortilleras" image for any visible year dates through OCR techniques.
+```python
+import requests
+from PIL import Image
+import pytesseract
+
+# URL of the MFAH page with the artwork details
+page_url = 'https://emuseum.mfah.org/people/8856/carl-nebel'
+
+# Fetch the webpage content to locate image URL
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first image on the page (assumed to be relevant based on context)
+image_tag = soup.find('img')
+image_url = image_tag['src'] if image_tag else None
+
+if not image_url:
+    print("No image URL found.")
+else:
+    # Fetch and open the image
+    response = requests.get(image_url)
+    img = Image.open(BytesIO(response.content))
+    
+    # Perform OCR on the image to extract text
+    extracted_text = pytesseract.image_to_string(img, lang='eng')
+    
+    # Print the extracted text for analysis
+    print(extracted_text)
+```

@@ -1,0 +1,24 @@
+Let's start by compiling a list of feature films starring Isabelle Adjani along with their runtimes.
+
+I will get the initial list and the runtimes, and I will filter them to include only those with a runtime of less than 2 hours.
+
+Here are some of the notable feature films starring Isabelle Adjani:
+1. **La Gifle** (1974) - 98 minutes
+2. **The Story of Adele H.** (1975) - 110 minutes
+3. **Barocco** (1976) - 110 minutes
+4. **Possession** (1981) - 127 minutes
+5. **One Deadly Summer** (1983) - 133 minutes
+6. **Subway** (1985) - 104 minutes
+7. **Camille Claudel** (1988) - 175 minutes
+8. **Queen Margot** (1994) - 159 minutes
+9. **Diabolique** (1996) - 107 minutes
+10. **The Brontë Sisters** (1979) - 120 minutes
+
+After reviewing the runtimes, it is clear that only some of the films have runtimes of less than 2 hours. Let's identify those films.
+
+Filtered List (less than 2 hours):
+1. **La Gifle** (1974) - 98 minutes
+2. **Subway** (1985) - 104 minutes
+3. **Diabolique** (1996) - 107 minutes
+
+Next, we will check the availability of these films on Vudu (Fandango at Home). I will pass this task to the StreamingAvailability_Expert.

@@ -1,0 +1,30 @@
+To locate the relevant dog genome files for May 2020, I will manually search trusted genomic databases and repositories. I will check the following sources:
+
+1. The National Center for Biotechnology Information (NCBI) - to find the latest assemblies and relevant data.
+2. Ensembl - for detailed annotations and updates.
+3. The University of California, Santa Cruz (UCSC) Genome Browser - to access genomic data and resources.
+
+I will search these databases for the most relevant files and their links. 
+
+Starting with NCBI, I will search for the dog genome assembly updates as of May 2020. 
+
+Let's perform the search on NCBI. 
+
+```python
+import requests
+
+# Define the search parameters
+url = "https://api.ncbi.nlm.nih.gov/datasets/v1/genome/download"
+params = {
+    "organism": "Canis lupus familiaris",
+    "date": "2020-05"
+}
+
+# Make the request to NCBI
+response = requests.get(url, params=params)
+data = response.json()
+
+data  # Display the result
+```
+
+Next, I will check the results from Ensembl and UCSC after this.

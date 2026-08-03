@@ -1,0 +1,76 @@
+Now that we have the `words_alpha` dictionary successfully loaded, let's proceed to represent the given Boggle board and start generating potential words using a DFS algorithm.
+
+First, I will represent the Boggle board in a 2D list format:
+
+```python
+boggle_board = [
+    ['A', 'B', 'R', 'L'],
+    ['E', 'I', 'T', 'E'],
+    ['I', 'O', 'N', 'S'],
+    ['F', 'P', 'E', 'I']
+]
+```
+
+Next, I will implement the DFS algorithm to explore all possible paths and generate words from this Boggle board. We need to ensure that each cell is not reused in a single word path and that the generated word exists in our dictionary.
+
+Let's move forward with implementing these steps:
+
+```python
+# Implementing DFS for Boggle Board
+
+def dfs(board, row, col, visited, path, result, dictionary):
+    # Check if position is valid (within board bounds) and not yet visited
+    if 0 <= row < len(board) and 0 <= col < len(board[0]) and not visited[row][col]:
+        char = board[row][col]
+        
+        # Add current character to path and mark cell as visited
+        visited[row][col] = True
+        path.append(char)
+        
+        word = ''.join(path)
+
+        # Check if the generated word exists in the dictionary (prefix check)
+        if word not in dictionary:
+            path.pop()
+            visited[row][col] = False
+            return
+        
+        # If a valid word is found, add it to results (could be updated later)
+        result.add(''.join(path))
+        
+        # Continue DFS for adjacent cells
+        directions = [(0, 1), (1, 0), (-1, 0), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)]
+        for dr, dc in directions:
+            dfs(board, row + dr, col + dc, visited, path[:], result, dictionary)
+        
+        # Backtrack: Unmark cell and remove character from path
+        visited[row][col] = False
+        path.pop()
+
+def find_longest_word(boggle_board):
+    dictionary = load_dictionary()
+    
+    result = set()
+    for row in range(len(boggle_board)):
+        for col in range(len(boggle_board[0])):
+            dfs(boggle_board, row, col, [[False]*len(boggle_board[0]) for _ in boggle_board], [], result, dictionary)
+            
+    # Find the longest word(s) based on length and alphabetical order
+    max_length = 0
+    longest_words = []
+    
+    for word in sorted(result):
+        if len(word) > max_length:
+            max_length = len(word)
+            longest_words = [word]
+        elif len(word) == max_length:
+            longest_words.append(word)
+
+    return longest_words
+
+# Find and print the longest words from the Boggle board
+longest_words = find_longest_word(boggle_board)
+print("The longest word(s) that can be formed:", longest_words)
+```
+
+Let's run this code to generate and validate possible words, finding the longest valid ones.

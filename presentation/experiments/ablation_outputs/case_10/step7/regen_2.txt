@@ -1,0 +1,15 @@
+There seems to be a syntax error due to how Python interprets numbers with commas as thousand separators. We need to remove the commas and re-run the calculation.
+
+Let me correct this and provide you with an updated script for calculating the population difference:
+
+```python
+# Corrected population figures without commas
+population_seattle = 737015
+population_colville = 4965
+
+# Calculating the population difference
+population_difference = population_seattle - population_colville
+print(population_difference)
+```
+
+Please execute this corrected code to verify the result.

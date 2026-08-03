@@ -1,0 +1,61 @@
+## Plan
+To solve the task, I will write a Python script that utilizes the GitHub API to perform the following steps:
+1. Fetch closed issues from the numpy/numpy repository that have the Regression label.
+2. Identify the oldest closed issue among those retrieved.
+3. Retrieve the events for that issue to find out when the Regression label was added.
+
+I will use the `requests` library to make the API calls. The results will be filtered, and the date will be formatted as required.
+
+Here's the Python code to accomplish this:
+
+```python
+# filename: get_oldest_regression_issue.py
+import requests
+import datetime
+
+def get_oldest_closed_regression_issue():
+    repo = "numpy/numpy"
+    url = f"https://api.github.com/repos/{repo}/issues"
+    params = {
+        'state': 'closed',
+        'labels': 'Regression',
+        'per_page': 100
+    }
+    
+    response = requests.get(url, params=params)
+    issues = response.json()
+    
+    # Filter closed issues with Regression label
+    regression_issues = [issue for issue in issues if 'Regression' in [label['name'] for label in issue.get('labels', [])]]
+    
+    if not regression_issues:
+        return None
+
+    # Find the oldest closed issue
+    oldest_issue = min(regression_issues, key=lambda x: x['created_at'])
+    
+    # Get the issue events
+    events_url = oldest_issue['events_url'].replace('{/number}', '')
+    events_response = requests.get(events_url)
+    events = events_response.json()
+    
+    # Find when the Regression label was added
+    for event in events:
+        if event['event'] == 'labeled' and event['label']['name'] == 'Regression':
+            created_at = event['created_at']
+            date = datetime.datetime.fromisoformat(created_at[:-1]).strftime('%m/%d/%y')
+            return date
+    
+    return None
+
+# Run the function and print the result
+result = get_oldest_closed_regression_issue()
+print(result)
+```
+
+This code will fetch the necessary information and print the date when the Regression label was added to the oldest closed issue. Now, I will execute this script. 
+
+```python
+# Execute the function to find the date
+get_oldest_closed_regression_issue()
+```

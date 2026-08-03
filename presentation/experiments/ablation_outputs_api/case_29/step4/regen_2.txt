@@ -1,0 +1,35 @@
+The information provided indicates that a picture of St. Thomas Aquinas was added on October 2, 2019. I will verify this by checking the edit history of the Wikipedia page for the Principle of double effect. 
+
+To proceed, I will execute a script that retrieves the edit history for the specified Wikipedia page and checks for the inclusion of the image on the indicated date. 
+
+```python
+import requests
+from datetime import datetime
+
+def get_edit_history(page_title):
+    url = "https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvprop": "timestamp|comment|user|content",
+        "rvlimit": "max",
+        "format": "json"
+    }
+    response = requests.get(url, params=params)
+    return response.json()
+
+page_title = "Principle_of_double_effect"
+edit_history = get_edit_history(page_title)
+
+# Check for the image inclusion on the specific date
+image_added_date = datetime(2019, 10, 2).isoformat()
+for revision in edit_history['query']['pages'].values():
+    for rev in revision['revisions']:
+        if rev['timestamp'] >= image_added_date:
+            if 'added' in rev.get('comment', '').lower():  # Check if the comment indicates an image was added
+                print(f"Image added on: {rev['timestamp']}")
+                break
+```
+
+I will execute the above code to validate the addition of the image on the specified date.

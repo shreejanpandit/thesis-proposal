@@ -1,0 +1,27 @@
+{
+  "case": 120,
+  "gt_step": 8,
+  "gt_agent": "Vegan_Food_Expert",
+  "candidates": [
+    {
+      "step": 5,
+      "agent": "Verification_Expert",
+      "deviation": 7.625764894271461
+    },
+    {
+      "step": 0,
+      "agent": "Food_Expert",
+      "deviation": 5.106249822508948
+    },
+    {
+      "step": 9,
+      "agent": "Verification_Expert",
+      "deviation": 3.791207163818056
+    }
+  ],
+  "judge_raw": "{\"step\": 0, \"agent\": \"Food_Expert\"}",
+  "pred": {
+    "step": 0,
+    "agent": "Food_Expert"
+  }
+}

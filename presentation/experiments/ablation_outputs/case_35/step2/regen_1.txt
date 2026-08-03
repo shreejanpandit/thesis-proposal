@@ -1,0 +1,15 @@
+To identify the specific leap day edit in question, I will look through the Wikipedia page history for "Dragon" specifically on February 29th of years prior to 2008, such as 1996, 1992, 1988, etc. The goal is to find an edit that removed a humorous disambiguation note around the phrase mentioned before: "Not to be confused with Dragon lizard, Komodo dragon, Draconian, Dracones, or Dragoon". Let's check the relevant date-specific revisions:
+
+```python
+import requests
+
+def get_wikipedia_page_history(title):
+    url = f"https://en.wikipedia.org/w/index.php?title={title}&action=history"
+    response = requests.get(url)
+    if response.status_code == 200:
+        return response.text
+    else:
+        raise Exception(f"Failed to retrieve the page history. Status code: {response.status_code}")
+
+dragon_page_history = get_wikipedia_page_history("Dragon")
+```

@@ -1,0 +1,18 @@
+I will conduct a web search to find the specific volume in m^3 of the fish bag mentioned in the University of Leicester paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?". This should provide the precise data needed. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def search_paper_volume():
+    search_url = "https://scholar.google.com/scholar?q=Can+Hiccup+Supply+Enough+Fish+to+Maintain+a+Dragon%E2%80%99s+Diet"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Look for the relevant details in the search results
+    results = soup.find_all('h3', class_='gs_rt')
+    for result in results:
+        print(result.get_text())
+
+search_paper_volume()
+```

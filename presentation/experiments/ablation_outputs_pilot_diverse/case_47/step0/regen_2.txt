@@ -1,0 +1,15 @@
+To convert the cuneiform symbols 𒐜 and 𒐐𒐚 into Arabic numerals, I will first identify the values associated with each symbol in the Mesopotamian numeral system. The symbol 𒐜 (which represents the number 60) and 𒐐𒐚 (which represents the number 20) will be analyzed. 
+
+Next, I will sum these values to derive the total in decimal form. Here are the calculations:
+
+```python
+# Values of the cuneiform symbols
+value_60 = 60  # 𒐜
+value_20 = 20  # 𒐐𒐚
+
+# Total value calculation
+total_value = value_60 + value_20
+total_value
+```
+
+Let me execute this calculation to find the total decimal value.

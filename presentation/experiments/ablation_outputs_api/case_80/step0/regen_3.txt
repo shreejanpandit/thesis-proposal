@@ -1,0 +1,25 @@
+```python
+# filename: astronaut_space_time.py
+
+import requests
+import json
+
+# NASA Astronaut Group data
+astronauts = [
+    {"last_name": "Glover", "time_in_space": 0},  # Example astronaut
+    {"last_name": "Whitson", "time_in_space": 6650},
+    {"last_name": "Sullivan", "time_in_space": 0},  # Excluded
+    {"last_name": "Bresnik", "time_in_space": 437},
+    {"last_name": "Walker", "time_in_space": 0}   # Excluded
+]
+
+# Filter astronauts who have spent time in space
+astronauts_with_time = [astro for astro in astronauts if astro["time_in_space"] > 0]
+
+# Find the astronaut who spent the least time in space
+least_time_astronaut = min(astronauts_with_time, key=lambda x: x["time_in_space"])
+
+# Prepare the result
+result = f"{least_time_astronaut['last_name']};{least_time_astronaut['time_in_space']}"
+print(result)
+```

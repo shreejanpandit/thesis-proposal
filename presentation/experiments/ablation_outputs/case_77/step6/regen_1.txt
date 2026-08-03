@@ -1,0 +1,60 @@
+Now that we have extracted frames from the downloaded video, the next step is to analyze these frames to identify bird species and determine the highest number of bird species present on camera simultaneously.
+
+However, manually counting birds in each frame would be impractical due to the large number of frames (3014). Instead, I will suggest a Python script that leverages computer vision techniques for object detection and classification. We'll use pre-trained models to detect and classify birds in the frames.
+
+Firstly, let's prepare code to process these frames using an appropriate model trained on bird species. A popular option would be leveraging TensorFlow with Keras or similar frameworks along with a pre-existing dataset like CUB-200-2011 for accurate identification of different bird species.
+
+Below is the Python script outline:
+
+```python
+# filename: detect_birds.py
+import os
+from tensorflow.keras.applications import MobileNetV2, preprocess_input
+from tensorflow.keras.layers import Dense, GlobalAveragePooling2D
+from tensorflow.keras.models import Model
+from PIL import Image
+
+# Load pre-trained model for bird classification
+base_model = MobileNetV2(weights='imagenet', include_top=False)
+x = base_model.output
+x = GlobalAveragePooling2D()(x)
+x = Dense(1024, activation='relu')(x)  # Add a fully-connected layer
+predictions = Dense(num_classes, activation='softmax')(x)  # Output layer
+
+model = Model(inputs=base_model.input, outputs=predictions)
+
+# Load weights if trained on a specific dataset like CUB-200-2011
+# model.load_weights('path_to_trained_weights.h5')
+
+def detect_bird_species(image_path):
+    img = Image.open(image_path)
+    img_resized = img.resize((224, 224))  # Resize as per MobileNetV2 input size
+    x = preprocess_input(np.array(img_resized).reshape((-1, 224, 224, 3)))
+    
+    predictions = model.predict(x)
+    return np.argmax(predictions), np.max(predictions)  # Return predicted class and confidence
+
+frame_folder = 'extracted_frames'
+species_counter = {}
+
+for frame_filename in os.listdir(frame_folder):
+    if frame_filename.endswith('.jpg'):
+        img_path = os.path.join(frame_folder, frame_filename)
+        
+        species_id, conf_score = detect_bird_species(img_path)
+        # Map species id to name and update the counter
+        species_name = map_class_to_name(species_id)  # Assume a function that maps class IDs to names
+        
+        if species_name not in species_counter:
+            species_counter[species_name] = 1
+        else:
+            species_counter[species_name] += 1
+
+# Find highest number of bird species on camera simultaneously
+max_species_count = max(species_counter.values())
+print(f"The highest number of bird species on camera simultaneously is: {max_species_count}")
+```
+
+This script will process each frame, detect birds, and count the unique bird species across frames. It requires mapping class IDs to specific names (e.g., using a CSV file or dictionary for trained dataset's class labels).
+
+Let me know if you want me to proceed with this approach by executing the above code. If there is any pre-trained model that needs to be used, please provide its path and other necessary details.

@@ -1,0 +1,34 @@
+## Plan for solving the task
+To resolve the `IndentationError` that occurred during the last execution, I will ensure that the code is properly formatted without any indentation issues. I will also confirm the path for the CSV file and provide a clearer approach to handle the loading of data.
+
+1. Ensure the CSV file is correctly named and located in the specified directory.
+2. Provide a correctly formatted version of the previous Python code.
+3. Execute the corrected code to find the first year Apple stock went above $50.
+
+## Python code to correct the previous error and execute the task
+```python
+import pandas as pd
+
+# Assuming the file 'apple_stock_data.csv' is in the current directory
+csv_file_path = 'apple_stock_data.csv'
+
+# Load the data into a pandas DataFrame
+df = pd.read_csv(csv_file_path)
+
+# Convert the date column to datetime
+df['Date'] = pd.to_datetime(df['Date'])
+
+# Filter the rows where the closing price is greater than $50
+df_filtered = df[df['Close'] > 50]
+
+# Find the first date where the closing price went above $50
+first_date_above_50 = df_filtered['Date'].min()
+
+# Extract the year from that date
+first_year_above_50 = first_date_above_50.year
+
+# Output the result
+print(f"The first year Apple stock went above $50 was: {first_year_above_50}")
+```
+
+Please ensure that the CSV file is named `apple_stock_data.csv` and is located in the current working directory before executing this code.

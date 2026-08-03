@@ -1,0 +1,27 @@
+{
+  "case": 72,
+  "gt_step": 8,
+  "gt_agent": "API_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "API_Expert",
+      "deviation": 5.62730900281767
+    },
+    {
+      "step": 2,
+      "agent": "API_Expert",
+      "deviation": 4.549117410115395
+    },
+    {
+      "step": 6,
+      "agent": "API_Expert",
+      "deviation": 4.284694843032435
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"API_Expert\"}",
+  "pred": {
+    "step": 2,
+    "agent": "API_Expert"
+  }
+}

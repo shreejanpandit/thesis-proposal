@@ -1,0 +1,24 @@
+To ensure we have the correct label name and verify if "Regression" exists in the numpy/numpy repository, I will fetch all available labels and check their names. This will help us confirm if our initial search was based on an incorrect label name or if there are indeed no issues with that label.
+
+Here’s the Python code to fetch and display all labels from the numpy/numpy repository:
+
+```python
+import requests
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+
+# GitHub API endpoint for fetching labels
+labels_url = f"https://api.github.com/repos/{owner}/{repo}/labels"
+
+# Fetch all labels
+response = requests.get(labels_url)
+labels = response.json()
+
+# Print all available labels
+for label in labels:
+    print(label['name'])
+```
+
+Computer_terminal, please execute the code above to list all available labels in the numpy/numpy repository. This will help us ensure we're using the correct label for our search.

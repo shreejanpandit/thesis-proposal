@@ -1,0 +1,14 @@
+It appears that the script did not return any data for Featured Articles promoted in November 2016. This could indicate that the page structure has changed or that there were no promotions listed. 
+
+I'll manually check the Wikipedia page for Featured Article candidates from November 2016 to find any dinosaur-related articles. This will allow us to verify if any articles were indeed promoted during that time. 
+
+After identifying the relevant article, I will look at the nomination page to find the name of the nominator. 
+
+I'll proceed with a manual check on the Wikipedia page now. 
+
+```python
+# Manually checking the page for Featured Article candidates in November 2016
+# URL to check: https://en.wikipedia.org/wiki/Wikipedia:Featured_article_candidates/Featured_log/November_2016
+```
+
+Once I confirm the relevant article, I will retrieve the nomination details. Please hold on while I complete this step.

@@ -1,0 +1,16 @@
+To further validate the timeline for the change in the percentage of women computer scientists, I will conduct an additional search for authoritative reports or studies published by Girls Who Code or related organizations that confirm the years involved in this change.
+
+I will use the following search query to gather more precise data:
+```
+"Girls Who Code report women in computer science statistics timeline"
+```
+
+Let's execute the search to find any relevant reports or studies that specify the years and percentage changes.
+
+```python
+from functions import perform_web_search
+
+query = "Girls Who Code report women in computer science statistics timeline"
+search_results = perform_web_search(query)
+print(search_results)
+```

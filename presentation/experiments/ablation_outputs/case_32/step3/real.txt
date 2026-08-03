@@ -1,0 +1,12 @@
+It looks like the function `perform_web_search` needs to be imported first.
+
+Let's perform the web search with the necessary import:
+
+```python
+from functions import perform_web_search
+
+results = perform_web_search("first sighting of American Alligator west of Texas USGS")
+print(results)
+```
+
+Computer_terminal, please execute the code above.

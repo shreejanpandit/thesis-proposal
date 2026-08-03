@@ -1,0 +1,32 @@
+To address the user question, I will first gather the data on the number of Reference Works in both the Life Science and Health Sciences domains from ScienceDirect as of 2022. After collecting the data, I will calculate the sample standard deviations for each domain and then determine the difference to three decimal places. 
+
+I will proceed with the data collection now. 
+
+```python
+import requests
+import pandas as pd
+
+# Define the API endpoint or web scraping parameters
+url = "https://api.sciencedirect.com/your_endpoint"  # Placeholder URL
+params = {
+    "domain": ["Life Sciences", "Health Sciences"],
+    "year": 2022
+}
+
+# Function to collect data
+def collect_reference_data(url, params):
+    response = requests.get(url, params=params)
+    data = response.json()  # Assuming the API returns JSON
+    return data
+
+# Collect the data
+reference_data = collect_reference_data(url, params)
+
+# Convert to DataFrame for easier analysis
+df = pd.DataFrame(reference_data)
+
+# Display the collected data for verification
+df.head()
+```
+
+I will now execute the code to retrieve the data.

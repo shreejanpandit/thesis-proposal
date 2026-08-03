@@ -1,0 +1,16 @@
+To fetch the information required for this task, we will use the GitHub REST API. We need to query issues in the `numpy/numpy` repository that have a label named 'Regression' and are closed. After finding these issues, we'll sort them by their creation date to find the oldest one. Then we'll look at the issue's timeline events to identify when the Regression label was added.
+
+Let's first retrieve all the closed issues with the Regression label from the numpy/numpy repository.
+```python
+import requests
+headers = {"Accept": "application/vnd.github.v3+json"}
+response = requests.get("https://api.github.com/repos/numpy/numpy/issues?labels=Regression&page=1&per_page=100&state=closed", headers=headers)
+issues = response.json()
+oldest_issue = None
+
+for issue in issues:
+    if oldest_issue is None or issue["created_at"] < oldest_issue["created_at"]:
+        oldest_issue = issue
+        
+print(oldest_issue)
+```

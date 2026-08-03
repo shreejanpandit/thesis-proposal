@@ -1,0 +1,9 @@
+To address the issue identified during the execution of the script, it appears that the file `sample_real_estate_data.csv` could not be found. We need to ensure that the dataset file is accessible in the current working directory before proceeding with the verification process. 
+
+### Next Steps:
+1. Confirm the availability of the dataset file and its correct path.
+2. If the file is named differently or located in another directory, we need to adjust the path in the code accordingly.
+
+Once we have confirmed the correct file path or obtained the dataset, we can re-run the script. If the dataset is not available, please provide the sample dataset, and I will adapt the code to use it for verification.
+
+Let me know how you would like to proceed!

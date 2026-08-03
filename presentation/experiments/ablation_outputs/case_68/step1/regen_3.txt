@@ -1,0 +1,28 @@
+To verify the results provided by WebServing_Expert, I will first ensure that the geographical coordinates used in the Python code block are accurate for Honolulu, Hawaii and Quincy, Massachusetts, which were identified as the two cities farthest apart going eastward from west to east within the United States where U.S. presidents were born. Then, we can proceed with calculating the distance using the Haversine formula to confirm if it aligns with their previous findings.
+
+The coordinates given in the Python code block are:
+
+- Honolulu, Hawaii: 21.3156 latitude and -157.8581 longitude
+- Quincy, Massachusetts: 42.2529 latitude and -71.0023 longitude
+
+We will run the Haversine formula calculation again to verify this distance.
+```python
+import math
+
+def haversine(lat1, lon1, lat2, lon2):
+    R = 6371  # Earth radius in kilometers
+
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 6
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+    distance = R * c
+    return distance
+
+lat1, lon1 = 42.2529, -71.0023
+lat2, lon2 = 21.3156, -157.8581
+
+# Verify the distance calculation
+print(f"Distance: {haversine(lat1, lon1, lat2, lon2)} km")
+```

@@ -1,0 +1,38 @@
+To ensure the accuracy of our findings, I will perform a web search to find a reliable source of data regarding the number of athletes from each country that participated in the 1928 Summer Olympics. This will help confirm our previous results and provide a more comprehensive dataset.
+
+Let's search for the official Olympic database or a reputable sports history source to gather this information.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL for the Olympic data
+url = "https://www.olympedia.org/editions/9"
+
+# Fetching the webpage
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the relevant data
+# This is a placeholder for the actual extraction logic based on the webpage structure
+# Assuming we find the data in a specific format
+athlete_data = []
+for row in soup.find_all('tr')[1:]:  # skipping header
+    cols = row.find_all('td')
+    country = cols[1].text.strip()
+    athletes = int(cols[2].text.strip())
+    athlete_data.append({'Country': country, 'Athletes': athletes})
+
+# Convert to DataFrame
+df = pd.DataFrame(athlete_data)
+
+# Now we can process this DataFrame to find the country with the least athletes
+min_athletes = df['Athletes'].min()
+least_athletes_countries = df[df['Athletes'] == min_athletes]
+least_athletes_country = least_athletes_countries.sort_values(by='Country').iloc[0]
+ioc_country_code = least_athletes_country['Country']
+
+print(f'The country with the least number of athletes at the 1928 Summer Olympics is: {ioc_country_code}')
+``` 
+
+Next, I will execute this code to gather the data and determine the IOC country code of the country with the least number of athletes.

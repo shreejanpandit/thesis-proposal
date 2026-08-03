@@ -1,0 +1,11 @@
+It seems like the `youtube_download` function is not recognized. I'll directly provide the script to download the video using `yt-dlp` instead.
+
+```sh
+# Installing yt-dlp if not already installed
+pip install yt-dlp
+
+# Downloading the YouTube video using yt-dlp
+yt-dlp -o 'downloaded_video.%(ext)s' https://www.youtube.com/watch?v=1htKBjuUWec
+```
+
+Let's proceed to download the video and then we can extract the necessary captions from it. Please run this shell script.

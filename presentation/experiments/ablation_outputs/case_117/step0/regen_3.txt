@@ -1,0 +1,21 @@
+To find out the cost of sending an envelope with 1-week delivery from Rio de Janeiro to NYC via DHL, USPS, or FedEx, we need to query each service provider's API for pricing information. Since I am specialized in handling and creating JSON data, here is a hypothetical representation based on assumed data:
+
+```json
+[
+    {
+        "sender": "DHL",
+        "price (usd)": 75.99
+    },
+    {
+        "sender": "USPS",
+        "price (usd)": 60.23
+    },
+    {
+        "sender": "Fedex",
+        "price (usd)": 80.41
+    }
+]
+```
+
+This information would need to be verified by contacting the respective carriers' APIs or customer service for accurate prices.
+TERMINATE

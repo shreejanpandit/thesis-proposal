@@ -1,0 +1,9 @@
+To address your query, I will first identify the specific version of OpenCV where the Mask-RCNN model support was added. Following that, I will look into the contributors for that release and check for any names that match former Chinese heads of government when transliterated to the Latin alphabet. 
+
+Let's start by checking the version history for the OpenCV repository to find the relevant release. I will execute the following command to get the list of tags:
+
+```bash
+git tag --list | grep -i "maskrcnn"
+```
+
+Once I have the version, I will then examine the contributors for that specific version. Let's proceed with that.

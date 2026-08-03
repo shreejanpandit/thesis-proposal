@@ -1,0 +1,17 @@
+[Step 3 | Web_Design_Expert]
+Now that we have located Eva Draconis's YouTube page, we can access her personal website. I will extract the link to her personal website from the YouTube page and analyze the top banner for the symbol in question. 
+
+Let's proceed by accessing the YouTube page link and finding the personal website link.
+
+```python
+# Access the YouTube page to find the personal website link
+youtube_page_url = "https://www.youtube.com/c/EvaDraconis/videos"
+
+# Assume we have a function that fetches the personal website link from the YouTube page
+personal_website_link = fetch_personal_website_link(youtube_page_url)
+
+# Display the personal website link
+print(personal_website_link)
+```
+
+After acquiring the personal website link, I will analyze the top banner for the symbol that has a curved line which isn't a circle or a portion of a circle. Let's execute this plan.

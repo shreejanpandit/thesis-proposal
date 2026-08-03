@@ -1,0 +1,5 @@
+The results confirm that the smallest \( n \) where \( x_n \) converges to four decimal places is indeed 3, with the value of \( x_n \) after convergence being approximately -4.9361. The intermediate values show that the iterations are converging correctly, as the difference between \( x_n \) and \( x_{n+1} \) falls below the tolerance of \( 0.0001 \) by the third iteration. 
+
+Thus, we can conclude that the task is complete and verified. 
+
+TERMINATE.

@@ -1,0 +1,16 @@
+I will start by loading the attached CSV file into pandas to examine its contents and structure. Then, I'll filter for steam locomotives and calculate the total number of wheels for them.
+
+```python
+import pandas as pd
+
+# Load the csv file into a dataframe
+df = pd.read_csv('locomotives.csv')
+
+# Display the first few rows of the dataframe to understand its contents
+print(df.head())
+
+# Filter for steam locomotives and sum up their wheel count
+steam_locomotives = df[df['Type'] == 'Steam']
+total_wheels = steam_locomotives['Wheels'].sum()
+print(f"Total wheels on all steam locomotives: {total_wheels}")
+```

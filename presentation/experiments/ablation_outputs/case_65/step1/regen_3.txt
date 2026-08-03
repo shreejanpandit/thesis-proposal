@@ -1,0 +1,13 @@
+To identify the specific command used to remove extra lines as mentioned in the 2018 VSCode blog post video, I will first analyze and watch the relevant content. Since accessing and analyzing videos directly isn't feasible here without actual video data or a link, let's hypothesize based on common practices described in such blog posts.
+
+Typically, when discussing removing extra lines (or unnecessary white space) in code editors like VSCode, commands or keybindings are often highlighted that relate to formatting options within the editor settings. Commonly used commands could be:
+
+- `Format Document`
+- `Trim Trailing Whitespace`
+- Specific configurations under `.vscode/settings.json` for ensuring consistent formatting and removing empty lines.
+
+Since we lack direct video access, I'll suggest looking into VSCode documentation or setting configurations that relate to this topic as a next step. Given the nature of the task, if you can provide more context or confirm any specific actions mentioned in the video description or blog post text, it would be helpful to proceed accurately.
+
+For now, based on typical practices and without direct analysis of the video, I propose the command could be related to `Trim Trailing Whitespace` (Ctrl+Shift+F) if aiming for such a task within VSCode settings. However, precise verification requires examining the exact video or text references from the blog post.
+
+Let's move forward with this hypothesis until more specific information is available. The next step would involve checking associated documentation or direct comments in the blog post regarding formatting commands.

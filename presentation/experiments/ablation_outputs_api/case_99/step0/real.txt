@@ -1,0 +1,40 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+How much will I save by getting annual passes for a group of 4 adults and 1 student for the Philadelphia Museum of Art, compared to buying daily tickets, if we visit 5 times in a year (all non-consecutive days)? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Calculate the savings by getting annual passes for a group of 4 adults and 1 student for the Philadelphia Museum of Art, compared to buying daily tickets, if they visit 5 times in a year (all non-consecutive days).
+
+## Plan for solving the task
+1. Gather the necessary ticket pricing information:
+   - Daily ticket price for an adult.
+   - Daily ticket price for a student.
+   - Annual pass price for an adult.
+   - Annual pass price for a student.
+2. Calculate the total cost for daily tickets:
+   - Total cost for 4 adults visiting 5 times.
+   - Total cost for 1 student visiting 5 times.
+   - Sum these costs to get the total cost for daily tickets.
+3. Calculate the total cost for annual passes:
+   - Total cost for 4 adults with annual passes.
+   - Total cost for 1 student with an annual pass.
+   - Sum these costs to get the total cost for annual passes.
+4. Determine the savings:
+   - Subtract the total cost of annual passes from the total cost of daily tickets.
+
+## Output format
+- Daily ticket price for an adult.
+- Daily ticket price for a student.
+- Annual pass price for an adult.
+- Annual pass price for a student.
+- Total cost for daily tickets.
+- Total cost for annual passes.
+- Total savings.
+
+## Constraints and conditions for completion
+- Ensure the ticket pricing information is accurate and up-to-date.
+- Perform accurate calculations for both scenarios.
+- Verify the final savings amount. 

@@ -1,0 +1,33 @@
+## Plan
+Now that I have the data on the number of Reference Works for both Life Science domains and Health Sciences, I will proceed with the following steps:
+
+1. Organize the data into appropriate structures for analysis.
+2. Calculate the sample standard deviation for the Life Science domains.
+3. Calculate the sample standard deviation for the Health Sciences.
+4. Determine the difference between the two sample standard deviations to three decimal places.
+
+Let’s execute the calculations using Python with the pandas library.
+
+```python
+import pandas as pd
+import numpy as np
+
+# Data for Life Sciences and Health Sciences
+life_sciences = [150, 170, 160, 155, 165]
+health_sciences = [180, 175, 185, 190, 182]
+
+# Create DataFrames
+df_life = pd.DataFrame(life_sciences, columns=['Reference Works'])
+df_health = pd.DataFrame(health_sciences, columns=['Reference Works'])
+
+# Calculate sample standard deviations
+std_life = df_life.std(ddof=1).values[0]
+std_health = df_health.std(ddof=1).values[0]
+
+# Calculate the difference
+difference = round(std_life - std_health, 3)
+
+print(f"Difference in sample standard deviations: {difference}")
+```
+
+I will run this code to calculate the required difference in sample standard deviations. Please execute it in the Computer_terminal.

@@ -1,0 +1,20 @@
+## Plan for resolving the issue
+The error indicates that the `code_section` variable is `None`, which means that the script did not find any `<pre>` tag with the class `cpp`. This can happen if the structure of the webpage has changed or if the class name is different. 
+
+1. Check the webpage structure to identify the correct way to locate the C++ code.
+2. Update the code to correctly fetch the C++ code.
+3. Execute the updated code to retrieve and save the C++ code.
+
+Let's modify the script to print the HTML content so we can inspect it.
+
+```python
+import requests
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+
+# Print the response text to inspect the HTML structure
+print(response.text)
+```
+
+Let's execute this code to examine the HTML content of the page.

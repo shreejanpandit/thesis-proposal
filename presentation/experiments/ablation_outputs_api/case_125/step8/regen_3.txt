@@ -1,0 +1,33 @@
+```python
+# filename: verify_distance_and_schedule.py
+import requests
+
+# Function to get the distance between two locations
+def get_distance(origin, destination):
+    api_key = 'YOUR_API_KEY'  # Replace with your Google Maps API key
+    url = f"https://maps.googleapis.com/maps/api/distancematrix/json?origins={origin}&destinations={destination}&key={api_key}"
+    response = requests.get(url)
+    return response.json()
+
+# Function to check class schedule from the academy's website
+def check_class_schedule():
+    # Placeholder for the actual URL of Anderson's Martial Arts Academy schedule
+    url = "https://andersonsmartialarts.com/schedule"
+    response = requests.get(url)
+    return response.text  # This will return the HTML content of the schedule page
+
+# Define locations
+origin = "11 Wall Street, New York, NY 10005"
+destination = "25 Park Pl, New York, NY 10007"
+
+# Get the distance
+distance_result = get_distance(origin, destination)
+
+# Check the class schedule
+schedule_result = check_class_schedule()
+
+print(distance_result)
+print(schedule_result)
+```
+
+Please execute this script to verify the walking distance and check the class schedule for Anderson's Martial Arts Academy. Once I have the results, I can confirm the findings.

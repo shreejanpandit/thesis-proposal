@@ -1,0 +1,37 @@
+To begin the extraction process, I will first query the Arxiv API for High Energy Physics - Lattice articles published in January 2020. After retrieving the data, I will filter the results to identify which articles have ps versions available. 
+
+Here is the code I will use to perform the query:
+
+```python
+import requests
+import datetime
+
+# Define the base URL for the Arxiv API
+base_url = 'http://export.arxiv.org/api/query?'
+
+# Define the search parameters for High Energy Physics - Lattice articles in January 2020
+search_query = 'cat:hep-lat AND submittedDate:[2020-01-01 TO 2020-01-31]'
+max_results = 1000  # Maximum number of results to retrieve
+
+# Format the query URL
+query_url = f"{base_url}search_query={search_query}&start=0&max_results={max_results}"
+
+# Send the request to the Arxiv API
+response = requests.get(query_url)
+data = response.text
+
+# Function to parse articles and check for ps versions
+def parse_articles(data):
+    articles = []
+    # Parsing logic will go here (XML parsing and checking for ps versions)
+    return articles
+
+# Parse the retrieved data
+articles = parse_articles(data)
+
+# Output the number of articles with ps versions
+ps_version_count = sum(1 for article in articles if article['has_ps_version'])
+print(f"Number of High Energy Physics - Lattice articles with ps versions: {ps_version_count}")
+```
+
+I will execute this code to collect the necessary information. Please hold on while I perform the extraction.

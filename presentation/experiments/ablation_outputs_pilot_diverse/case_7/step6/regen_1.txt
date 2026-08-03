@@ -1,0 +1,14 @@
+To further our analysis, let's switch to a different approach by searching for the paper on Google Scholar instead of assuming we have it. This will allow us to confirm its existence and potentially find a direct link to the full text or relevant excerpts.
+
+I will initiate a search on Google Scholar for the paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" using the following query.
+
+```python
+from functions import google_scholar_search
+
+# Searching for the paper on Google Scholar
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+results = google_scholar_search(query)
+print(results)
+```
+
+Computer_terminal, please execute the search to locate the paper and gather relevant information.

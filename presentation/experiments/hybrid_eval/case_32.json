@@ -1,0 +1,27 @@
+{
+  "case": 32,
+  "gt_step": 1,
+  "gt_agent": "SpeciesSightingsData_Expert",
+  "candidates": [
+    {
+      "step": 1,
+      "agent": "SpeciesSightingsData_Expert",
+      "deviation": 4.9181132849345985
+    },
+    {
+      "step": 6,
+      "agent": "DataVerification_Expert",
+      "deviation": 4.476089735950451
+    },
+    {
+      "step": 0,
+      "agent": "SpeciesSightingsData_Expert",
+      "deviation": 4.34740683805385
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"SpeciesSightingsData_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "SpeciesSightingsData_Expert"
+  }
+}

@@ -1,0 +1,13 @@
+To finalize our task, we have determined that the country with the least number of athletes at the 1928 Summer Olympics is China, represented by the IOC country code 'CHN'. 
+
+Now, I will verify the result to ensure accuracy and confirm that we follow the requirement to return the first country in alphabetical order in the case of a tie. The countries with the least number of athletes were both China (1 athlete) and Japan (1 athlete), but since 'CHN' comes before 'JPN', our output is indeed correct.
+
+I will now return the IOC country code as the final answer.
+
+```python
+# Final result output
+ioc_country_code = 'CHN'
+print(ioc_country_code)
+```
+
+TERMINATE

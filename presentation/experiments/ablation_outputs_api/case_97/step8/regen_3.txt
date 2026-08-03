@@ -1,0 +1,20 @@
+I appreciate the information about the "Brachiosaurus" article being the only dinosaur-related Featured Article promoted in November 2016. Now, let's identify the nominator by reviewing the nomination discussion page.
+
+I will check the nomination page for "Brachiosaurus" to find out who initiated the nomination and any relevant details about the nomination process. 
+
+I'll examine the edit history and the discussion surrounding the nomination to gather this information. 
+
+Please hold on while I retrieve the necessary details from the nomination discussion page. 
+
+```python
+# URL for the nomination discussion page of Brachiosaurus
+nominations_url = "https://en.wikipedia.org/wiki/Wikipedia:Featured_article_candidates/Brachiosaurus"
+
+# Scrape the nomination discussion page to find the nominator
+nominator_data = scrape_wikipedia_tables(nominations_url, header_keyword="Nomination")
+
+# Print the relevant details to identify the nominator
+print(nominator_data)
+```
+
+Computer_terminal, please execute the above Python script to extract the nominator's information from the "Brachiosaurus" nomination discussion page.

@@ -1,0 +1,24 @@
+```python
+# filename: analyze_real_estate.py
+import pandas as pd
+
+# Step 1: Load the real estate transaction data
+data_url = 'https://example.com/real_estate_data.csv'  # Replace with actual data source
+df = pd.read_csv(data_url)
+
+# Step 2: Filter for Single Family houses in Queen Anne for January 2023
+df['date'] = pd.to_datetime(df['date'])  # Ensure the date is in datetime format
+filtered_df = df[(df['neighborhood'] == 'Queen Anne') & 
+                 (df['property_type'] == 'Single Family') & 
+                 (df['date'].dt.month == 1) & 
+                 (df['date'].dt.year == 2023)]
+
+# Step 3: Identify the lowest sale price
+lowest_price = filtered_df['sale_price'].min()
+
+# Step 4: Verify the result
+if pd.isna(lowest_price):
+    print("No sales data found for Single Family houses in Queen Anne for January 2023.")
+else:
+    print(f"The lowest sale price of a Single Family house in Queen Anne for January 2023 is: ${lowest_price:.2f}")
+```

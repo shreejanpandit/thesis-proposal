@@ -1,0 +1,21 @@
+```python
+import pandas as pd
+
+# Step 1: Define the URL to download the dataset
+url = "https://www.fws.gov/sites/default/files/documents/nonindigenous_aquatic_species.csv"
+
+# Step 2: Download the dataset
+data = pd.read_csv(url)
+
+# Step 3: Filter the data for nonindigenous crocodiles in Florida from 2000 to 2020
+filtered_data = data[(data['Common_Name'] == 'Crocodile') & 
+                     (data['State'] == 'FL') & 
+                     (data['Year'] >= 2000) & 
+                     (data['Year'] <= 2020)]
+
+# Step 4: Count the number of nonindigenous crocodiles found
+crocodile_count = filtered_data['Count'].sum()
+
+# Step 5: Print the result
+print(crocodile_count)
+```

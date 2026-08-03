@@ -1,0 +1,60 @@
+To troubleshoot the authentication issue further, let's switch to using the `requests-oauthlib` library, which simplifies the process of OAuth 2.0 authentication with the Wikimedia API. This will help us properly handle the token generation and authorization process.
+
+Here's the revised code that incorporates the use of `requests-oauthlib` for authentication:
+
+```python
+import requests
+from requests_oauthlib import OAuth2Session
+
+def get_page_edits(title, start_date, end_date, token):
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date
+    }
+    
+    oauth = OAuth2Session(token=token)
+    response = oauth.get(url, params=params)
+    
+    if response.status_code != 200:
+        raise ValueError(f"Error fetching data: {response.status_code}, {response.text}")
+
+    data = response.json()
+
+    if 'query' not in data:
+        raise ValueError("API response does not contain 'query' key. Please check the API request and token.")
+
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+    token = {
+        'access_token': 'YOUR_ACCESS_TOKEN',  # Replace this with your actual access token
+        'token_type': 'Bearer',
+        'expires_in': 3600
+    }
+
+    total_edits = 0
+    more_edits = True
+    while more_edits:
+        count = get_page_edits(title, start_date, end_date, token)
+        total_edits += count
+        more_edits = count == 500  # If 500 edits are fetched, there might be more
+
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+Make sure to replace `'YOUR_ACCESS_TOKEN'` with your actual access token. This code will help ensure that the token is used correctly when making requests to the Wikimedia API. After making these changes, run the code again to retrieve the edit count.

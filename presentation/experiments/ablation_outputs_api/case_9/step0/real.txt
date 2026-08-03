@@ -1,0 +1,27 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Bob was invited to participate in a game show, and he advanced to the final round. The final round offered Bob the chance to win a large sum by playing a game against the host. The host has 30 shiny prop coins, each of which is worth $1,000 if Bob manages to win them by playing the game. The host hides the coins in three different prize boxes and then shuffles their order. The only rule restricting the host's coin placement is that one box must contain at least 2 coins, and one box must contain 6 more coins than another box. In order to play, Bob must submit three guesses, one guess for the number of coins in each box. The box is then opened and the number of coins is revealed. If Bob's guess is a number greater than the number of coins in the box, Bob earns no coins. If Bob guesses a number equal to or less than the number of coins in the box, Bob wins a number of coins equal to his guess.
+
+If Bob plays uses the optimal strategy, what's the minimum amount of money he can win from the game? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Bob was invited to participate in a game show, and he advanced to the final round. The final round offered Bob the chance to win a large sum by playing a game against the host. The host has 30 shiny prop coins, each of which is worth $1,000 if Bob manages to win them by playing the game. The host hides the coins in three different prize boxes and then shuffles their order. The only rule restricting the host's coin placement is that one box must contain at least 2 coins, and one box must contain 6 more coins than another box. In order to play, Bob must submit three guesses, one guess for the number of coins in each box. The box is then opened and the number of coins is revealed. If Bob's guess is a number greater than the number of coins in the box, Bob earns no coins. If Bob guesses a number equal to or less than the number of coins in the box, Bob wins a number of coins equal to his guess.
+
+If Bob plays uses the optimal strategy, what's the minimum amount of money he can win from the game? Please solve the problem carefully.
+
+## Plan for solving the task
+1. Identify the constraints and conditions for the coin distribution in the boxes.
+2. Determine the possible values for the number of coins in each box based on the given constraints.
+3. Formulate the optimal strategy for Bob to maximize his winnings.
+4. Calculate the minimum amount of money Bob can win using the optimal strategy.
+
+## Output format
+- The minimum amount of money Bob can win from the game.
+- The reasoning and calculations behind the solution.
+
+## Constraints and conditions for completion
+- The solution must consider all given constraints and conditions for the coin distribution.
+- The optimal strategy must be clearly explained and justified. 

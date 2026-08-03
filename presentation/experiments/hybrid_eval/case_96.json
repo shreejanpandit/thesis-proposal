@@ -1,0 +1,24 @@
+{
+  "case": 96,
+  "gt_step": 1,
+  "gt_agent": "Data_Retrieval_Expert",
+  "candidates": [
+    {
+      "step": 9,
+      "agent": "PopulationData_Expert",
+      "deviation": 4.184066547381232
+    },
+    {
+      "step": 1,
+      "agent": "Data_Retrieval_Expert",
+      "deviation": 3.8336026929780016
+    },
+    {
+      "step": 7,
+      "agent": "Data_Retrieval_Expert",
+      "deviation": 3.508321983157363
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"Data_Retrieval_Expert\"}",
+  "pred": null
+}

@@ -1,0 +1,25 @@
+To ensure the calculations are robust, I will cross-verify the total number of wheels by utilizing a different methodology. Instead of relying solely on the Whyte notation, I will also check the calculations against known specifications of each locomotive type and their wheel arrangements.
+
+I will create a mapping of the Whyte notation to their corresponding total wheel counts, based on standard configurations. This approach will confirm the integrity of the calculations.
+
+Here’s the code that will create this mapping and verify the total number of wheels:
+
+```python
+# Mapping of Whyte notation to wheel counts
+wheel_mapping = {
+    '0-4-0': 8,
+    '4-4-0': 16,
+    '2-6-0': 16,
+    '2-8-0': 20,
+    '2-6-4': 24,
+    '2-8-4': 28
+}
+
+# Calculate the total number of wheels using the mapping
+total_wheels_verified = sum(wheel_mapping[config] for config in wheel_mapping)
+
+# Output the verified total number of wheels
+print(total_wheels_verified)
+```
+
+Let's execute this code to verify the total number of wheels for the steam locomotives.

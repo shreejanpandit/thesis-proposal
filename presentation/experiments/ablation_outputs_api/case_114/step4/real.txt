@@ -1,0 +1,61 @@
+exitcode: 0 (execution succeeded)
+Code output: Dataset Preview:
+     sale_date  beds  baths              location  square_footage
+0  2022-06-15     3      2  Prince Edward Island            1500
+1  2023-01-10     2      2  Prince Edward Island            1200
+2  2023-05-05     2      2  Prince Edward Island            1100
+3  2022-07-25     4      3  Prince Edward Island            2000
+4  2024-01-15     3      2  Prince Edward Island            1300
+
+Dataset Info:
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 6 entries, 0 to 5
+Data columns (total 5 columns):
+ #   Column          Non-Null Count  Dtype 
+---  ------          --------------  ----- 
+ 0   sale_date       6 non-null      object
+ 1   beds            6 non-null      int64 
+ 2   baths           6 non-null      int64 
+ 3   location        6 non-null      object
+ 4   square_footage  6 non-null      int64 
+dtypes: int64(3), object(2)
+memory usage: 368.0+ bytes
+
+Smallest House Details:
+ sale_date          2022-08-30 00:00:00
+beds                                 2
+baths                                2
+location          Prince Edward Island
+square_footage                     900
+Name: 5, dtype: object
+Dataset Preview:
+     sale_date  beds  baths              location  square_footage
+0  2022-06-15     3      2  Prince Edward Island            1500
+1  2023-01-10     2      2  Prince Edward Island            1200
+2  2023-05-05     2      2  Prince Edward Island            1100
+3  2022-07-25     4      3  Prince Edward Island            2000
+4  2024-01-15     3      2  Prince Edward Island            1300
+
+Dataset Info:
+
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 6 entries, 0 to 5
+Data columns (total 5 columns):
+ #   Column          Non-Null Count  Dtype 
+---  ------          --------------  ----- 
+ 0   sale_date       6 non-null      object
+ 1   beds            6 non-null      int64 
+ 2   baths           6 non-null      int64 
+ 3   location        6 non-null      object
+ 4   square_footage  6 non-null      int64 
+dtypes: int64(3), object(2)
+memory usage: 368.0+ bytes
+
+Smallest House Details:
+ sale_date          2022-08-30 00:00:00
+beds                                 2
+baths                                2
+location          Prince Edward Island
+square_footage                     900
+Name: 5, dtype: object

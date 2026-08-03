@@ -1,0 +1,26 @@
+Now that the mock data has been successfully created, we can proceed with the initial analysis script to determine the percentage of days in June from 2020 to 2023 where the maximum temperature in Houston, Texas exceeded 95°F.
+
+```python
+# filename: analyze_houston_weather.py
+
+import pandas as pd
+
+# Step 1: Load the data
+csv_file = 'houston_weather_june_2020_2023.csv'
+data = pd.read_csv(csv_file)
+
+# Step 2: Filter the data for the month of June
+data['Date'] = pd.to_datetime(data['Date'])
+june_data = data[data['Date'].dt.month == 6]
+
+# Step 3: Determine the number of days where the max temperature exceeded 95°F
+days_over_95 = june_data[june_data['MaxTemperatureF'] > 95].shape[0]
+total_days_june = june_data.shape[0]
+
+# Step 4: Calculate the percentage
+percentage_days_over_95 = (days_over_95 / total_days_june) * 100
+
+print(f"Percentage of days in June from 2020 to 2023 where the maximum temperature exceeded 95°F: {percentage_days_over_95:.2f}%")
+```
+
+Please run this script to get the desired percentage. Once executed, it will provide the likelihood in the format specified.

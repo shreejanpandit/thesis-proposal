@@ -1,0 +1,34 @@
+[Step 2 | WebServing_Expert]
+To rectify the issue, I'll inspect Carl Nebel's Wikipedia page to ensure we're following the correct first citation reference link, and then accurately fetch the image URL on the MFAH collections webpage.
+
+Let's start by fetching and parsing the latest version of Carl Nebel's Wikipedia page as of August 2023. We will identify the relevant citation and follow its corresponding link.
+
+Here is how I'll proceed:
+
+1. Retrieve and parse the HTML content from Carl Nebel’s Wikipedia page.
+2. Identify and extract the first citation reference URL.
+3. Follow this URL to navigate to the MFAH collections webpage containing the image in question.
+4. Extract the exact image source URL from that webpage.
+
+Let's begin with fetching and parsing the Wikipedia page:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of Carl Nebel's Wikipedia page as of August 2023
+wiki_page_url = "https://en.wikipedia.org/wiki/Carl_Nebel"
+
+# Fetch the webpage content
+response = requests.get(wiki_page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find and extract the first citation reference URL (assuming it's in a <a> tag with class="external text")
+citation_tag = soup.find('span', {'class': 'reference'}).find_next('a', href=True)
+
+if citation_tag:
+    citation_url = citation_tag['href']
+    print(f"First citation reference link: {citation_url}")
+else:
+    print("No citation reference found.")
+```

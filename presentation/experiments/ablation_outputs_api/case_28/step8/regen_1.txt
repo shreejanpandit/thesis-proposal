@@ -1,0 +1,42 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the webpage to analyze
+page_url = "https://emuseum.mfah.org/people/8856/carl-nebel"
+
+# Fetch the webpage content
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first image URL on the page
+image_tag = soup.find('img')
+image_url = image_tag['src'] if image_tag else None
+
+# Print the full image URL
+if image_url:
+    full_image_url = "https:" + image_url  # Adding the protocol to the relative URL
+    print(full_image_url)
+else:
+    print("Image not found")
+```
+```python
+from PIL import Image
+import requests
+from io import BytesIO
+from functions import optical_character_recognition
+
+# URL of the image to analyze
+image_url = "https://emuseum.mfah.org" + image_url  # Complete the image URL
+
+# Fetch the image
+response = requests.get(image_url)
+img = Image.open(BytesIO(response.content))
+
+# Perform OCR on the image
+extracted_text = optical_character_recognition(img)
+print(extracted_text)
+``` 
+
+# Note: Ensure the function optical_character_recognition is correctly defined in the 'functions' module.
+```

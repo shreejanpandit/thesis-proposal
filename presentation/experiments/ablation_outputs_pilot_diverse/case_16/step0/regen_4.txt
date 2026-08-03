@@ -1,0 +1,16 @@
+I will begin by performing a targeted web search for the specific YouTube 360 VR video from March 2018 narrated by the voice actor of Gollum. I'll use keywords such as "YouTube 360 VR video March 2018 Gollum narrator dinosaurs" to refine the results effectively. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+search_query = "YouTube 360 VR video March 2018 Gollum narrator dinosaurs"
+url = f"https://www.google.com/search?q={search_query}"
+
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract video links from the search results
+video_links = [a['href'] for a in soup.find_all('a', href=True) if 'youtube.com/watch' in a['href']]
+video_links
+```

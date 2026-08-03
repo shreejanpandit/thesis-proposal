@@ -1,0 +1,23 @@
+To determine the colors of the removed cube, let's analyze the provided information step by step:
+
+1. **Cubes Identified**: 
+   - All blue cubes have been found.
+   - All cubes adjacent to the orange center cube have been found, including the center itself.
+   - All green corner cubes and green cubes bordering yellow have been found.
+   - For all orange cubes that have been found, their opposite face cubes are also accounted for.
+
+2. **Cubes Structure**:
+   - There are 6 face cubes (1 color), 12 edge cubes (2 colors), and 8 corner cubes (3 colors).
+   - Since the removed cube has two colors, it must be an edge cube.
+
+3. **Color Deductions**:
+   - The missing cube cannot be blue, orange, or green (as all related cubes have been accounted for).
+   - The remaining colors are yellow and red.
+
+Since the removed cube has two colors and is an edge cube, the two possible colors are yellow and red. 
+
+Therefore, the colors on the removed cube are:
+
+```plaintext
+red,yellow
+```

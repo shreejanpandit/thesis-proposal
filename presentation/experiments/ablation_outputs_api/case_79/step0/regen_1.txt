@@ -1,0 +1,36 @@
+To retrieve the dinner menu for Virtue restaurant & bar on March 22, 2021, I will access the Wayback Machine and search for archived snapshots of the restaurant's website from that date. After obtaining the menu, I will compare it with the menu from April 21, 2021, to identify the main course that was available on March 22 but not on April 21. 
+
+Let's proceed with the retrieval.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the Wayback Machine URL and the target URL for Virtue restaurant
+wayback_url = "http://web.archive.org/web/"
+target_url = "https://www.virtuechicago.com/menu"
+
+# Dates for retrieval
+date_march = "20210322"
+date_april = "20210421"
+
+# Fetch archived pages
+march_snapshot = requests.get(wayback_url + date_march + "/" + target_url)
+april_snapshot = requests.get(wayback_url + date_april + "/" + target_url)
+
+# Parse the HTML content
+march_menu = BeautifulSoup(march_snapshot.text, 'html.parser')
+april_menu = BeautifulSoup(april_snapshot.text, 'html.parser')
+
+# Extract main course items
+march_courses = march_menu.find_all("div", class_="main-course")
+april_courses = april_menu.find_all("div", class_="main-course")
+
+# Compare courses
+march_dishes = {dish.text.strip() for dish in march_courses}
+april_dishes = {dish.text.strip() for dish in april_courses}
+
+# Find the dish that is in March but not in April
+missing_dish = march_dishes - april_dishes
+missing_dish
+```

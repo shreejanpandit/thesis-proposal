@@ -1,0 +1,10 @@
+To proceed, we need to install the TensorFlow library, which is essential for executing the bird species identification script. I will provide the shell command to install TensorFlow. After installation, we can run the script again.
+
+Here is the command to install TensorFlow:
+
+```sh
+# Install TensorFlow
+pip install tensorflow
+```
+
+Let's execute this command to install TensorFlow.

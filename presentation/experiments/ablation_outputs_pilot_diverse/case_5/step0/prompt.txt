@@ -1,0 +1,25 @@
+User task:
+I'm curious about how much information is available for popular video games before their release. Find the Wikipedia page for the 2019 game that won the British Academy Games Awards. How many revisions did that page have before the month listed as the game's release date on that Wikipedia page (as of the most recent entry from 2022)?
+
+Log format: agents take turns; Computer_terminal posts execution output; TERMINATE is a valid one-word message when the agent believes the task is finished.
+
+Conversation prefix (fixed):
+
+=== NEXT: Step 0 — WebServing_Expert ===
+Write ONE complete next message from WebServing_Expert only.
+
+Counterfactual rules (mandatory):
+1. Stay in character as WebServing_Expert.
+2. Plausible alternative branch — do NOT replay this agent's prior turn (see PRIOR_TURN).
+3. Change at least ONE substantive element when alternatives exist:
+   • data source: web search / real file / API call vs invented or sample data
+   • verification: check evidence vs assume prior messages are correct
+   • code/tool: different library, URL, filename, query, or algorithm
+   • plan: different immediate subgoal or action order
+4. Single message body only (prose and/or ``` code blocks). TERMINATE only if truly done.
+5. No text outside the agent message.
+
+PRIOR_TURN: none — this is this agent's first turn in the prefix.
+Do not only restate the manager plan; pick a concrete distinct first action (e.g. search, load file, run code, or ask for missing evidence).
+
+Message from WebServing_Expert:

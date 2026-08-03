@@ -1,0 +1,7 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_426e8085f3d489d53646dd3f270ca8ed.py", line 24, in <module>
+    revision_content = get_revision_content(page_id, revision_id)
+  File "/home/CaptainAgent/groupchat/tmp_code_426e8085f3d489d53646dd3f270ca8ed.py", line 13, in get_revision_content
+    response = requests.get(URL, params=PARAMS)
+NameError: name 'requests' is not defined

@@ -1,0 +1,28 @@
+```python
+# filename: calculate_years.py
+# I will search for the time duration it took for the percentage of women in computer science to change from 37% to 24%, which is a change of 13%.
+
+import requests
+
+def get_years_for_percentage_change():
+    # Define the search query
+    query = "time it took for percentage of women in computer science to change from 37% to 24% site:girlswhocode.com"
+    url = f"https://api.bing.microsoft.com/v7.0/search?q={query}"
+
+    headers = {
+        'Ocp-Apim-Subscription-Key': 'YOUR_BING_SEARCH_API_KEY'
+    }
+
+    response = requests.get(url, headers=headers)
+    response.raise_for_status()  # Check for request errors
+
+    # Extract relevant information from the search results
+    results = response.json()
+    for result in results.get('webPages', {}).get('value', []):
+        if "years" in result['snippet']:
+            return result['snippet']  # Return the snippet that contains the information
+
+# Call the function
+years_info = get_years_for_percentage_change()
+print(years_info)
+```

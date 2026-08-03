@@ -1,0 +1,22 @@
+To further enhance our understanding of the service along the Franklin-Foxboro line, let's examine the current schedule and frequency of trains running between South Station and Windsor Gardens. This will provide commuters with valuable information on when to expect the next trains and any peak hours to consider.
+
+I will access the latest schedule data for the Franklin-Foxboro line to determine the frequency of trains, particularly during weekdays and weekends. 
+
+```python
+# Accessing the MBTA API to retrieve train schedule data for the Franklin-Foxboro line
+import requests
+
+def get_schedule():
+    url = "https://api.mbta.com/v3/schedules"
+    params = {
+        'filter[route]': 'Franklin-Foxboro',
+        'filter[stop]': 'South Station,Windsor Gardens',
+    }
+    response = requests.get(url, params=params)
+    return response.json()
+
+schedule_data = get_schedule()
+print(schedule_data)
+```
+
+I will now execute this request to gather the most recent train schedules.

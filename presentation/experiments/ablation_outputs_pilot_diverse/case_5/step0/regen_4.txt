@@ -1,0 +1,28 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL for the Wikipedia page of the 2019 BAFTA Game Award winner
+url = "https://en.wikipedia.org/wiki/Disco_Elysium"
+
+# Send a request to fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the release date section
+release_date_section = soup.find('th', string='Release date').find_next_sibling('td')
+release_date = release_date_section.text.strip()
+
+# Now I will fetch the page revisions data
+revision_url = f"https://en.wikipedia.org/w/api.php?action=query&prop=revisions&titles=Disco_Elysium&rvlimit=max&format=json"
+
+# Get the number of revisions
+revision_response = requests.get(revision_url)
+revision_data = revision_response.json()
+
+# Extract the number of revisions
+page_id = next(iter(revision_data['query']['pages']))
+num_revisions = len(revision_data['query']['pages'][page_id]['revisions'])
+
+release_date, num_revisions
+```

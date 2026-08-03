@@ -1,0 +1,33 @@
+I apologize for the confusion; it appears I misunderstood the context of the conversation. I will focus on the user's grocery list task now. 
+
+### Plan
+1. Extract the list of vegetables from the provided grocery list while ensuring no botanical fruits are included.
+2. Alphabetize the list of vegetables.
+3. Format the final list as a comma-separated string.
+
+### Code Implementation
+I will write a Python script to accomplish this task.
+
+```python
+# filename: extract_vegetables.py
+grocery_list = [
+    "milk", "eggs", "flour", "whole bean coffee", "Oreos",
+    "sweet potatoes", "fresh basil", "plums", "green beans",
+    "rice", "corn", "bell pepper", "whole allspice", "acorns",
+    "broccoli", "celery", "zucchini", "lettuce", "peanuts"
+]
+
+# List of known vegetables based on the provided items
+vegetables = [
+    "sweet potatoes", "green beans", "corn", "bell pepper",
+    "broccoli", "celery", "zucchini", "lettuce"
+]
+
+# Extracting and alphabetizing the vegetables
+vegetable_list = sorted(vegetables)
+
+# Output the final list as a comma-separated string
+print(", ".join(vegetable_list))
+```
+
+Please execute this code to generate the list of vegetables.

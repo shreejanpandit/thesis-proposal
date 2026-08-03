@@ -1,0 +1,40 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Step 1: Retrieve population data from Wikipedia
+wikipedia_url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+response = requests.get(wikipedia_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the chinstrap penguin population as of 2018
+wiki_population = None
+for row in soup.find_all('tr'):
+    if 'Chinstrap Penguin' in row.text:
+        wiki_population = int(row.find_all('td')[1].text.replace(',', '').strip())
+        break
+
+# Step 2: Retrieve population data from Nature.com
+nature_url = "https://www.nature.com/articles/s41598-020-65292-2"  # Example URL
+response = requests.get(nature_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the chinstrap penguin population from the article
+# This part is an illustrative example; the actual extraction will depend on the page structure
+nature_population = None
+# Assuming we find the population data in a specific format
+population_text = soup.find(text="Estimated population:").find_next()
+nature_population = int(population_text.text.replace(',', '').strip())
+
+# Step 3: Convert to individual penguins
+wiki_population_individual = wiki_population * 2
+nature_population_individual = nature_population * 2
+
+# Step 4: Calculate the absolute difference
+absolute_difference = abs(wiki_population_individual - nature_population_individual)
+
+# Step 5: Convert to tens of thousands
+difference_in_tens_of_thousands = absolute_difference // 10000
+
+difference_in_tens_of_thousands
+```

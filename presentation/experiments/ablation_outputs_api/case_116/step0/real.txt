@@ -1,0 +1,23 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+What's the lowest price a Single Family house was sold in Queen Anne in January 2023? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Find the lowest price a Single Family house was sold in Queen Anne in January 2023.
+
+## Plan for solving the task
+1. Collect real estate transaction data for Single Family houses in Queen Anne for January 2023.
+2. Filter the data to include only the transactions from January 2023.
+3. Analyze the filtered data to identify the lowest sale price.
+4. Verify the accuracy and completeness of the data and the analysis.
+
+## Output format
+The output should include the lowest sale price of a Single Family house in Queen Anne for January 2023.
+
+## Constraints and conditions for completion
+- The data must be accurate and up-to-date.
+- The analysis must be thorough and correctly identify the lowest sale price.
+- The results must be verified for accuracy and completeness. 

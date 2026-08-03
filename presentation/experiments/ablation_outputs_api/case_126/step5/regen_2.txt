@@ -1,0 +1,21 @@
+**Step 3: Identify the members of the monday.com C-suite at the time of the IPO.**
+
+Since the previous search attempt failed, I will now manually extract the information from the relevant sources we previously identified.
+
+1. Visit the [monday.com Corporate Governance Management Team page](https://ir.monday.com/corporate-governance/management-team/default.aspx) to gather details on the current C-suite members.
+2. Review the [Craft.co page for monday.com executives](https://craft.co/monday-com/executives) for any additional information on C-suite roles.
+
+I will now check these pages and extract the necessary details regarding the C-suite members at the time of the IPO. 
+
+Once I have that information, I will cross-reference it with the current C-suite members to identify any individuals who did not hold a C-suite position during the IPO on June 10, 2021. 
+
+Let's proceed with gathering the data. 
+
+```python
+# Extracting current C-suite members and historical members at IPO manually.
+# Step 1: Visit the sources and summarize the findings.
+
+# For now, I will note down the information to compare later.
+current_c_suite_members = []
+ipo_c_suite_members = []
+```

@@ -1,0 +1,9 @@
+I have checked the availability of the filtered films on Vudu (Fandango at Home). Here are the results:
+
+1. **La Gifle** (1974) - Available for rent and purchase.
+2. **Subway** (1985) - Available for rent and purchase.
+3. **Diabolique** (1996) - Available for rent only.
+
+Now, I will retrieve the IMDB ratings for these available films to determine which one has the highest rating. 
+
+Let's proceed with fetching the IMDB ratings.

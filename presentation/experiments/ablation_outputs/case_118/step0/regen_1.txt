@@ -1,0 +1,37 @@
+To provide an accurate analysis, I will gather historical temperature data for Houston, Texas, specifically focusing on daily maximum temperatures during the month of June from 2020 to 2023. Let's proceed with extracting this information.
+Computer_terminal: Please run the necessary Python code or API call to retrieve the required weather data and share it here.
+I will use an API such as OpenWeatherMap or another reliable source to fetch the historical weather data for Houston, Texas for June in the years 2020-2023. Once I have this information, we can analyze how many days had a maximum temperature of over 95°F and calculate the probability.
+Let's move forward with fetching the actual dataset.
+Computer_terminal: 
+```python
+import requests
+
+api_key = 'your_api_key_here' # Replace with your actual API key from OpenWeatherMap or another provider
+base_url = "http://api.openweathermap.org/data/2.5/"
+city_name = 'Houston'
+country_code = 'US'
+start_year, end_year = 2020, 2023
+
+monthly_data = []
+for year in range(start_year, end_year + 1):
+    for month in [6]: # Focus only on June
+        url = f"{base_url}onecall/timemachine?appid={api_key}&lat=29.7604&lon=-95.3698&start={year}{month:02d}01&end={(year + (int(month == 12) - int(int(month==12))))}{(int(month==12)+1)%13:02d}01"
+        response = requests.get(url)
+        monthly_data.append(response.json())
+```
+This script retrieves the historical weather data for each June from 2020 to 2023. Now, I'll analyze this dataset to determine how many days had a max temperature above 95°F.
+Computer_terminal: 
+```python
+import pandas as pd
+
+daily_temps = []
+for month in monthly_data:
+    dates = [entry['dt'] for entry in month['current']]
+    temps = [int(entry['temp']['max']) for entry in month['hourly']] # Adjust to access daily max temperature correctly
+    daily_temps.extend(zip(dates, temps))
+
+df_temp = pd.DataFrame(daily_temps, columns=['date', 'temperature'])
+days_over_95 = df_temp[df_temp.temperature > 95]
+percentage_days_over_95 = len(days_over_95) / (len(monthly_data) * 30) * 100 # Approximate total days as 30 for each June
+print(f"Percentage of days with max temperature over 95°F: {percentage_days_over_95:.2f}%")
+```

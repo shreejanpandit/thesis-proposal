@@ -1,0 +1,24 @@
+While waiting for a response from the Whitney Museum of American Art, we can use an additional approach to cross-reference historical data regarding known authors and their military affiliations in 1813. This can potentially provide us with a list of candidates that we can narrow down once we have the specific information about the photograph and the book.
+
+### Preliminary Historical Research
+We can compile a list of authors who joined military units in 1813 and check if any match known books or titles. This might help us be ready to match the information once it arrives from the museum.
+
+**Authors and Military Units in 1813:**
+1. **Sir Walter Scott** - An author active during this period, though not known for joining military units.
+2. **Jane Austen** - Another well-known author; no known military service.
+3. **Lord Byron** - English poet and leading figure; no known military service in 1813.
+4. **James Fenimore Cooper** - American author known for writing historical novels. He joined the United States Navy in 1808.
+
+Given the task involves finding an author who joined the military in 1813, let’s see if there are additional candidates.
+
+### Web Search for Authors Joining the Military in 1813
+```python
+# Perform the web search to gather information about authors joining military units in 1813
+from functions import perform_web_search
+
+search_query = "authors who joined military in 1813"
+results = perform_web_search(search_query)
+print(results)
+```
+
+This search might help provide additional leads while we await the museum's response. Once we have a complete list of possible authors, we will cross-verify with the photograph details when available. Let's proceed with this search.

@@ -1,0 +1,39 @@
+It seems the specific element with id 'Discography' was not found, leading to the error. This may be due to differences in section headers or formatting on the Wikipedia page.
+
+Let's adjust the approach to search for a broader range of potential section headers and ensure we can capture the discography section text properly.
+
+I'll look for headers that might contain the term "Discography" and extract the relevant content:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Function to find the relevant section
+def find_section(soup, header_text):
+    for header in soup.find_all(['h2', 'h3', 'h4']):
+        if header_text.lower() in header.get_text().lower():
+            return header.find_next_sibling('ul')
+    return None
+
+# Locate the discography section
+discography_content = find_section(soup, "Discography")
+
+# Extract album names and release years
+albums = []
+if discography_content:
+    for li in discography_content.find_all('li'):
+        text = li.get_text()
+        if any(year in text for year in map(str, range(2000, 2010))):
+            albums.append(text)
+
+print(albums)
+```
+
+Computer_terminal, please run this code to extract the album names and release years from the Wikipedia page for Mercedes Sosa.

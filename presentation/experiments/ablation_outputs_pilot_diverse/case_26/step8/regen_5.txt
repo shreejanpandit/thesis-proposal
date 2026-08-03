@@ -1,0 +1,16 @@
+To further solidify our findings and ensure accuracy, I will now extract specific data regarding the percentage of women computer scientists over the years, focusing on an authoritative source that may provide a timeline of changes. 
+
+I'll conduct a search using the following query:
+```
+"historical data percentage of women in computer science Girls Who Code"
+```
+
+This should yield detailed statistics on the changing percentages over the years. I will execute the search to gather this data.
+
+```python
+from functions import perform_web_search
+
+query = "historical data percentage of women in computer science Girls Who Code"
+search_results = perform_web_search(query)
+print(search_results)
+```

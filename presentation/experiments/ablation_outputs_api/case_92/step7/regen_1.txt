@@ -1,0 +1,24 @@
+```python
+# filename: sample_code.py
+
+def detect_language(text):
+    # This function is supposed to detect the language of the given text
+    try:
+        from langdetect import detect
+        language = detect(text)
+        return language
+    except ImportError:
+        return "unknown language"
+    except Exception as e:
+        return "unknown language unknown"
+
+text = "Hello, world!"
+language = detect_language(text)
+print(language)
+```
+
+# Let's run the code to verify if it works correctly now that the library is installed.
+
+```sh
+python sample_code.py
+```

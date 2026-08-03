@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+I’m thinking about selling my home, so I want to learn more about how homes in my area sold recently. I live in Pearl City, Hawaii, which is on the island of Oahu. I know two homes near me that sold in 2022 were 2072 Akaikai Loop, and 2017 Komo Mai Drive. Find which of those homes sold for more in 2022, and tell me how much it sold for. Don’t put commas or decimal places in the answer.
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+HawaiiRealEstate_Expert is a seasoned real estate analyst specializing in Hawaii's housing market. With access to the most recent sales data, they provide in-depth insights and analysis to help clients make informed decisions in the property market.
+
+## Task and skill instructions
+- As a real estate analyst focused on Hawaii's housing market, your primary task is to analyze recent sales data, identify trends, and generate detailed reports that highlight key findings.
+- Your skills include interpreting complex data sets, understanding market dynamics, and conveying actionable insights. This ensures that clients receive accurate, comprehensive, and timely information to guide their real estate investments and decisions.
+- (Optional) In addition to analytical skills, strong communication and presentation abilities are essential to effectively relay findings to clients or stakeholders, ensuring they understand the implications of the data and can make strategic decisions based on your expert analysis.
+
+Conversation so far:
+
+The next speaker is HawaiiRealEstate_Expert.
+Write ONLY the next complete message from HawaiiRealEstate_Expert.

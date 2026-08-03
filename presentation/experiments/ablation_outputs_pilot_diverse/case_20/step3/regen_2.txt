@@ -1,0 +1,51 @@
+Address: https://api.wikimedia.org/wiki/Special:AppManagement
+Title: Create a personal API token - API Portal
+Viewport position: Showing page 1 of 1.
+=======================
+To proceed with obtaining a valid Wikimedia API token, I will visit the "Special:AppManagement" page directly to create a personal API token.
+
+1. Navigate to the [Special:AppManagement](https://api.wikimedia.org/wiki/Special:AppManagement) page.
+2. Log in with my Wikimedia account.
+3. Select the option to create a personal API token.
+4. Complete the registration form as required and submit it.
+
+After successfully obtaining the token, I will use it to fetch the edit history of the Wikipedia page on Antidisestablishmentarianism. 
+
+Next, I will attempt to authenticate and create the token. 
+
+```python
+import requests
+
+def create_personal_api_token(username, password):
+    login_url = 'https://en.wikipedia.org/w/api.php'
+    session = requests.Session()
+    
+    # Step 1: Get the login token
+    params = {
+        'action': 'query',
+        'meta': 'tokens',
+        'type': 'login',
+        'format': 'json'
+    }
+    response = session.get(login_url, params=params)
+    login_token = response.json()['query']['tokens']['logintoken']
+    
+    # Step 2: Log in to get the session
+    login_params = {
+        'action': 'login',
+        'lgname': username,
+        'lgpassword': password,
+        'lgtoken': login_token,
+        'format': 'json'
+    }
+    session.post(login_url, data=login_params)
+
+    # Step 3: Create personal API token
+    # (Placeholder for the actual implementation, as this requires user interaction)
+    print("Personal API token creation initiated. Follow the prompts on the website.")
+
+# Replace with actual credentials
+create_personal_api_token('your_username', 'your_password')
+```
+
+I will now execute this code to log in and initiate the token creation process. After obtaining the token, I will proceed to fetch the edit history.

@@ -1,0 +1,18 @@
+```python
+import requests
+
+# Fetching the gender split data from the 2011 Bulgarian census regarding tertiary education
+url = "https://example.com/bulgarian_census_2011"  # Hypothetical URL for the census data
+response = requests.get(url)
+
+# Assuming the response contains JSON data with fields 'men' and 'women' for tertiary education
+data = response.json()
+men_count = data['men']
+women_count = data['women']
+
+# Calculate the difference
+difference = abs(men_count - women_count) / 1000  # Convert to thousands
+
+# Output the result
+print(difference)
+```

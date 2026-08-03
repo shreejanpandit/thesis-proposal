@@ -1,0 +1,21 @@
+```python
+import pandas as pd
+
+# Load the Excel file
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+data = pd.read_excel(file_path)
+
+# Extract relevant columns
+data = data[['vendor_name', 'monthly_revenue', 'rent', 'type']]
+
+# Calculate the revenue-to-rent ratio
+data['revenue_to_rent_ratio'] = data['monthly_revenue'] / data['rent']
+
+# Identify the vendor with the lowest revenue-to-rent ratio
+least_profitable_vendor = data.loc[data['revenue_to_rent_ratio'].idxmin()]
+
+least_profitable_vendor_name = least_profitable_vendor['vendor_name']
+least_profitable_vendor_type = least_profitable_vendor['type']
+
+least_profitable_vendor_name, least_profitable_vendor_type
+```

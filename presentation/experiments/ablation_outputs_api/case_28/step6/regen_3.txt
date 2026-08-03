@@ -1,0 +1,25 @@
+[Step 6 | WebServing_Expert]
+I will proceed to extract the specific image URL from the Wikipedia page for Carl Nebel, then fetch that image to perform OCR and retrieve the latest chronological year date from it. I will ensure that the image URL is correctly identified and accessible. 
+
+Executing the code to locate the image URL:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Carl Nebel Wikipedia page
+page_url = "https://en.wikipedia.org/wiki/Carl_Nebel"
+
+# Fetch the webpage content
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first image URL on the page (assuming it's the required image)
+image_tag = soup.find('img')
+
+# Print the image source URL
+image_url = image_tag['src'] if image_tag else None
+print(image_url)
+```
+
+Once I have the image URL, I will proceed to fetch the image and apply OCR to extract the date. Let's move forward with this plan.

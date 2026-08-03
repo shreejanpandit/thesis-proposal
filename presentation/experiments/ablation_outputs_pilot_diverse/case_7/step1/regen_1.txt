@@ -1,0 +1,16 @@
+I will now locate the specific section in the paper where the volume of the fish bag is calculated. To do this, I will search for keywords such as "volume," "fish bag," and "calculation" within the document. This will help me pinpoint the relevant data and assumptions used for the volume calculation. 
+
+```python
+# Pseudo-code for searching the document
+document_path = "Can_Hiccup_Supply_Enough_Fish_to_Maintain_a_Dragons_Diet.pdf"
+keywords = ["volume", "fish bag", "calculation"]
+
+def search_document(document_path, keywords):
+    # Code to extract text from the PDF and search for keywords
+    # This is a placeholder for the actual implementation
+    pass
+
+search_results = search_document(document_path, keywords)
+```
+
+Once I identify the section, I will extract the necessary data for the calculation.

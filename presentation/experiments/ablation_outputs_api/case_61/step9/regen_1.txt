@@ -1,0 +1,39 @@
+[Step 9 | PythonProgramming_Expert]
+It appears that the refined script was still unable to locate the C++ code segment on the Rosetta Code page. This could be due to changes in the HTML structure or naming conventions used on the website.
+
+To resolve this, I will inspect the HTML structure manually and adjust our approach accordingly. Let's try a different method to ensure we are accurately retrieving the C++ code. 
+
+Here’s another approach to fetch the C++ code by looking for any `<pre>` tags without filtering by class, and I will print all the found sections for better visibility:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate all <pre> tags on the page
+code_sections = soup.find_all('pre')
+cpp_code = ""
+
+# Print all found sections for debugging
+for index, section in enumerate(code_sections):
+    print(f"Code section {index}:\n{section.get_text()}\n")
+
+# Check for C++ code section specifically
+for section in code_sections:
+    if 'C++' in section.text:
+        cpp_code = section.get_text()
+        break
+
+if cpp_code:
+    # Save the C++ code to a file
+    with open('quicksort.cpp', 'w') as file:
+        file.write(cpp_code)
+    print("C++ code fetched and saved to quicksort.cpp")
+else:
+    print("C++ code not found on the page")
+```
+
+Let’s execute this updated script to fetch and save the C++ code, while also providing visibility into the code sections retrieved from the page.

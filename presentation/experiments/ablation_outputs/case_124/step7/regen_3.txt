@@ -1,0 +1,21 @@
+Based on the provided information:
+
+- Fubo's IPO took place in October 2020.
+
+To verify which members of Fubo's Management Team joined during this year, we need precise joining dates for each member. From the search results, there isn't a direct list of management team joining years from 2020. However, some articles mention that key figures were already in place prior to or around the IPO time frame.
+
+Let's proceed with pinpointing exact joining dates:
+
+```python
+from functions import perform_web_search
+
+# Narrow down search specifically for joining year information of each member.
+queries = ["Fubo CEO joining date", "CTO Fubo joining year"]
+
+results = {}
+for query in queries:
+    result = perform_web_search(query, count=1)
+    results[query] = result
+
+print(results)
+```

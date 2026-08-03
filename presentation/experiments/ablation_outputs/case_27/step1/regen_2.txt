@@ -1,0 +1,30 @@
+I will start by searching for the specific track name "Sweet Sweet Canyon" and its world record time in 150cc mode as of June 7, 2023.
+
+Let me execute this search now:
+```python
+from selenium import webdriver
+import time
+
+# set up headless Chrome browser
+options = webdriver.ChromeOptions()
+options.add_argument('headless')
+driver = webdriver.Chrome(options=options)
+
+# navigate to Bing Search page
+url = "https://www.bing.com"
+driver.get(url)
+time.sleep(3)  # wait for the page to load
+
+# search for the world record time of Sweet Sweet Canyon in Mario Kart 8 Deluxe as of June 7, 2023 in 150cc mode
+search_box = driver.find_element_by_id('sb_form_q')
+search_box.send_keys("Sweet Sweet Canyon mario kart 8 deluxe 150cc world record june 7 2023")
+search_box.submit()
+time.sleep(3)  # wait for the search results to load
+
+# extract the first result and verify its accuracy
+first_result = driver.find_element_by_class_name('b_algo')
+link = first_result.find_element_by_tag_name('a').get_attribute('href')
+
+print(link)
+driver.quit()
+```

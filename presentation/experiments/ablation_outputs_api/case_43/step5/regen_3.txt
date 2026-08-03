@@ -1,0 +1,13 @@
+# The DataAnalysis_Expert has identified that the train with the highest number of passengers on May 27, 2019, is train ID 5 with 300 passengers. 
+
+Now, I will retrieve the scheduled arrival time for train ID 5 from the train schedule database for Pompano Beach on the specified date.
+
+Here is the SQL query I will use to extract the scheduled arrival time:
+
+```sql
+SELECT scheduled_arrival_time
+FROM train_schedule
+WHERE train_id = 5 AND station = 'Pompano Beach' AND arrival_date = '2019-05-27';
+```
+
+I will execute this query against the train schedule database and obtain the scheduled arrival time for the specified train.

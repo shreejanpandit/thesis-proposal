@@ -1,0 +1,31 @@
+To continue with the extraction process, I will modify our approach to fetch the text from page 11 using a different library that allows for direct online PDF extraction. This way, we won't need to manually download the file. 
+
+I will use the PyMuPDF library to access the PDF from JSTOR directly and extract the required text from page 11. 
+
+Here’s the revised code to perform this extraction:
+
+```python
+import requests
+import fitz  # PyMuPDF
+
+# Download the PDF from the JSTOR link
+pdf_url = "https://www.jstor.org/stable/j.ctv9b2xdv"
+response = requests.get(pdf_url, allow_redirects=True)
+
+# Save the PDF to a file
+pdf_path = 'responsibility_of_intellectuals.pdf'
+with open(pdf_path, 'wb') as file:
+    file.write(response.content)
+
+# Extract text from page 11
+doc = fitz.open(pdf_path)
+page_number = 10  # Page numbers in PyMuPDF are 0-based
+page_text = doc[page_number].get_text()
+doc.close()
+
+print(page_text)
+```
+
+This code will first download the PDF and then extract the text from page 11 directly. Once the text is extracted, we will proceed to identify the second-to-last paragraph and locate the endnote to find the date in November. 
+
+Let's execute this code to retrieve the text.

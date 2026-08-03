@@ -1,0 +1,18 @@
+Before we finalize the record, let’s ensure we cross-check our findings with an additional authoritative source to confirm that 1:48.585 by Pii is indeed the most accurate time as of June 7, 2023. I will perform another search specifically targeting reputable leaderboard sites for Mario Kart 8 Deluxe to validate this information. This will help us eliminate any potential discrepancies. 
+
+Here’s the new search query: "Sweet Sweet Canyon Mario Kart 8 Deluxe 150cc world record June 2023."
+
+Let's execute this search to verify our previous conclusion. 
+
+```python
+from functions import perform_web_search
+
+query = "Sweet Sweet Canyon Mario Kart 8 Deluxe 150cc world record June 2023"
+search_results = perform_web_search(query, count=10)
+
+# Print the search results for review
+for result in search_results:
+    print(result['name'], result['url'], result['snippet'])
+``` 
+
+Computer_terminal, please execute the above code to fetch the updated search results for verification.

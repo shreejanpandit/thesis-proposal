@@ -1,0 +1,24 @@
+{
+  "case": 114,
+  "gt_step": 1,
+  "gt_agent": "Verification_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "DataAnalysis_Expert",
+      "deviation": 5.248941231670345
+    },
+    {
+      "step": 3,
+      "agent": "Verification_Expert",
+      "deviation": 3.481982888389482
+    },
+    {
+      "step": 1,
+      "agent": "Verification_Expert",
+      "deviation": 2.7279579065432524
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"Verification_Expert\"}",
+  "pred": null
+}

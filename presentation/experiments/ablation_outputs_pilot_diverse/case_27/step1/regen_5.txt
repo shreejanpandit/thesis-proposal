@@ -1,0 +1,17 @@
+```python
+import requests
+
+def search_world_record(track_name, game_mode, date):
+    query = f"{track_name} world record time {game_mode} mode as of {date}"
+    response = requests.get(f"https://api.bing.microsoft.com/v7.0/search?q={query}", headers={"Ocp-Apim-Subscription-Key": "YOUR_BING_SEARCH_API_KEY"})
+    results = response.json()
+    return results
+
+# Searching for the world record time for "Sweet Sweet Canyon" in 150cc mode as of June 7, 2023
+track_name = "Sweet Sweet Canyon"
+game_mode = "150cc"
+date = "June 7, 2023"
+
+search_results = search_world_record(track_name, game_mode, date)
+print(search_results)
+```

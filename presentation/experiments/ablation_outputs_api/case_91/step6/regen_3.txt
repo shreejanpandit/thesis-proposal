@@ -1,0 +1,23 @@
+It appears that the DataFrame structure is not as expected, and the actual column headers are located on the second row. We need to adjust our approach to correctly load the DataFrame with the appropriate header. I will modify the code to set the correct row as the header and then filter for the Blu-Ray entries.
+
+```python
+import pandas as pd
+
+# Load the spreadsheet, setting the correct row as header
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+df = pd.read_excel(file_path, header=1)
+
+# Display all column names to understand the structure of the DataFrame
+print(df.columns)
+
+# Filter the DataFrame to include only Blu-Ray entries
+blu_ray_df = df[df['Platform'] == 'Blu-Ray']
+
+# Sort the filtered records by 'Year' to find the oldest Blu-Ray
+oldest_blu_ray = blu_ray_df.sort_values(by='Year').iloc[0]
+
+# Extract the title of the oldest Blu-Ray
+oldest_blu_ray_title = oldest_blu_ray['Title']
+
+print("The title of the oldest Blu-Ray recorded in the inventory is:", oldest_blu_ray_title)
+```

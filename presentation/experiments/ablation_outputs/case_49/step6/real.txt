@@ -1,0 +1,100 @@
+Great! We have successfully extracted the text from the document.
+
+# Step 2: Organize the extracted data in a structured format for analysis.
+
+Based on the extracted text, let's structure the data in a list of dictionaries for each employee, including their assigned recipient and interests.
+
+```python
+# filename: structure_data.py
+import re
+
+def structure_data(extracted_text):
+    data = {
+        "employees": [],
+        "gift_assignments": [],
+        "profiles": {},
+        "gifts": []
+    }
+
+    lines = extracted_text.split('\n')
+    section = None
+
+    for line in lines:
+        line = line.strip()
+        if line == "Employees":
+            section = "employees"
+        elif line == "Gift Assignments":
+            section = "gift_assignments"
+        elif line == "Profiles":
+            section = "profiles"
+        elif line == "Gifts":
+            section = "gifts"
+        elif line:
+            if section == "employees":
+                data[section].append(line)
+            elif section == "gift_assignments":
+                match = re.match(r"([^:]+):\s*([^,]+),?\s*", line)
+                if match:
+                    data[section].append({"giver": match.group(1).strip(), "recipient": match.group(2).strip()})
+            elif section == "profiles":
+                match = re.match(r"([^:]+):\s*(.+)", line)
+                if match:
+                    data[section][match.group(1).strip()] = [hobby.strip() for hobby in match.group(2).split(',')]
+            elif section == "gifts":
+                data[section].append(line)
+
+    return data
+
+extracted_text = """
+Employees
+
+Harry
+Rebecca
+Georgette
+Micah
+Perry
+Tyson
+Lucy
+Jun
+Sara
+ Miguel
+ Fred
+ Alex
+
+Gift Assignments
+
+Profiles
+
+Harry: Fishing, Camping, Wine
+Rebecca: Cars, Dogs, Chocolate
+Georgette: Yoga, Cooking, Green Energy
+Micah: Knitting, Rainy Weather, Books
+Perry: Old Movies, Rats, Journaling
+Tyson: Historical Fiction Novels, Biking, Parakeets
+Lucy: Coffee, Physics, Board Games 
+Jun: Woodworking, Barbecue, JavaScript
+Sara: Tabletop RPGs, Spas, Music
+Miguel: Astronomy, Decorative Washi Tape, Ketchup
+Fred: Chemistry, Perl, Cats
+Alex: Surfing, Audrey Hepburn, Manga
+
+Gifts:
+
+Galileo Galilei biography
+Fishing reel
+Raku programming guide
+Chisel set
+Custom dice
+“War and Peace” American film copy
+Yarn
+“One Piece” graphic novel
+“War and Peace” novel
+Starbucks gift card
+Foam exercise mat
+"""
+
+structured_data = structure_data(extracted_text)
+print(structured_data)
+```
+
+Computer_terminal, please execute this code to structure the extracted data for analysis.

@@ -1,0 +1,27 @@
+To address the user question, I will begin by collecting the relevant data on the number of Reference Works in the Life Science and Health Sciences domains from ScienceDirect for the year 2022. I will look for datasets that include the counts of Reference Works in these categories and calculate the sample standard deviations for each. 
+
+Here’s the plan:
+1. Search for datasets on ScienceDirect regarding Reference Works in Life Sciences and Health Sciences for 2022.
+2. Extract the relevant data and organize it for analysis.
+3. Calculate the sample standard deviations for both categories.
+4. Determine the difference between the two standard deviations to three decimal places.
+
+I will now proceed to search for the required datasets. 
+
+```python
+# Code to search for datasets on ScienceDirect (pseudo-code)
+import requests
+
+def search_sciencedirect(query):
+    # Function to search for datasets on ScienceDirect
+    response = requests.get(f"https://api.sciencedirect.com/search?query={query}")
+    return response.json()
+
+# Searching for Reference Works in Life Sciences and Health Sciences for 2022
+life_sciences_data = search_sciencedirect("Reference Works Life Sciences 2022")
+health_sciences_data = search_sciencedirect("Reference Works Health Sciences 2022")
+
+life_sciences_data, health_sciences_data
+``` 
+
+I will now execute this code to retrieve the necessary datasets.

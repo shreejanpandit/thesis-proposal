@@ -1,0 +1,21 @@
+```python
+# filename: analyze_real_estate.py
+import pandas as pd
+
+# Step 1: Load the real estate transaction data
+data_url = 'path_to_real_estate_data.csv'  # Update with the actual path to the dataset
+real_estate_data = pd.read_csv(data_url)
+
+# Step 2: Filter the data for Single Family houses in Queen Anne for January 2023
+filtered_data = real_estate_data[
+    (real_estate_data['Property Type'] == 'Single Family') &
+    (real_estate_data['Neighborhood'] == 'Queen Anne') &
+    (pd.to_datetime(real_estate_data['Sale Date']).dt.to_period('M') == '2023-01')
+]
+
+# Step 3: Identify the lowest sale price
+lowest_price = filtered_data['Sale Price'].min()
+
+# Step 4: Output the result
+print(lowest_price)
+```

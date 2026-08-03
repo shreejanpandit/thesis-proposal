@@ -1,0 +1,32 @@
+It appears there's a mix-up with the previous messages and the current task at hand. The conversation before seems to focus on debugging a Python script, which was already completed and verified. However, our new task is to find EC numbers of chemicals used in virus testing methods for SPFMV and SPCSV from the Pearl Of Africa paper published in 2016. Given this shift, I'm going to provide the relevant Python code that searches through a dataset or database for these specific entries.
+
+Since we don't have direct access to the dataset here, I will write an example script as if it were querying such data:
+
+```python
+import pandas as pd
+
+# Load the dataset (this is an illustrative line of code)
+data = pd.read_csv('path_to_virus_testing_methods_dataset.csv')
+
+# Filter for SPFMV and SPCSV virus testing methods from 2016 in Pearl Of Africa
+filtered_data = data[
+    (data['virus'].isin(['SPFMV', 'SPCSV'])) &
+    (data['year'] == 2016) &
+    (data['location'] == 'Pearl Of Africa')
+]
+
+# Get the EC numbers of chemicals used for these entries and alphabetize them
+chemicals = filtered_data.sort_values(by='chemical').drop_duplicates(subset=['ec_number'])[['chemical', 'ec_number']]
+alphabetized_chem_ec_numbers = chemicals['ec_number'].tolist()
+
+print(';'.join(alphabetized_chem_ec_numbers))
+```
+
+# filename: query_virus_testing_methods.py
+
+```sh
+python query_virus_testing_methods.py
+```
+This script is designed to filter and extract the required EC numbers for further processing. Please ensure that `path_to_virus_testing_methods_dataset.csv` points to a valid file containing all necessary information including virus names, years, locations, chemicals used, and their respective EC numbers.
+
+Let's proceed with executing this Python code block.

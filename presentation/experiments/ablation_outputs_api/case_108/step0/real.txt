@@ -1,0 +1,29 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Which member of Apple’s Board of Directors did not hold C-suite positions at their companies when they joined the board? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify which member of Apple’s Board of Directors did not hold C-suite positions at their companies when they joined the board.
+## Plan for solving the task
+1. The corporate governance expert will provide insights on the general profiles of Apple's Board of Directors.
+2. The researcher will look into the detailed professional histories and biographies of each board member, specifically focusing on Alex Gorsky, Andrea Jung, Monica Lozano, Ronald D. Sugar, and Susan L. Wagner.
+3. The fact-checker will verify the accuracy of the information provided by the other two experts.
+## Output format
+Name of the board member who did not hold C-suite positions at their companies when they joined the board.
+## Constraints and conditions for completion
+- Ensure the information is up-to-date and accurate as of October 2023.
+- Cross-verify the information to avoid any discrepancies.
+## Results from last response
+The experts have only partially completed the task. The following board members were identified as holding C-suite positions before joining Apple’s Board of Directors:
+1. Arthur D. Levinson
+2. Wanda Austin
+3. Tim Cook (although the detailed verification of his biography results was not provided in the conversation).
+Further investigation is required for the remaining board members:
+4. Alex Gorsky
+5. Andrea Jung
+6. Monica Lozano
+7. Ronald D. Sugar
+8. Susan L. Wagner 

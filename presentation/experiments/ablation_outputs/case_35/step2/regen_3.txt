@@ -1,0 +1,12 @@
+Based on the search results, there isn't a direct link to the specific edit history of the Wikipedia page for "Dragon" showing the removal of the joke on a leap day before 2008. To proceed accurately, I will attempt to find more precise information or navigate directly to the relevant historical revisions of the article.
+
+Given that February 29 is the only date affected by leap year, and considering there were leap days in 2004, 2000, etc., let me focus on these specific dates. 
+
+Directly accessing the revision history for those exact dates might reveal the required edit if it was made publicly visible.
+```bash
+curl -X GET "https://en.wikipedia.org/w/index.php?title=Dragon&diff=next&oldid=<LEAP_DAY_REVISION_ID>"
+```
+
+Replace `<LEAP_DAY_REVISION_ID>` with the specific revision ID corresponding to the day February 29 of leap years prior to 2008.
+
+Let's start by pinpointing a reliable source or directly accessing the revisions.

@@ -1,0 +1,46 @@
+[Step 2 | DataCollection_Expert]
+Since the TripAdvisor API is not accessible, we will proceed with a web scraping approach to gather the necessary ratings and reviews data for the hikes listed. 
+
+## Plan for Web Scraping
+1. **Scrape TripAdvisor**: We will write a script to scrape the TripAdvisor pages for each of the listed hikes to collect the average rating and number of reviews.
+2. **Data Extraction**: Extract the relevant information for each hike, ensuring that we check if it meets the criteria of at least 4.5/5 average rating and at least 50 reviews.
+3. **Compile Results**: After gathering data, compile the results in the specified format.
+
+Let's start by writing the web scraping code to extract the ratings and reviews for each hike from TripAdvisor.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def scrape_tripadvisor_hike_data(hike_name):
+    search_url = f'https://www.tripadvisor.com/Search?q={hike_name.replace(" ", "+")}&o=0'
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+
+    # Find the first result link
+    hike_link = soup.find('a', class_='result-title')  # Adjust the class based on the actual HTML structure
+    if hike_link:
+        hike_url = 'https://www.tripadvisor.com' + hike_link['href']
+        hike_response = requests.get(hike_url)
+        hike_soup = BeautifulSoup(hike_response.content, 'html.parser')
+        
+        # Extract average rating and review count
+        rating = hike_soup.find('span', class_='ui_bubble_rating')['class'][1].split('_')[1]
+        review_count = hike_soup.find('span', class_='reviews_count').text.strip().split()[0]
+        
+        return float(rating) / 10, int(review_count)  # Convert rating to a 1-5 scale and return review count
+
+    return None, None  # If hike link is not found
+
+# Example usage for one hike
+hike_name = "Mammoth Terraces"
+rating, reviews = scrape_tripadvisor_hike_data(hike_name)
+print(f"Hike: {hike_name}, Rating: {rating}, Reviews: {reviews}")
+```
+
+## Next Steps
+1. Run this scraping function for each hike in the list.
+2. Store the results and filter hikes based on the criteria specified.
+3. Prepare the final output with the hikes that meet all conditions.
+
+I will now proceed with executing the scraping for each hike in our list.

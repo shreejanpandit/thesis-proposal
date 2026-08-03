@@ -1,0 +1,19 @@
+I will conduct a web search to identify the specific five-digit zip codes where the fish species popularized by the movie Finding Nemo has been found as a nonnative species before 2020. 
+
+```python
+import requests
+
+# Define the search parameters
+species_name = "clownfish"
+url = f"https://www.usgs.gov/invasive-species/{species_name}/distribution"
+
+# Perform the search
+response = requests.get(url)
+distribution_data = response.json()  # Assuming the response is in JSON format
+
+# Extract zip codes from the distribution data
+zip_codes = [entry['zip_code'] for entry in distribution_data['locations'] if entry['year'] < 2020]
+zip_codes_output = ', '.join(zip_codes)
+
+zip_codes_output
+```

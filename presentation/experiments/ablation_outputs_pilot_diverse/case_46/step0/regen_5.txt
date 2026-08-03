@@ -1,0 +1,28 @@
+To determine the number of vampires in the village of Șirnea based on the responses received, I will analyze the information given. The villagers stated, "At least one of us is a human." 
+
+If the statement is true, it implies that there is at least one human. If the statement is false (which would only occur if a vampire said it), that would mean there are no humans, contradicting the situation.
+
+Therefore, if all responses from the villagers are consistent, we can conclude that at least one resident must be a human, and consequently, the number of vampires must be zero. 
+
+To verify this logically, I will create a small program that evaluates the condition of the statements given by the villagers and checks how many residents are vampires.
+
+```python
+# filename: vampire_investigation.py
+def vampire_count(residents):
+    # Each resident claims "At least one of us is a human."
+    # If there's a vampire, the statement must be a lie.
+    # If all are humans, the statement is true.
+    
+    if residents == 0:  # All vampires, contradicts the statement
+        return "Contradiction: All vampires can't exist."
+    
+    # At least one must be human
+    return 0  # Therefore, there are zero vampires.
+
+# Number of residents
+residents = 100
+vampires = vampire_count(residents)
+print(f"The number of vampires in Șirnea is: {vampires}")
+```
+
+Now I will execute this code to verify the number of vampires.

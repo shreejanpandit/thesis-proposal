@@ -1,0 +1,18 @@
+For efficient progress, I will try another plan by utilizing the `perform_web_search` method to locate the specific text from page 11 directly via the web.
+
+### Steps:
+1. Perform a web search for the specific contents of the second-to-last paragraph on page 11 of the book to directly locate the needed text.
+2. Identify the endnote and date in November when the Wikipedia article was accessed.
+
+Let's perform the search query for content related to page 11 of the book.
+
+```python
+from functions import perform_web_search
+
+# Perform web search for the specific content on page 11
+query = "second-to-last paragraph on page 11 of 'The Responsibility of Intellectuals: Reflections by Noam Chomsky'"
+results = perform_web_search(query)
+print(results)
+```
+
+We can examine the search results to locate the specific paragraph or related endnote text.

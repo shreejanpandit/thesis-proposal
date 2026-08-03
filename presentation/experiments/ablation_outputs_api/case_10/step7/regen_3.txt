@@ -1,0 +1,11 @@
+To fix the syntax error in the previous code, I will remove the comma from the population number for Seattle. Here is the corrected code:
+
+```python
+population_seattle = 737015
+population_colville = 4965
+
+population_difference = population_seattle - population_colville
+print(population_difference)
+```
+
+Please execute this code in the Computer_terminal to calculate the population difference between Seattle and Colville. Let me know if you encounter any issues.

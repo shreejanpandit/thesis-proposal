@@ -1,0 +1,29 @@
+To address your request, I will first need to gather the relevant data on the number of Reference Works in each Life Science domain and the Health Sciences from ScienceDirect for the year 2022. This will involve accessing their database and extracting the required information. 
+
+I will start by formulating a query to retrieve the sample standard deviations for the specified categories. 
+
+Here’s the plan:
+1. Access ScienceDirect database.
+2. Query the number of Reference Works in Life Sciences and Health Sciences for 2022.
+3. Calculate the sample standard deviations for both categories.
+4. Compute the difference to three decimal places.
+
+I will proceed with the data collection now. 
+
+```python
+# Pseudocode for accessing the database and fetching the required data
+import requests
+
+def fetch_data():
+    url = "https://api.sciencedirect.com/reference_works"
+    params = {
+        "domain": ["Life Sciences", "Health Sciences"],
+        "year": 2022
+    }
+    response = requests.get(url, params=params)
+    return response.json()
+
+data = fetch_data()
+```
+
+I will now execute the above code to retrieve the data.

@@ -1,0 +1,17 @@
+To solve the task, I will first search for the 2011 Bulgarian census data regarding the gender split of individuals who completed tertiary education. This will allow us to accurately identify the number of men and women, which is crucial for our calculation.
+
+```python
+import requests
+
+# Define the URL for the Bulgarian census data
+url = "https://www.nsi.bg/en/content/6293/census-2011-population-and-housing"
+
+# Perform the request to retrieve the census data
+response = requests.get(url)
+data = response.text
+
+# Extract relevant information from the data
+# Note: This code would need to include parsing logic depending on the data format.
+# For now, we are assuming this is sufficient for demonstration purposes.
+print(data)
+```

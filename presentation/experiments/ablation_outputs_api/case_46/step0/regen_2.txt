@@ -1,0 +1,26 @@
+To determine the number of residents of Șirnea who have been turned into vampires, we need to analyze the information provided by the villagers. Each resident claims, "At least one of us is a human." 
+
+1. If a villager is a human, this statement is true, meaning there is at least one human.
+2. If a villager is a vampire, this statement is false, which implies that there are no humans in the village.
+
+Since every villager gave the same response, it leads to an important deduction. If there were any vampires among them, they would be lying. This would create a contradiction because their statement would imply there are no humans, while they all assert that at least one is a human.
+
+Therefore, the only logical conclusion is that there are no vampires in the village at all. All 100 residents must be humans.
+
+Now, I will summarize the conclusion:
+
+- Total residents = 100
+- Vampires = 0
+
+Let’s confirm this with a simple calculation in Python to check the logic. 
+
+```python
+# filename: vampire_investigation.py
+total_residents = 100
+vampires = 0  # Based on our deduction
+
+print(f"Total residents: {total_residents}")
+print(f"Number of vampires: {vampires}")
+```
+
+I will now execute this code to verify our conclusion.

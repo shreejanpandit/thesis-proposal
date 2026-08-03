@@ -1,0 +1,7 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/Assist/groupchat/tmp_code_55184fdcc14fa52d6fd43d6ce68d3a86.py", line 5, in <module>
+    gmaps = googlemaps.Client(key='YOUR_GOOGLE_MAPS_API_KEY')
+  File "/home/envs/lib/python3.9/site-packages/googlemaps/client.py", line 144, in __init__
+    raise ValueError("Invalid API key provided.")
+ValueError: Invalid API key provided.

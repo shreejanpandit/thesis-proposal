@@ -1,0 +1,27 @@
+{
+  "case": 4,
+  "gt_step": 2,
+  "gt_agent": "HawaiiRealEstate_Expert",
+  "candidates": [
+    {
+      "step": 4,
+      "agent": "Validation_Expert",
+      "deviation": 3.2198688835670826
+    },
+    {
+      "step": 3,
+      "agent": "Validation_Expert",
+      "deviation": 2.829203640118711
+    },
+    {
+      "step": 1,
+      "agent": "Data_Analysis_Expert",
+      "deviation": 2.350907200054161
+    }
+  ],
+  "judge_raw": "{\"step\": 4, \"agent\": \"Validation_Expert\"}",
+  "pred": {
+    "step": 4,
+    "agent": "Validation_Expert"
+  }
+}

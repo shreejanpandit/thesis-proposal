@@ -1,0 +1,27 @@
+To solve this task, I will define the function and its derivative, then implement Newton's Method in Python to find the root of the given polynomial with an initial guess of $x_0 = -5$. The iteration will continue until the value converges to four decimal places.
+
+Let me write the code for this.
+```python
+def f(x):
+    return x**3 + 4*x**2 - 3*x + 8
+
+def df(x):
+    return 3*x**2 + 8*x - 3
+
+x_n = -5 # Initial guess
+tolerance = 1e-4 # Convergence tolerance to four decimal places
+max_iter = 100   # Maximum number of iterations for safety, in case it doesn't converge within a reasonable amount of steps
+
+# Newton's method implementation and convergence check
+for n in range(max_iter):
+    x_n_plus_1 = x_n - f(x_n)/df(x_n)
+    
+    if abs(round(x_n_plus_1 - x_n, 4)) < tolerance:
+        break
+    
+    x_n = x_n_plus_1
+
+# Printing the smallest n where convergence occurs and the value of x_n
+print(n+1) # Since we are interested in when it converges which is at n=n+1 after reaching tolerance.
+print(round(x_n, 4))
+```

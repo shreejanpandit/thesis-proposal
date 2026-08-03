@@ -1,0 +1,29 @@
+[Step 2 | WebServing_Expert]
+Having identified the oldest flavor, **Dastardly Mash**, I will now locate the headstone visible in the background of its photo in the Ben & Jerry's Flavor Graveyard. I'll examine the rhymes associated with the nearby headstones for their last lines.
+
+1. I'll extract the content from the visible headstones surrounding Dastardly Mash.
+2. I'll read the rhymes and find the last line from each relevant headstone.
+
+Let's proceed to extract the required information programmatically. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://www.benjerry.com/flavors/flavor-graveyard"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find all the flavor tombstones and their rhymes
+tombstones = soup.find_all('div', class_='flavor-tombstone')
+rhymes = []
+
+for tombstone in tombstones:
+    rhyme = tombstone.find('blockquote').get_text(strip=True)
+    last_line = rhyme.splitlines()[-1]  # Get the last line
+    rhymes.append(last_line)
+
+rhymes
+```
+
+This code will allow us to retrieve the last lines of the rhymes from the headstones. I will execute this code to gather the necessary information.

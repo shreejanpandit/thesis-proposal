@@ -1,0 +1,36 @@
+Now that you are aware of how to obtain a valid Wikimedia API token, I recommend verifying the token's functionality before proceeding with the API calls. Use a simple test to confirm that your token is valid. Here’s an example Python script to test your API token:
+
+```python
+import requests
+
+def test_api_token(token):
+    url = 'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'meta': 'userinfo',
+        'uiprop': 'blockinfo|groups|rights'
+    }
+    headers = {
+        'Authorization': f'Bearer {token}'
+    }
+    
+    response = requests.get(url, headers=headers, params=params)
+    
+    # Check if the token is valid by examining the response
+    if response.status_code == 200:
+        print("Token is valid. Response received:")
+        print(response.json())
+    else:
+        print(f"Failed to validate token. Status Code: {response.status_code}")
+        print(f"Response Content: {response.text}")
+
+def main():
+    token = 'YOUR_ACCESS_TOKEN'  # Replace with your actual API token
+    test_api_token(token)
+
+if __name__ == '__main__':
+    main()
+```
+
+Run this script to check if your API token is valid and confirm that you can successfully authenticate with the Wikimedia API. Once you verify your token, you can proceed with the original task of fetching the edit history for the Wikipedia page on Antidisestablishmentarianism. Please share the results of this token validation before we move forward.

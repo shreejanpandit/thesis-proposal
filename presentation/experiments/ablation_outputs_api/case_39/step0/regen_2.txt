@@ -1,0 +1,33 @@
+To address your inquiry regarding the fish popularized by the movie Finding Nemo, which is commonly identified as the clownfish (Amphiprioninae), I will conduct a search on the USGS database for documented occurrences of this species as a nonnative species prior to 2020. I will extract the relevant five-digit zip codes corresponding to these locations.
+
+Executing the search now. 
+
+```python
+import requests
+
+# Define the endpoint for the USGS invasive species database
+usgs_api_url = "https://api.usgs.gov/invasivespecies/v1/species"
+
+# Parameters to filter for clownfish and nonnative status
+params = {
+    'common_name': 'clownfish',
+    'nonnative': 'true',
+    'before_year': 2020
+}
+
+# Make the API request
+response = requests.get(usgs_api_url, params=params)
+
+# Check if the response is successful
+if response.status_code == 200:
+    data = response.json()
+    # Extracting zip codes from the data
+    zip_codes = [entry['zip_code'] for entry in data['results']]
+    zip_codes_str = ', '.join(zip_codes)
+else:
+    zip_codes_str = "No data found."
+
+zip_codes_str
+```
+
+I'll provide the five-digit zip codes shortly based on the results from this query.

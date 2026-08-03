@@ -1,0 +1,19 @@
+Based on our search efforts, we have not found a direct reference to a book where James Beard Award winners recommended the Frontier Restaurant in Albuquerque. However, let's narrow down further by focusing on known culinary experts and authors who are familiar with New Mexican cuisine.
+
+From the searches conducted, Mark Kiffin is an established chef recognized for his work in New Mexico and has been associated with various accolades including nominations from the James Beard Foundation. Another notable figure is Chef Fernando Olea of Sazón in Santa Fe, a recent winner of the Best Southwest Chef award by the James Beard Foundation.
+
+Let's investigate if these chefs or others have written books that could contain recommendations for highly regarded New Mexican establishments like Frontier Restaurant.
+
+I will use the `perform_web_search` function to find any published works by Mark Kiffin and Fernando Olea related to New Mexican cuisine, focusing on possible book titles where they might recommend the Frontier Restaurant. 
+
+```python
+from functions import perform_web_search
+
+query = "Mark Kiffin books about New Mexican cuisine"
+results_mark_kiffin = perform_web_search(query)
+
+query = "Fernando Olea books about New Mexican cuisine"
+results_fernando_olea = perform_web_search(query)
+
+(results_mark_kiffin, results_fernando_olea)
+```

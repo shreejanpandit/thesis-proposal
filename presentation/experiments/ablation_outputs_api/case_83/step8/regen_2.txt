@@ -1,0 +1,22 @@
+# Plan to solve the task:
+
+1. Identify the correct URL for the USGS Nonindigenous Aquatic Species database.
+2. Download the correct CSV dataset from the identified URL.
+3. Ensure the downloaded file is available in the working directory and contains the necessary data.
+4. Extract data from the downloaded dataset for nonindigenous crocodiles in Florida from 2000 to 2020.
+5. Analyze the extracted data to count the number of nonindigenous crocodiles found during this period.
+6. Interpret the results and ensure the data is accurately reported.
+7. Verify the extracted and interpreted data for accuracy.
+
+### Step 1: Fetching the correct dataset URL
+The correct URL for the USGS Nonindigenous Aquatic Species database is:
+`https://nas.er.usgs.gov/queries/SpeciesCSV.aspx`
+
+I will now download the dataset using the correct URL.
+
+```sh
+# filename: download_nonindigenous_aquatic_species.sh
+curl -o nonindigenous_aquatic_species.csv https://nas.er.usgs.gov/queries/SpeciesCSV.aspx
+```
+
+After downloading, I will confirm the integrity of the CSV file before proceeding with data extraction and analysis.

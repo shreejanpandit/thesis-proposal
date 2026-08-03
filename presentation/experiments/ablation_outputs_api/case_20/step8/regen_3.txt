@@ -1,0 +1,17 @@
+[Step 8 | WebServing_Expert]
+Based on the search results, it seems we need to verify the number of edits directly from the Wikipedia page or through another API method, as the previous attempts with the API yielded an invalid authorization error. 
+
+Next steps:
+1. Double-check the validity of the API token.
+2. If the token is valid, execute the code again to fetch the edit history.
+3. If the token is not valid, re-create the token and update the code accordingly.
+
+I will proceed to re-create the API token as it is critical for retrieving the data. Here are the steps to create a new token:
+
+1. Log in to the Wikimedia API Portal.
+2. Navigate to the API keys dashboard and select "Create key."
+3. Choose the **API token** key type.
+4. Complete the registration form and submit it.
+5. Once created, store the new access token securely.
+
+Once I have the new token, I will update the code and re-execute the API call to fetch the edit history for the Wikipedia page on Antidisestablishmentarianism. Please hold on.

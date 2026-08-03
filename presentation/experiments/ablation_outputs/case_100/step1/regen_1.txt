@@ -1,0 +1,11 @@
+Based on the information provided, I will verify the availability of "Casino Royale (2006)" and any other Daniel Craig films that fit the criteria but haven't been confirmed yet. Starting with "Casino Royale," as it is highly likely to be among the top-rated Daniel Craig movies under 150 minutes.
+
+Let's proceed with checking its current status on Netflix US.
+```python
+from functions import perform_web_search
+
+# Retry search for Casino Royale (2006) availability on Netflix US
+result_casino_royale = perform_web_search("Casino Royale 2006 Netflix US availability")
+
+print(result_casino_royale)
+```

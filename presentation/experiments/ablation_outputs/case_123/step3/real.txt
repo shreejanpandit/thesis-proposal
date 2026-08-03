@@ -1,0 +1,47 @@
+Let's start by gathering the addresses for karting tracks and paintball places in Cologne, Germany.
+
+### Karting Tracks in Cologne:
+1. Kartcenter Cologne: Ottostr. 7, 50859 Cologne
+2. Michael Schumacher Kartcenter: Am Aspel 6, 46485 Wesel (Note: This is outside Cologne, so we might exclude it)
+3. Karting North: Max-Planck-Str. 11, 50769 Cologne
+
+### Paintball Places in Cologne:
+1. Paintball Arena Cologne: Dieselstr. 30, 50735 Cologne
+2. Paintball Sports Park: Mathias-Brüggen-Str. 10, 50829 Cologne
+3. Gotcha Paintball Cologne: Buschweg 15, 51149 Cologne
+
+Now, we need to verify these addresses and geocode them to obtain their coordinates.
+
+### Step 1: Verify and geocode the addresses.
+Let's start by geocoding the karting tracks' addresses. 
+
+I will write a Python script to geocode these addresses using the `geopy` library. Here is the script:
+
+```python
+import geopy
+from geopy.geocoders import Nominatim
+
+def geocode_address(address):
+    geolocator = Nominatim(user_agent="geoapiExercises")
+    location = geolocator.geocode(address)
+    if location:
+        return (location.latitude, location.longitude)
+    else:
+        return None
+
+karting_addresses = [
+    "Ottostr. 7, 50859 Cologne",
+    "Am Aspel 6, 46485 Wesel",
+    "Max-Planck-Str. 11, 50769 Cologne"
+]
+
+karting_coordinates = []
+
+for address in karting_addresses:
+    coordinates = geocode_address(address)
+    karting_coordinates.append(coordinates)
+
+print("Karting coordinates:", karting_coordinates)
+```
+
+Let's execute this script to get the coordinates of the karting tracks.

@@ -1,0 +1,18 @@
+```python
+# filename: girls_who_code_percentage_change.py
+import requests
+
+def fetch_percentage_change():
+    search_query = "Girls Who Code percentage of women computer scientists change over years"
+    response = requests.get(f"https://www.bing.com/search?q={search_query}")
+    
+    if response.status_code == 200:
+        # Parsing the response for relevant information would go here
+        # For now, I'm just returning a placeholder
+        return "Placeholder for percentage change information"
+    else:
+        return "Error fetching data"
+
+percentage_change_info = fetch_percentage_change()
+print(percentage_change_info)
+```

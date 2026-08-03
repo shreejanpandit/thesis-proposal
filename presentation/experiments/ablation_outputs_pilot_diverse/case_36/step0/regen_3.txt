@@ -1,0 +1,20 @@
+```python
+import pytesseract
+from PIL import Image
+
+# Load the image file for processing
+image_path = 'path_to_image.jpg'  # Replace with the actual image path
+image = Image.open(image_path)
+
+# Use OCR to extract text from the image
+extracted_text = pytesseract.image_to_string(image)
+
+# Extract fractions using regex
+import re
+
+# Pattern to find fractions with '/'
+fractions = re.findall(r'\b\d+/\d+\b', extracted_text)
+
+# Display the extracted fractions
+print(','.join(fractions))
+```

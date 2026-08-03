@@ -1,0 +1,22 @@
+```plaintext
+# I will first locate the latest version of Carl Nebel's Wikipedia page and then find the first citation reference link on that page. After that, I will extract the date information from the linked webpage.
+
+import requests
+from bs4 import BeautifulSoup
+
+# Step 1: Fetch the latest version of Carl Nebel's Wikipedia page
+url = "https://en.wikipedia.org/wiki/Carl_Nebel"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Step 2: Find the first citation reference link
+citation_link = soup.find('cite')
+if citation_link:
+    citation_url = citation_link.find('a')['href']
+    if not citation_url.startswith('http'):
+        citation_url = 'https://en.wikipedia.org' + citation_url
+else:
+    citation_url = None
+
+citation_url
+```

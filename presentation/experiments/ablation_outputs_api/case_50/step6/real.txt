@@ -1,0 +1,18 @@
+exitcode: 0 (execution succeeded)
+Code output: Column names: ['Zone 1', 'Unnamed: 1', 'Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4']
+Shape of the DataFrame: (29, 5)
+Data types: Zone 1        object
+Unnamed: 1    object
+Unnamed: 2    object
+Unnamed: 3    object
+Unnamed: 4    object
+dtype: object
+First few rows of data:
+                          Zone 1  ...           Unnamed: 4
+0                          Name  ...               Opened
+1             Rainforest Bistro  ...  2023-07-19 00:00:00
+2           Panorama Outfitters  ...  2023-06-11 00:00:00
+3  Zack's Cameras and Trail Mix  ...  2023-05-12 00:00:00
+4         SignPro Custom DeSign  ...  2023-01-30 00:00:00
+
+[5 rows x 5 columns]

@@ -1,0 +1,13 @@
+It appears that the search did not yield the expected paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" The returned result is titled "Continual Learning in Practice," which seems unrelated. Let's refine our search strategy by narrowing down keywords or exploring other academic databases such as Google Scholar, JSTOR, or directly visiting the University of Leicester's research page.
+
+I will start with an expanded search on Google Scholar using specific terms related to dragons and fish diet from a scientific perspective. Computer_terminal, please execute the following code block for this search:
+
+```python
+from scholarly import scholarly
+
+search_query = scholarly.search_pubs_author('University of Leicester')
+for publication in search_query:
+    if "Can Hiccup Supply Enough Fish" in publication.bib['title']:
+        print(publication)
+        break
+```

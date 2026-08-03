@@ -1,0 +1,19 @@
+```python
+# Checking availability of each movie on Netflix (US)
+movies_to_check = [
+    "Layer Cake (2004)",
+    "Road to Perdition (2002)",
+    "Enduring Love (2004)",
+    "The Mother (2003)",
+    "Infamous (2006)",
+    "The Jacket (2005)",
+    "Flashbacks of a Fool (2008)",
+    "Dream House (2011)"
+]
+
+availability_results = {}
+for movie in movies_to_check:
+    availability_results[movie] = perform_web_search(f"{movie} Netflix US availability")
+
+availability_results
+```

@@ -1,0 +1,12 @@
+It appears there was an issue retrieving the captions directly through a function, possibly due to subscription requirements or limitations of the method used. Since we have the video downloaded locally, I'll proceed with extracting subtitles manually using `yt-dlp` and then analyze them for the specific dialogue.
+
+Let's extract the English subtitles (if available) from the downloaded YouTube video:
+
+```sh
+# Extracting English captions (subtitles)
+yt-dlp -o '%(title)s.%(ext)s' --write-auto-sub --convert-subs=srt https://www.youtube.com/watch?v=1htKBjuUWec
+```
+
+This command will download and convert any available auto-generated subtitles to SRT format, which we can then review for the dialogue in question.
+
+Please run this shell script to extract the subtitles.

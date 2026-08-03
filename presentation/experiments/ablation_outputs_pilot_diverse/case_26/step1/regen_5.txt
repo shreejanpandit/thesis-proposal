@@ -1,0 +1,18 @@
+```python
+# filename: search_girls_who_code.py
+import requests
+
+def search_girls_who_code():
+    query = "percentage of women computer scientists change by 13% site:girlswhocode.com"
+    url = f"https://api.bing.microsoft.com/v7.0/search?q={query}"
+    
+    headers = {
+        'Ocp-Apim-Subscription-Key': 'YOUR_BING_SEARCH_API_KEY'
+    }
+    
+    response = requests.get(url, headers=headers)
+    return response.json()
+
+result = search_girls_who_code()
+print(result)
+```

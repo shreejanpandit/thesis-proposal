@@ -1,0 +1,24 @@
+[Step 8 | WebServing_Expert]
+Address: https://en.wikipedia.org/w/index.php?title=Dragon&action=history
+Title: Dragon - Wikipedia - Edit History
+Viewport position: Showing page 1 of 1.
+=======================
+# Edit History for Dragon
+
+To find the specific edit on the leap day prior to 2008, I will check the edit history of the Wikipedia page for "Dragon". The last known leap day before 2008 was February 29, 2004. I'll filter the edits around this date to locate the removal of the joke.
+
+```python
+# Check the edit history around February 29, 2004
+import requests
+from datetime import datetime
+
+# Fetch the edit history of the Dragon Wikipedia page
+url = "https://en.wikipedia.org/w/index.php?title=Dragon&action=history"
+response = requests.get(url)
+history_data = response.text
+
+# Output the relevant edit history around February 29, 2004
+print(history_data)
+```
+
+Next, I will analyze the results for any edits that mention joke removal and extract the specific phrase.

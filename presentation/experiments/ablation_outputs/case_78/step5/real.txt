@@ -1,0 +1,12 @@
+It seems there's an issue with the execution. Let me provide the correct code in a proper format to perform a web search for the DOI. This time I will ensure that the code is provided within the appropriate block for execution.
+
+```python
+from functions import perform_web_search
+
+# Perform a web search to find the book with the specified DOI
+query = "DOI 10.1353/book.24372"
+search_results = perform_web_search(query)
+
+# Output the search results
+print(search_results)
+```

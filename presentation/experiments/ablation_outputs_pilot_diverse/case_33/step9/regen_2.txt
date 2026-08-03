@@ -1,0 +1,8 @@
+```python
+from functions import perform_web_search
+
+# Perform a web search specifically targeting the endnote information related to the Wikipedia article access date.
+query = "endnote November Wikipedia article access date site:jstor.org"
+results = perform_web_search(query)
+print(results)
+```

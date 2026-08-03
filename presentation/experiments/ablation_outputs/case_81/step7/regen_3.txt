@@ -1,0 +1,13 @@
+To verify the height of the Eiffel Tower in yards, I will cross-check with reliable sources such as official websites or reputable encyclopedias to ensure accuracy.
+
+Let's use the Bing Search API to find a verified source for the height of the Eiffel Tower in feet and then convert it to yards.
+
+```python
+from functions import perform_web_search
+
+query = "height of eiffel tower in feet"
+results = perform_web_search(query, count=1)
+results
+```
+
+Computer_terminal, please execute this code to find a reliable source for the height of the Eiffel Tower.

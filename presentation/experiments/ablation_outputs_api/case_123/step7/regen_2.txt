@@ -1,0 +1,6 @@
+[Step 7 | Geospatial_Expert]
+It appears we encountered an issue with the Google Maps API key, which is either missing or invalid. To proceed with geocoding the addresses for the karting tracks, we need a valid Google Maps API key. 
+
+Please obtain a valid API key from the Google Cloud Console and provide it here. Once we have the correct key, we can execute the script to geocode the addresses and continue our analysis for the paintball places within a 10-minute walk from the karting tracks. 
+
+If there are any difficulties in obtaining the API key, please let me know how else I can assist!

@@ -1,0 +1,24 @@
+{
+  "case": 38,
+  "gt_step": 2,
+  "gt_agent": "Polish_TV_Series_Expert",
+  "candidates": [
+    {
+      "step": 2,
+      "agent": "Polish_TV_Series_Expert",
+      "deviation": 2.3249692594822404
+    },
+    {
+      "step": 0,
+      "agent": "Polish_TV_Series_Expert",
+      "deviation": 2.2188036419797963
+    },
+    {
+      "step": 4,
+      "agent": "Verification_Expert",
+      "deviation": 2.141795891459245
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Polish_TV_Series_Expert\"}",
+  "pred": null
+}

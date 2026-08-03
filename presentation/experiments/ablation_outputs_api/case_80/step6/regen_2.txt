@@ -1,0 +1,24 @@
+```python
+# The task is to identify the astronaut with the least time spent in space from the NASA Astronaut Group.
+# I will write a Python script to extract astronaut data, find the one with the least time in space,
+# and format the output as specified.
+
+import pandas as pd
+
+# Assuming we have the astronaut data in a CSV format
+# Load the astronaut data
+astronauts_df = pd.read_csv('astronauts_time_in_space.csv')  # Placeholder for actual data source
+
+# Filtering out astronauts who have spent time in space
+astronauts_with_time = astronauts_df[astronauts_df['time_in_space_minutes'] > 0]
+
+# Finding the astronaut who spent the least time in space
+least_time_astronaut = astronauts_with_time.loc[astronauts_with_time['time_in_space_minutes'].idxmin()]
+
+# Formatting output
+output = f"{least_time_astronaut['last_name']};{least_time_astronaut['time_in_space_minutes']}"
+print(output)
+``` 
+
+# filename: find_least_time_astronaut.py
+```

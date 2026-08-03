@@ -1,0 +1,37 @@
+## Plan
+To assist the user in creating a categorized grocery list, I will extract the vegetable items from the user's list, ensuring that no botanical fruits are included. I will then alphabetize the vegetable list and format it as a comma-separated string for clarity.
+
+## Implementation
+I will write a Python function that filters out the vegetable items based on a predefined list of vegetables, then sorts them alphabetically, and finally formats them as a comma-separated string.
+
+```python
+# filename: extract_vegetables.py
+def get_vegetables(grocery_list):
+    vegetables = [
+        "sweet potatoes", "fresh basil", "green beans", "broccoli", 
+        "celery", "zucchini", "lettuce"
+    ]
+    
+    # Filter the grocery list for vegetables
+    vegetable_list = [item for item in grocery_list if item in vegetables]
+    
+    # Sort the vegetable list alphabetically
+    vegetable_list.sort()
+    
+    # Return a comma-separated string
+    return ', '.join(vegetable_list)
+
+# User's grocery list
+grocery_list = [
+    "milk", "eggs", "flour", "whole bean coffee", "Oreos", 
+    "sweet potatoes", "fresh basil", "plums", "green beans", 
+    "rice", "corn", "bell pepper", "whole allspice", "acorns", 
+    "broccoli", "celery", "zucchini", "lettuce", "peanuts"
+]
+
+# Get the vegetables
+result = get_vegetables(grocery_list)
+print(result)
+```
+
+Now I will execute this code to ensure it runs correctly and provides the desired output.

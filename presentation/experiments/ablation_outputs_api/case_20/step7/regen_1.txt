@@ -1,0 +1,4 @@
+[Step 7 | WebServing_Expert]
+It seems that the API call failed again due to an invalid access token. Let's ensure the token is correct and authorized for the required permissions. Please double-check the token you obtained and confirm that it has not expired or been revoked. If everything is in order, I recommend generating a new token and updating the code accordingly. Once you have a valid token, please run the code again to fetch the edit history of the Wikipedia page on Antidisestablishmentarianism. 
+
+If you encounter further issues, please share the error message for more targeted troubleshooting.

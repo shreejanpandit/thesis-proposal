@@ -1,0 +1,21 @@
+Based on the information provided by the MerriamWebsterWordOfTheDay_Historian_Expert and Quotation_Specialist, we can see that the word for June 27, 2022 was "jingoism". To verify this task accurately, I will follow up to confirm the specific writer quoted by Merriam-Webster on their official page. 
+
+Let's check the provided link: [Word of the Day: Jingoism - Merriam-Webster](https://www.merriam-webster.com/word-of-the-day/candidate-2022-06-27).
+
+The next speaker is Computer_terminal, who should execute a code to fetch this webpage and extract information about the writer quoted.
+[Step 8 | Verification_Expert]
+Please proceed with fetching the specific details from the provided link. Here's the python code to retrieve and parse the necessary information:
+
+```python
+from bs4 import BeautifulSoup
+
+url = 'https://www.merriam-webster.com/word-of-the-day/candidate-2022-06-27'
+html_content = fetch_webpage(url)
+soup = BeautifulSoup(html_content, 'html.parser')
+quote_author_tag = soup.find('span', {'class': 'quip-author'})
+writer_quoted = quote_author_tag.text if quote_author_tag else None
+
+print(f"The writer quoted by Merriam-Webster for the Word of the Day from June 27, 2022 is: {writer_quoted}")
+```
+
+This code fetches the webpage and extracts the name of the writer who was quoted in the context of "jingoism".

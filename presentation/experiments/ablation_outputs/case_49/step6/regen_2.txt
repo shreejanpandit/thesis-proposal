@@ -1,0 +1,41 @@
+With the extracted text, let's proceed to organize the data according to employees, their assigned recipients, and their interests as outlined in the plan.
+
+First, I will categorize this information into a structured format that we can use for analysis:
+
+```python
+# filename: structure_data.py
+
+def structure_data(extracted_text):
+    lines = extracted_text.split('\n')
+    
+    # Extract employee names from the text
+    employees = [line.strip() for line in lines if not line.isnumeric()]
+
+    # Assign recipients and interests based on the structured format of the document.
+    gift_assignments = {}
+    profiles = {}
+
+    current_section = 'employees'
+    for line in lines:
+        if line == "Gift Assignments":
+            current_section = 'gifts'  # Skip this section
+        elif line == "Profiles":
+            current_section = 'profiles'
+
+        if current_section == 'profiles':
+            if ":" in line:  # Each profile is on a single line with format Name: Interests
+                name, interests = line.split(":")
+                profiles[name.strip()] = interests.strip().split(", ")
+
+    return employees, gift_assignments, profiles
+
+# Use the extracted text from DataExtraction_Expert's code execution.
+extracted_text = "Employees Harry Rebecca Georgette Micah Perry Tyson Lucy Jun Sara Miguel Fred Alex Gifts Galileo Galilei biography Fishing reel Raku programming guide Chisel set Custom dice War and Peace American film copy Starbucks gift card Foam exercise mat Profiles Harry: Fishing, Camping, Wine Rebecca: Cars, Dogs, Chocolate Georgette: Yoga, Cooking, Green Energy Micah: Knitting, Rainy Weather, Books Perry: Old Movies, Rats, Journaling Tyson: Historical Fiction Novels, Biking, Parakeets Lucy: Coffee, Physics, Board Games Jun: Woodworking, Barbecue, JavaScript Sara: Tabletop RPGs, Spas, Music Miguel: Astronomy, Decorative Washi Tape, Ketchup Fred: Chemistry, Perl, Cats Alex: Surfing, Audrey Hepburn, Manga"
+
+employees, gift_assignments, profiles = structure_data(extracted_text)
+print(employees)
+print(profiles)
+
+```
+Computer_terminal, please execute the above code to get structured data.
+The next speaker is Computer_terminal.

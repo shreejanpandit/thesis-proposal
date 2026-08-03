@@ -1,0 +1,4 @@
+To solve this task, we first need to find out how many articles were published by Nature in 2020. Once we have that number, we can calculate the expected number of incorrect papers based on a p-value threshold of 0.05 and round it up to the nearest integer.
+
+Let's start by finding the exact number of articles published by Nature in 2020.
+I will now look for this information online.

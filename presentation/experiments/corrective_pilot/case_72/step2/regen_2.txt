@@ -1,0 +1,46 @@
+To effectively complete the task, I will create a new Python script that includes handling API requests to fetch issues from the numpy/numpy repository, ensuring we focus on the closed issues with the Regression label. The script will also check for the oldest issue and gather the timeline to find the date when the Regression label was added. Here's the revised code to execute:
+
+```python
+# filename: fetch_regression_issue_date.py
+import requests
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+label = "Regression"
+url = f"https://api.github.com/repos/{owner}/{repo}/issues"
+params = {
+    "state": "closed",
+    "labels": label,
+    "per_page": 100
+}
+
+# Fetch issues with the Regression label
+response = requests.get(url, params=params)
+issues = response.json()
+
+# Find the oldest closed issue with the Regression label
+oldest_issue = None
+for issue in issues:
+    if oldest_issue is None or issue['created_at'] < oldest_issue['created_at']:
+        oldest_issue = issue
+
+# Retrieve the timeline events for the oldest closed issue
+if oldest_issue:
+    issue_number = oldest_issue['number']
+    timeline_url = f"https://api.github.com/repos/{owner}/{repo}/issues/{issue_number}/timeline"
+    timeline_response = requests.get(timeline_url)
+    timeline_events = timeline_response.json()
+    
+    # Find the date when the Regression label was added
+    for event in timeline_events:
+        if event['event'] == 'labeled' and event['label']['name'] == label:
+            regression_added_date = event['created_at']
+            formatted_date = datetime.fromisoformat(regression_added_date[:-1]).strftime('%m/%d/%y')
+            print(formatted_date)
+            break
+else:
+    print("No closed issues with the Regression label found.")
+```
+
+Please execute this code to obtain the date when the Regression label was added to the oldest closed issue.

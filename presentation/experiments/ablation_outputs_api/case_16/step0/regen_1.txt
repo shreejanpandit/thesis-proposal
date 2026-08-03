@@ -1,0 +1,43 @@
+To locate the specific YouTube 360 VR video narrated by the voice actor of Gollum from March 2018, I will perform a targeted search using the following parameters:
+
+1. Search for YouTube videos uploaded in March 2018.
+2. Filter results for 360 VR format.
+3. Identify the narration by the voice actor known for portraying Gollum in the Lord of the Rings series, which is Andy Serkis.
+
+I will now execute the search and verify the results to find the correct video. 
+
+```python
+import requests
+from googleapiclient.discovery import build
+
+# Define parameters for YouTube Data API search
+api_key = 'YOUR_API_KEY'
+search_query = '360 VR March 2018'
+youtube = build('youtube', 'v3', developerKey=api_key)
+
+# Search for videos
+search_response = youtube.search().list(
+    q=search_query,
+    type='video',
+    publishedAfter='2018-03-01T00:00:00Z',
+    publishedBefore='2018-03-31T23:59:59Z',
+    videoEmbeddable='true',
+    maxResults=50
+).execute()
+
+video_ids = [item['id']['videoId'] for item in search_response.get('items', [])]
+
+# Check for the narration
+video_details = []
+for video_id in video_ids:
+    video_response = youtube.videos().list(part='snippet', id=video_id).execute()
+    for item in video_response.get('items', []):
+        title = item['snippet']['title']
+        description = item['snippet']['description']
+        if 'Gollum' in description or 'Andy Serkis' in description:
+            video_details.append((video_id, title))
+
+video_details
+```
+
+I will now analyze the results to find the video and check for the specific number mentioned after the dinosaurs. Please hold on.

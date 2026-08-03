@@ -1,0 +1,33 @@
+To verify the extracted information regarding the last line of the rhyme under the flavor name on the headstone visible in the background of the **Dastardly Mash** photo, I will conduct a targeted search. The objective is to confirm that the last line mentioned corresponds to the Crème Brulee flavor headstone as extracted from the Ben & Jerry's Flavor Graveyard.
+
+### Plan
+1. Execute a search query specifically targeting the last lines of the rhymes on the headstones in the Ben & Jerry's Flavor Graveyard, particularly focusing on **Crème Brulee**.
+2. Extract the relevant text and verify it against the previously mentioned line.
+3. Provide confirmation of accuracy or discrepancies based on the search results.
+
+### Execution
+I will use the Bing Search API to retrieve the information.
+
+```python
+import requests
+
+# Define the search query
+query = "last line of the rhyme on the Crème Brulee headstone site:benjerry.com"
+url = f"https://api.bing.microsoft.com/v7.0/search?q={query}"
+
+# Define the headers with the API key
+headers = {
+    'Ocp-Apim-Subscription-Key': 'YOUR_BING_SEARCH_API_KEY',
+}
+
+# Make the API request
+response = requests.get(url, headers=headers)
+data = response.json()
+
+# Extract the relevant snippets from the search results
+snippets = [result['snippet'] for result in data['webPages']['value']]
+for snippet in snippets:
+    print(snippet)
+```
+
+Please execute the above code to confirm the accuracy of the last line.

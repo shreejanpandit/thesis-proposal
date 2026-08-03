@@ -1,0 +1,27 @@
+## Plan
+I will extract the vegetables from the provided grocery list. To ensure no botanical fruits are included, I will reference a known list of common vegetables and filter accordingly. The resulting list will then be alphabetized and formatted as requested.
+
+```python
+# Step 1: Define the list of groceries
+groceries = [
+    "milk", "eggs", "flour", "whole bean coffee", "Oreos", 
+    "sweet potatoes", "fresh basil", "plums", "green beans", 
+    "rice", "corn", "bell pepper", "whole allspice", "acorns", 
+    "broccoli", "celery", "zucchini", "lettuce", "peanuts"
+]
+
+# Step 2: Define a list of common vegetables
+vegetables = [
+    "sweet potatoes", "green beans", "corn", "bell pepper", 
+    "broccoli", "celery", "zucchini", "lettuce", "peanuts"
+]
+
+# Step 3: Extract and sort the vegetables from the grocery list
+vegetable_list = sorted([item for item in groceries if item in vegetables])
+
+# Step 4: Format the output as a comma-separated list
+result = ", ".join(vegetable_list)
+
+# Output the result
+print(result)
+```

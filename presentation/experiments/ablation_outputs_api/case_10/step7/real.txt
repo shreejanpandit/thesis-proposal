@@ -1,0 +1,10 @@
+It looks like there was a syntax error due to the comma formatting in the numbers. Let's correct that and re-run the calculation.
+
+```python
+# Correcting the population figures without commas
+population_seattle = 737015
+population_colville = 4965
+
+population_difference = population_seattle - population_colville
+print(population_difference)
+```

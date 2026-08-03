@@ -1,0 +1,41 @@
+[Step 5 | Geospatial_Expert]
+It seems that the geocoding process encountered an issue due to insufficient privileges when trying to access the Nominatim geocoding service. Let's take a different approach by using an alternative geocoding service or API to obtain the coordinates for the karting tracks. 
+
+### Updated Plan:
+1. Use the Google Maps Geocoding API or another available geocoding service to get the coordinates of the karting tracks.
+2. Once we have the coordinates, we will proceed to geocode the paintball places' addresses.
+3. Calculate walking distances between the karting tracks and paintball places.
+4. Filter the results to identify paintball places within a 10-minute walk.
+
+To start, I will prepare a script to use the Google Maps Geocoding API. Please ensure we have the necessary API key to access the service.
+
+Here’s a draft of the script:
+
+```python
+import googlemaps
+
+def geocode_address_google(address, gmaps):
+    location = gmaps.geocode(address)
+    if location:
+        return (location[0]['geometry']['location']['lat'], location[0]['geometry']['location']['lng'])
+    else:
+        return None
+
+# Initialize Google Maps client
+gmaps = googlemaps.Client(key='YOUR_API_KEY')
+
+karting_addresses = [
+    "Ottostr. 7, 50859 Cologne",
+    "Max-Planck-Str. 11, 50769 Cologne"
+]
+
+karting_coordinates_google = []
+
+for address in karting_addresses:
+    coordinates = geocode_address_google(address, gmaps)
+    karting_coordinates_google.append(coordinates)
+
+print("Karting coordinates (Google Maps):", karting_coordinates_google)
+```
+
+Let me know if we have the API key or if I should proceed to find a different method for geocoding.

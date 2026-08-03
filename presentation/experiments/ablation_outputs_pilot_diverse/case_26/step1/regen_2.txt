@@ -1,0 +1,23 @@
+```python
+import requests
+
+# Define the search query
+query = "Girls Who Code percentage of women computer scientists historical data"
+
+# Use Bing Search API to find relevant information
+response = requests.get(f"https://api.bing.microsoft.com/v7.0/search?q={query}", 
+                        headers={"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"})
+
+# Check if the request was successful
+if response.status_code == 200:
+    search_results = response.json()
+    # Extract relevant data from the search results
+    relevant_data = []
+    for result in search_results.get("webPages", {}).get("value", []):
+        relevant_data.append(result["snippet"])
+    
+    # Print the relevant snippets
+    print(relevant_data)
+else:
+    print("Error fetching data from Bing Search API.")
+```

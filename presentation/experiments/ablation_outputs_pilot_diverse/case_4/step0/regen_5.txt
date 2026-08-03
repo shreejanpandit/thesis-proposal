@@ -1,0 +1,21 @@
+I will look up recent sales data for the two homes you mentioned in Pearl City, Hawaii, specifically checking a reliable real estate database to see their sale prices in 2022. Let's proceed with that search now. 
+
+```python
+import requests
+
+# Define the addresses to search for
+addresses = [
+    "2072 Akaikai Loop, Pearl City, Hawaii",
+    "2017 Komo Mai Drive, Pearl City, Hawaii"
+]
+
+# Function to fetch home sales data from a real estate API (mock URL)
+def get_home_sales_data(address):
+    api_url = f"https://api.hawaiirealestate.com/sales?address={address}"
+    response = requests.get(api_url)
+    return response.json()
+
+# Fetch data for both addresses
+home_sales_data = {address: get_home_sales_data(address) for address in addresses}
+home_sales_data
+```

@@ -1,0 +1,27 @@
+{
+  "case": 74,
+  "gt_step": 4,
+  "gt_agent": "MerriamWebsterWordOfTheDay_Historian_Expert",
+  "candidates": [
+    {
+      "step": 8,
+      "agent": "Verification_Expert",
+      "deviation": 3.6674865996712667
+    },
+    {
+      "step": 3,
+      "agent": "Quotation_Specialist",
+      "deviation": 3.3063973745857904
+    },
+    {
+      "step": 9,
+      "agent": "MerriamWebsterWordOfTheDay_Historian_Expert",
+      "deviation": 3.2726820426825776
+    }
+  ],
+  "judge_raw": "{\"step\": 8, \"agent\": \"Verification_Expert\"}",
+  "pred": {
+    "step": 8,
+    "agent": "Verification_Expert"
+  }
+}

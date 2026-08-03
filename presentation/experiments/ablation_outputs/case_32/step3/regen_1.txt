@@ -1,0 +1,10 @@
+It seems there was an error because the function `perform_web_search` does not exist in this context. Let's proceed with a Bing search to find reliable information on when the American Alligator was first found west of Texas according to USGS records.
+
+I will execute a specialized web search using the Bing Search API:
+
+```python
+search_query = "first sighting american alligator west texas usgs"
+from_api_search_result = bing_search(search_query)
+```
+
+Computer_terminal, please run the above code.

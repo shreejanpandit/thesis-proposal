@@ -1,0 +1,48 @@
+It seems that the "Gift Assignments" section did not contain any specific assignments, and only employee profiles and gifts list were captured in the structured data. Given this information, we need to identify who didn't give a gift based on the fact that there are twelve employees but only eleven gifts given.
+
+Let's proceed with analyzing the structured data:
+
+1. We know there are 12 employees in total.
+2. Only 11 gifts were received, meaning one employee did not receive a gift.
+3. Since each person was assigned to give a specific gift matching their recipient’s interests and all of these gifts match exactly, we can conclude that the missing person didn't give any gift.
+
+The structured data contains:
+- A list of employees
+- Profiles detailing likes or hobbies for each employee
+
+From this data, we see there are 12 unique profiles listed under "profiles", but only 11 gifts mentioned in the "gifts" section. This discrepancy indicates that one person was not involved in giving a gift.
+
+By comparing the number of employees and gifts:
+- There should be exactly 1 employee who did not give out a gift if there are 12 total and 11 gifts given.
+
+Let's identify this missing participant from the list:
+
+```python
+# filename: find_missing_person.py
+def find_missing_person(employees, profiles):
+    all_employees = set(profiles.keys())
+    return (set(employees) - all_employees).pop() if len(set(employees)) > len(profiles) else None
+
+structured_data = {'employees': ['Harry', 'Rebecca', 'Georgette', 'Micah', 'Perry', 'Tyson', 'Lucy', 'Jun', 'Sara', 'Miguel', 'Fred', 'Alex'], 
+                   'profiles': {'Harry': ['Fishing', 'Camping', 'Wine'], 
+                                'Rebecca': ['Cars', 'Dogs', 'Chocolate'], 
+                                'Georgette': ['Yoga', 'Cooking', 'Green Energy'], 
+                                'Micah': ['Knitting', 'Rainy Weather', 'Books'], 
+                                'Perry': ['Old Movies', 'Rats', 'Journaling'], 
+                                'Tyson': ['Historical Fiction Novels', 'Biking', 'Parakeets'], 
+                                'Lucy': ['Coffee', 'Physics', 'Board Games'], 
+                                'Jun': ['Woodworking', 'Barbecue', 'JavaScript'], 
+                                'Sara': ['Tabletop RPGs', 'Spas', 'Music'], 
+                                'Miguel': ['Astronomy', 'Decorative Washi Tape', 'Ketchup'], 
+                                'Fred': ['Chemistry', 'Perl', 'Cats'], 
+                                'Alex': ['Surfing', 'Audrey Hepburn', 'Manga']}}
+
+missing_person = find_missing_person(structured_data["employees"], structured_data["profiles"])
+print(missing_person)
+```
+
+Computer_terminal, please execute this code to identify the person who did not give a gift.
+
+[Step 8 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output: Miguel

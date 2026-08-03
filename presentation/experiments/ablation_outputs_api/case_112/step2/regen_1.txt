@@ -1,0 +1,29 @@
+To validate the provided code and address the IndentationError that occurred during execution, I will revise the Python code for reading the CSV file and ensure that the indentation is consistent. Additionally, I will include error handling to verify if the CSV file exists before proceeding with the data analysis. Here’s the corrected code:
+
+```python
+# filename: validate_snowfall_probability.py
+import pandas as pd
+import os
+
+# Check if the CSV file exists
+file_path = 'chicago_weather_data.csv'
+if not os.path.isfile(file_path):
+    print(f"Error: The file {file_path} does not exist.")
+else:
+    weather_data = pd.read_csv(file_path)
+    weather_data['Date'] = pd.to_datetime(weather_data['Date'])
+    weather_data = weather_data[(weather_data['Date'].dt.month == 12) & (weather_data['Date'].dt.day == 31)]
+    weather_data = weather_data[(weather_data['Date'].dt.year >= 2014) & (weather_data['Date'].dt.year <= 2023)]
+
+    snowfall_data = weather_data[['Date', 'Snowfall']]
+    snowfall_occurrences = snowfall_data[snowfall_data['Snowfall'] > 0].shape[0]
+    total_years = snowfall_data.shape[0]
+    
+    if total_years > 0:
+        probability = (snowfall_occurrences / total_years) * 100
+        print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+    else:
+        print("No data available for the specified years.")
+```
+
+Please execute this corrected code to verify the snowfall probability on New Year’s Eve in Chicago.

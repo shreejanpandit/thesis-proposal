@@ -1,0 +1,29 @@
+Navigating the NIH website to locate the clinical trial data regarding H. pylori in acne vulgaris patients from Jan-May 2018. I will search for the specific clinical trial identifier and extract the enrollment count. 
+
+Executing search query:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL for the NIH clinical trials database
+url = "https://clinicaltrials.gov/"
+
+# Perform the search for the specific trial
+response = requests.get(url + "ct2/results?cond=Acne+Vulgaris&term=H.+pylori&cntry=&state=&city=&dist=")
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract relevant trial information
+trials = soup.find_all('tr', class_='tr-row')
+enrollment_counts = []
+
+for trial in trials:
+    trial_info = trial.find_all('td')
+    if trial_info:
+        enrollment_count = trial_info[3].text  # Assuming the enrollment count is in the 4th column
+        enrollment_counts.append(enrollment_count)
+
+enrollment_counts
+```
+
+I will now execute the code to retrieve the enrollment count.

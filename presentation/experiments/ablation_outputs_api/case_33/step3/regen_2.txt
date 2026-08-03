@@ -1,0 +1,16 @@
+### Step 2: Navigate to page 11 and locate the second-to-last paragraph
+Now that we have access to the book through the provided DOI link, I will navigate to page 11 and locate the second-to-last paragraph to retrieve the associated endnote.
+
+Let's extract the content of page 11 to find the relevant paragraph and endnote.
+
+```python
+from functions import access_book_page
+
+# Access the specific page of the book using the DOI
+doi_link = "https://www.jstor.org/stable/j.ctv9b2xdv"
+page_number = 11
+page_content = access_book_page(doi_link, page_number)
+print(page_content)
+```
+
+I will execute this code to retrieve the content of page 11.

@@ -1,0 +1,7 @@
+From the information given, we know that all blue cubes and green cubes (including those bordering yellow) have been found. This leaves only red as a potential color for the missing cube since orange has its opposite face accounted for and white/yellow are on opposite sides with one already implied to be present by green-yellow adjacency.
+
+Since edges typically connect pairs like (red, blue), (red, green), etc., given that all such instances of blue and green have been found, our edge piece must thus include red. Considering the need for two colors and the missing pair constraint, this leaves us with either white or yellow as the second color to pair with red on the missing cube.
+
+The alphabetical order between white and yellow dictates:
+
+TERMINATE

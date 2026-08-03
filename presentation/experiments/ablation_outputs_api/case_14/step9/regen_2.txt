@@ -1,0 +1,12 @@
+I have identified Cheryl Alters Jamison as a prominent James Beard Award winner who has authored several cookbooks related to New Mexican cuisine. One of her notable works is "The Rancho de Chimayó Cookbook: The Traditional Cooking of New Mexico." However, I need to confirm whether this or any of her other books specifically mention the Frontier Restaurant.
+
+Next, I will search for details regarding the contents of "The Rancho de Chimayó Cookbook" to see if it includes a recommendation for the Frontier Restaurant.
+
+```python
+from functions import perform_web_search
+
+query = "The Rancho de Chimayó Cookbook contents Frontier Restaurant"
+results = perform_web_search(query)
+
+results
+```

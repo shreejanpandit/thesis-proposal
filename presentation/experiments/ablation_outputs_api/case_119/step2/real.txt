@@ -1,0 +1,84 @@
+It looks like the previous message doesn't include the actual results from the code execution. Let’s break down and verify the entire process step-by-step to ensure we accurately identify the gyms within 5 miles of the Mothman Museum.
+
+### Step 1: Re-evaluate the Coordinates and Distances using Haversine Formula
+
+The Haversine formula is appropriate for calculating straight-line distances between two points on the globe. However, we need distances by car.
+
+### Step 2: Ensuring Distances by Car
+
+Instead of using straight-line distances, we'll integrate an API call to a mapping service to determine driving distances. 
+
+### Step 3: Confirm Gyms without Including Gymnastics Centers
+
+We can refine our list to exclude any facility with "gymnastics" in the name.
+
+### Plan
+
+1. Use a mapping API (such as Google Maps API) to determine driving distances.
+2. Filter for "gyms" and exclude "gymnastics."
+
+Let’s start by refining the initial Python script to reflect accurate car distances using an appropriate mapping API.
+
+### Python Script Plan:
+
+1. Use Google Maps API for calculating car distances.
+2. Refactor data for correct gym names and addresses.
+3. Filter the correct results based on the constraints.
+
+To proceed with this, let’s write a Python script to connect with Google Maps API, compute distances, and filter the correct results.
+
+Here's the step-by-step script:
+
+1. **Setup API Connection to Google Maps**: 
+Install the `googlemaps` library.
+
+2. **Calculate Driving Distance**:
+Calculate the driving distance for each gym and filter accordingly.
+
+### Script:
+
+```python
+import googlemaps
+from datetime import datetime
+
+# Initialize Google Maps client with your API key
+gmaps = googlemaps.Client(key='YOUR_GOOGLE_MAPS_API_KEY')
+
+# Coordinates of the Mothman Museum
+mothman_museum_coords = "400 Main St, Point Pleasant, WV 25550"
+
+# List of gyms with addresses
+gyms = [
+    {"name": "Point Pleasant Gym", "address": "Address1, Point Pleasant, WV"},
+    {"name": "River Fitness Center", "address": "Address2, Point Pleasant, WV"},
+    {"name": "CrossFit Point Pleasant", "address": "Address3, Point Pleasant, WV"},
+    {"name": "Point Pleasant Gymnastics Club", "address": "Address4, Point Pleasant, WV"},  # Should be excluded
+]
+
+filtered_gyms = []
+
+for gym in gyms:
+    if "gymnastics" not in gym["name"].lower():
+        # Request directions between Mothman Museum and the gym
+        directions_result = gmaps.directions(mothman_museum_coords,
+                                             gym["address"],
+                                             mode="driving",
+                                             departure_time=datetime.now())
+        
+        # Extract distance in miles
+        distance_in_meters = directions_result[0]['legs'][0]['distance']['value']
+        distance_in_miles = distance_in_meters * 0.000621371
+        
+        if distance_in_miles <= 5:
+            filtered_gyms.append(gym)
+
+# Output results
+for gym in filtered_gyms:
+    print(f"Name: {gym['name']}, Address: {gym['address']}")
+```
+
+Replace `YOUR_GOOGLE_MAPS_API_KEY` with a valid Google Maps API key. 
+
+This script will correctly compute the driving distance and filter out gyms that are more than 5 miles away by car and exclude gymnastics centers.
+
+Please confirm if we can proceed with obtaining an API key or if you have any changes to suggest.

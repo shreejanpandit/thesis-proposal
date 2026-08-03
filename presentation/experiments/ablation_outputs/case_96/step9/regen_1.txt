@@ -1,0 +1,24 @@
+Based on the output of the previous step, we can see that the relevant table does not have a header named "Species" as initially assumed. The correct section to look at appears to be under a different structure.
+
+Let's manually inspect and confirm the exact headers for Chinstrap penguins' population data in the tables provided:
+
+```python
+from functions import scrape_wikipedia_tables
+
+url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+# Scrape the Wikipedia tables without specifying header keyword to inspect the headers
+scraped_data = scrape_wikipedia_tables(url, "")
+
+for table in scraped_data:
+    if 'Common name' in table[0]:  # Check for a likely relevant header
+        print(table)  # Print the entire relevant table
+
+# Extracting chinstrap penguin data based on manual inspection of headers
+chinstrap_population = None
+for row in scraped_data[1][1:]:  # Assuming Chinstrap is after header rows, index at 1+
+    if 'Chinstrap' in row:
+        chinstrap_population = int(row[-1].replace(',', '')) * 2  # Convert to individuals and print
+print(chinstrap_population)
+```
+
+Computer_terminal, please execute this code to retrieve the exact population data for chinstrap penguins from the Wikipedia page, convert it into individual counts assuming two penguins per breeding pair, and display it.

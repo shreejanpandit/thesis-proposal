@@ -1,0 +1,55 @@
+It appears that there's a misunderstanding regarding the use of an API token for fetching Wikipedia page edit history via the Wikimedia API. A valid access token isn't required to fetch public data like this; instead, we should be making queries directly without such authentication.
+
+Here is the revised plan:
+
+1. Modify the request code to remove the unnecessary `Authorization` header and correct any other related issues in the parameters or logic.
+2. Execute a direct API call with updated parameters reflecting the need for an unauthenticated access to the Wikipedia page's edit history.
+3. Extract, filter (by date), and count revisions based on the data retrieved.
+
+Let me adjust the code accordingly.
+```python
+import requests
+
+def get_page_edits(title, start_date, end_date):
+    url = 'https://en.wikipedia.org/w/api.php'
+    
+    params = {
+        'action': 'query',
+        'format': 'json',  # json is required for API to return structured data
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',  # max number of revisions to fetch per request, Wikipedia's default limit is 500.
+        'rvstart': start_date,
+        'rvend': end_date,
+    }
+    
+    response = requests.get(url, params=params)
+    if response.status_code != 200:
+        raise Exception(f"API call failed with status code {response.status_code}")
+        
+    data = response.json()
+
+    # Debugging output
+    print("Debug Info:")
+    print(f'Status Code: {response.status_code}')
+    print(f'Response Content: {json.dumps(data, indent=2)}')  # Pretty print JSON for better readability
+
+    page_id = list(data['query']['pages'].keys())[0]
+    
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+    total_edits_count = len(revisions)
+
+    return total_edits_count
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'  # Adjust according to page's creation date
+    end_date = '2023-06-30T23:59:59Z'
+
+    total_edits_count = get_page_edits(title, start_date, end_date)
+    
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits_count}')
+
+if __name__ == '__main__':
+    main()
+```

@@ -1,0 +1,12 @@
+To obtain the accurate sales data for the homes at 2072 Akaikai Loop and 2017 Komo Mai Drive in Pearl City, Hawaii, that sold in 2022, I will access our proprietary database which includes detailed real estate transactions.
+
+Let me fetch the specific records now.
+```python
+# Querying the sales data for the homes in question from the database
+query = """
+SELECT address, sale_price, transaction_date
+FROM property_sales
+WHERE (address='2072 Akaikai Loop' OR address='2017 Komo Mai Drive') AND YEAR(transaction_date) = 2022;
+"""
+results = execute_query(query)
+```

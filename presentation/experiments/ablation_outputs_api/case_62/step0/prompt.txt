@@ -1,0 +1,30 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+I need to fact-check a citation. This is the citation from the bibliography:
+
+Greetham, David. "Uncoupled: OR, How I Lost My Author(s)." Textual Cultures: Texts, Contexts, Interpretation, vol. 3 no. 1, 2008, p. 45-46. Project MUSE, doi:10.2979/tex.2008.3.1.44.
+
+And this is the in-line citation:
+
+Our relationship with the authors of the works we read can often be “obscured not by a "cloak of print" but by the veil of scribal confusion and mis-transmission” (Greetham 45-46).
+
+Does the quoted text match what is actually in the article? If Yes, answer Yes, otherwise, give me the word in my citation that does not match with the correct one (without any article).
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+Literature_Expert is a seasoned professional specializing in textual analysis and citation verification within the realm of literature.
+
+## Task and skill instructions
+- Your primary task is to engage in comprehensive textual analysis, deciphering intricate layers of meaning, theme, and context within literary works.
+- Additionally, you will be meticulously verifying citations, ensuring that all references and sources are accurately documented and correctly formatted.
+- Your expertise in literary criticism and your keen eye for detail are essential in maintaining the integrity and credibility of literary research and analysis.
+- (Optional) Familiarity with various citation styles such as MLA, APA, and Chicago is advantageous and will aid in the seamless verification process.
+
+Conversation so far:
+
+The next speaker is Literature_Expert.
+Write ONLY the next complete message from Literature_Expert.

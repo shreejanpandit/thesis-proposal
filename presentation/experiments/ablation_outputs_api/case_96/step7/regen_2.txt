@@ -1,0 +1,21 @@
+## Step 2: Adjust our scraping approach to find the specific population data for chinstrap penguins.
+
+Since the table was not found using the initial method, I will refine our strategy to directly search for the specific population data for chinstrap penguins in the text content we retrieved.
+
+Let's look for any mentions of chinstrap penguins within the text and extract any relevant population figures.
+
+```python
+import re
+
+# Search for chinstrap penguin population data in the retrieved text
+chinstrap_population_data = re.findall(r'chinstrap penguins.*?(\d[\d,]*)', page_content, re.IGNORECASE)
+
+# Process the result to extract the population number
+if chinstrap_population_data:
+    chinstrap_population = int(chinstrap_population_data[0].replace(',', ''))
+    print(chinstrap_population)
+else:
+    print("Chinstrap penguin population data not found.")
+```
+
+Computer_terminal, please execute this code to search for the chinstrap penguin population data in the previously retrieved page content.

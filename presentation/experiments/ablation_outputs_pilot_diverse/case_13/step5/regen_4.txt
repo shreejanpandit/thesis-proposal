@@ -1,0 +1,26 @@
+Upon analyzing the second source, ["#MetKids—Lunar New Year Festival 2015"](https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015), I found references to activities and exhibitions related to the Year of the Goat, but no detailed images of the zodiac animals themselves. 
+
+To gather more concrete evidence regarding which of the twelve zodiac animals have a visible hand, I will now perform a targeted image search for specific representations of each animal as they were displayed in the 2015 exhibition. This could provide clear visual evidence regarding their depictions. 
+
+Here’s how I will proceed:
+1. Conduct a focused image search for the twelve animals of the Chinese zodiac as they were represented in the 2015 exhibition.
+2. Verify the images for any visible hands on the animals depicted.
+3. Compile the findings to determine the total count of animals with hands visible.
+
+Let’s execute the search for images of each zodiac animal featured in the exhibition.
+
+```python
+from functions import perform_image_search
+
+zodiac_animals = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"]
+image_results = []
+
+for animal in zodiac_animals:
+    query = f"{animal} Chinese zodiac 2015 Metropolitan Museum of Art"
+    results = perform_image_search(query)
+    image_results.append((animal, results))
+
+# Display the image search results
+for animal, images in image_results:
+    print(animal, images)
+```

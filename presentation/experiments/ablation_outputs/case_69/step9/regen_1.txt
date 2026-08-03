@@ -1,0 +1,10 @@
+It seems there was an issue with installing `ffmpeg`. Let's try a different approach by using `yt-dlp` to directly download the audio in MP3 format without needing to install `ffmpeg`.
+
+Let's proceed with this script:
+
+```sh
+# Downloading the YouTube video's audio as mp3
+yt-dlp -x --audio-format mp3 https://www.youtube.com/watch?v=1htKBjuUWec
+```
+
+Please run this shell script to download and extract the audio from the video.

@@ -1,0 +1,42 @@
+[Step 3 | Tickets_Pricing_Expert]
+I have now gathered the pricing information for annual passes at the Seattle Children's Museum:
+
+1. **Annual pass price for adults (age 18+): $75.00**
+2. **Annual pass price for children (age 3-5): $65.00**
+3. **Annual pass price for children under 3: Free**
+
+Now that we have all the necessary pricing information, I will calculate the total cost for daily tickets for 4 visits and the total cost for annual passes for the entire family.
+
+### Calculation of Total Cost for Daily Tickets:
+- Total daily ticket cost for adults (2 adults): \(2 \times 20 \times 4\)
+- Total daily ticket cost for children (1 child age 5): \(1 \times 18 \times 4\)
+- Total daily ticket cost for children under 3 (1 child age 2): Free
+
+### Calculation of Total Cost for Annual Passes:
+- Total annual pass cost for adults (2 adults): \(2 \times 75\)
+- Total annual pass cost for children (1 child age 5): \(1 \times 65\)
+- Total annual pass cost for children under 3 (1 child age 2): Free
+
+Let’s perform these calculations. 
+
+```python
+# Daily ticket calculations
+adult_daily_price = 20
+child_daily_price = 18
+num_visits = 4
+num_adults = 2
+num_children_age_5 = 1
+num_children_under_3 = 1
+
+total_daily_cost = (num_adults * adult_daily_price + 
+                    num_children_age_5 * child_daily_price) * num_visits
+
+# Annual pass calculations
+adult_annual_price = 75
+child_annual_price = 65
+
+total_annual_cost = (num_adults * adult_annual_price + 
+                     num_children_age_5 * child_annual_price)
+
+total_daily_cost, total_annual_cost
+```

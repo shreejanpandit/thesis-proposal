@@ -1,0 +1,29 @@
+To verify the findings, I will focus on the authorship of the paper "Pie Menus or Linear Menus, Which Is Better?" published in 2015, and I will also confirm the publication history of Pietro Murano.
+
+### Verification Plan:
+1. Confirm the authorship of the paper using a reliable academic database.
+2. Check the publication history of Pietro Murano to verify the title and year of his earliest paper.
+
+I will execute a search on Google Scholar for the paper and Pietro Murano's publication history.
+
+```python
+# This code is meant to confirm the authorship and publication history
+# filename: verify_authorship.py
+import scholarly
+
+# Search for the paper
+paper_query = scholarly.search_pubs("Pie Menus or Linear Menus, Which Is Better? 2015")
+paper_authors = [paper.bib['author'] for paper in paper_query]
+
+# Search for Pietro Murano's publications
+murano_query = scholarly.search_author("Pietro Murano")
+murano_publications = murano_query.fill().publications
+
+# Extracting the earliest publication
+murano_earliest_pub = min(murano_publications, key=lambda x: x.bib['pub_year'])
+
+print(f"Authors: {paper_authors}")
+print(f"Pietro Murano's earliest publication: {murano_earliest_pub.bib['title']} ({murano_earliest_pub.bib['pub_year']})")
+```
+
+I will run this code to confirm the authors and verify Pietro Murano's earliest publication. Once I have the results, I will report back with the verified findings.

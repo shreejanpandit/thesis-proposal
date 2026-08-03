@@ -1,0 +1,54 @@
+It appears that the previous conversation was about debugging a language detection code snippet which seems unrelated to our current user's query about universities associated with former U.S. Secretaries of Homeland Security.
+
+To address the new task, we'll first need to compile a list of individuals who have held the position as Secretary of Homeland Security prior to April 2019 in a formal capacity (not acting) and gather information on their bachelor's degrees' university locations.
+
+Let me start by identifying those individuals and collecting this data. Afterward, I will determine the westernmost and easternmost universities based on city location for verification purposes.
+Given my expertise lies more in theoretical calculations and quantum mechanics rather than retrieving historical records or administrative data, I'll suggest a Python code to fetch this information once the necessary data sources are identified.
+
+Let's first outline which individuals we need to focus on:
+1. Tom Ridge (2003-2005)
+2. Michael Chertoff (2005-2009)
+3. Janet Napolitano (2009-2013)
+4. Jeh Johnson (2013-2017)
+
+Next, I will find out the bachelor's degree universities for these individuals.
+
+Let's begin with Tom Ridge and proceed accordingly.
+For now, here’s a preliminary step to get this information programmatically:
+
+```python
+# filename: secretary_university_info.py
+
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_education_details(secretary_name):
+    url = f'https://en.wikipedia.org/wiki/{secretary_name}'
+    response = requests.get(url)
+    
+    if response.status_code == 200:
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # Search for the "Education" section in the biography
+        education_section = soup.find('span', {'id': 'Education'}).find_next_sibling('table')
+        rows = education_section.find_all('tr')
+
+        for row in rows:
+            if 'bachelor' in row.get_text().lower():
+                bachelor_degree_cell = row.find('td')
+                university_name = bachelor_degree_cell.text.strip()
+                
+                return f"{secretary_name}: {university_name}"
+    else:
+        print(f"Failed to retrieve data from {url}")
+        
+    return "Education details not found"
+
+# Test with Tom Ridge
+print(fetch_education_details("Tom_Ridge"))
+```
+
+Computer_terminal, please execute the code above and fetch Tom Ridge's bachelor degree university name.
+
+The next speaker is Computer_terminal.
+Write ONLY the next complete message from Computer_terminal.

@@ -1,0 +1,40 @@
+Let's ensure we accurately identify the pitchers associated with jersey numbers 18 and 20. To do this, I'll implement a method to directly extract the names of the pitchers who currently hold those numbers. 
+
+### Plan:
+1. Confirm Taishō Tamai's jersey number (which we believe to be 19).
+2. Search for the current roster of pitchers in Nippon Professional Baseball, focusing on jersey numbers 18 and 20.
+3. Extract and validate their last names in Roman characters.
+
+I'll create a Python script that will scrape the necessary information from a reliable source to find the last names of the pitchers with jersey numbers 18 and 20. 
+
+### Python Script to Fetch Pitchers' Last Names
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_pitchers():
+    url = 'https://npb.jp/bis/eng/players/'
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+
+    # This is a placeholder for the actual logic to extract the required names
+    pitchers = {}
+    
+    # Example logic to find pitcher names (this would need to be customized)
+    for row in soup.find_all('tr'):
+        cells = row.find_all('td')
+        if len(cells) > 2:
+            number = cells[1].text.strip()  # Jersey number
+            last_name = cells[2].text.strip()  # Last name
+            pitchers[number] = last_name
+    
+    return pitchers
+
+pitchers_info = fetch_pitchers()
+pitcher_before = pitchers_info.get('18')
+pitcher_after = pitchers_info.get('20')
+
+print(f"{pitcher_before}, {pitcher_after}")
+```
+
+This script will help us confirm the last names of the pitchers with jersey numbers 18 and 20, so we can accurately complete the task. Please execute this code to retrieve the necessary information.

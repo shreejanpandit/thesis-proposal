@@ -1,0 +1,27 @@
+{
+  "case": 100,
+  "gt_step": 2,
+  "gt_agent": "Movie_Expert",
+  "candidates": [
+    {
+      "step": 9,
+      "agent": "StreamingService_Expert",
+      "deviation": 10.677582083520852
+    },
+    {
+      "step": 5,
+      "agent": "StreamingService_Expert",
+      "deviation": 9.831813571928002
+    },
+    {
+      "step": 7,
+      "agent": "StreamingService_Expert",
+      "deviation": 7.395399750239696
+    }
+  ],
+  "judge_raw": "{\"step\": 9, \"agent\": \"StreamingService_Expert\"}",
+  "pred": {
+    "step": 9,
+    "agent": "StreamingService_Expert"
+  }
+}

@@ -1,0 +1,16 @@
+```python
+import requests
+
+def load_dictionary(url):
+    response = requests.get(url)
+    words = response.text.splitlines()
+    return set(words)
+
+# Load the words_alpha dictionary
+dictionary_url = "https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt"
+words_alpha = load_dictionary(dictionary_url)
+
+# Verify the loaded dictionary
+print(f"Number of words in the dictionary: {len(words_alpha)}")
+print("Sample words from the dictionary:", list(words_alpha)[:10])
+```

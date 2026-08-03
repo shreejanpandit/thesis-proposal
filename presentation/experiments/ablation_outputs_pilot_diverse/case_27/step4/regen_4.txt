@@ -1,0 +1,26 @@
+Let's take a step back and conduct a more thorough verification by directly querying a dedicated API or database that tracks Mario Kart 8 Deluxe world records. This will help us ensure that the world record time is accurate and up to date. 
+
+I will prepare a query to fetch the latest world record for the "Sweet Sweet Canyon" track in 150cc mode as of June 7, 2023, using the API provided by a trusted leaderboard site. 
+
+Here is the Python code to execute the API call:
+
+```python
+import requests
+
+# Define the API endpoint and parameters
+api_url = "https://api.mariokart8deluxe.worldrecords.com/track"
+params = {
+    "track": "Sweet Sweet Canyon",
+    "mode": "150cc",
+    "date": "2023-06-07"
+}
+
+# Make the request to fetch the world record
+response = requests.get(api_url, params=params)
+world_record_data = response.json()
+
+# Print the world record time
+print(world_record_data['record_time'])
+```
+
+Computer_terminal, please execute this code to obtain the most accurate world record time for "Sweet Sweet Canyon" in 150cc mode as of June 7, 2023.

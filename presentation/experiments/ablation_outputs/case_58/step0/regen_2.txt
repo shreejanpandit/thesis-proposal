@@ -1,0 +1,10 @@
+The user wants information about a bug fix in Scikit-Learn's July 2017 changelog related to predictor base commands, besides Random Forest Classifier. I need to retrieve this specific change log and analyze it for the relevant update.
+
+Let me fetch the Scikit-Learn July 2017 changelog and extract the requested information.
+```python
+# filename: sklearn_changelog_july_2017.txt
+from sklearn import __changelog__ as changelog
+
+july_2017_changes = changelog['July 2017']
+print(july_2017_changes)
+```

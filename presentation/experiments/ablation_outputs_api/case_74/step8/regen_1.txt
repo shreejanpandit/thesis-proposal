@@ -1,0 +1,24 @@
+I will extract the necessary information from the provided link regarding the Word of the Day "jingoism" and identify the writer quoted by Merriam-Webster.
+
+To verify the quote and the author, I will utilize a web scraping tool to retrieve the relevant details from the webpage.
+
+Here's the code to perform this extraction:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://www.merriam-webster.com/word-of-the-day/candidate-2022-06-27"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract the quote and writer from the page
+quote_section = soup.find('div', class_='wod-definition-container')
+quote = quote_section.find('p').text if quote_section else "Quote not found."
+author = quote_section.find('a').text if quote_section.find('a') else "Author not found."
+
+print(f"Quote: {quote}")
+print(f"Author: {author}")
+```
+
+This code will help us identify the quoted writer along with the quote itself. I will execute this code to retrieve the information.

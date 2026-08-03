@@ -1,0 +1,27 @@
+# Plan to find the correct dataset URL:
+
+1. Perform a search for the USGS Nonindigenous Aquatic Species database to locate the appropriate dataset for nonindigenous crocodiles in Florida.
+2. Extract the URL for the dataset.
+3. Provide the URL for the next steps in downloading the correct data.
+
+I'll execute a search to find the correct URL for the dataset.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for the USGS Nonindigenous Aquatic Species database
+search_url = "https://www.bing.com/search?q=USGS+Nonindigenous+Aquatic+Species+database"
+response = requests.get(search_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract the relevant links
+links = []
+for link in soup.find_all('a'):
+    href = link.get('href')
+    if href and "usgs.gov" in href and "nonindigenous" in href:
+        links.append(href)
+
+# Display the extracted links
+print(links)
+```

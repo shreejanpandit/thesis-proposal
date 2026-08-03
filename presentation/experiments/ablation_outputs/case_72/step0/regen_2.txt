@@ -1,0 +1,12 @@
+To answer the question regarding when Regression was added to the oldest closed numpy.polynomial issue with a Regression label, I will query GitHub's API for issues related to numpy.polynomial and filter them according to your criteria. Let me write the Python code needed to fetch this information.
+```python
+import requests
+url = 'https://api.github.com/repos/numpy/numpy/issues?labels=Regression&state=closed&q=is%3Aissue+is%3Aclosed+label%3Aregression+archived%3Afalse'
+response = requests.get(url)
+issues_data = response.json()
+oldest_regression_issue_date = None
+for issue in issues_data:
+    if oldest_regression_issue_date is None or issue['created_at'] < oldest_regression_issue_date:
+        oldest_regression_issue_date = issue['created_at']
+print(oldest_regression_issue_date)
+```

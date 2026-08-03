@@ -1,0 +1,11 @@
+It seems we are encountering persistent issues with initializing both Chrome and Firefox WebDrivers. Given that Selenium-based scraping isn't working due to these initialization errors, let's pivot our approach.
+
+Instead of using Selenium, I will utilize Bing Search API to find a source or dataset related to the accepted papers at NeurIPS 2022 that includes author names and recommendation statuses. Once we have a credible source, I can extract the necessary information from there to count how many papers by an author named Yuri were accepted with a "certain" recommendation.
+
+Let's search for a reliable source on Bing.
+```python
+search_query = 'NeurIPS 2022 accepted papers dataset or source'
+results = bing_search_api(search_query)
+print(results)
+```
+I will now execute this query to find relevant sources. Please wait while the results are retrieved and analyzed.

@@ -1,0 +1,7 @@
+Let's analyze the previous executions. The generic and specific debug templates both executed successfully without any errors. This suggests that the underlying issue in your original code likely stems from something that was not tested in the templates, perhaps specific data handling or external library requirements.
+
+To move forward effectively, please provide the specific segment of your original code that you suspect is causing the "unknown language unknown" error. If you can't isolate the segment, consider any operations that involve data parsing, language processing, or library interactions. 
+
+Once we have that specific code, I can help identify and fix the issue directly. If you don't have that code at hand, we might need to explore additional areas such as library compatibility or input data formats.
+
+Please share the relevant code or further details to proceed with the debugging process.

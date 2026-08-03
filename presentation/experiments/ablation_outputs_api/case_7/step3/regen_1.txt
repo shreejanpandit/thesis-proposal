@@ -1,0 +1,13 @@
+[Step 3 | ScientificPaperAnalysis_Expert]
+It appears that the search did not return the expected paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" Instead, the results provided information on a different paper titled "Continual Learning in Practice." I will attempt a more refined search to locate the correct paper.
+
+Let's use the `arxiv_search` function again with a broader search term.
+
+```python
+# Searching again with a broader term related to the original paper
+query = "Hiccup Supply Enough Fish to Maintain a Dragon’s Diet"
+results = arxiv_search(query, max_results=1, sortby='relevance')
+print(results)
+```
+
+Computer_terminal, please execute the code above to refine the search for the desired paper.

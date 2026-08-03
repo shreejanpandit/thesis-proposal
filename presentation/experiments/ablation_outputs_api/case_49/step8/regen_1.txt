@@ -1,0 +1,41 @@
+```python
+# filename: analyze_gift_assignments.py
+def analyze_gift_assignments(structured_data):
+    employees = structured_data["employees"]
+    gift_assignments = structured_data["gift_assignments"]
+    profiles = structured_data["profiles"]
+    gifts = structured_data["gifts"]
+
+    # Assuming each employee is supposed to give one gift
+    givers = set(employees) - set([assignment['giver'] for assignment in gift_assignments])
+    
+    # Identify who did not give a gift
+    if len(givers) == 1:
+        non_giver = list(givers)[0]
+        return non_giver
+    else:
+        return None  # more than one non-giver or all gave gifts
+
+structured_data = {
+    'employees': ['Harry', 'Rebecca', 'Georgette', 'Micah', 'Perry', 'Tyson', 'Lucy', 'Jun', 'Sara', 'Miguel', 'Fred', 'Alex'],
+    'gift_assignments': [],
+    'profiles': {
+        'Harry': ['Fishing', 'Camping', 'Wine'],
+        'Rebecca': ['Cars', 'Dogs', 'Chocolate'],
+        'Georgette': ['Yoga', 'Cooking', 'Green Energy'],
+        'Micah': ['Knitting', 'Rainy Weather', 'Books'],
+        'Perry': ['Old Movies', 'Rats', 'Journaling'],
+        'Tyson': ['Historical Fiction Novels', 'Biking', 'Parakeets'],
+        'Lucy': ['Coffee', 'Physics', 'Board Games'],
+        'Jun': ['Woodworking', 'Barbecue', 'JavaScript'],
+        'Sara': ['Tabletop RPGs', 'Spas', 'Music'],
+        'Miguel': ['Astronomy', 'Decorative Washi Tape', 'Ketchup'],
+        'Fred': ['Chemistry', 'Perl', 'Cats'],
+        'Alex': ['Surfing', 'Audrey Hepburn', 'Manga']
+    },
+    'gifts': []
+}
+
+non_giver = analyze_gift_assignments(structured_data)
+print(non_giver)
+```

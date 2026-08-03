@@ -1,0 +1,22 @@
+Based on the results from the web search, I will analyze the information retrieved to determine the first sighting of the American Alligator west of Texas (not including Texas). 
+
+The search did not yield a direct answer to the specific year, but I will check the USGS official resources further to find historical records regarding the distribution of American Alligators. 
+
+Next, I will look for any documentation or specific mentions in the provided links, particularly focusing on the USGS sources and any other reliable historical accounts that may indicate the first sighting. 
+
+I will proceed with the following code to extract relevant details from the USGS website:
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://www.usgs.gov/centers/wetland-and-aquatic-research-center/science/science-topics/alligators"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract and print relevant information
+content = soup.find_all('p')
+for paragraph in content:
+    print(paragraph.get_text())
+```
+
+Computer_terminal, please run the code above to gather further information.

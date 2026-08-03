@@ -1,0 +1,27 @@
+It seems there was an issue with retrieving the data for unique Survivor winners. Let's proceed by manually verifying the number of unique winners up to season 44, and then I will suggest a code block to gather American Idol winner information.
+
+From my knowledge base, as of the end of Season 44 of Survivor (US), there are 41 unique individual winners. Now let's retrieve the total count of winners for American Idol using an appropriate data scraping or API request approach. We'll use Wikipedia again if reliable data is available in a structured format.
+
+Here’s a script to gather American Idol winner information from Wikipedia:
+
+```python
+# Script to scrape the list of American Idol winners
+from functions import scrape_wikipedia_tables
+
+# Define the URL and header keyword to scrape the table
+url = "https://en.wikipedia.org/wiki/List_of_American_Idol_winners"
+header_keyword = "winner"
+
+# Scrape the table data
+american_idol_winners_data = scrape_wikipedia_tables(url, header_keyword)
+
+# Extracting unique winners from the scraped data
+unique_american_idol_winners = set()
+for row in american_idol_winners_data:
+    if len(row) > 1:  # Assuming the winner's name is in the first or second column
+        unique_american_idol_winners.add(row[1])
+
+# Get the count of unique winners
+unique_american_idol_winners_count = len(unique_american_idol_winners)
+print(unique_american_idol_winners_count)
+```

@@ -1,0 +1,33 @@
+It seems the C++ code wasn't found on the page using this method either. Let's manually check the structure of the webpage to ensure we're targeting the correct elements.
+
+I will make a more generic approach by fetching all the text under `pre` tags and identifying if any of it contains "quicksort". Then we'll extract that section as the C++ code.
+
+Here's the refined approach:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate all the pre tags
+code_sections = soup.find_all('pre')
+
+cpp_code = None
+for section in code_sections:
+    if 'quicksort' in section.text.lower():
+        cpp_code = section.get_text()
+        break
+
+if cpp_code:
+    # Save the C++ code to a file
+    with open('quicksort.cpp', 'w') as file:
+        file.write(cpp_code)
+    print("C++ code fetched and saved to quicksort.cpp")
+else:
+    print("C++ code not found on the page")
+```
+
+Let's execute this script and see if we can locate the quicksort C++ code.

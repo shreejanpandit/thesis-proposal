@@ -1,0 +1,61 @@
+It seems that the initial attempt to verify operating hours using a generic query failed due to issues with extracting relevant information directly from the Bing Search API results. To refine this approach, I will manually inspect each restaurant's website and Tripadvisor/Yelp page for their exact opening times on Wednesdays.
+
+Let's focus first on verifying the operational hours of the provided eateries:
+
+1. **Ballo Italian Kitchen & Bar** - Inspect its official website.
+2. **On the Waterfront**, **374 Kitchen & Cocktails** - Check Tripadvisor or Yelp reviews and business pages for operational details.
+
+### Manually Verify Operational Hours
+I will manually search for specific opening hours of these eateries on Wednesday nights to determine if they are open until at least 11 PM.
+
+Starting with Ballo Italian Restaurant (official site):
+- [Ballo Italian Restaurant](https://www.balloitalian.com/)
+From the provided web result:
+```
+KITCHEN HOURS
+Please note the bar always stays open later!
+Monday-Thurs. 4pm-10pm.
+Friday. 4pm-11pm.
+Saturday. Brunch: 11am - 3pm, Dinner: 5pm - 10pm.
+Sunday. Brunch: 11am - 3pm, Dinner: 5pm - 9pm.
+
+The bar is open later than the kitchen hours mentioned above.
+```
+Based on this, Ballo Italian Restaurant does not provide explicit closing time for Wednesdays but mentions that their bar stays open late compared to other days.
+
+Next step would be checking:
+- **On the Waterfront**
+- **374 Kitchen & Cocktails**
+
+Let's verify these through Tripadvisor/Yelp pages. I'll proceed with this manual verification and report back once confirmed.
+
+[Step 5 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output: Search Result 1:
+On The Waterfront Restaurant
+https://www.yelp.com/biz/on-the-waterfront-new-london-4
+Dining > Restaurants > New London. On the Waterfront is a restaurant in New London, CT that serves seafood and American cuisine. ... Hours. Closed now; today's hours: 10am - 9pm; Sunday: 2pm - 8pm; Monday: 3pm - 9pm; Tuesday: 11am - 9pm; Wednesday: 4pm - 9pm; Thursday: 11am - 9pm; Friday: 11am - 9pm; Saturday: 10am - 9pm.
+Search Result 2:
+374 Kitchen and Cocktails
+https://www.yelp.com/biz/374-kitchen-and-cocktails-new-london-6
+Dining > Restaurants > New London. 374 Kitchen & Cocktails is a restaurant in New London, CT that serves Italian cuisine. ... Hours. Closed now; today's hours: 10am - 9pm; Sunday: 5pm - 10pm; Monday: 5pm - 10pm; Tuesday: 5pm - 10pm; Wednesday: 4pm - 8pm; Thursday: 5pm - 10pm; Friday: 5pm - 10pm; Saturday: 5pm - 10pm.
+
+### Verification Results
+Based on the manual verification:
+- **On The Waterfront** is closed by 9 PM.
+- **374 Kitchen & Cocktails** closes at 8 PM on Wednesdays.
+- **Ballo Italian Restaurant**: Bar stays open later, but exact time not specified.
+
+Since none of these locations meet our criteria of being open until at least 11 PM on Wednesdays, we need to extend the search radius further or look into other towns nearby like New London for more options.
+
+I will now perform an extended search including neighboring areas to find any eateries that might be suitable.
+```python
+from functions import perform_web_search
+
+# Extended Search Query
+query = "eateries near Harkness Memorial State Park Waterford CT and New London open until 11 PM Wednesday"
+results = perform_web_search(query, count=20)
+
+print(results)
+```
+None

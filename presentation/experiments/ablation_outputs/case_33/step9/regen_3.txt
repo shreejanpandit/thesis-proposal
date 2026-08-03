@@ -1,0 +1,10 @@
+Let's refine our search query to be more precise and include keywords that would help us find the exact content of the second-to-last paragraph on page 11, which includes the endnote referencing a Wikipedia article.
+
+```python
+from functions import perform_web_search
+
+# Perform web search for the specific content on page 11 with detailed keyword usage
+query = "second-to-last paragraph page 11 'The Responsibility of Intellectuals: Reflections by Noam Chomsky' endnote wikipedia date"
+results = perform_web_search(query)
+print(results)
+```

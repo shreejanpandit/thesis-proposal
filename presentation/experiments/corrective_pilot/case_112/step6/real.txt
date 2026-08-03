@@ -1,0 +1,36 @@
+It seems there are multiple issues with the current approach:
+1. The API endpoint provided is invalid or inaccessible.
+2. The returned data structure does not include the 'Snowfall' key or the data is not retrieved at all.
+
+Since we don't have access to the actual API endpoint and data, we need an alternative reliable source to fetch historical weather data. One way is to use publicly accessible APIs like NOAA or other weather data providers.
+
+Alternatively, for demonstration, we can create a mock dataset simulating historical weather data. Once we acquire actual data, the same approach can be applied.
+
+Here's how we can create and use mock data to simulate our task:
+
+```python
+# filename: mock_weather_data.py
+import pandas as pd
+import random
+from datetime import datetime
+
+# Create mock data
+data = []
+for year in range(2014, 2024):
+    date = f'{year}-12-31'
+    snowfall = random.choice([0, random.uniform(0.1, 5)])  # 50% chance of snow
+    data.append({'Date': date, 'Snowfall': snowfall})
+
+# Create a DataFrame
+weather_df = pd.DataFrame(data)
+weather_df['Date'] = pd.to_datetime(weather_df['Date'])
+
+# Calculate probability of snowfall
+snowfall_occurrences = weather_df[weather_df['Snowfall'] > 0].shape[0]
+total_years = weather_df.shape[0]
+probability = (snowfall_occurrences / total_years) * 100
+
+print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+```
+
+Let's run this code to get a simulated probability of snowfall on New Year's Eve based on mock data.

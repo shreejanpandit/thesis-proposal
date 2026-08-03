@@ -1,0 +1,39 @@
+Now that we have successfully extracted the number of unique winners from the American version of Survivor, which is 67, we can move on to the next step: gathering the number of winners from American Idol up to the most recent season. 
+
+I'll check the latest data available on Wikipedia for American Idol winners. The URL I'll use is: https://en.wikipedia.org/wiki/American_Idol. 
+
+Let's proceed with the plan to scrape this information.
+
+```python
+# Script to scrape the list of American Idol winners
+url_ai = "https://en.wikipedia.org/wiki/American_Idol"
+
+# Fetch the page content
+response_ai = requests.get(url_ai)
+soup_ai = BeautifulSoup(response_ai.content, 'html.parser')
+
+# Find the relevant table containing winners information
+tables_ai = soup_ai.find_all('table', {'class': 'wikitable'})
+
+# List to store winners
+unique_american_idol_winners = set()
+
+# Extract winners from the relevant table
+for table in tables_ai:
+    headers_ai = table.find_all('th')
+    for header_ai in headers_ai:
+        if 'Winner' in header_ai.get_text(strip=True):
+            rows_ai = table.find_all('tr')
+            for row_ai in rows_ai:
+                cells_ai = row_ai.find_all('td')
+                for cell_ai in cells_ai:
+                    if cell_ai.find('a'):  # Only consider cells with links (names)
+                        winner_name_ai = cell_ai.find('a').get_text(strip=True)
+                        unique_american_idol_winners.add(winner_name_ai)
+
+# Get the count of unique winners
+unique_american_idol_winners_count = len(unique_american_idol_winners)
+print(unique_american_idol_winners_count)
+```
+
+Let’s execute this code to retrieve and count the unique winners of American Idol.

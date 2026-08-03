@@ -1,0 +1,21 @@
+To proceed with the analysis, I will load the extracted data from `neurips_2022_papers.csv` and filter for papers authored by Yuri that have a "certain" recommendation. 
+
+Here’s the code to perform this analysis:
+
+```python
+import pandas as pd
+
+# Load the data from the CSV file
+df = pd.read_csv('neurips_2022_papers.csv')
+
+# Filter for papers authored by Yuri with a "certain" recommendation
+yuri_papers = df[(df['authors'].str.contains('Yuri', case=False)) & (df['recommendation'] == 'certain')]
+
+# Count the number of such papers
+count_yuri_certain = len(yuri_papers)
+
+# Output the count
+print(f"Number of papers by Yuri accepted with a 'certain' recommendation: {count_yuri_certain}")
+```
+
+I will now run this code to determine the number of papers authored by Yuri that received a "certain" recommendation.

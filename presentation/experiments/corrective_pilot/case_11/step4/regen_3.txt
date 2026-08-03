@@ -1,0 +1,30 @@
+Next, I will directly access the Wikipedia page for Mercedes Sosa to find and extract the section containing her discography details. Since the previous approach might not have yielded the specific information we need, I will instead use the requests library to fetch the entire content of the page, and then parse it to locate the relevant data regarding her studio albums from 2000 to 2009.
+
+Here’s the code to retrieve and parse the content from the Wikipedia page:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the content from the Wikipedia page
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate the discography section
+discography_section = soup.find('span', id='Discography')
+albums = []
+
+# Extract the list of albums from the discography section
+if discography_section:
+    album_list = discography_section.find_parent('h2').find_next_sibling('ul')
+    for album in album_list.find_all('li'):
+        albums.append(album.text)
+
+# Print the extracted album titles
+print(albums)
+```
+
+Please run this code to retrieve the discography section and list the albums. After that, we can filter the results to count the albums published between 2000 and 2009.

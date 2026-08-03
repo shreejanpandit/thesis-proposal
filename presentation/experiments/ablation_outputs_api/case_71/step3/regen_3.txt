@@ -1,0 +1,31 @@
+It appears that the table scraping did not yield any results, which may indicate that the images are not contained within tables on the Lego Wikipedia page. Therefore, I will take a different approach by directly scraping the HTML content of the page to count the images.
+
+I will use the `get_wikipedia_html` function to retrieve the full HTML content of the Lego page, then parse it to count the `<img>` tags which represent images. This should give us a complete count of all images present on the page.
+
+Here's the plan for the next step:
+1. Retrieve the HTML content of the Lego Wikipedia page.
+2. Parse the HTML to find and count the number of `<img>` tags.
+
+Let's proceed with this new approach.
+
+```python
+from functions import get_wikipedia_html
+from bs4 import BeautifulSoup
+
+# URL of the Lego Wikipedia page
+url = "https://en.wikipedia.org/wiki/Lego"
+
+# Getting the HTML content of the Wikipedia page
+html_content = get_wikipedia_html(url)
+
+# Parsing the HTML to count images
+soup = BeautifulSoup(html_content, 'html.parser')
+images = soup.find_all('img')
+
+# Counting the number of images
+image_count = len(images)
+
+print(image_count)
+```
+
+Computer_terminal, please execute this code to retrieve the HTML content and count the number of images in the Lego Wikipedia article.

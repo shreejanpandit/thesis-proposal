@@ -1,0 +1,20 @@
+Sure! I'll start by searching for the article by Carolyn Collins Petersen published on June 6, 2023, in Universe Today to find the relevant paper and the NASA award number. 
+
+Let's proceed with the search. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for the article
+url = "https://www.universetoday.com"
+search_query = "Carolyn Collins Petersen June 6 2023"
+response = requests.get(f"{url}/search?q={search_query}")
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find the article link
+article_link = soup.find('a', href=True, text=lambda t: "June 6, 2023" in t)
+article_url = url + article_link['href'] if article_link else None
+
+article_url
+```

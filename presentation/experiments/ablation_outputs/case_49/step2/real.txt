@@ -1,0 +1,12 @@
+# Step 1: Read the document to extract the list of employees, their assigned recipients, and their interests.
+Let's start by extracting the text from the provided document using Optical Character Recognition (OCR).
+
+I'll ask the Computer_terminal to execute the OCR function on the provided document to extract the text.
+
+```python
+from functions import optical_character_recognition
+
+image_path = "../2023/validation/cffe0e32-c9a6-4c52-9877-78ceb4aaa9fb.docx"
+extracted_text = optical_character_recognition(image_path)
+print(extracted_text)
+```

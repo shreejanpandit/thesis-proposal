@@ -1,0 +1,34 @@
+I will transcribe the audio and extract the ingredients for the strawberry pie filling. Let's start by extracting the text from the voice memo.
+
+```python
+# filename: recipe_transcription.py
+from pydub import AudioSegment
+from google.cloud import speech_v1p1beta1 as speech
+
+def transcribe_audio(file_path):
+    client = speech.SpeechClient()
+    with open(file_path, 'rb') as audio_file:
+        byte_data = audio_file.read()
+
+    audio = speech.RecognitionAudio(content=byte_data)
+    config = speech.RecognitionConfig(
+        encoding=speech.RecognitionConfig.AudioEncoding.LINEAR16,
+        sample_rate_hertz=48000,
+        language_code="en-US",
+        enable_word_time_offsets=True
+    )
+
+    response = client.recognize(config=config, audio=audio)
+
+    ingredients_list = []
+    for result in response.results:
+        for alternative in result.alternatives:
+            text = alternative.transcript.lower()
+            if 'strawberry' in text or 'sugar' in text or any(word in text for word in ['vanilla', 'cornstarch', 'butter']):
+                ingredients_list.extend([word for word in text.split() if word.isalpha()])
+    unique_ingredients = list(set(ingredients_list))
+    return sorted(unique_ingredients)
+
+transcribe_audio('Strawberry pie.mp3')
+```
+This script will transcribe the voice memo and then parse it to extract relevant ingredient names, ensuring we only include those related to the strawberry pie filling. It will alphabetize them before returning.

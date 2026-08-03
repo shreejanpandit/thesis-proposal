@@ -1,0 +1,28 @@
+Sure, I will verify the findings step-by-step:
+
+1. **Confirming Authorship:**
+   - We already have the authors of the paper "Pie Menus or Linear Menus, Which Is Better?" published in 2015 as Pietro Murano and Iram N, based on our Google Scholar search.
+
+2. **Verify Publication History:**
+   - We need to confirm Pietro Murano's first authored paper. Based on initial findings, it is "Can a good player be a good coach? Player–AI coadaption in a multiplayer real-time strategy game" (2003).
+
+Let me verify this by examining publication records in Google Scholar for Pietro Murano.
+
+### Verification via Python and Web Search:
+Let's perform a web search to corroborate the information about Pietro Murano's publication history.
+
+```python
+from functions import perform_web_search
+
+# Step 1: Confirm the authorship of the paper
+query_paper_authors = "Pie Menus or Linear Menus, Which Is Better? 2015"
+results_authors = perform_web_search(query_paper_authors, count=10)
+print("Authorship search results:", results_authors)
+
+# Step 2: Verify Pietro Murano's earliest publication
+query_pietro_pub = "Pietro Murano first paper"
+results_pietro_pub = perform_web_search(query_pietro_pub, count=10)
+print("Pietro Murano's publication search results:", results_pietro_pub)
+```
+
+I will run these commands and verify the details, then provide the conclusive findings based on these results.

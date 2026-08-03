@@ -1,0 +1,42 @@
+```python
+# Implementing the Depth-First Search (DFS) algorithm to explore words on the Boggle board
+
+def is_valid_move(x, y, visited):
+    return 0 <= x < len(boggle_board) and 0 <= y < len(boggle_board[0]) and not visited[x][y]
+
+def dfs(x, y, current_word, visited, found_words):
+    visited[x][y] = True
+    current_word += boggle_board[x][y]
+
+    # Check if the current word is in the dictionary
+    if current_word in dictionary:
+        found_words.add(current_word)
+
+    # Explore all adjacent cells (8 possible directions)
+    for dx in [-1, 0, 1]:
+        for dy in [-1, 0, 1]:
+            if not (dx == 0 and dy == 0):  # Skip the current cell
+                new_x, new_y = x + dx, y + dy
+                if is_valid_move(new_x, new_y, visited):
+                    dfs(new_x, new_y, current_word, visited, found_words)
+
+    # Backtrack
+    visited[x][y] = False
+
+# Function to find all valid words on the Boggle board
+def find_all_words():
+    found_words = set()
+    visited = [[False] * len(boggle_board[0]) for _ in range(len(boggle_board))]
+    
+    for i in range(len(boggle_board)):
+        for j in range(len(boggle_board[0])):
+            dfs(i, j, "", visited, found_words)
+    
+    return found_words
+
+# Finding all valid words on the Boggle board
+all_found_words = find_all_words()
+print(f"Total words found: {len(all_found_words)}")
+```
+
+Now I will run this code to find all valid words generated from the Boggle board.

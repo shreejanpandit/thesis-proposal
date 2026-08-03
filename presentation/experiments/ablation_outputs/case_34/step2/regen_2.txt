@@ -1,0 +1,18 @@
+Based on the provided wheel configurations, I can see that some of them are for steam locomotives and others are not. The configurations like '0-4-0', '4-4-0', '2-6-0', etc., use the Whyte notation to describe steam locomotive wheel arrangements.
+
+Let's focus on calculating the total number of wheels for each steam locomotive configuration using the Whyte notation:
+
+1. **'0-4-0':** This indicates 4 driving wheels and no leading or trailing wheels.
+   - Total: 4
+2. **'4-4-0':** Four leading, four driving, and zero trailing wheels.
+   - Total: \(4 + 4 = 8\)
+3. **'2-6-0':** Two leading, six driving, and no trailing wheels.
+   - Total: \(2 + 6 = 8\)
+4. **'2-8-0':** Two leading, eight driving, and no trailing wheels.
+   - Total: \(2 + 8 = 10\)
+
+Next steps:
+- Calculate the wheel counts for '2-6-4', '2-8-4', and any other steam locomotive configurations in a similar manner.
+- Sum these totals to get the overall number of wheels on all listed steam locomotives.
+
+Let me proceed with the calculations.

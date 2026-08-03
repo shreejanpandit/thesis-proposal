@@ -1,0 +1,21 @@
+```python
+# Step 1: Retrieve the population data for chinstrap penguins from Wikipedia
+import requests
+from bs4 import BeautifulSoup
+
+# URL for the Wikipedia page
+wikipedia_url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+
+# Fetching the page
+response = requests.get(wikipedia_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extracting the population data for chinstrap penguins
+chinstrap_population_wikipedia = None
+for row in soup.find_all('table')[0].find_all('tr'):
+    if 'Chinstrap' in row.text:
+        chinstrap_population_wikipedia = int(row.find_all('td')[1].text.replace(',', '').strip())
+        break
+
+chinstrap_population_wikipedia
+```

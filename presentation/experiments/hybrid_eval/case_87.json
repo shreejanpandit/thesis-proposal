@@ -1,0 +1,27 @@
+{
+  "case": 87,
+  "gt_step": 1,
+  "gt_agent": "Music_Critic_Expert",
+  "candidates": [
+    {
+      "step": 6,
+      "agent": "Music_Critic_Expert",
+      "deviation": 3.847314426271556
+    },
+    {
+      "step": 7,
+      "agent": "DataVerification_Expert",
+      "deviation": 3.4037392238825337
+    },
+    {
+      "step": 4,
+      "agent": "MusicHistorian_Expert",
+      "deviation": 2.997054965560061
+    }
+  ],
+  "judge_raw": "{\"step\": 4, \"agent\": \"MusicHistorian_Expert\"}",
+  "pred": {
+    "step": 4,
+    "agent": "MusicHistorian_Expert"
+  }
+}

@@ -1,0 +1,30 @@
+From the extracted data, we see that the columns are now correctly labeled as "Name", "Revenue", "Rent", and "Type". The first row serves as a header. I will proceed to calculate the revenue-to-rent ratio for each vendor using this information.
+
+Here is the Python code to compute the revenue-to-rent ratio:
+
+```python
+# filename: calculate_ratio.py
+import pandas as pd
+
+# Load the extracted data from previous step
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+df = pd.read_excel(file_path, header=1)
+
+# Extract the necessary columns
+vendor_data = df[['Name', 'Revenue', 'Rent', 'Type']]
+
+# Calculate revenue-to-rent ratio
+vendor_data['ratio'] = vendor_data['Revenue'] / vendor_data['Rent']
+
+# Identify the vendor with the lowest revenue-to-rent ratio (excluding NaN values)
+lowest_ratio_vendor = vendor_data.dropna(subset=['ratio']).sort_values(by='ratio').iloc[0]
+
+# Output the name and type of the vendor
+print("Vendor Name:", lowest_ratio_vendor['Name'])
+print("Type:", lowest_ratio_vendor['Type'])
+
+```
+
+Computer_terminal, please execute this code to find out which vendor has the lowest revenue-to-rent ratio.
+
+@DataAnalysis_Expert @Quality_Checker Please review the results once they are available.

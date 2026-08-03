@@ -1,0 +1,32 @@
+[Step 2 | Corporate_Governance_Expert]
+Based on the information gathered, I will now delve into the professional histories of the remaining board members: Alex Gorsky, Andrea Jung, Monica Lozano, Ronald D. Sugar, and Susan L. Wagner. I will specifically look for any records indicating whether they held C-suite positions prior to joining Apple’s Board of Directors.
+
+### Research Plan:
+1. **Alex Gorsky**: Investigate his career background, particularly his roles at Johnson & Johnson.
+2. **Andrea Jung**: Examine her tenure at Avon Products and any executive positions she held before joining the board.
+3. **Monica Lozano**: Review her experience, focusing on her leadership roles at ImpreMedia.
+4. **Ronald D. Sugar**: Look into his time as CEO of Northrop Grumman and other significant positions he may have held.
+5. **Susan L. Wagner**: Assess her role at BlackRock and if she had any C-suite experience before joining.
+
+### Verification Process:
+I will cross-reference the findings with credible sources to ensure accuracy and will compile the results for verification in the next message.
+
+Let’s proceed with gathering the necessary data. 
+
+```python
+# Pseudocode to outline the research process for the board members
+board_members = {
+    "Alex Gorsky": "Johnson & Johnson",
+    "Andrea Jung": "Avon Products",
+    "Monica Lozano": "ImpreMedia",
+    "Ronald D. Sugar": "Northrop Grumman",
+    "Susan L. Wagner": "BlackRock"
+}
+
+for member, company in board_members.items():
+    # Retrieve professional history
+    history = get_professional_history(member, company)
+    analyze_history(history)
+```
+
+I will initiate this research and report back with the findings.

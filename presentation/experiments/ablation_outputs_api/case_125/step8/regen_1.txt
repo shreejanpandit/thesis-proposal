@@ -1,0 +1,23 @@
+```python
+# filename: verify_distance.py
+import requests
+
+def get_distance(origin, destination):
+    api_key = "YOUR_API_KEY"  # Replace with your Google Maps API key
+    url = f"https://maps.googleapis.com/maps/api/directions/json?origin={origin}&destination={destination}&key={api_key}"
+    response = requests.get(url)
+    directions = response.json()
+    if directions["status"] == "OK":
+        distance = directions["routes"][0]["legs"][0]["distance"]["text"]
+        return distance
+    else:
+        return None
+
+# Locations
+nyse_location = "11 Wall Street, New York, NY 10005"
+academy_location = "25 Park Pl, New York, NY 10007"
+
+# Get distance
+distance = get_distance(nyse_location, academy_location)
+print(distance)
+```

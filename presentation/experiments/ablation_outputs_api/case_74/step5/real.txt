@@ -1,0 +1,9 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_7303021b6ac8cb432d15a1caee431b59.py", line 6, in <module>
+    for result in results:
+TypeError: 'NoneType' object is not iterable
+Search Result 1:
+Word of the Day: Jingoism - Merriam-Webster
+https://www.merriam-webster.com/word-of-the-day/candidate-2022-06-27
+June 27, 2022 | extreme patriotism or nationalism Jingoism originated during the Russo-Turkish War of 1877-1878, when many British citizens were hostile toward Russia and felt Britain should intervene

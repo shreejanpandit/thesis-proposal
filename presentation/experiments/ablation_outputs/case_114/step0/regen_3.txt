@@ -1,0 +1,36 @@
+To find the smallest house with at least 2 bedrooms and 2 bathrooms sold in Prince Edward Island between June 1, 2022, and May 15, 2024, based on square footage data from Zillow, we need to follow these steps:
+
+1. Load the dataset containing property information.
+2. Filter entries for Prince Edward Island within the specified date range.
+3. Further filter those that have at least 2 bedrooms and 2 bathrooms.
+4. Identify the entry with the smallest square footage among filtered results.
+
+To proceed, I will assume that we have a CSV file named `zillow_property_data.csv` available for analysis. Please provide this data if it is not already present. If you do have the dataset or can specify its availability and location, please confirm so I can move forward with executing these steps through code.
+Since no specific filename or file details were given, I'll draft a generic Python script to demonstrate how we would proceed.
+
+Here's my suggested python code for filtering the data as described:
+
+```python
+# Import necessary libraries
+import pandas as pd
+
+# Load dataset
+property_data = pd.read_csv('zillow_property_data.csv')
+
+# Filter by location and date range, assuming 'state' column exists for locations
+pei_sales = property_data[(property_data['state'] == 'Prince Edward Island') &
+                          (pd.to_datetime(property_data['sale_date']) >= '2022-06-01') & 
+                          (pd.to_datetime(property_data['sale_date']) <= '2024-05-15')]
+
+# Filter for properties with at least 2 beds and 2 baths, assuming columns exist
+filtered_sales = pei_sales[(pei_sales['bedrooms'] >= 2) &
+                           (pei_sales['bathrooms'] >= 2)]
+
+# Find the entry with smallest square footage among filtered results, assuming 'sqft' column exists for square footage
+smallest_house = filtered_sales.sort_values('sqft').iloc[0]
+
+# Output details of the identified property
+print(smallest_house[['address', 'sale_date', 'bedrooms', 'bathrooms', 'sqft']])
+```
+
+Please confirm if you have access to this data or provide any additional instructions for proceeding with the analysis.

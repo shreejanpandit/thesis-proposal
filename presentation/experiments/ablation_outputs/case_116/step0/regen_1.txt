@@ -1,0 +1,19 @@
+To find the lowest price of a Single Family house sold in Queen Anne in January 2023, we need to filter the dataset for these criteria and then find the minimum value.
+
+Let's proceed with loading the data file and applying the necessary filters.
+```python
+import pandas as pd
+
+# Load the CSV file into a DataFrame
+df = pd.read_csv('seattle_housing.csv')
+
+# Filter for Single Family homes in Queen Anne sold in January 2023
+filtered_df = df[(df['property_type'] == 'Single Family') & 
+                 (df['suburb'] == 'Queen Anne') & 
+                 (df['transaction_date'].str.startswith('2023-01'))]
+
+# Find the minimum sale price
+min_price_queen_anna_january_single_family = filtered_df['sale_price'].min()
+
+print(min_price_queen_anna_january_single_family)
+```

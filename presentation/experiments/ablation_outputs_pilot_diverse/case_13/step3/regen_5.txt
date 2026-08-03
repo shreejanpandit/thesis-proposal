@@ -1,0 +1,12 @@
+Let's perform a focused web search to collect specific images and descriptions from the 2015 exhibition that show the zodiac animals, particularly looking for those where a hand is visible. This time, I will refine the query to directly seek visual evidence from reliable sources.
+
+```python
+from functions import perform_web_search
+
+query = "2015 Metropolitan Museum of Art Year of the Goat exhibition animals images descriptions"
+results = perform_web_search(query, count=10)
+
+# Display the search results to find relevant images and descriptions of the zodiac animals
+for result in results:
+    print(result['name'], result['url'], result['snippet'])
+```

@@ -1,0 +1,31 @@
+I will verify the pitchers with jersey numbers 18 and 20 to find their last names. For this, I will refer to reliable databases that list players and their corresponding jersey numbers.
+
+### Plan:
+1. Query a reliable source to find the last names of the pitchers wearing jersey numbers 18 and 20.
+2. Validate the information to ensure accuracy.
+
+I will use the Baseball Reference website, which typically provides detailed player information, including jersey numbers.
+
+## Code to Fetch Pitcher Names
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_pitchers():
+    url = "https://www.baseball-reference.com/leagues/NPB/2023-pitching-leaders.shtml"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+
+    pitchers = {}
+    for row in soup.select("table tbody tr"):
+        number = row.select_one("td[data-stat='uniform_number']").text
+        last_name = row.select_one("td[data-stat='player']").text.split()[-1]  # Get last name
+        pitchers[number] = last_name
+
+    return pitchers
+
+pitchers = get_pitchers()
+print(pitchers.get('18'), pitchers.get('20'))  # Output last names of pitchers 18 and 20
+```
+
+I will run this code to extract the last names of the pitchers with jersey numbers 18 and 20. This will allow us to complete the task accurately.

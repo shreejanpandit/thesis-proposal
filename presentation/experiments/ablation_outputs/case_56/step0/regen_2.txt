@@ -1,0 +1,9 @@
+To calculate the total money you will get back from recycling your water bottles across your trip, we need to estimate the number of bottles you'll use based on the distances driven and then find out how much those bottles are worth in each city or state according to Wikipedia's recycling rates.
+
+Firstly, let’s break down the journey:
+
+- From Los Angeles (California) to Cincinnati along I-40.
+- Then from Cincinnati to Augusta along I-90.
+
+For simplicity, we'll estimate distances using an online distance calculator and then apply your rate of 5 bottles per 100 miles. Let's find out these distances first before calculating the number of water bottles and their value in dollars for recycling.
+Let me draft a Python script to calculate this based on estimated distances.

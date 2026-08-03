@@ -1,0 +1,27 @@
+{
+  "case": 7,
+  "gt_step": 5,
+  "gt_agent": "ScientificPaperAnalysis_Expert",
+  "candidates": [
+    {
+      "step": 1,
+      "agent": "ScientificPaperAnalysis_Expert",
+      "deviation": 5.679071324802932
+    },
+    {
+      "step": 0,
+      "agent": "ScientificPaperAnalysis_Expert",
+      "deviation": 4.389531297163595
+    },
+    {
+      "step": 8,
+      "agent": "NumericalAnalysis_Expert",
+      "deviation": 3.8342605756341013
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"ScientificPaperAnalysis_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "ScientificPaperAnalysis_Expert"
+  }
+}

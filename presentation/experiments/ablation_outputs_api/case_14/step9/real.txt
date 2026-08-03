@@ -1,0 +1,14 @@
+Based on the search results, one book that stands out is "The Insider's Guide to Santa Fe, Taos, and Albuquerque" by Bill and Cheryl Alters Jamison. It is plausible that this book might include recommendations for notable establishments in these areas, possibly including the Frontier Restaurant.
+
+To verify this, we should confirm if "The Insider's Guide to Santa Fe, Taos, and Albuquerque" mentions the Frontier Restaurant and if it includes recommendations by James Beard Award winners.
+
+To proceed, I will now focus on gathering information specifically about the book "The Insider's Guide to Santa Fe, Taos, and Albuquerque" to verify if it contains recommendations for the Frontier Restaurant.
+
+```python
+from functions import perform_web_search
+
+query = "The Insider's Guide to Santa Fe, Taos, and Albuquerque Frontier Restaurant"
+results = perform_web_search(query)
+
+results
+```

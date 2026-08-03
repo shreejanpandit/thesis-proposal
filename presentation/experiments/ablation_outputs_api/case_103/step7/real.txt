@@ -1,0 +1,79 @@
+None of the eateries we checked so far meet the criteria of being open until at least 11 PM on Wednesdays. Let's expand our search to include a broader range of eateries and verify their operating hours. 
+
+Since the specific eateries from the initial search results are not open until 11 PM, we'll need to identify other options by exploring a larger dataset of eateries and manually checking their operational hours.
+
+### Step-by-Step Plan:
+1. Expand the list of eateries around Harkness Memorial State Park.
+2. Manually verify operational hours for additional eateries.
+3. Identify the closest eatery that meets the criteria.
+
+### Updated List of Eateries for Further Exploration:
+- **Captain Scott's Lobster Dock**
+- **Fat Tuna**
+- **The Blue Duck Bar & Kitchen**
+- **Cinnamon Grill**
+- **Skipper's Seafood Restaurant**
+- **Recovery Room**
+- **Lighthouse Inn**
+- **Caffe NV**
+
+We'll focus on manually checking the operating hours for the additional eateries listed above.
+
+### Manual Verification Process:
+1. **Captain Scott's Lobster Dock**
+   - Location: 80 Hamilton St, New London, CT 06320
+   - Check operating hours on Wednesdays.
+
+2. **Fat Tuna**
+   - Location: 248 Bank St, New London, CT 06320
+   - Check operating hours on Wednesdays.
+
+3. **The Blue Duck Bar & Kitchen**
+   - Location: 52 Bank St, New London, CT 06320
+   - Check operating hours on Wednesdays.
+
+4. **Cinnamon Grill**
+   - Location: 422 Forester Ave, New London, CT 06320
+   - Check operating hours on Wednesdays.
+
+5. **Skipper's Seafood Restaurant**
+   - Location: 167 Main St, Niantic, CT 06357
+   - Check operating hours on Wednesdays.
+
+6. **Recovery Room**
+   - Location: 445 Ocean Ave, New London, CT 06320
+   - Check operating hours on Wednesdays.
+
+7. **Lighthouse Inn**
+   - Location: 6 Guthrie Pl, New London, CT 06320
+   - Check operating hours on Wednesdays.
+
+8. **Caffe NV**
+   - Location: 43 Boston Post Rd, Waterford, CT 06385
+   - Check operating hours on Wednesdays.
+
+### Manual Check for Operating Hours
+We'll manually verify the operating hours for these eateries on Wednesdays to determine if any are open until at least 11 PM. I will initiate the process by checking one eatery as an example and then proceed to check the others accordingly.
+
+### Example Verification for Captain Scott's Lobster Dock
+```python
+from functions import perform_web_search
+
+# Function to verify operating hours
+def check_operating_hours(eatery, day='Wednesday', closing_time='11:00 PM'):
+    query = f"{eatery} hours on {day}"
+    results = perform_web_search(query, count=1)
+    if results is None:
+        return False
+    for result in results:
+        if closing_time in result:
+            return True
+    return False
+
+# Verify operating hours for Captain Scott's Lobster Dock
+eatery_name = "Captain Scott's Lobster Dock"
+open_status = check_operating_hours(eatery_name)
+print(f"{eatery_name} - Open status: {open_status}")
+```
+
+Once we verify the operating hours for the first eatery, we'll continue with the others and update our findings. Let's proceed with this step.

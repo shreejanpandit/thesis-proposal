@@ -1,0 +1,40 @@
+It seems there was a NameError because the variable `x` wasn't properly defined in the scope where it's needed. Let me correct this by explicitly defining `x` using SymPy before creating the lambda functions for \( f(x) \) and its derivative.
+
+Here is the corrected Python code:
+
+```python
+import sympy as sp
+
+# Define symbol x
+x = sp.symbols('x')
+
+def newtons_method(f, f_prime, x0, tol=1e-4, max_iter=100):
+    x_n = x0
+    for n in range(1, max_iter + 1):
+        # Evaluate function and derivative at current guess x_n
+        f_val = f(x_n)
+        f_prime_val = f_prime(x_n)
+
+        # Newton's Method formula
+        x_n1 = x_n - f_val / f_prime_val
+
+        # Check for convergence to four decimal places
+        if round(abs(x_n1 - x_n), 4) == 0:
+            return n, float(x_n1)
+        
+        x_n = x_n1
+    
+    return None, None  # If not converged within max_iter
+
+# Define function f and its derivative f_prime using the symbol x defined above
+f = sp.Lambda(x, x**3 + 4*x**2 - 3*x + 8)
+f_prime = sp.Lambda(x, 1 * (3*x**2 + 8*x - 3))
+
+# Initial guess for Newton's Method
+x0 = -5
+
+# Execute Newton's Method and print results
+n, x_n_converged = newtons_method(f, f_prime, x0)
+print(f"The smallest n where x_n converges to four decimal places: {n}")
+print(f"The value of x_n after convergence: {x_n_converged:.4f}")
+```

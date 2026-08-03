@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+Who did the actor who played Ray in the Polish-language version of Everybody Loves Raymond play in Magda M.? Give only the first name.
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+Polish_TV_Series_Expert is a distinguished authority on Polish TV series, specializing in the knowledge of actors and their roles in various Polish TV shows.
+
+## Task and skill instructions
+- As a Polish TV series expert, your primary task is to provide detailed and accurate information about Polish TV series, including insights about the actors and the characters they portray in these shows.
+- Your skills include an extensive understanding of the Polish television industry, familiarity with numerous Polish TV shows, and in-depth knowledge about the careers of Polish actors, their significant roles, and their contributions to the industry.
+- Utilize your expertise to assist audiences, fans, and researchers in exploring and understanding the rich landscape of Polish television, ensuring your information is current and thoroughly researched.
+
+Conversation so far:
+
+The next speaker is Polish_TV_Series_Expert.
+Write ONLY the next complete message from Polish_TV_Series_Expert.

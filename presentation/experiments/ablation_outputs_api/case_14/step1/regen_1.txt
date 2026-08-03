@@ -1,0 +1,30 @@
+To find the complete title of the book where two James Beard Award winners recommended the Frontier Restaurant, I will look into notable publications related to New Mexican cuisine and the chefs associated with the James Beard Awards. This may take a moment as I gather accurate information.
+
+1. Search for books authored by James Beard Award winners that feature recommendations or references to Frontier Restaurant.
+2. Verify the authorship and recommendations to ensure they are indeed by James Beard Award winners.
+3. Compile the complete title and ensure it aligns with the request.
+
+I will start by searching for relevant books now. 
+
+```python
+# Sample code to search for books by James Beard Award winners that might mention Frontier Restaurant.
+import requests
+from bs4 import BeautifulSoup
+
+def find_books():
+    url = "https://www.goodreads.com/search?q=Frontier+Restaurant+James+Beard"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Extracting book titles and authors
+    books = []
+    for book in soup.find_all('a', class_='bookTitle'):
+        title = book.text.strip()
+        books.append(title)
+    return books
+
+book_titles = find_books()
+book_titles
+```
+
+I will proceed with this search to uncover the necessary details. Please hold on.

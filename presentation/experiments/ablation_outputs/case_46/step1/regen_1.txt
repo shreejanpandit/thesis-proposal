@@ -1,0 +1,14 @@
+Given that every resident, whether human or vampire, claims "At least one of us is a human," we can analyze this statement under the behavioral constraints set by Van Helsing's knowledge:
+
+- Humans always tell the truth, so if there are any humans in Șirnea, they would indeed say that at least one of them is a human.
+- Vampires lie all the time. If vampires were to claim "At least one of us is a human," then it must logically mean that this statement is false when made by a vampire; therefore, if a resident who was actually a vampire said this, they are lying and would mean that there are no humans at all.
+
+Let's consider two scenarios based on the total number of vampires:
+
+1. If there were 99 or more vampires in the village (which means there is only 1 human left), the single human tells the truth: "At least one of us is a human." All other residents who are vampires would lie and say that too, but their statement would contradict reality since they are indeed all lying. This scenario creates inconsistency among statements.
+   
+2. If there were 98 or fewer vampires (i.e., at least two humans), then every human in the village would truthfully state "At least one of us is a human," and this assertion wouldn't be contradicted by any vampire liar because if it was said by a vampire, they are lying but that statement still holds true logically since there is indeed at least one human (the speaker itself or another human).
+
+Thus, the only consistent scenario where no contradiction arises is when exactly 99 residents out of 100 are vampires and precisely one resident is human. This ensures all humans speak truthfully about the existence of a human among them, while vampire statements don't contradict this fact since they're inherently false in their nature.
+
+Therefore, **there are 99 vampires** residing in Șirnea according to the behavioral analysis under given conditions and logical reasoning regarding their truthful or deceptive natures.

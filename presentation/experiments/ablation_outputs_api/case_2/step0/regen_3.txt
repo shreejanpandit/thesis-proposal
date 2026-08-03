@@ -1,0 +1,34 @@
+## Plan
+1. I will begin by loading the dataset that contains the information about the athletes at the 1928 Summer Olympics.
+2. I will aggregate the data to find the number of athletes from each country.
+3. After calculating the total number of athletes for each country, I will identify the country with the least number of athletes. In case of a tie, I will select the country that comes first in alphabetical order.
+4. Finally, I will output the IOC country code for that country.
+
+Now, I will execute the code to perform these steps.
+
+```python
+# filename: olympics_analysis.py
+import pandas as pd
+
+# Load the dataset
+data = pd.read_csv('olympics_1928.csv')
+
+# Group by country and count the number of athletes
+athlete_counts = data['Country'].value_counts()
+
+# Find the country with the least number of athletes
+least_athletes_country = athlete_counts.idxmin()
+least_athletes_count = athlete_counts.min()
+
+# In case of a tie, sort the countries with the least number of athletes
+tied_countries = athlete_counts[athlete_counts == least_athletes_count].index.tolist()
+tied_countries.sort()  # Sort alphabetically
+
+# Get the first one in alphabetical order
+final_country = tied_countries[0]
+
+# Get the IOC country code
+ioc_code = data[data['Country'] == final_country]['IOC_Code'].iloc[0]
+
+print(ioc_code)
+```

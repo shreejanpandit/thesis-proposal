@@ -1,0 +1,8 @@
+```python
+from functions import perform_web_search
+
+# Perform a web search for the specific endnote information from the book
+query = "endnote second-to-last paragraph page 11 'The Responsibility of Intellectuals'"
+results = perform_web_search(query)
+print(results)
+```

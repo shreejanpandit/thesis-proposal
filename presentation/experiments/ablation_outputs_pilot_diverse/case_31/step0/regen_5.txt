@@ -1,0 +1,5 @@
+I will search the OpenCV GitHub repository's commit history for the specific version that introduced Mask-RCNN support. This will help identify the contributor associated with that update. Let's look for commits related to Mask-RCNN in the repository.
+
+```bash
+git log --grep="Mask-RCNN" --pretty=format:"%h - %an, %ad : %s" --date=short
+```

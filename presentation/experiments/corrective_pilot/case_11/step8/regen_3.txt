@@ -1,0 +1,38 @@
+Let's refine our approach to ensure we successfully extract the discography section. I will modify the code to search for all headers and then locate the one that contains "Discography." After identifying the correct section, I will gather the text that follows to find the albums released between 2000 and 2009.
+
+Here’s the updated code to achieve this:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Function to find the relevant section based on header text
+def find_section(soup, header_text):
+    headers = soup.find_all(['h2', 'h3', 'h4'])
+    for header in headers:
+        if header_text.lower() in header.get_text().lower():
+            return header.find_next_sibling()
+    return None
+
+# Locate the discography section
+discography_content = find_section(soup, "Discography")
+
+# Extract album names and release years
+albums = []
+if discography_content:
+    for li in discography_content.find_all('li'):
+        text = li.get_text()
+        if any(year in text for year in map(str, range(2000, 2010))):
+            albums.append(text)
+
+print(albums)
+```
+
+Computer_terminal, please run this code to extract the album names and release years from the discography section of the Wikipedia page for Mercedes Sosa.

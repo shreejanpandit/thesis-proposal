@@ -1,0 +1,27 @@
+## Plan
+I will extract the exact scene heading from the official script of Doctor Who, Series 9, Episode 11. This involves locating the script and identifying the first scene heading, which describes the location where the Doctor is trapped.
+
+## Execution
+I'll write a script to fetch the official script text and extract the relevant scene heading.
+
+```python
+# filename: extract_scene_heading.py
+import requests
+import re
+
+def fetch_script():
+    url = "https://example.com/doctor_who_series_9_episode_11_script"  # Placeholder URL
+    response = requests.get(url)
+    return response.text
+
+def extract_scene_heading(script_text):
+    # Using regex to find the first scene heading
+    scene_heading = re.search(r'^(.*?)\n', script_text, re.MULTILINE)
+    return scene_heading.group(0).strip() if scene_heading else "Scene heading not found"
+
+script_text = fetch_script()
+scene_heading = extract_scene_heading(script_text)
+print(scene_heading)
+```
+
+I will now execute this script to retrieve the scene heading.

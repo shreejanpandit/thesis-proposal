@@ -1,0 +1,19 @@
+To validate the solution provided by HawaiiRealEstate_Expert, I will compare the sale prices for both homes and confirm which home sold for more in 2022. Additionally, I will ensure that there are no discrepancies or inaccuracies in the data.
+
+Let's verify the sales price information:
+
+```python
+# Define the sale prices provided by HawaiiRealEstate_Expert
+sale_price_Akaikai = 850000
+sale_price_KomoMai = 950000
+
+# Compare the sale prices and identify which home sold for more in 2022
+if sale_price_Akaikai > sale_price_KomoMai:
+    higher_sale_home_address = "2072 Akaikai Loop"
+else:
+    higher_sale_home_address = "2017 Komo Mai Drive"
+
+# Print the address of the home that sold for more and its price without commas or decimal places
+print(f"{higher_sale_home_address}: {sale_price_KomoMai}")
+
+```

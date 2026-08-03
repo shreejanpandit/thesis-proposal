@@ -1,0 +1,5 @@
+In Unlambda, the code snippet provided needs a continuation character (`k`) to concatenate strings correctly and output "For penguins". The required character to add is `k`.
+
+This advice comes directly from understanding how Unlambda handles string concatenation and function application. In this case, the missing `k` will ensure that the parts of the string are combined properly to form the intended phrase.
+
+TERMINATE

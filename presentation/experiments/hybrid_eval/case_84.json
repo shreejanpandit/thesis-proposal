@@ -1,0 +1,24 @@
+{
+  "case": 84,
+  "gt_step": 7,
+  "gt_agent": "Chess_Expert",
+  "candidates": [
+    {
+      "step": 8,
+      "agent": "Chess_Expert",
+      "deviation": 3.652083423205417
+    },
+    {
+      "step": 2,
+      "agent": "ChessRules_Expert",
+      "deviation": 3.178375277580788
+    },
+    {
+      "step": 4,
+      "agent": "Chess_Expert",
+      "deviation": 3.1481546619880665
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Chess_Expert\"}",
+  "pred": null
+}

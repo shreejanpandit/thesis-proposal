@@ -1,0 +1,31 @@
+# Plan
+I will gather the sales data for the two homes, 2072 Akaikai Loop and 2017 Komo Mai Drive, in Pearl City, Hawaii, for the year 2022. Once I have the data, I will compare the sale prices to determine which home sold for more.
+
+# Data Collection
+I will create a script to query the sales data from a real estate database or API that contains the necessary information about these properties. 
+
+# Script for Data Collection
+```python
+import requests
+
+def get_sales_data(addresses):
+    sales_data = {}
+    for address in addresses:
+        # This URL is a placeholder. Replace it with the actual API endpoint for real estate data.
+        response = requests.get(f"https://api.realestate.com/sales?address={address}&year=2022")
+        if response.status_code == 200:
+            sales_data[address] = response.json()  # Assuming the API returns JSON data
+    return sales_data
+
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+sales_data = get_sales_data(addresses)
+
+print(sales_data)
+```
+
+I will run this script to fetch the sales data for the specified homes. After obtaining the data, I will analyze the results to determine which home sold for more. 
+
+# Verification
+Once I have the sales data, I will check for the sale prices and confirm which is higher. 
+
+I will proceed with executing the above script to collect the sales data.

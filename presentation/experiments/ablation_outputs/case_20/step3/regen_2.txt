@@ -1,0 +1,5 @@
+Following the guidelines provided on the [Managing API keys - API Portal](https://api.wikimedia.org/wiki/Managing_API_keys) page, personal API tokens are automatically approved and can be used without additional review steps after submission.
+
+Since a personal token is sufficient for this task and it should be tied to my account alone, I will proceed with creating one. Once obtained, I'll replace the placeholder 'YOUR_ACCESS_TOKEN' in the provided Python script with the newly created token to properly authenticate API requests and fetch edit history data without encountering unauthorized errors.
+
+I'm now heading over to create a personal API token through the [API keys dashboard](https://meta.wikimedia.org/wiki/Special:OAuthApplications).

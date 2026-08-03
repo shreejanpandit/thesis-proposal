@@ -1,0 +1,8 @@
+To find the most relevant files related to the dog genome as of May 2020, we need to look at the latest updates and revisions to the CanFam reference assembly up until that date. The primary resource for this information is the Dog Genome Project hosted by the Broad Institute. As of May 2020, the most recent version was CanFam 3.1, which you can access through their website or directly via FTP.
+
+Here’s a direct link to the files for CanFam 3.1:  
+ftp://gsapubftp-anonymous@ftp.broadinstitute.org/pub/dog/Canis_familiaris/CanFam_3.1/
+
+This directory contains comprehensive genome sequence data, including chromosomes and mitochondrial DNA sequences, as well as assembly details and annotations. Please explore the FTP site for specific files of interest.
+
+For more detailed information or assistance with navigating these resources, feel free to ask!

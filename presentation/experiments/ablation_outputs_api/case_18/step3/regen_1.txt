@@ -1,0 +1,25 @@
+```python
+# filename: analyze_poem.py
+# Python script to analyze the poem text for indented lines
+import requests
+
+# Fetch the poem text from a known source
+url = "https://www.poetryfoundation.org/poems/47589/father-son-and-holy-ghost"
+response = requests.get(url)
+poem_text = response.text
+
+# Process the poem to find stanzas and identify indented lines
+stanzas = poem_text.split("\n\n")  # Split by double newlines for stanzas
+indented_stanza_number = None
+
+for index, stanza in enumerate(stanzas):
+    lines = stanza.split("\n")
+    if any(line.startswith(" ") for line in lines):  # Check for indentation
+        indented_stanza_number = index + 1  # +1 for 1-based index
+        break
+
+# Output the stanza number with indented lines
+print(indented_stanza_number)
+``` 
+
+Computer_terminal, please execute the above code.

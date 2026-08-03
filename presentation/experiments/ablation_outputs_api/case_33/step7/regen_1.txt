@@ -1,0 +1,17 @@
+Once the PDF file has been downloaded and saved as `responsibility_of_intellectuals.pdf` in the working directory, we can proceed to extract the text from page 11. Please confirm that the PDF is ready, and I will execute the extraction process to identify the second-to-last paragraph and retrieve the endnote.
+
+Here’s the code to extract the text from page 11:
+
+```python
+from functions import extract_pdf_text
+
+# Path to the downloaded PDF of the book
+pdf_path = 'responsibility_of_intellectuals.pdf'
+
+# Extract text from page 11
+page_number = 10  # Page numbers in the function are 0-based
+page_text = extract_pdf_text(pdf_path, page_number)
+print(page_text)
+```
+
+Please let me know when the PDF is ready or if there are any issues.

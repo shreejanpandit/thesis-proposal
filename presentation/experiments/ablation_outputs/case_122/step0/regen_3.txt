@@ -1,0 +1,45 @@
+To find the closest wheelchair accessible bar near Mummers Museum in Philadelphia, I will craft a specific query using the Bing Search API and retrieve the most relevant results for this location-specific request.
+
+Let's start by executing a search with detailed parameters to ensure we get precise information related to accessibility and proximity to the museum. Here is the proposed Python code for the Computer_terminal:
+
+```python
+# filename: closest_bar_query.py
+
+import http.client
+import json
+
+subscription_key = 'YOUR_BING_SEARCH_API_KEY'
+host = 'api.cognitive.microsoft.com'
+path = '/bing/v7.0/search'
+
+query = 'closest wheelchair accessible bar to Mummers Museum Philadelphia'
+
+headers = {'Ocp-Apim-Subscription-Key': subscription_key}
+params = (
+    '?q=' + query +
+    '&responseFilter=WebPages' +
+    '&count=10' +
+    '&mkt=en-US'
+)
+
+print("Executing search...")
+conn = http.client.HTTPSConnection(host)
+conn.request('GET', path + params, headers=headers)
+res = conn.getresponse()
+output = res.read().decode('utf-8')
+result = json.loads(output)
+conn.close()
+
+# Parsing the result to find wheelchair accessible bars near Mummers Museum
+if "webPages" in result and "value" in result["webPages"]:
+    web_pages_value = result["webPages"]["value"]
+    
+    # Filter out pages that mention wheelchair accessibility and proximity to Mummers Museum.
+    wheelchair_accessible_bars = [page for page in web_pages_value if 'wheelchair accessible' in page['name'].lower() or 'wheelchair accessible' in page['snippet'].lower()]
+    
+    closest_bar_info = sorted(wheelchair_accessible_bars, key=lambda x: abs(x['distanceToMummersMuseum']))[0]  # Sort by distance (hypothetical)
+else:
+    closest_bar_info = None
+
+print(json.dumps(closest_bar_info, indent=2))
+```

@@ -1,0 +1,21 @@
+We can utilize the JSTOR API to directly access the book's content and retrieve the necessary information about the endnote. This will allow us to bypass the manual navigation and streamline the extraction process.
+
+### Step 1: Access the book using the JSTOR API
+Let's perform a query to retrieve the specific section of the book corresponding to page 11.
+
+```python
+import requests
+
+# Define the JSTOR API endpoint and the DOI
+doi = "10.2307/j.ctv9b2xdv"
+jstor_api_url = f"https://api.jstor.org/v1/content/{doi}"
+
+# Make the API request to fetch the content of the book
+response = requests.get(jstor_api_url)
+book_content = response.json()
+
+# Output the content for review
+print(book_content)
+```
+
+Let's execute this code to obtain the book content directly from the JSTOR API and locate the endnote we need.

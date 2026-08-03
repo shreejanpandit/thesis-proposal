@@ -1,0 +1,28 @@
+```python
+import speech_recognition as sr
+
+# Initialize recognizer
+recognizer = sr.Recognizer()
+
+# Load the audio file
+audio_file_path = 'Homework.mp3'
+
+# Function to transcribe audio and extract page numbers
+def extract_page_numbers(audio_file):
+    with sr.AudioFile(audio_file) as source:
+        audio_data = recognizer.record(source)
+    try:
+        # Transcribe audio to text
+        transcription = recognizer.recognize_google(audio_data)
+        # Extract page numbers using a simple method
+        page_numbers = [int(num) for num in transcription.split() if num.isdigit()]
+        return sorted(set(page_numbers))  # Remove duplicates and sort
+    except sr.UnknownValueError:
+        return "Could not understand audio."
+    except sr.RequestError as e:
+        return f"Could not request results; {e}"
+
+# Get the page numbers
+page_numbers = extract_page_numbers(audio_file_path)
+print(','.join(map(str, page_numbers)))
+```

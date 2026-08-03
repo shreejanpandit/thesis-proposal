@@ -1,0 +1,23 @@
+To find the country with the least number of athletes at the 1928 Summer Olympics, I'll start by loading the relevant CSV file and filtering for the year 1928. Then, I will group the data by IOC country code to count the number of athletes per country. Finally, I will identify the country with the minimum athlete count and handle any ties alphabetically.
+
+Let's begin by executing the necessary Python script.
+```python
+import pandas as pd
+
+# Load the dataset for the 1928 Summer Olympics
+df_1928 = pd.read_csv('olympics_history_1928.csv')
+
+# Group data by IOC country code and count the number of athletes per country
+athletes_per_country = df_1928.groupby(['NOC']).size().reset_index(name='AthleteCount')
+
+# Find the minimum athlete count across countries
+min_athlete_count = athletes_per_country['AthleteCount'].min()
+
+# Filter to get countries with this minimum athlete count and sort alphabetically
+countries_with_min_athletes = (
+    athletes_per_country[athletes_per_country['AthleteCount'] == min_athlete_count]
+    .sort_values('NOC')
+)
+
+print(countries_with_min_athletes)
+```

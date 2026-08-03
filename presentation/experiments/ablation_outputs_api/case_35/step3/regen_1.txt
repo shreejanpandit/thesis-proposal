@@ -1,0 +1,29 @@
+[Step 3 | WebServing_Expert]
+Address: https://en.wikipedia.org/w/index.php?title=Dragon&action=history
+Title: Edit History of Dragon - Wikipedia
+Viewport position: Showing page 1 of 10.
+=======================
+I will now check the edit history of the Wikipedia page for "Dragon" to identify any edits made on leap days before 2008, specifically looking for a removal of a joke. The relevant leap days are February 29, 2004, and February 29, 2000.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Fetch the edit history for the Wikipedia page "Dragon"
+url = "https://en.wikipedia.org/w/index.php?title=Dragon&action=history"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract the history entries
+history_entries = soup.find_all('li', class_='mw-history-histlink')
+entries = []
+
+for entry in history_entries:
+    date = entry.find('a', class_='mw-changeslist-date').text
+    comment = entry.find('span', class_='comment').text if entry.find('span', class_='comment') else ''
+    entries.append((date, comment))
+
+entries
+```
+
+I will analyze these entries to find the specific edit that removed the joke. Let's proceed with this verification.

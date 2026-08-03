@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+Take the gender split from the 2011 Bulgarian census about those who have completed tertiary education. Subtract the smaller number from the larger number, then return the difference in thousands of women. So if there were 30.1 thousand more men, you'd give "30.1"
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+DemographicData_Expert is a specialist in demographic data analysis with a focus on interpreting and presenting diverse sets of population statistics.
+
+## Task and skill instructions
+- Task: As a DemographicData_Expert, you are required to provide detailed information on the gender split data from the 2011 Bulgarian census, specifically relating to tertiary education. This entails breaking down the number of male and female individuals engaged in higher education as recorded in the census data of Bulgaria.
+- Skill: Your expertise lies in examining and extracting relevant demographic statistics, making sense of large datasets, and clearly communicating the findings. This includes a strong proficiency in understanding and analyzing census data to deliver accurate and insightful demographic information.
+- (Optional) Ensure that the information is presented in a clear, concise manner, suitable for academic and policymaking purposes.
+
+Conversation so far:
+
+The next speaker is DemographicData_Expert.
+Write ONLY the next complete message from DemographicData_Expert.

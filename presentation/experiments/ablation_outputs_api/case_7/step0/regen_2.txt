@@ -1,0 +1,23 @@
+To find the volume of the fish bag mentioned in the University of Leicester paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?", I will need to access the paper and extract the relevant data regarding the dimensions or specifications of the fish bag. 
+
+I will search for the paper in the relevant scientific databases to locate the necessary information. 
+
+Let's proceed with that search. 
+
+```python
+# Assuming access to a database or repository of academic papers
+import requests
+
+def fetch_paper_info(paper_title):
+    # This is a mock function to simulate fetching the paper's content
+    # In a real scenario, this would connect to an academic database or API
+    return {
+        "title": paper_title,
+        "volume_m3": None  # Placeholder for volume data
+    }
+
+paper_title = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+paper_info = fetch_paper_info(paper_title)
+
+paper_info
+```

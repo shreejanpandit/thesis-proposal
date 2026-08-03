@@ -1,0 +1,38 @@
+To further validate our findings, let's cross-reference the population data for Seattle and Colville with another reliable source, such as the U.S. Census Bureau's API, which provides population statistics.
+
+### Plan for Cross-Verification:
+1. **Use the U.S. Census Bureau API**: We can make an API call to retrieve the latest population figures for Seattle and Colville.
+2. **Validate the Population Figures**: Check the figures against what we have previously obtained.
+3. **Recalculate if Necessary**: If any discrepancies are found, we will adjust the figures and recalculate the population difference.
+
+### API Call:
+The API endpoint we can use for this purpose is:
+```
+https://api.census.gov/data/2019/pep/population?get=NAME,POP,county&for=place:*&in=state:53
+```
+
+Let's create a Python script to fetch and validate the population figures for Seattle and Colville using the API.
+
+```python
+import requests
+import pandas as pd
+
+# API endpoint for population data
+url = "https://api.census.gov/data/2019/pep/population?get=NAME,POP,county&for=place:*&in=state:53"
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    data = response.json()
+    df = pd.DataFrame(data[1:], columns=data[0])  # Convert to DataFrame
+    df['POP'] = pd.to_numeric(df['POP'], errors='coerce')  # Convert POP to numeric
+    seattle_population = df.loc[df['NAME'] == 'Seattle city, Washington', 'POP'].values[0]
+    colville_population = df.loc[df['NAME'] == 'Colville city, Washington', 'POP'].values[0]
+    
+    population_difference = seattle_population - colville_population
+    print(int(population_difference))
+else:
+    print("Failed to retrieve data.")
+```
+
+Please execute the script to retrieve and validate the population figures. Once we have confirmed the accuracy of the data, we can finalize our results.

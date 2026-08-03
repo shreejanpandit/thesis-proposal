@@ -1,0 +1,14 @@
+It seems like the Python script couldn't find the downloaded video because the path was not correctly specified. Let's first ensure that we have the correct file path to the downloaded video.
+
+Let's download the video again and then update the script with the correct path to proceed with frame extraction.
+```bash
+!yt-dlp https://www.youtube.com/watch?v=L1vXCYZAYYM -P ./downloaded_videos/
+```
+
+Once the video is downloaded, please provide the file name or use `pwd` in a terminal to get the directory location where the video was saved. Then I will update the script accordingly and run it again.
+```python
+# Assuming the video is named 'video.mp4' after downloading, you would update:
+video_path = "./downloaded_videos/video.mp4"
+output_folder = "extracted_frames"
+extract_frames(video_path, output_folder)
+```

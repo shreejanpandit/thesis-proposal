@@ -1,0 +1,12 @@
+```python
+# filename: image_identification.py
+from functions import image_qa
+from PIL import Image
+
+# Load the image from the provided link or local path
+image_path = "path_to_the_image"  # Ensure to replace this with the correct image path
+image = Image.open(image_path)
+question = "What landmark is shown in the background of the image?"
+answer = image_qa(image, question)
+print(answer)
+```

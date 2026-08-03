@@ -1,0 +1,48 @@
+To determine your savings from getting annual passes versus daily tickets, we first need to know the current pricing structure for both options at the Philadelphia Museum of Art.
+
+1. **Daily Ticket Pricing**:
+   - Adult Daily Ticket: $25
+   - Student Daily Ticket: $14
+
+2. **Annual Pass Pricing**:
+   - Adult Annual Pass: $70
+   - Student Annual Pass: $40
+
+Now, let's calculate the total cost for daily tickets for 4 adults and 1 student visiting 5 times:
+
+- Daily Ticket Cost for Adults: 4 adults * $25 * 5 visits = $500
+- Daily Ticket Cost for Student: 1 student * $14 * 5 visits = $70
+- Total Daily Ticket Cost: $500 + $70 = $570
+
+Next, we'll calculate the cost of annual passes for the same group:
+
+- Annual Pass Cost for Adults: 4 adults * $70 = $280
+- Annual Pass Cost for Student: 1 student * $40 = $40
+- Total Annual Pass Cost: $280 + $40 = $320
+
+Now, let's compare the two totals to find the savings:
+
+```python
+# Define costs
+daily_ticket_adult = 25
+daily_ticket_student = 14
+annual_pass_adult = 70
+annual_pass_student = 40
+
+# Group sizes
+num_adults = 4
+num_students = 1
+visits = 5
+
+# Calculate daily ticket costs
+total_daily_cost = (num_adults * daily_ticket_adult * visits) + (num_students * daily_ticket_student * visits)
+
+# Calculate annual pass costs
+total_annual_cost = (num_adults * annual_pass_adult) + (num_students * annual_pass_student)
+
+# Calculate savings
+savings = total_daily_cost - total_annual_cost
+savings
+```
+
+Now, I will run this code to verify the calculations and provide you with the exact savings amount.

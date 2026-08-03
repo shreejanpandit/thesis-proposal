@@ -1,0 +1,26 @@
+To enhance our verification process, I will take a different approach and check the contributors to OpenCV 4.1.2 through the OpenCV GitHub repository API. This will provide us with more structured data about the contributors, allowing for a more thorough comparison with the names of former Chinese heads of government.
+
+### New Plan:
+1. Query the OpenCV GitHub API for contributors specifically related to version 4.1.2.
+2. Extract the full names of the contributors.
+3. Cross-reference these names with a comprehensive list of former Chinese heads of government to check for any possible matches or transliteration variations.
+
+### Python Code:
+Here’s the code to query the OpenCV GitHub repository API and fetch the contributors:
+
+```python
+# filename: fetch_opencv_contributors.py
+import requests
+
+# OpenCV GitHub API endpoint for contributors
+url = "https://api.github.com/repos/opencv/opencv/contributors?per_page=100"
+
+response = requests.get(url)
+contributors = response.json()
+
+# Output the names of the contributors
+for contributor in contributors:
+    print(contributor['login'])
+```
+
+I will execute this code to gather the contributors' names from the OpenCV repository directly. This should provide us with the necessary data to compare against the list of former Chinese heads of government accurately.

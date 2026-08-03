@@ -1,0 +1,56 @@
+To enhance our verification process, I will now check the revision history using a different approach by utilizing the MediaWiki action API to extract not just the revision count but also the details of the revisions. This will allow us to cross-verify the timestamps of each revision against the release date.
+
+Here's a new Python script that will fetch and list the timestamps of revisions for further analysis:
+
+```python
+import requests
+from datetime import datetime
+
+def get_revision_details(title, release_date):
+    url = "https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": title,
+        "rvprop": "timestamp|user|comment",
+        "rvlimit": "max"
+    }
+    
+    all_revisions = []
+    cont = True
+    while cont:
+        response = requests.get(url, params=params)
+        data = response.json()
+        
+        page = next(iter(data["query"]["pages"].values()))
+        revisions = page.get("revisions", [])
+        all_revisions.extend(revisions)
+        
+        if 'continue' in data:
+            params['rvcontinue'] = data['continue']['rvcontinue']
+        else:
+            cont = False
+    
+    release_datetime = datetime.strptime(release_date, "%Y-%m-%d")
+    
+    detailed_revisions = [
+        (revision["timestamp"], revision.get("user", "N/A"), revision.get("comment", "N/A"))
+        for revision in all_revisions
+        if datetime.strptime(revision["timestamp"], "%Y-%m-%dT%H:%M:%SZ") < release_datetime
+    ]
+    
+    return detailed_revisions
+
+title = "God of War (2018 video game)"
+release_date = "2018-04-20"
+revision_details = get_revision_details(title, release_date)
+
+# Output the revision details
+for timestamp, user, comment in revision_details:
+    print(f"Timestamp: {timestamp}, User: {user}, Comment: {comment}")
+
+print(f"Total revisions before the release month: {len(revision_details)}")
+```
+
+This script will now provide a detailed list of revisions including who made the revision and their comments, in addition to the total count. Let’s execute this to gather more comprehensive data.

@@ -1,0 +1,25 @@
+After analyzing both sources and finding no detailed descriptions or images indicating which animals have visible hands, we will proceed to use the `image_qa` function on any available images.
+
+Let's gather the relevant images from the ["#MetKids—Lunar New Year Festival 2015"](https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015) page and use the `image_qa` function to analyze them.
+
+To ensure we get accurate information, I will suggest collecting images of all twelve animals in their zodiac forms from this source or any other relevant links found during our search. The images should be clear enough for the image analysis tool to recognize the details such as hands if they are present.
+
+Next, let's execute a Python script using `image_qa` on these images to determine which of the twelve animals have visible hands.
+
+```python
+from functions import download_images, image_qa
+
+# Collect relevant images from the provided sources.
+url = "https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015"
+images = download_images(url)
+
+# Use image_qa function to analyze if there are visible hands in each image and count them.
+visible_hand_count = 0
+for img_url in images:
+    result = image_qa(img_url, question="Does this animal have a hand visible?")
+    if result['answer'] == 'Yes':
+        visible_hand_count += 1
+
+# Output the final count of animals with visible hands.
+print(f"Number of animals with a hand visible: {visible_hand_count}")
+```

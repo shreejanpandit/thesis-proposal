@@ -1,0 +1,20 @@
+It seems that there was an issue with the code execution due to incorrect code block formatting. Let's try again with the correct format.
+
+Here is the proper Python code block for execution:
+
+```python
+# filename: simplify_fractions.py
+from fractions import Fraction
+
+# Given fractions
+fractions = ["3/4", "1/4", "2/4", "5/35", "1/21", "30/5"]
+
+# Simplified fractions
+simplified_fractions = [str(Fraction(frac).limit_denominator()) for frac in fractions]
+
+# Join the fractions into a comma-separated list without spaces
+output = ",".join(simplified_fractions)
+print(output)
+```
+
+Please run the above code block to verify the final output.

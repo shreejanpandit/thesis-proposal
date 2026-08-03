@@ -1,0 +1,14 @@
+[Step 4 | Fashion_Vogue_Expert]
+The search result provides a link to the August 2021 issue of Vogue but does not directly show the cover image. Let's refine our search query to specifically look for images related to this cover.
+
+Here is an updated search query:
+
+```python
+from functions import perform_web_search
+
+query = "August 2021 Vogue cover image"
+results = perform_web_search(query, count=1)
+results
+```
+
+@Computer_terminal, could you please execute the above code?

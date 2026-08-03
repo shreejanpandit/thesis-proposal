@@ -1,0 +1,35 @@
+To expedite the verification process, I will utilize the API provided by the USGS Nonindigenous Aquatic Species database to programmatically retrieve the data regarding Amphiprion ocellaris. This will ensure that I gather all relevant nonnative sightings before 2020 efficiently.
+
+### Revised Verification Steps:
+1. **API Access:**
+   - Use the USGS Nonindigenous Aquatic Species API to query for records related to Amphiprion ocellaris.
+   - Specify the date range to filter for occurrences before 2020.
+
+2. **Data Extraction:**
+   - Extract the relevant zip codes directly from the API response.
+
+3. **Data Formatting:**
+   - Format the extracted zip codes into a comma-separated list for final output.
+
+### Sample API Query Code:
+```python
+import requests
+
+def get_nonnative_zip_codes():
+    species_id = "3243"  # Amphiprion ocellaris
+    url = f"https://nas.er.usgs.gov/queries/API/Species?SpeciesID={species_id}&StartDate=2000-01-01&EndDate=2019-12-31"
+    response = requests.get(url)
+    
+    if response.status_code == 200:
+        data = response.json()
+        zip_codes = {record['Location']['ZipCode'] for record in data['results'] if 'ZipCode' in record['Location']}
+        return ', '.join(zip_codes)
+    else:
+        return "Error retrieving data"
+
+zip_codes_output = get_nonnative_zip_codes()
+print(zip_codes_output)
+```
+
+### Next Steps:
+I will execute this API call to gather the necessary data and present the zip codes. This approach will be more reliable than manual verification, as it draws directly from the database. Please hold on while I run this code to obtain the updated results.

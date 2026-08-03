@@ -1,0 +1,14 @@
+To ensure we locate the correct paper, I will perform a broader search using a different academic database, Google Scholar, to find the University of Leicester paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" This will help us confirm the existence of the paper and gather relevant information regarding the volume of the fish bag.
+
+Let's use the `google_scholar_search` function to find this paper.
+
+```python
+from functions import google_scholar_search
+
+# Searching for the paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" on Google Scholar
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+results = google_scholar_search(query, max_results=1)
+print(results)
+```
+
+Computer_terminal, please execute the code above to locate the paper.

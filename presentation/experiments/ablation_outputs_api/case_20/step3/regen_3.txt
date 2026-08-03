@@ -1,0 +1,12 @@
+[Step 3 | WebServing_Expert]
+I have gathered the information needed to obtain a valid Wikimedia API token. The next step is to create the API token so that we can proceed with fetching the edit history of the Wikipedia page on Antidisestablishmentarianism. 
+
+Here’s how to create a personal API token:
+
+1. Go to the [Wikimedia API Portal](https://api.wikimedia.org/wiki/Managing_API_keys).
+2. Log in with your Wikimedia account.
+3. Select "Create key" and choose the "API token" key type.
+4. Complete the registration form with a unique name and description for your app.
+5. Submit the form to receive your client ID, client secret, and access token.
+
+Once you have the API token, please provide it so I can proceed with the API call to fetch the edit history. If you need assistance in creating the token, let me know.

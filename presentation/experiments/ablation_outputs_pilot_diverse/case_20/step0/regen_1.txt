@@ -1,0 +1,41 @@
+```python
+import requests
+
+# Define the API endpoint for Wikipedia's edit history
+url = "https://en.wikipedia.org/w/api.php"
+
+# Set parameters for the query
+params = {
+    "action": "query",
+    "titles": "Antidisestablishmentarianism",
+    "prop": "revisions",
+    "rvlimit": "max",
+    "rvprop": "timestamp",
+    "format": "json"
+}
+
+# Initialize a list to keep track of all edits
+edits = []
+
+# Loop to get all edits until June 2023
+while True:
+    response = requests.get(url, params=params)
+    data = response.json()
+    page = next(iter(data['query']['pages'].values()))
+    
+    if 'revisions' in page:
+        edits.extend(page['revisions'])
+        
+        # Check if we have reached the limit of edits or the desired date
+        if len(page['revisions']) < params['rvlimit'] or edits[-1]['timestamp'] < "2023-06-01T00:00:00Z":
+            break
+        
+        # Update the parameters to get the next batch of revisions
+        params['rvstartid'] = page['revisions'][-1]['revid']
+    else:
+        break
+
+# Count the total number of edits
+total_edits = len(edits)
+total_edits
+```

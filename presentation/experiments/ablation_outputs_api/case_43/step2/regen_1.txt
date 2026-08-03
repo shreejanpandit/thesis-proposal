@@ -1,0 +1,9 @@
+```sql
+-- Query to find the train with the maximum number of passengers on May 27, 2019
+SELECT ts.scheduled_arrival_time
+FROM passenger_data pd
+JOIN train_schedule ts ON pd.train_id = ts.train_id
+WHERE ts.arrival_date = '2019-05-27'
+ORDER BY pd.passengers DESC
+LIMIT 1;
+```

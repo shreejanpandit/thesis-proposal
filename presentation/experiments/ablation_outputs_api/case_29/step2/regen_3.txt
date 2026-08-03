@@ -1,0 +1,25 @@
+[Step 2 | WebServing_Expert]
+# Now, I will track the edit history of the Wikipedia page for the Principle of double effect to find the date when the picture of St. Thomas Aquinas was first added.
+
+# Accessing the page history
+page_history_url = "https://en.wikipedia.org/w/index.php?title=Principle_of_double_effect&action=history"
+page_history_url
+
+# I will proceed to extract the edit history from the provided URL to find the relevant date.
+import requests
+from bs4 import BeautifulSoup
+
+response = requests.get(page_history_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract the edit history entries
+edit_entries = soup.find_all('li', class_='mw-changeslist-line')
+edit_dates = []
+
+for entry in edit_entries:
+    date_tag = entry.find('a', class_='mw-changeslist-date')
+    if date_tag:
+        edit_dates.append(date_tag.text.strip())
+
+# Display the extracted edit dates for review
+edit_dates[:10]  # Showing first 10 dates for a quick check

@@ -1,0 +1,13 @@
+```python
+# Define a function to calculate the total number of wheels based on the Whyte notation
+def calculate_wheels(wheel_configurations):
+    total_wheels = 0
+    for config in wheel_configurations:
+        parts = list(map(int, config.split('-')))
+        total_wheels += sum(parts)
+    return total_wheels
+
+# Calculate total wheels for the identified steam locomotive configurations
+total_wheels = calculate_wheels(wheel_configurations)
+total_wheels
+```

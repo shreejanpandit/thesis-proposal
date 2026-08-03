@@ -1,0 +1,17 @@
+It seems that instead of a CSV file, we have encountered an HTML document at `nonindigenous_aquatic_species.csv`. This indicates that there was likely an issue with accessing or downloading the correct dataset. We need to verify the URL and ensure we are accessing the proper USGS Nonindigenous Aquatic Species database resource.
+
+Let's use Bing Search API to find the direct link to the specific CSV file containing nonindigenous crocodile data for Florida from 2000 through 2020.
+
+```python
+from search import bing_search
+
+# Query to find the correct URL of the dataset
+query = "USGS Nonindigenous Aquatic Species database nonindigenous crocodiles in Florida 2000-2020"
+results = bing_search(query)
+
+print("Search results for", query + ":")
+for i, result in enumerate(results):
+    print(f"{i+1}. {result}")
+```
+
+This will provide us with the correct URL to download the dataset.

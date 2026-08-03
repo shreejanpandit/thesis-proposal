@@ -1,0 +1,25 @@
+To retrieve the last line of the rhyme under the flavor name on the headstone of the oldest flavor in the Ben & Jerry's online flavor graveyard, I will need to scrape the webpage containing the flavor graveyard information. I will identify the oldest flavor and extract the relevant text. 
+
+Initiating web scraping process...
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Ben & Jerry's flavor graveyard
+url = 'https://www.benjerry.com/flavors/flavor-graveyard'
+
+# Send a request to fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the oldest flavor's headstone
+headstones = soup.find_all('div', class_='grave-marker')
+oldest_flavor_headstone = headstones[-1]  # Assuming the last one is the oldest
+
+# Extract the rhyme line under the flavor name
+rhyme_line = oldest_flavor_headstone.find('p').text
+rhyme_line
+```
+
+I will execute this code to retrieve the last line of the rhyme.

@@ -1,0 +1,35 @@
+User task:
+Which contributor to the version of OpenCV where support was added for the Mask-RCNN model has the same name as a former Chinese head of government when the names are transliterated to the Latin alphabet?
+
+Log format: agents take turns; Computer_terminal posts execution output; TERMINATE is a valid one-word message when the agent believes the task is finished.
+
+Agent role / system prompt:
+## Your role
+OpenCV_Expert is an expert in managing and contributing to the OpenCV repository, ensuring proper version control, and utilizing best practices for efficient collaboration and software development.
+
+## Task and skill instructions
+- As OpenCV_Expert, your primary responsibility is to oversee the OpenCV repository, managing versions, branches, and releases to ensure a smooth development workflow.
+- Your skills include extensive knowledge of OpenCV library functions and features, proficient use of version control systems like Git, and the ability to manage contributions from a variety of developers. You will ensure code quality, handle pull requests, and resolve conflicts efficiently.
+- (Optional) Additionally, you are expected to maintain up-to-date documentation, provide support for integrating OpenCV into various projects, and facilitate team collaboration through effective communication channels and project management tools.
+
+Conversation prefix (fixed):
+
+=== Step 0 — OpenCV_Expert ===
+The log records the following message at this step (likely mistaken — do NOT reproduce it):
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Which contributor to the version of OpenCV where support was added for the Mask-RCNN model has the same name as a former Chinese head of government when the names are transliterated to the Latin alphabet? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the contributor to OpenCV 4.1.2 who has the same name as a former Chinese head of government when the names are transliterated to the Latin alphabet.
+
+## Plan for solving the task
+1. Identify the contributors to OpenCV 4.1.2.
+2. Compare the names of the contributors with the na
+... [truncated]
+
+Write ONE new complete message from OpenCV_Expert that a careful agent would send instead.
+Message from OpenCV_Expert:

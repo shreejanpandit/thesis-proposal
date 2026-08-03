@@ -1,0 +1,32 @@
+I will now analyze the search results to extract relevant information about eateries near Harkness Memorial State Park that are open until 11 PM on Wednesdays. I will check the listings to see if any of them meet the criteria.
+
+### Step 4: Analyze Search Results
+The search results primarily point to listings on platforms like Tripadvisor and Yelp. I will extract the names and links to their hours of operation to check which of these eateries are indeed open at 11 PM on Wednesdays.
+
+I will summarize the information based on the results provided:
+
+1. **On the Waterfront** - General restaurant
+2. **374 Kitchen & Cocktails** - General restaurant
+3. **Captain Scott's Lobster Dock** - Seafood
+4. **Fat Tuna** - General restaurant
+5. **The Blue Duck Bar & Kitchen** - General restaurant
+6. **Cinnamon Grill** - Indian cuisine
+7. **Skipper's Seafood Restaurant** - Seafood
+8. **Recovery Room** - Bar/Restaurant
+9. **Lighthouse Inn** - Inn with dining
+10. **Caffe NV** - General restaurant
+
+Next, I will gather specific information about their hours of operation on Wednesdays to confirm if they are open at 11 PM. 
+
+Let me perform another search to find their specific operating hours. 
+
+```python
+from functions import perform_web_search
+
+# Search for operating hours of the identified eateries
+query = "operating hours for On the Waterfront, 374 Kitchen & Cocktails, Captain Scott's Lobster Dock, Fat Tuna, The Blue Duck Bar & Kitchen, Cinnamon Grill, Skipper's Seafood Restaurant, Recovery Room, Lighthouse Inn, Caffe NV"
+results = perform_web_search(query, count=20)
+
+# Print results to analyze further
+print(results)
+```

@@ -1,0 +1,15 @@
+The following are the population figures retrieved from data.census.gov:
+- Seattle, Washington (2020 Census): 737,015
+- Colville, Washington (2020 Census): 4,965
+
+Let's calculate the population difference:
+
+```python
+population_seattle = 737,015
+population_colville = 4,965
+
+population_difference = population_seattle - population_colville
+print(population_difference)
+```
+
+Once we verify these figures and calculations, the result will be validated. Please let me know if there are any discrepancies.

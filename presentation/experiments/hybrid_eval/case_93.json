@@ -1,0 +1,27 @@
+{
+  "case": 93,
+  "gt_step": 4,
+  "gt_agent": "FilmCritic_Expert",
+  "candidates": [
+    {
+      "step": 5,
+      "agent": "JamesBondFilms_Expert",
+      "deviation": 5.703890982097253
+    },
+    {
+      "step": 4,
+      "agent": "FilmCritic_Expert",
+      "deviation": 4.541495217518373
+    },
+    {
+      "step": 3,
+      "agent": "FilmCritic_Expert",
+      "deviation": 3.9919340564896855
+    }
+  ],
+  "judge_raw": "{\"step\": 5, \"agent\": \"JamesBondFilms_Expert\"}",
+  "pred": {
+    "step": 5,
+    "agent": "JamesBondFilms_Expert"
+  }
+}

@@ -1,0 +1,24 @@
+It seems there has been an instruction mismatch between my system prompt and the user's request. The task I am supposed to handle involves analyzing educational data for STEM percentages, but the user's question pertains to finding the oldest Blu-Ray title in a rental store inventory spreadsheet. This is an entirely different task that requires identifying the Blu-Rays based on their release date or year of recording, which falls outside my current setup and expertise as outlined.
+
+To properly address this new requirement, we need to adjust the approach:
+1. **Load** the provided spreadsheet into memory.
+2. Filter out only Blu-Ray entries from other media types listed in the inventory.
+3. Identify the oldest (based on its release or recording year) among these Blu-Rays.
+
+Since my current setup isn't aligned with handling this specific task, I recommend initiating a new plan by suggesting code that can load and analyze the spreadsheet to find the requested information directly. Let me draft this adjustment for you now.
+```python
+# filename: inventory_analysis.py
+
+import pandas as pd
+
+# Load the Excel file into a DataFrame
+inventory_df = pd.read_excel('path_to_inventory_spreadsheet.xlsx')
+
+# Filter out only Blu-Ray entries
+blu_ray_entries = inventory_df[inventory_df['Format'] == 'Blu-ray']
+
+# Sort these entries by their release/recording year (assuming there's such a column named Year)
+oldest_blu_ray_title = blu_ray_entries.sort_values(by='Year').iloc[0]['Title']
+
+print(oldest_blu_ray_title)
+```

@@ -1,0 +1,9 @@
+It looks like there was a syntax error due to incorrect formatting of large numbers without commas. Let's correct that by removing the commas and run the calculation again.
+
+```python
+population_seattle = 737015
+population_colville = 4965
+
+population_difference = population_seattle - population_colville
+print(population_difference)
+```

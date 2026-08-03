@@ -1,0 +1,27 @@
+To further validate the result, I will conduct a web search for any reviews or summaries of the video "Dinosaurs in VR - Narrated by Andy Serkis (360 VR | March 2018)" that mention the specific number stated after the dinosaurs appear. This will help corroborate the narration details without needing to re-watch the video. 
+
+### Verification Steps
+1. Perform a web search for reviews or summaries of the video.
+2. Look specifically for mentions of the number stated by the narrator after the dinosaurs are shown.
+3. Confirm if "65 million" is consistently reported in these external sources.
+
+Let's proceed with the web search to gather corroborative evidence.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search query
+search_query = "Dinosaurs in VR Andy Serkis March 2018 review summary number mentioned"
+url = f"https://www.google.com/search?q={search_query}"
+
+# Perform a simple web scrape to get the search results
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting titles and snippets
+results = soup.find_all('h3')
+summaries = [result.get_text() for result in results]
+
+print(summaries)
+```

@@ -1,0 +1,19 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL for Mercedes Sosa's Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Function to get the content of the Wikipedia page
+def get_wikipedia_text(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    return soup.get_text()
+
+# Retrieve the text content from the Wikipedia page
+wikipedia_text = get_wikipedia_text(url)
+
+# Output the retrieved text content to analyze the discography
+print(wikipedia_text)
+```

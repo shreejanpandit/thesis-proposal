@@ -1,0 +1,18 @@
+Currently, it appears that no eateries near Harkness Memorial State Park are open until 11 PM on Wednesdays. I will extend the search radius further into New London and East Lyme to see if there are any additional options that meet the criteria. 
+
+### Updated Plan:
+1. Search for eateries in New London and East Lyme that are open until at least 11 PM on Wednesdays.
+2. Filter the results to identify the closest eatery to Harkness Memorial State Park.
+
+Let's proceed with this updated search.
+
+```python
+# Searching for eateries in New London and East Lyme
+new_query = "eateries near New London CT open until 11 PM Wednesday"
+new_results = perform_web_search(new_query, count=20)
+
+# Print new results to analyze further
+print(new_results)
+``` 
+
+I will execute this search now to identify any potential eateries.

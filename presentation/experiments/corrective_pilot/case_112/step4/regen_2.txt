@@ -1,0 +1,9 @@
+Let's explore another reliable method to acquire the historical weather data for Chicago on New Year’s Eve. I suggest utilizing the National Oceanic and Atmospheric Administration (NOAA) Climate Data Online (CDO) service, which provides comprehensive historical weather data. 
+
+I will prepare a request to the NOAA CDO API to gather the relevant snowfall data for December 31 from 2014 to 2023. Here’s a brief outline of the steps I will take:
+
+1. Register for an API key on the NOAA CDO website if we don’t already have one.
+2. Use the API to fetch daily weather summaries for Chicago, filtering for New Year’s Eve dates within the specified range.
+3. Analyze the snowfall data from the API response to calculate the likelihood of snowfall on New Year’s Eve.
+
+Once I have access to the necessary API key, I will draft a request to fetch the data. If anyone has the API key or additional resources, please share them to expedite this process.

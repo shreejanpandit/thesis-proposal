@@ -1,0 +1,16 @@
+Based on the text content provided, it seems that the table header keyword approach did not work as expected. Let's manually inspect the structure of the Wikipedia page to find the correct section and extract the chinstrap penguin population data for 2018.
+
+Let's try a different scraping approach by specifying the exact table index.
+
+```python
+from functions import scrape_wikipedia_tables
+
+url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+table_index = 1  # Assuming the relevant table is the second one on the page
+
+# Scrape the Wikipedia table using the specified index
+scraped_data = scrape_wikipedia_tables(url, header_keyword=None, table_index=table_index)
+print(scraped_data)
+```
+
+Computer_terminal, please execute this corrected code block to retrieve the correct population data.

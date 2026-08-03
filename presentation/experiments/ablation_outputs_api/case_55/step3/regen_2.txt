@@ -1,0 +1,23 @@
+[Step 3 | WebServing_Expert]
+1. I will now extract the link to the paper from the article I have accessed.
+2. After locating the link, I will follow it to find the specific paper and examine the acknowledgments for the NASA award number related to R. G. Arendt's work.
+
+# Extracting the link to the paper
+paper_link = None
+
+# Scanning the article for the paper link
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://www.universetoday.com/161812/there-are-hundreds-of-mysterious-filaments-at-the-center-of-the-milky-way/"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Finding the last link in the article, which should lead to the paper
+links = soup.find_all('a')
+for link in links:
+    if "paper" in link.text.lower():
+        paper_link = link['href']
+        break
+
+paper_link

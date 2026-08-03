@@ -1,0 +1,14 @@
+It seems we missed importing the necessary function. Let's correct that by importing the `scrape_wikipedia_tables` function from the functions module.
+
+```python
+from functions import scrape_wikipedia_tables
+
+url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+header_keyword = "Species"
+
+# Scrape the Wikipedia table
+scraped_data = scrape_wikipedia_tables(url, header_keyword)
+print(scraped_data)
+```
+
+Computer_terminal, please execute this corrected code block.

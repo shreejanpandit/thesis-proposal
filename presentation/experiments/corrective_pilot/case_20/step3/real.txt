@@ -1,0 +1,17 @@
+To obtain a valid Wikimedia API token, follow these steps:
+
+1. **Log in to the Wikimedia API Portal**: If you don't have an account, create one.
+
+2. **Create a Key**:
+   - Navigate to the [API keys dashboard](https://api.wikimedia.org/wiki/Special:AppManagement).
+   - Select "Create key" and complete the registration form.
+
+3. **Choose the Key Type**:
+   - For a personal use API token, select the **API token** key type.
+   - For app credentials, select the app type, provide a redirect URL, and include a description of your app.
+
+4. **Get Your Credentials**:
+   - After submitting the form, you will receive a client ID, client secret, and access token.
+   - Store your access token securely, as you will not be able to access it again through the API Portal.
+
+Once you have obtained your API token, you can use it to authenticate your requests to the Wikimedia API.

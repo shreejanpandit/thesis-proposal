@@ -1,0 +1,36 @@
+Address: bing: how to obtain a valid Wikimedia API token
+Title: how to obtain a valid Wikimedia API token - Search
+Viewport position: Showing page 1 of 1.
+=======================
+A Bing search for 'how to obtain a valid Wikimedia API token' found 10 results:
+
+## Web Results
+1. [Managing API keys - API Portal - Wikimedia](https://api.wikimedia.org/wiki/Managing_API_keys)
+The API keys dashboard lets you create and manage OAuth 2.0 credentials for use with the Wikimedia API.. Create a key. To create an API key, select Create key, and complete the registration form.. Create app credentials. App credentials let you build an app to publish and share. Wikimedia API requests are rate limited based on client ID, so you should create one set of credentials per app.
+
+2. [Getting started with Wikimedia APIs - API Portal](https://api.wikimedia.org/wiki/Getting_started_with_Wikimedia_APIs)
+Select Create key, and select the Personal API token option. This token is tied to your account. It should only be used by you and should not be published or shared. Remember to store your token in a secure place, like a password manager. ... The Wikimedia API uses OAuth 2.0 for authentication and authorization. Create an API key to get started ...
+
+3. [Authentication - API Portal - Wikimedia](https://api.wikimedia.org/wiki/Authentication)
+Apps using the Wikimedia API should authenticate their requests using OAuth 2.0.This provides a secure process for accessing Wikimedia resources and applies an app-specific rate limit.For a streamlined experience for evaluation and prototyping, you can authenticate using a personal API token.. App authentication: OAuth 2.0 client credentials flow; User authentication: OAuth 2.0 authorization ...
+
+4. [dart - Wikimedia CSRF Token invalid - Stack Overflow](https://stackoverflow.com/questions/69480938/wikimedia-csrf-token-invalid)
+I am using the MediaWiki Action API, where I use the OAuth2 authorization flow to obtain a access token. For uploading a image, a CSRF Token is required. I get the token by making a post request to...
+
+5. [API:Tutorial - MediaWiki](https://www.mediawiki.org/wiki/API:Tutorial)
+The Action API is available for third-party developers, Wikimedia extension developers, and wiki site administrators. On the right sidebar of this page, there are many features that are supported by the API, grouped by category. ... You would need to obtain tokens via API:Tokens to proceed further. Resources. Use Special:APISandbox to ...
+
+6. [Wikidata : REST API/Authentication](https://www.wikidata.org/wiki/Wikidata:REST_API/Authentication)
+Here’s a quick overview of what you need to know to get authenticated and authorized when using the Wikibase REST API on Wikidata: Set up OAuth 2.0 for your API access on meta.wikimedia.org, Wikimedia's central OAuth service; Use your new credentials to start using the API; Learn how to properly interact with the Wikibase REST API when ...
+
+7. [Wikipedia API - Public APIs](https://publicapis.io/wikipedia-api)
+To use the MediaWiki API, you need to authenticate yourself by obtaining an API token. This token is used to identify your API requests and ensure that only authorized clients can access the API. To obtain an API token, you need to have an account on one of the Wikimedia projects.
+
+8. [Documentation/Getting started/Managing API keys - API Portal - Wikimedia](https://api.wikimedia.org/wiki/Documentation/Getting_started/Managing_API_keys)
+The Wikimedia Foundation, Inc is a nonprofit charitable organization dedicated to encouraging the growth, development and distribution of free, multilingual content, and to providing the full content of these wiki-based projects to the public free of charge.
+
+9. [How to set an authorization bearer token in Postman?](https://www.indiehackers.com/post/how-to-set-an-authorization-bearer-token-in-postman-0a0a2afef8)
+Step 1:Obtain the Bearer Token. To begin, acquire a valid bearer token that contains essential information such as user ID, permissions, and expiry details. ... Click on the "Send" button to validate the token with the API server. The server will decode the header, extract the token, validate it, and authenticate the request if the token is ...
+
+10. [API:REST API - MediaWiki](https://www.mediawiki.org/wiki/API:REST_API)
+Designed to provide long-term stability for developers, the MediaWiki REST API is versioned using a global version number in the API path (for example: /v1/).Following the principles of semantic versioning, the version is incremented when an endpoint is changed in a backwards-incompatible way, such as removing a response property or adding a required parameter.

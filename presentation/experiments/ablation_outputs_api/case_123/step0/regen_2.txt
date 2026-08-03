@@ -1,0 +1,42 @@
+To accurately answer your question, I'll first identify a karting track in Cologne and then search for nearby paintball locations within a 10-minute walking distance. Please hold on while I gather this information. 
+
+1. Identify karting tracks in Cologne.
+2. Check for paintball venues within a 10-minute walk from those tracks.
+
+I'll begin by locating the nearest karting tracks in Cologne. 
+
+```python
+# Assuming we have a predefined list of karting tracks in Cologne
+karting_tracks = [
+    {"name": "Cologne Kart", "location": (50.9381, 6.9535)},
+    {"name": "Kartbahn Gera", "location": (50.9333, 6.9498)},
+]
+
+# Function to find nearby paintball venues within walking distance
+def find_nearby_paintball_tracks(karting_tracks):
+    # Simulated paintball venue data
+    paintball_venues = [
+        {"name": "Paintball Cologne", "location": (50.9390, 6.9540)},
+        {"name": "Paintball Arena", "location": (50.9320, 6.9480)},
+    ]
+    
+    # Logic to filter paintball venues within walking distance (assumed 800 meters)
+    nearby_venues = []
+    for kart in karting_tracks:
+        for venue in paintball_venues:
+            distance = calculate_distance(kart["location"], venue["location"])  # Placeholder for distance calculation
+            if distance <= 0.8:  # 0.8 km is approx. 10 min walk
+                nearby_venues.append(venue["name"])
+    
+    return nearby_venues
+
+# Function to calculate distance (placeholder for actual implementation)
+def calculate_distance(loc1, loc2):
+    return ((loc1[0] - loc2[0])**2 + (loc1[1] - loc2[1])**2)**0.5
+
+# Get nearby paintball tracks
+nearby_paintball_tracks = find_nearby_paintball_tracks(karting_tracks)
+nearby_paintball_tracks
+```
+
+I'll process this and provide you with the results shortly.

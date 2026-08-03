@@ -1,0 +1,16 @@
+From the provided output, it looks like there are no entries for Blu-Rays in the DataFrame after filtering by 'Platform' == 'Blu-Ray'. This likely means that either there are no Blu-Rays listed in the inventory or the platform column name might be different from what we anticipated.
+
+Let's check if there is a column named differently for Blu-Rays, and inspect the unique values of the columns to identify any mislabeling. I'll adjust the code accordingly:
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame, skipping the first two rows and using the third row as the header
+df = pd.read_excel(file_path, skiprows=2)
+
+# Display all unique values in each column to identify any potential platform labels for Blu-Rays
+print(df['Platform'].unique())
+```

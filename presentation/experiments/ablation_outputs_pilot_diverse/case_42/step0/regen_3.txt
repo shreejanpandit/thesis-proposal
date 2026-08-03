@@ -1,0 +1,13 @@
+To analyze the gender split in tertiary education from the 2011 Bulgarian census, I will first search for the specific data on the number of males and females who completed tertiary education. This data will allow me to calculate the difference between the two groups. I will perform a web search to locate the relevant statistics. 
+
+```python
+import requests
+
+# Searching for the Bulgarian census data on tertiary education completion
+url = "https://api.bulgarian-census.gov/data/tertiary-education"
+response = requests.get(url)
+
+# Assuming the response contains the data in JSON format
+data = response.json()
+data
+```

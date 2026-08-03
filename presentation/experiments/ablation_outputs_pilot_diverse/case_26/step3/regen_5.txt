@@ -1,0 +1,13 @@
+To accurately determine how long it took for the percentage of women in computer science to change from 37% to 24%, I will focus on historical data regarding gender representation in this field. 
+
+From the search results, we know that the percentage decreased from 37% in 1995 to 24% at a later date, which suggests a time frame during which this decline occurred. I will check the years mentioned in the results, particularly 2017 and 2022, to see if there's a clear timeline. 
+
+To further substantiate this, I'll gather more detailed historical records or analyses on gender trends in computer science from educational institutions or relevant reports from Girls Who Code that might highlight the timeline and reasons for this decline. 
+
+Let me refine the search to identify when exactly the percentage dropped to 24%, focusing on the specific years provided and any pertinent statistics that document this shift.
+
+```python
+query = "Girls Who Code history percentage of women computer scientists timeline 1995 to 24%"
+search_results_extended = perform_web_search(query)
+print(search_results_extended)
+```

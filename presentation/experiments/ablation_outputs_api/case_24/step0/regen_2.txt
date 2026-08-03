@@ -1,0 +1,58 @@
+To determine the westernmost and easternmost universities attended by former United States Secretaries of Homeland Security prior to April 2019 (excluding acting secretaries), I will follow these steps:
+
+1. Compile a list of the secretaries and their respective universities.
+2. Identify the cities where these universities are located.
+3. Determine the geographical coordinates of these cities to identify which is westernmost and which is easternmost.
+4. Output the results as requested.
+
+Let's execute the plan by writing a Python script to retrieve and process this information.
+
+```python
+# filename: find_universities.py
+import geopy.distance
+
+# List of former secretaries of homeland security and their universities
+secretaries_universities = {
+    "Tom Ridge": "Penn State University",
+    "Michael Chertoff": "Harvard University",
+    "Janet Napolitano": "University of California, Berkeley",
+    "Jeh Johnson": "Morehouse College",
+    "Kirstjen Nielsen": "University of California, Los Angeles",
+}
+
+# Corresponding cities for the universities
+universities_cities = {
+    "Penn State University": "University Park, PA",
+    "Harvard University": "Cambridge, MA",
+    "University of California, Berkeley": "Berkeley, CA",
+    "Morehouse College": "Atlanta, GA",
+    "University of California, Los Angeles": "Los Angeles, CA",
+}
+
+# Function to get coordinates of cities
+def get_coordinates(city):
+    coordinates = {
+        "University Park, PA": (40.7982, -77.8582),
+        "Cambridge, MA": (42.3736, -71.1097),
+        "Berkeley, CA": (37.8715, -122.2730),
+        "Atlanta, GA": (33.7490, -84.3880),
+        "Los Angeles, CA": (34.0522, -118.2437),
+    }
+    return coordinates.get(city)
+
+# Determine westernmost and easternmost cities
+cities = list(universities_cities.values())
+coordinates = [get_coordinates(city) for city in cities]
+
+# Calculate the westernmost and easternmost
+westernmost = min(coordinates, key=lambda x: x[1])
+easternmost = max(coordinates, key=lambda x: x[1])
+
+westernmost_city = cities[coordinates.index(westernmost)]
+easternmost_city = cities[coordinates.index(easternmost)]
+
+# Output the result
+print(f"{westernmost_city}, {easternmost_city}")
+```
+
+I will run this code to find the westernmost and easternmost universities. Computer_terminal, please execute the script.

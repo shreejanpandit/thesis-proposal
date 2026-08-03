@@ -1,0 +1,19 @@
+```python
+# It seems there was an issue with the previous web search execution.
+# I will attempt a different method to access the book directly via a library database or DOI resolver.
+# Let's use the DOI resolver to access the book.
+
+import requests
+
+def access_book(doi):
+    url = f"https://doi.org/{doi}"
+    response = requests.get(url)
+    return response.text
+
+# Accessing the book using the DOI
+doi = "10.1353/book.24372"
+book_content = access_book(doi)
+
+# Output the result to see if we can find Chapter 2
+print(book_content)
+```

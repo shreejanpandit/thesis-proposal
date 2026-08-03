@@ -1,0 +1,27 @@
+{
+  "case": 76,
+  "gt_step": 5,
+  "gt_agent": "Validation_Expert",
+  "candidates": [
+    {
+      "step": 7,
+      "agent": "Validation_Expert",
+      "deviation": 3.608762412270885
+    },
+    {
+      "step": 9,
+      "agent": "Baseball_Expert",
+      "deviation": 3.3185305764931328
+    },
+    {
+      "step": 1,
+      "agent": "Validation_Expert",
+      "deviation": 3.144887162445164
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Validation_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "Validation_Expert"
+  }
+}

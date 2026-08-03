@@ -1,0 +1,31 @@
+# filename: population_difference.py
+```python
+import pandas as pd
+
+# Load the population data from the Census website
+url = "https://api.census.gov/data/2020/dec/decennial?get=P1_001N&for=county:*&in=state:53"
+data = pd.read_json(url)
+
+# Extract the relevant columns
+data.columns = ['Population', 'County', 'State']
+data['Population'] = pd.to_numeric(data['Population'])
+
+# Find the largest and smallest county seats by land area
+# Assuming the land area data is available in another dataset
+land_area_url = "https://api.census.gov/data/2020/dec/decennial?get=LandArea&for=county:*&in=state:53"
+land_area_data = pd.read_json(land_area_url)
+land_area_data.columns = ['LandArea', 'County', 'State']
+land_area_data['LandArea'] = pd.to_numeric(land_area_data['LandArea'])
+
+# Merge the two datasets
+merged_data = pd.merge(data, land_area_data, on=['County', 'State'])
+
+# Identify the largest and smallest county seats
+largest_county_seat = merged_data.loc[merged_data['LandArea'].idxmax()]
+smallest_county_seat = merged_data.loc[merged_data['LandArea'].idxmin()]
+
+# Calculate the population difference
+population_difference = largest_county_seat['Population'] - smallest_county_seat['Population']
+
+print(int(population_difference))
+```

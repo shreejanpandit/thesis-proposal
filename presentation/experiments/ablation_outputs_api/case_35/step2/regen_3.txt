@@ -1,0 +1,25 @@
+[Step 2 | WebServing_Expert]
+To verify the specific edit that removed the joke from the Wikipedia page for "Dragon" on a leap day before 2008, I will search the edit history directly on Wikipedia. 
+
+## Plan for verification
+1. Access the edit history of the Wikipedia page for "Dragon".
+2. Filter the edits to find those made on leap days prior to 2008 (specifically February 29, 2004, and February 29, 2000).
+3. Check each edit for any removal of a joke and extract the exact phrase that was removed.
+
+## Execution
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_wikipedia_edit_history(page_title):
+    url = f"https://en.wikipedia.org/w/index.php?title={page_title}&action=history"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    return soup.find_all('li')
+
+edit_history = fetch_wikipedia_edit_history("Dragon")
+edit_history
+```
+
+## Next Steps
+I will execute the above code to retrieve the edit history of the "Dragon" page and analyze it for any relevant edits made on leap days prior to 2008.

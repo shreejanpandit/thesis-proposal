@@ -1,0 +1,11 @@
+Based on the documentation provided, a personal API token can be created without needing approval. To do this, I'll follow these steps:
+
+1. Go to Special:AppManagement at https://meta.wikimedia.org/wiki/Special:AppManagement.
+2. Click "Create key".
+3. Select "API token" as the key type.
+4. Fill in a unique name and description for identification purposes.
+5. Submit the form and store the generated access token securely.
+
+After obtaining this personal API token, I'll proceed to modify and run the provided Python code using this new valid token instead of 'YOUR_ACCESS_TOKEN'. 
+
+Once the token is obtained, let's move forward with executing the updated script with proper authentication credentials.

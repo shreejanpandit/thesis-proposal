@@ -1,0 +1,14 @@
+Now, we have sample data files created as instructed previously. Let's proceed by loading these CSVs and finding out which train carried the most passengers on May 27, 2019.
+
+```python
+# filename: analyze_passenger_data.py
+import pandas as pd
+
+# Load passenger data
+df_passenger_data = pd.read_csv('passenger_data_may_27_2019.csv')
+
+# Identify train ID with the most passengers on May 27, 2019
+train_with_most_passengers = df_passenger_data.loc[df_passenger_data['passengers'].idxmax()]['train_id']
+
+print(train_with_most_passengers)
+```

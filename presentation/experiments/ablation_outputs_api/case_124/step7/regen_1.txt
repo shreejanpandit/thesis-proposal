@@ -1,0 +1,26 @@
+To proceed with the validation process, I need to extract the joining years of the management team members from the search results provided. I will review the available resources to compile a list of names along with their respective joining years. Once I have this information, I can then verify which members joined Fubo during the year of the IPO, which is 2020.
+
+Let's extract the relevant joining years from the results. I will focus on the first few search results that seem to contain information about the management team.
+
+## Plan
+1. Review the first few search results for details on the joining years of Fubo's Management Team.
+2. Compile a list of names and their joining years.
+3. Identify members who joined in 2020.
+
+## Action
+I'll create a summary of the relevant information extracted from the sources to analyze the joining years.
+
+```python
+# Extracting relevant details from the results
+management_info = {
+    "DiGioia": 2016,
+    "Renard": 2016,
+    # Other members will be added after reviewing more results
+}
+
+# Identifying members who joined in 2020
+ipo_year = 2020
+members_joined_in_2020 = [name for name, year in management_info.items() if year == ipo_year]
+
+print("Members of Fubo's Management Team who joined in 2020:", members_joined_in_2020)
+```

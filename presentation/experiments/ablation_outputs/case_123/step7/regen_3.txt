@@ -1,0 +1,10 @@
+It appears there was an error with the Google Maps API key. Please ensure that you have entered a valid and active API key. Additionally, make sure the billing has been set up for your project in the Google Cloud Console to avoid any issues related to insufficient privileges or rate limits.
+
+If you don't already have a valid API key, we need to obtain one from the [Google Cloud Console](https://console.cloud.google.com/). Here are the steps:
+
+1. Go to the Google Cloud Platform website and sign in with your Google account.
+2. Navigate to the "APIs & Services" dashboard.
+3. Enable the Geocoding API for your project if it hasn't been enabled yet.
+4. Generate an API key from the "Credentials" section.
+
+Once you have a valid API key, please provide it so we can proceed with geocoding and distance calculations.

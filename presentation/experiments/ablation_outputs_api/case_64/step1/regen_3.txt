@@ -1,0 +1,6 @@
+```python
+# Since the previous searches did not yield the necessary information, I will conduct a new search focused on the author's military affiliation. 
+search_query = "author of book in Whitney Museum accession number 2022.128 military unit joined 1813"
+results = perform_web_search(search_query)
+print(results)
+```

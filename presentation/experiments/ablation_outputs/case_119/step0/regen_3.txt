@@ -1,0 +1,30 @@
+This task seems to require geographical data and proximity analysis rather than direct application of geometric principles or calculations. I'll collaborate with my team members who specialize in other areas to find a solution. Let's proceed by planning how we can identify gyms near the Mothman Museum using available resources like maps or databases, since Geometry_Expert does not have access to this information directly.
+
+@Computer_terminal: Could you use an API or web scraping technique to gather a list of gyms (excluding gymnastics centers) within 5 miles radius of the Mothman Museum in West Virginia? Please include their addresses and distances from the museum. If an API is needed, consider one like Google Places API which requires API key activation beforehand for location-based searches.
+
+```python
+# filename: gym_search.py
+import requests
+
+api_key = 'your_api_key_here'
+url_base = 'https://maps.googleapis.com/maps/api/place/textsearch/json'
+
+query = 'gyms near Mothman Museum West Virginia'
+radius = 5 * 1609.34 # convert miles to meters for API input
+
+params = {
+    'query': query,
+    'location': 'Mothman Museum, Point Pleasant, WV',
+    'radius': radius,
+    'key': api_key
+}
+
+response = requests.get(url_base, params=params)
+places_data = response.json()
+for place in places_data['results']:
+    if not any(keyword in place['name'].lower() for keyword in ['gymnastics']):
+        print(f'Name: {place["name"]}, Address: {place["formatted_address"]}')
+```
+
+Please replace `'your_api_key_here'` with your actual Google Places API key and ensure it has the necessary permissions to perform text search requests. Then execute the script for us.
+TERMINATE

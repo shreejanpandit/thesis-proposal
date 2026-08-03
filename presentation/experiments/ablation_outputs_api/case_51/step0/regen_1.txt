@@ -1,0 +1,32 @@
+I will first extract the names of the two most commonly used chemicals from the specified paper regarding SPFMV and SPCSV. After identifying these chemicals, I will look up their corresponding EC numbers and return them in alphabetical order, formatted as a semicolon-separated string.
+
+Here’s the plan:
+1. Search for the paper on SPFMV and SPCSV published in 2016.
+2. Identify the two most commonly used chemicals for virus testing mentioned in the paper.
+3. Retrieve the EC numbers for these chemicals.
+4. Format the EC numbers in alphabetical order and as a semicolon-separated string.
+
+Let's proceed with executing a code snippet to fetch the necessary data. I will use Python's web scraping capabilities to extract information from the paper.
+
+```python
+# filename: fetch_chemicals.py
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the paper (assumed, please replace with the actual URL)
+url = "http://example.com/paper_about_SPFMV_SPCSV_2016"
+
+# Function to extract chemicals
+def extract_chemicals(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    # Assuming the chemicals are listed in a specific section of the paper
+    chemicals_section = soup.find("div", class_="chemicals")
+    chemicals = [chem.text.strip() for chem in chemicals_section.find_all("li")]
+    return chemicals
+
+chemicals = extract_chemicals(url)
+print(chemicals)
+```
+
+This code will fetch the chemicals from the paper. After retrieving the list, I will proceed to find their EC numbers. Let's run this code.

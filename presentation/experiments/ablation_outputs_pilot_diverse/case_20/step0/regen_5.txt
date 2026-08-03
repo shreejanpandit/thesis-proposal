@@ -1,0 +1,31 @@
+```python
+import requests
+
+# Define the Wikipedia API endpoint for the Antidisestablishmentarianism page
+url = "https://en.wikipedia.org/w/api.php"
+
+# Parameters for the API request to get the edit history
+params = {
+    "action": "query",
+    "titles": "Antidisestablishmentarianism",
+    "prop": "revisions",
+    "rvprop": "timestamp",
+    "rvlimit": "max",
+    "format": "json"
+}
+
+# Function to get the number of edits
+def get_edit_count():
+    response = requests.get(url, params=params)
+    data = response.json()
+    pages = data['query']['pages']
+    
+    for page_id, page_info in pages.items():
+        if 'revisions' in page_info:
+            return len(page_info['revisions'])
+    return 0
+
+# Execute the function and store the result
+edit_count = get_edit_count()
+edit_count
+```

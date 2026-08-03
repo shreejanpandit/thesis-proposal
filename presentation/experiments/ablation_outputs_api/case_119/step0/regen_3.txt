@@ -1,0 +1,53 @@
+To determine the gyms within a 5-mile driving radius of the Mothman Museum in West Virginia, I will need to follow these steps:
+
+1. **Identify the coordinates** of the Mothman Museum.
+2. **Gather a list of gyms** in West Virginia with their respective coordinates.
+3. **Calculate the distance** from the Mothman Museum to each gym.
+4. **Filter** the gyms to include only those within a 5-mile radius.
+
+I will proceed to create a plan for implementing this. To start, I'll need the geographic coordinates of the Mothman Museum and a list of gyms in West Virginia. For the sake of this example, I will assume the coordinates of the Mothman Museum are approximately (38.4203, -82.1774).
+
+Next, I will use the Haversine formula to calculate the distances. Let’s begin by gathering a sample list of gyms and their coordinates.
+
+I will create a Python script that encapsulates this logic. Here’s the code:
+
+```python
+# filename: find_nearby_gyms.py
+
+import math
+
+def haversine(coord1, coord2):
+    R = 3956  # Earth radius in miles
+    lat1, lon1 = coord1
+    lat2, lon2 = coord2
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = math.sin(dlat / 2)**2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2)**2
+    c = 2 * math.asin(math.sqrt(a))
+    return R * c
+
+# Coordinates of the Mothman Museum
+mothman_coord = (38.4203, -82.1774)
+
+# Sample list of gyms (Name, (latitude, longitude))
+gyms = [
+    ("Gym A", (38.4300, -82.1800)),
+    ("Gym B", (38.4100, -82.1700)),
+    ("Gym C", (38.5000, -82.2000)),
+    # Add more gyms with their coordinates here
+]
+
+# Find gyms within 5 miles
+nearby_gyms = []
+for gym in gyms:
+    gym_name, gym_coord = gym
+    distance = haversine(mothman_coord, gym_coord)
+    if distance <= 5:
+        nearby_gyms.append(gym_name)
+
+print("Gyms within 5 miles of the Mothman Museum:", nearby_gyms)
+```
+
+This code defines a function to calculate distances and then checks which gyms are within a 5-mile radius. I will run this code now to find the nearby gyms. 
+
+Computer_terminal, please execute the script.

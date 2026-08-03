@@ -1,0 +1,12 @@
+Great! The unique wheel configurations extracted from the Excel file are: 
+```
+['0-4-0' '4-4-0' '2-6-0' '2-8-0' '2-6-4' '2-8-4' 'NW2' 'F3' 'PA' 'GP15' 'GP30' 'RDC' 'Brill' 'PCC' 'Handcar']
+```
+
+Let's segregate the steam locomotive configurations (Whyte notation) from the others and calculate the total number of wheels for each steam locomotive configuration. The Whyte notation can be identified by patterns like '0-4-0', '4-4-0', etc.
+
+We will then sum up the wheels for all identified steam locomotives.
+
+The Whyte notation follows the pattern: `Leading-Wheels - Driving-Wheels - Trailing-Wheels`.
+
+Let's write the code to perform this task.

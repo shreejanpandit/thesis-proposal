@@ -1,0 +1,16 @@
+Next, I will execute a web search to find additional sources or images related to the 2015 Metropolitan Museum of Art exhibition that specifically feature the twelve animals of the Chinese zodiac. This will help gather more information about the visibility of hands in the representations of each animal. I will adjust the search query to focus on images and detailed descriptions of the animals in the exhibition.
+
+Here is the updated search code to perform:
+
+```python
+from functions import perform_web_search
+
+query = "2015 Metropolitan Museum of Art Year of the Goat zodiac animals images"
+results = perform_web_search(query, count=10)
+
+# Display the search results to identify relevant sources with images or descriptions
+for result in results:
+    print(result['name'], result['url'], result['snippet'])
+``` 
+
+Let me execute this code to gather more detailed information and images.

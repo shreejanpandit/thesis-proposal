@@ -1,0 +1,23 @@
+I will conduct a web search for the University of Leicester paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" to locate the specific volume of the fish bag mentioned in the study. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the search query
+search_query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet University of Leicester PDF"
+
+# Perform a search using a search engine
+search_url = f"https://www.google.com/search?q={search_query}"
+response = requests.get(search_url)
+
+# Parse the search results
+soup = BeautifulSoup(response.text, 'html.parser')
+links = soup.find_all('a')
+
+# Extract URLs from the search results
+urls = [link['href'] for link in links if 'url' in link['href']]
+
+# Output the first few URLs found
+urls[:5]
+```

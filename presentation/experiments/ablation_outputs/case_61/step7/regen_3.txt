@@ -1,0 +1,19 @@
+It seems that the C++ code section wasn't found as expected in the HTML structure, likely due to a change or difference in the webpage's layout.
+
+Let’s try an alternative approach by directly specifying the section of the source code we want:
+
+```python
+import requests
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+cpp_code_start = response.text.find('```cpp')
+cpp_code_end = response.text.find('```', cpp_code_start + 4) # Find the end of first ```cpp block
+cpp_code = response.text[cpp_code_start:cpp_code_end+3] 
+
+# Save the C++ code to a file
+with open('quicksort.cpp', 'w') as file:
+    file.write(cpp_code)
+
+print("C++ code fetched and saved to quicksort.cpp")
+```

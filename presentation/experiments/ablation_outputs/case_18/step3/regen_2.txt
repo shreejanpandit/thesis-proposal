@@ -1,0 +1,26 @@
+[Step 3 | Python_Expert]
+From the search results provided by Literature_Expert, let's use the first URL to extract and analyze the poem text directly in Python. Here's how I will proceed:
+
+1. Retrieve the poem text from the identified URL.
+2. Parse the HTML content to isolate the poem text.
+3. Analyze the stanza structure to identify the stanza number with indented lines.
+
+Let's fetch and parse the poem text now:
+
+```python
+# filename: retrieve_poem_text.py
+
+from functions import perform_web_search, get_html_content, extract_poem_from_html
+
+query = "Father Son and Holy Ghost poem by Audre Lorde full text"
+results = perform_web_search(query)
+url = results[0]['url']
+html_content = get_html_content(url)
+
+# Extract the poem from the HTML content
+poem_text = extract_poem_from_html(html_content)
+
+print(poem_text)
+```
+
+Computer_terminal, please execute this script to retrieve and print the text of the poem "Father Son and Holy Ghost" by Audre Lorde.

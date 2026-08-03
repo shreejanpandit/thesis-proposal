@@ -1,0 +1,24 @@
+## Plan
+1. Load the CSV file containing the vendor data.
+2. Calculate the revenue-to-rent ratio for each vendor.
+3. Identify the vendor with the lowest revenue-to-rent ratio.
+4. Extract and return the "type" column for that vendor.
+
+I will proceed to implement this plan using Python and the pandas library.
+
+```python
+# filename: analyze_vendors.py
+import pandas as pd
+
+# Load the dataset
+data = pd.read_csv('vendors.csv')
+
+# Calculate revenue to rent ratio
+data['revenue_to_rent'] = data['monthly_revenue'] / data['rent']
+
+# Identify the vendor with the least revenue relative to rent
+least_profitable_vendor = data.loc[data['revenue_to_rent'].idxmin()]
+
+# Output the type of the least profitable vendor
+print(least_profitable_vendor['type'])
+```

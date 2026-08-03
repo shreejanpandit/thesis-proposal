@@ -1,0 +1,26 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+It is 1999. Before you party like it is 1999, please assist me in settling a bet.
+
+Fiona Apple and Paula Cole released albums prior to 1999. Of these albums, which didn't receive a letter grade from Robert Christgau? Provide your answer as a comma delimited list of album titles, sorted alphabetically. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the albums released by Fiona Apple and Paula Cole before 1999 that did not receive a letter grade from Robert Christgau. Provide the list of these albums in a comma-delimited format, sorted alphabetically.
+
+## Plan for solving the task
+1. List all albums released by Fiona Apple and Paula Cole before 1999.
+2. Check Robert Christgau's reviews for these albums to see if they received a letter grade.
+3. Filter out the albums that did not receive a letter grade.
+4. Sort the remaining albums alphabetically.
+5. Provide the list in a comma-delimited format.
+
+## Output format
+A comma-delimited list of album titles, sorted alphabetically.
+
+## Constraints and conditions for completion
+- Only include albums released before 1999.
+- Only include albums that did not receive a letter grade from Robert Christgau.
+- The list should be sorted alphabetically. 

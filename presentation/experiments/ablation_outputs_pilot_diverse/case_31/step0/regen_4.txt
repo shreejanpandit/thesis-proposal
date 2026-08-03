@@ -1,0 +1,18 @@
+I will search the OpenCV GitHub repository commit history for the version where support for the Mask-RCNN model was added and identify the contributors. This will help us find the contributor with a name that matches a former Chinese head of government when transliterated. 
+
+```python
+import requests
+
+def fetch_opencv_commits(repo_url, version):
+    commits_url = f"{repo_url}/commits/{version}"
+    response = requests.get(commits_url)
+    return response.json()
+
+opencv_repo_url = "https://api.github.com/repos/opencv/opencv"
+mask_rcnn_version = "4.5.0"  # Example version, please replace with the actual version if needed
+commits = fetch_opencv_commits(opencv_repo_url, mask_rcnn_version)
+
+# Displaying commit information to analyze contributors
+for commit in commits:
+    print(commit['commit']['author']['name'], commit['commit']['author']['email'])
+```

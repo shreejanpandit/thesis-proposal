@@ -1,0 +1,11 @@
+After searching, I found that the CanFam 3.1 assembly of the dog genome was considered highly relevant and up-to-date as of May 2020. This assembly includes extensive improvements over previous versions, including better representation of genetic variation across different breeds.
+
+The main repository for this data is Ensembl Genomes (https://ensembl.org/canis_familiaris/Info/Index).
+
+For direct access to the relevant files:
+- The primary chromosome sequence and scaffold information can be found at: https://www.ensembl.org/canis_familiaris/Info/Index
+- Specific FTP links for downloading the genome sequences, annotations, etc., are available here: ftp://ftp.ensembl.org/pub/release-100/fasta/canis_familiaris/dna/
+
+Please note that the version "release-100" corresponds to data from around May 2020. If you need specific files or more detailed information, let me know.
+
+Next step would be verification by Verification_Expert.

@@ -1,0 +1,28 @@
+To answer the user's question about nonindigenous crocodiles found in Florida between 2000 and 2020, I will follow these steps:
+1. Query the USGS Nonindigenous Aquatic Species database for relevant records.
+2. Filter the retrieved data to include only entries related to crocodiles that are not native to Florida within the specified time frame (year 2000 through 2020).
+3. Count how many such non-indigenous crocodile occurrences there are in total.
+
+Since I don't have direct access to execute database queries, I'll assume we will proceed with a dataset provided or obtained from the user containing relevant entries. Let's start by requesting the CSV file that contains the required data if it isn't already available.
+Let me know how you'd like to proceed with obtaining this data set first before moving forward with analysis steps. If a suitable file has already been downloaded, please share it so I can begin processing its contents accordingly.
+
+Since we need to move ahead with the actual dataset for further actions, let's assume that a CSV file named `usgs_nas_data.csv` is provided and proceed directly to loading and analyzing this data:
+
+```python
+import pandas as pd
+
+# Load the USGS Nonindigenous Aquatic Species database entries.
+nas_df = pd.read_csv('usgs_nas_data.csv')
+
+# Filter records for non-indigenous crocodiles in Florida from year 2000 through 2020.
+crocodile_species = 'Crocodylus'
+native_states = ['FL']
+years_range = range(2000, 2021)
+
+filtered_records = nas_df[(nas_df['commonName'].str.contains(crocodile_species)) &
+                          (~nas_df['state'].isin(native_states)) &
+                          (nas_df['year'].isin(years_range))]
+non_indigenous_crocodiles_count = filtered_records.shape[0]
+
+print(f"The number of nonindigenous crocodiles found in Florida from the year 2000 through 2020 is: {non_indigenous_crocodiles_count}")
+```

@@ -1,0 +1,16 @@
+## Plan for solving the task
+Now that we have identified the landmark, the next step is to find the height of this landmark in yards. I will perform a web search to find reliable sources that specify the height of the identified landmark.
+
+## Execution
+I will use the `perform_web_search` function with a query related to the height of the identified landmark. Here is the search query I'll use:
+
+```python
+from functions import perform_web_search
+
+landmark_name = "name_of_identified_landmark"  # Replace with the actual name of the landmark
+query = f"height of {landmark_name} in yards"
+results = perform_web_search(query, count=1)
+results
+```
+
+Let's request the Computer_terminal to execute this search.

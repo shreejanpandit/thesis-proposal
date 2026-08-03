@@ -1,0 +1,12 @@
+Based on the refined search results, it appears that we still did not find a specific book that contains recommendations of the Frontier Restaurant by two James Beard Award winners. Therefore, I will now search for any known books authored by James Beard Award winners that might cover New Mexican cuisine or specifically mention recommendations in Albuquerque. 
+
+Let's execute a new search to identify books authored by James Beard Award winners that might contain relevant information.
+
+```python
+from functions import perform_web_search
+
+query = "books by James Beard Award winners New Mexican cuisine"
+results = perform_web_search(query)
+
+results
+```

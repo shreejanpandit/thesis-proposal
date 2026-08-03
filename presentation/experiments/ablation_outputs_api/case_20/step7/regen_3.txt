@@ -1,0 +1,17 @@
+[Step 7 | WebServing_Expert]
+It appears that the error "mwoauth-invalid-authorization" indicates that the access token being used is invalid. Please ensure that the token you obtained is correctly copied and formatted in the code.
+
+1. **Verify the Token**: Double-check that the token used in the code matches the one provided to you during the API key creation process.
+
+2. **Update the Code**: Replace the placeholder `'YOUR_ACCESS_TOKEN'` in the code with the valid access token. 
+
+3. **Re-run the Code**: After updating the token, execute the code again to fetch the edit history of the Wikipedia page.
+
+Once you have the updated token and the code executed successfully, please share the output for verification.
+
+Here is the relevant part of the code to update:
+```python
+token = 'YOUR_ACCESS_TOKEN'  # Replace this with your actual API token
+```
+
+Please proceed with these steps and let me know the results.

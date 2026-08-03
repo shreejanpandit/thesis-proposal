@@ -1,0 +1,37 @@
+To proceed with identifying the specific number mentioned by the narrator directly after the dinosaurs are shown, I will first need to locate the YouTube 360 VR video from March 2018 narrated by the voice actor of Gollum. I will utilize the YouTube Data API to search for videos matching these criteria. 
+
+Here is the plan:
+
+1. Use the YouTube Data API to search for videos uploaded in March 2018.
+2. Filter results to find the 360 VR video with Gollum's voice.
+3. Once the video is identified, I will watch it to find the moment when dinosaurs are first shown.
+4. After locating that moment, I will listen closely to the narration for the specific number mentioned.
+
+I will now implement the first step by querying the YouTube Data API.
+
+```python
+import requests
+
+# YouTube Data API key and endpoint
+API_KEY = 'YOUR_API_KEY'
+SEARCH_URL = 'https://www.googleapis.com/youtube/v3/search'
+
+# Parameters for the API request
+params = {
+    'part': 'snippet',
+    'q': '360 VR Gollum dinosaurs',
+    'type': 'video',
+    'publishedAfter': '2018-03-01T00:00:00Z',
+    'publishedBefore': '2018-03-31T23:59:59Z',
+    'key': API_KEY
+}
+
+# Make the API request
+response = requests.get(SEARCH_URL, params=params)
+video_data = response.json()
+
+# Display the result
+video_data
+```
+
+Once I have the video ID, I will proceed to watch and listen for the number mentioned.

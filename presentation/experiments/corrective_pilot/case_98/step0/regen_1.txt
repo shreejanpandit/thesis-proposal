@@ -1,0 +1,9 @@
+To maximize your odds of winning the grand prize, you should choose ball number 2. 
+
+Here's the reasoning: 
+
+- If piston 1 ejects, ball 2 is released (you win).
+- If piston 2 ejects, ball 2 remains, but ball 1 is released (you win).
+- If piston 3 ejects, ball 2 is preserved and moves to position 1 (you win).
+
+Ball 2 has the highest probability of being ejected across all piston actions, maximizing your chances of winning.

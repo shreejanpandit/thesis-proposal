@@ -1,0 +1,10 @@
+To begin, I will search the USGS historical records of species sightings for the American Alligator, focusing on its first documented appearance west of Texas (not including Texas).
+
+I will perform a web search to see if there is any available information from USGS or other reliable sources.
+
+Let's start with the search query:
+```python
+perform_web_search("first sighting of American Alligator west of Texas USGS")
+```
+
+Computer_terminal, please run the above search query.

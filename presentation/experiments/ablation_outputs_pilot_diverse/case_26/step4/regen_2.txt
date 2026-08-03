@@ -1,0 +1,18 @@
+To further validate the timeline of the decline in the percentage of women computer scientists, I will cross-reference the information with additional credible sources, specifically looking for academic articles or reports that discuss trends in women's representation in computer science over the decades. This will help ensure that the data we have is not only accurate but also contextualized within broader historical trends.
+
+I will search for scholarly articles or reports that analyze the gender gap in computer science, focusing on the time frame from 1995 to the present. 
+
+Let's execute a new search with the following query:
+```
+"gender gap women computer science trends 1995 to 2022"
+```
+
+I'll use the `perform_web_search` function again to gather more data and confirm the years of change.
+
+```python
+from functions import perform_web_search
+
+query = "gender gap women computer science trends 1995 to 2022"
+search_results = perform_web_search(query)
+print(search_results)
+```

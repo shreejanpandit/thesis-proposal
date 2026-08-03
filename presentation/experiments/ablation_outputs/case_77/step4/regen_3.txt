@@ -1,0 +1,41 @@
+Now that we have successfully downloaded the video, I will proceed with extracting frames using the provided Python script. Before running the extraction script, we need to update the `video_path` variable with the correct path to the downloaded video file.
+
+Let's modify and run the frame extraction code:
+
+```python
+import cv2
+import os
+
+def extract_frames(video_path, output_folder, interval=1):
+    if not os.path.exists(output_folder):
+        os.makedirs(output_folder)
+    
+    cap = cv2.VideoCapture(video_path)
+    
+    if not cap.isOpened():
+        print(f"Error: Cannot open video file at {video_path}")
+        return
+    
+    frame_count = 0
+    saved_count = 0
+    while True:
+        ret, frame = cap.read()
+        
+        if not ret:
+            break
+        
+        if frame_count % interval == 0:
+            frame_filename = f"{output_folder}/frame_{saved_count:04d}.jpg"
+            cv2.imwrite(frame_filename, frame)
+            saved_count += 1
+        
+        frame_count += 1
+
+    cap.release()
+    print(f"Extracted {saved_count} frames from the video.")
+
+# Update the video_path with the correct path to the downloaded video
+video_path = "./downloaded_video.mp4"
+output_folder = "extracted_frames"
+extract_frames(video_path, output_folder)
+```

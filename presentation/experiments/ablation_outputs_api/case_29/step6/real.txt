@@ -1,0 +1,54 @@
+It appears there was a KeyError caused by attempting to access a non-existent 'slots' key in the revision data. To fix this, we will need to correctly parse and search the content of the revisions for the specified image keyword.
+
+Here is the revised code to handle the revision history parsing correctly:
+
+```python
+import requests
+
+def get_wikipedia_page_revisions(page_title, limit=500):
+    URL = "https://en.wikipedia.org/w/api.php"
+    PARAMS = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvprop": "timestamp|ids|comment|content",
+        "rvlimit": limit
+    }
+
+    response = requests.get(URL, params=PARAMS)
+    data = response.json()
+    revisions = data['query']['pages'].popitem()[1]['revisions']
+    
+    return revisions
+
+def find_revision_with_image(revisions, image_keyword):
+    for revision in revisions:
+        # Check if the image keyword is present in the comment
+        if 'comment' in revision and image_keyword in revision['comment']:
+            return revision['timestamp'], revision['comment']
+        # Check if the image keyword is present in the content
+        elif '*' in revision:
+            content = revision['*']
+            if image_keyword in content:
+                return revision['timestamp'], revision['comment']
+    
+    return None
+
+# Get revisions for "Principle of double effect" page
+page_title = "Principle_of_double_effect"
+revisions = get_wikipedia_page_revisions(page_title)
+
+# Keyword to identify image addition
+image_keyword = "Thomas Aquinas"
+
+# Find the first revision where the image was added
+result = find_revision_with_image(revisions, image_keyword)
+
+if result:
+    print(f"First revision with image of St. Thomas Aquinas: {result[0]} with comment: {result[1]}")
+else:
+    print("Image of St. Thomas Aquinas not found in the revision history.")
+```
+
+Let's execute this revised code to identify the correct date when the image was added.

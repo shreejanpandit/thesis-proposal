@@ -1,0 +1,9 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_a00908f9d7f2c4c5f4f3b5c52beb4692.py", line 14, in <module>
+    search_results = perform_web_search(query)
+  File "/home/CaptainAgent/groupchat/tmp_code_a00908f9d7f2c4c5f4f3b5c52beb4692.py", line 9, in perform_web_search
+    response.raise_for_status()
+  File "/home/envs/lib/python3.9/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: PermissionDenied for url: https://api.bing.microsoft.com/v7.0/search?q=Metropolitan+Museum+of+Art+portrait+accession+number+29.100.5&textDecorations=True&textFormat=HTML

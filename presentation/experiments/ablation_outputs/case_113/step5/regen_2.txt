@@ -1,0 +1,59 @@
+It appears that there was an error in extracting the number of reviews, which suggests that the HTML structure may have changed or a different class might be used for this information. I will adjust the code to ensure it correctly identifies and extracts all necessary details.
+
+Let's try again with a more robust approach:
+
+### Revised Python Code:
+```python
+# filename: yosemite_trail_scraper.py
+
+import requests
+from bs4 import BeautifulSoup
+
+trail_urls = [
+    "https://www.tripadvisor.com/Attractions-g61000-Activities-c61-t87-Yosemite_National_Park_California.html",
+    "https://www.tripadvisor.com/Attractions-g61000-Activities-c57-t95-Yosemite_National_Park_California.html",
+    "https://www.tripadvisor.com/Attraction_Review-g61000-d483482-Reviews-Mist_Trail-Yosemite_National_Park_California.html",
+]
+
+def get_trail_info(trail_url):
+    response = requests.get(trail_url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Find the number of reviews and average rating
+    try:
+        review_count_tag = soup.find('span', class_='reviewCount')
+        number_of_reviews = int(review_count_tag.text.replace(',', '')) if review_count_tag else None
+    except Exception as e:
+        print(f"Error extracting number of reviews: {e}")
+        number_of_reviews = None
+    
+    try:
+        rating_tag = soup.find('div', class_='hotels-review-list-parts-RatingLine__bubble_rating')
+        average_rating_text = rating_tag.text.strip() if rating_tag else '0'
+        average_rating = float(average_rating_text.split()[0]) if average_rating_text != '0' else None
+    except Exception as e:
+        print(f"Error extracting average rating: {e}")
+        average_rating = None
+    
+    # Find mentions of "wheelchair accessible" in the reviews
+    try:
+        reviews = soup.find_all('div', class_='review-container')
+        accessibility_mentions = sum(1 for review in reviews if 'wheelchair accessible' in review.text.lower())
+    except Exception as e:
+        print(f"Error extracting wheelchair accessibility mentions: {e}")
+        accessibility_mentions = 0
+    
+    return {
+        "number_of_reviews": number_of_reviews,
+        "average_rating": average_rating,
+        "accessibility_mentions": accessibility_mentions
+    }
+
+trail_data = []
+for url in trail_urls:
+    trail_data.append(get_trail_info(url))
+
+print(trail_data)
+```
+
+Please execute this revised code to ensure we correctly gather the necessary information for each trail.

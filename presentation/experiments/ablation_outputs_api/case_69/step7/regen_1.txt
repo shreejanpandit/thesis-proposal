@@ -1,0 +1,29 @@
+```python
+# Since we cannot access the captions via the API, let's extract the audio from the downloaded video
+# and use an alternative method for transcription.
+
+import subprocess
+
+# Convert the video to audio format using ffmpeg
+video_file = 'downloaded_video.mp4'
+audio_file = 'extracted_audio.wav'
+
+# Command to extract audio
+subprocess.run(['ffmpeg', '-i', video_file, audio_file])
+
+# Now we can use a speech recognition library to transcribe the audio
+import speech_recognition as sr
+
+# Function to transcribe audio
+def transcribe_audio(file_path):
+    recognizer = sr.Recognizer()
+    with sr.AudioFile(file_path) as source:
+        audio = recognizer.record(source)  # read the entire audio file
+    return recognizer.recognize_google(audio)
+
+# Transcribing the extracted audio
+transcription = transcribe_audio(audio_file)
+print(transcription)
+```
+
+Please run this script to extract the audio from the video and transcribe it. After obtaining the transcription, I will search for Teal'c's response to the question "Isn't that hot?".

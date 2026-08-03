@@ -1,0 +1,20 @@
+To accurately identify and sum the wheels of the steam locomotives, I will first filter out the relevant configurations that follow the Whyte notation. This includes patterns such as '0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', and '2-8-4'. I will then calculate the total wheels based on the configuration pattern, where the total wheels can be derived by summing the individual components from each notation. 
+
+Let’s proceed by implementing the code to filter the steam locomotives and calculate the total number of wheels. 
+
+Here's the updated code snippet:
+
+```python
+# Filter for steam locomotive configurations
+steam_configs = [config for config in wheel_configurations if '-' in config]
+
+# Calculate total wheels for each configuration
+total_wheels = 0
+for config in steam_configs:
+    parts = list(map(int, config.split('-')))
+    total_wheels += sum(parts)
+
+total_wheels
+``` 
+
+Now I will execute this code to find the total number of wheels for the steam locomotives listed in the collection.

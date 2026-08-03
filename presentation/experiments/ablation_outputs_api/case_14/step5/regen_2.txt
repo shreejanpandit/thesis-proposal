@@ -1,0 +1,12 @@
+It seems that my refined search did not yield any results specifically identifying a book where two James Beard Award winners recommended the Frontier Restaurant. However, I will broaden the search to include potential cookbooks or food literature authored by notable chefs who have won James Beard Awards and may mention Albuquerque's Frontier Restaurant. 
+
+I will execute another search focusing on cookbooks by James Beard Award winners.
+
+```python
+from functions import perform_web_search
+
+query = "cookbook James Beard Award winners"
+results = perform_web_search(query)
+
+results
+```

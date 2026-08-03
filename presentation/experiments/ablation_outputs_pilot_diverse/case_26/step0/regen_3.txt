@@ -1,0 +1,18 @@
+To determine how long it took for the percentage of women computer scientists to change from 37% to 50% (a change of 13%), I will conduct a search for historical data on the representation of women in computer science over the years. This will help identify key milestones and timelines related to this change. 
+
+```python
+import requests
+
+# Searching for historical statistics on women in computer science
+url = "https://www.girlswhocode.com/research"
+response = requests.get(url)
+
+# Extracting relevant information about women's representation in computer science
+if response.status_code == 200:
+    data = response.text
+    # Further processing would be required to extract specific percentages and years
+else:
+    data = None
+
+data
+```

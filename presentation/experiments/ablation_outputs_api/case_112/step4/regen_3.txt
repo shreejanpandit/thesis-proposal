@@ -1,0 +1,42 @@
+[Step 4 | HistoricalWeatherData_Expert]
+Since the specified CSV file was not found, I will now attempt to gather historical weather data using an alternative method. I will check the availability of an online weather API that can provide the necessary data for the specified period (2014-2023) regarding New Year's Eve snowfall in Chicago. 
+
+I will use the API to fetch snowfall data for December 31st for each year in the range and then calculate the probability based on the retrieved data. Here's the plan:
+
+1. Identify a reliable weather API that provides historical weather data.
+2. Fetch snowfall data for December 31st from 2014 to 2023.
+3. Analyze the data to determine the number of occurrences of snowfall on New Year's Eve.
+4. Calculate the probability of snowfall based on the historical data.
+
+I will proceed to implement the API call to retrieve the necessary snowfall data. 
+
+```python
+import requests
+import pandas as pd
+from datetime import datetime
+
+API_KEY = 'YOUR_API_KEY'  # Replace with your actual API key
+LOCATION = 'Chicago,IL'
+START_YEAR = 2014
+END_YEAR = 2023
+
+data = []
+for year in range(START_YEAR, END_YEAR + 1):
+    date = f'{year}-12-31'
+    response = requests.get(f'API_ENDPOINT?date={date}&location={LOCATION}&key={API_KEY}')  # Replace API_ENDPOINT with actual endpoint
+    if response.status_code == 200:
+        weather_data = response.json()
+        snowfall = weather_data.get('snowfall', 0)
+        data.append({'Date': date, 'Snowfall': snowfall})
+    else:
+        print(f"Failed to retrieve data for {date}")
+
+weather_df = pd.DataFrame(data)
+snowfall_occurrences = weather_df[weather_df['Snowfall'] > 0].shape[0]
+total_years = weather_df.shape[0]
+probability = (snowfall_occurrences / total_years) * 100
+
+print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+```
+
+I will now verify the API access and execute the code to retrieve the snowfall data.

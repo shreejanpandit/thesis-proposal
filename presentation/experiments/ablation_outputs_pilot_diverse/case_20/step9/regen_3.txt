@@ -1,0 +1,33 @@
+Address: https://en.wikipedia.org/wiki/Special:RevisionHistory/Antidisestablishmentarianism  
+Title: Revision History of Antidisestablishmentarianism - Wikipedia  
+Viewport position: Showing page 1 of 1.  
+=======================  
+To determine the number of edits made to the Wikipedia page on Antidisestablishmentarianism, I will directly access the revision history of the page. This will allow us to count the total number of edits without relying on the API.  
+
+I will parse the HTML content from the page's revision history to extract the number of edits recorded there. Let's proceed with the scraping approach.  
+
+Here is the code to achieve this:  
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_revision_count(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+
+    # Find the section containing the edit count
+    revision_count = soup.find('h2', string='View history').find_next('ul').find_all('li')
+    
+    return len(revision_count)
+
+def main():
+    url = 'https://en.wikipedia.org/wiki/Special:RevisionHistory/Antidisestablishmentarianism'
+    total_edits = get_revision_count(url)
+    print(f'Total edits made to the Wikipedia page on Antidisestablishmentarianism until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+This code will fetch the revision history page and count the number of edits listed. Please execute this code to obtain the total edit count.

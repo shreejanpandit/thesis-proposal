@@ -1,0 +1,8 @@
+[Step 2 | Financial_Expert]
+To identify the vendor that makes the least money relative to its rent payment, we need to calculate the revenue-to-rent ratio for each vendor. The formula for this ratio is: 
+
+\[ \text{Revenue-to-Rent Ratio} = \frac{\text{Monthly Revenue}}{\text{Rent}} \]
+
+A lower value indicates a less efficient use of space in terms of generating income relative to rent costs. We will compute this metric and then identify the vendor with the lowest ratio along with its type.
+
+Let's proceed by calculating these ratios using the provided dataset.

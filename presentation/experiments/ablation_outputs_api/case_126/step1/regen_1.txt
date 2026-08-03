@@ -1,0 +1,36 @@
+To identify which individuals in the current monday.com C-suite did not hold a C-suite position during the company's IPO, I will proceed with the following steps:
+
+1. **Identify Current C-suite Members**: I will compile the list of current C-suite members at monday.com.
+2. **Determine IPO Date**: I will establish the exact date of monday.com's IPO to reference the C-suite structure at that time.
+3. **Identify C-suite Members at IPO**: I will find the list of C-suite members specifically at the time of the IPO.
+4. **Comparison**: Finally, I will compare the two lists to identify any individuals currently in the C-suite who were not part of the C-suite during the IPO.
+
+Let's start by gathering the current C-suite members of monday.com.
+
+```python
+# Assuming we have access to an API or database to fetch current C-suite members
+import requests
+
+def get_current_csuite_members():
+    url = "https://api.monday.com/csuite"
+    response = requests.get(url)
+    return response.json()
+
+current_csuite_members = get_current_csuite_members()
+current_csuite_members
+``` 
+
+Next, I will look for the IPO date of monday.com. 
+
+```python
+# Fetching the IPO date from a reliable source
+def get_ipo_date():
+    url = "https://api.monday.com/ipo"
+    response = requests.get(url)
+    return response.json()["ipo_date"]
+
+ipo_date = get_ipo_date()
+ipo_date
+```
+
+After obtaining these details, I will identify the C-suite members at the time of the IPO and proceed with the comparison. Please hold on while I execute these steps.

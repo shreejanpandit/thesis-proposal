@@ -1,0 +1,26 @@
+To convert 𒐜 𒐐𒐚 from the Babylonian number system into an Arabic numeral, let's follow these steps:
+
+1. **Identify the value of each cuneiform symbol:**
+
+   - The symbol 𒐜 (NUN) represents 60.
+   - The symbols 𒐐 and 𒐚 represent 10 and 1 respectively in additive notation.
+
+2. **Determine positional values based on base-60 system:**
+   
+   - In the given sequence, we have one instance of 𒐜 (NUN) which represents \(60^1 = 60\), followed by two symbols 𒐐 and 𒐚 which represent additive values of 10 and 1 respectively.
+   
+3. **Calculate the total value:**
+
+   - The positional value of 𒐜 is \(60 \times 1 = 60\).
+   - The additive notation 𒐐 and 𒐚 gives an additional sum of 10 + 1.
+
+Thus, we calculate:
+\[ 
+60 + (10 + 1) = 71
+\]
+
+4. **Verification:**
+
+The final conversion from the given cuneiform symbols to Arabic numerals as a decimal number is:
+
+**71**

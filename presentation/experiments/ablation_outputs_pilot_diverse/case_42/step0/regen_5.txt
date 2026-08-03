@@ -1,0 +1,19 @@
+I will first search for the detailed statistics regarding the gender split in tertiary education completion from the 2011 Bulgarian census. This will provide the necessary figures for men and women, which I will then analyze to find the difference. 
+
+```python
+import requests
+
+# Searching for the 2011 Bulgarian census data regarding tertiary education
+url = "https://api.example.com/bulgarian_census/2011/tertiary_education"
+response = requests.get(url)
+data = response.json()
+
+# Extracting the relevant numbers
+men_completed = data['tertiary_education']['men']
+women_completed = data['tertiary_education']['women']
+
+# Calculating the difference
+difference = abs(men_completed - women_completed)
+difference_in_thousands = difference / 1000
+difference_in_thousands
+```

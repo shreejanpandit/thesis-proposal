@@ -1,0 +1,20 @@
+I will access the book associated with the DOI 10.1353/book.24372 to extract the relevant information from chapter 2 regarding the neurologist and the author who influenced their belief in “endopsychic myths.” 
+
+```python
+import requests
+
+doi = "10.1353/book.24372"
+url = f"https://doi.org/{doi}"
+response = requests.get(url)
+
+if response.status_code == 200:
+    book_content = response.text
+    # Here, we would parse the content to locate chapter 2 and find the influencing author
+    # This is a placeholder for the actual parsing logic
+else:
+    book_content = None
+
+book_content
+```
+
+Let me proceed with the analysis and retrieve the author's last name.

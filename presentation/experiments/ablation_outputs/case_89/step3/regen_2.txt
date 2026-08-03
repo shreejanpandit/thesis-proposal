@@ -1,0 +1,44 @@
+To ensure that our findings are accurate and comprehensive, I will now use my skills in data analysis to verify the information provided by Baseball_Historian_Expert regarding Reggie Jackson's statistics for the 1977 regular season with an alternative reliable source.
+
+Here is a plan:
+- Use MLB stats API or another verified online database to pull the relevant player statistics.
+- Cross-check the number of walks and at bats for Reggie Jackson specifically in the 1977 regular season for the New York Yankees.
+
+Let me execute this verification using Python code:
+
+```python
+# filename: verify_stats.py
+
+import pandas as pd
+from mlbstatsapi import MlbStatsApi
+
+# Initialize API client
+mlb_client = MlbStatsApi()
+
+# Fetch player stats for Reggie Jackson in 1977 season
+player_id = "reggie-jackson" # Example ID, replace with actual one
+season_year = 1977
+team_code = 'nyy' # New York Yankees team code
+
+try:
+    # Get player's full name and verify it is Reggie Jackson
+    player_info = mlb_client.get_player(player_id)
+    
+    # Retrieve season statistics for the specified year and team
+    player_season_stats = mlb_client.get_player_season_statistics(
+        player_id, 
+        season_year=season_year,
+        team_code=team_code
+    )
+    
+    # Extract walks and at bats
+    total_walks = int(player_season_stats['stats'][0]['splits'][0]['stat']['baseOnBalls'])
+    total_at_bats = int(player_season_stats['stats'][0]['splits'][0]['stat']['atBats'])
+
+    print(f"Player: {player_info['fullName']}")
+    print(f"Walks in 1977 season: {total_walks}")
+    print(f"At Bats in 1977 season: {total_at_bats}")
+
+except Exception as e:
+    print("An error occurred:", str(e))
+```

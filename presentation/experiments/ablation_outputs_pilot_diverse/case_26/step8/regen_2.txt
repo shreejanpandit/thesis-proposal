@@ -1,0 +1,16 @@
+To further validate the information regarding the percentage change of women computer scientists, I will conduct a search specifically targeting the historical data on women's representation in computer science. This will help confirm the timeline of the percentage change from 37% to 24%. 
+
+The query I will use is:
+```
+"historical data percentage of women in computer science Girls Who Code 1995 2022"
+```
+
+I will execute the `perform_web_search` function to gather more detailed statistics from authoritative sources.
+
+```python
+from functions import perform_web_search
+
+query = "historical data percentage of women in computer science Girls Who Code 1995 2022"
+search_results = perform_web_search(query)
+print(search_results)
+```

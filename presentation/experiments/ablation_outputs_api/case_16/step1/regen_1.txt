@@ -1,0 +1,37 @@
+To proceed with identifying the specific number mentioned after the dinosaurs are shown, I will first need to locate the YouTube 360 VR video from March 2018 narrated by the voice actor of Gollum. 
+
+### Plan:
+1. Utilize the YouTube Data API to search for videos uploaded in March 2018 with relevant keywords (e.g., "360 VR", "Gollum", "dinosaurs").
+2. Filter the results to find the correct video.
+3. Once located, I will analyze the video to find the timestamp where dinosaurs are first shown and listen carefully for the number mentioned immediately after.
+
+### Verification Steps:
+- After finding the video, I'll confirm it matches the description provided.
+- I will take notes on the timestamp for when the dinosaurs appear and what is said afterwards.
+
+### Initial Code to Search for the Video:
+```python
+import googleapiclient.discovery
+
+def search_youtube_video():
+    api_service_name = "youtube"
+    api_version = "v3"
+    youtube = googleapiclient.discovery.build(api_service_name, api_version)
+
+    request = youtube.search().list(
+        part="snippet",
+        q="360 VR dinosaurs Gollum",
+        type="video",
+        publishedAfter="2018-03-01T00:00:00Z",
+        publishedBefore="2018-04-01T00:00:00Z",
+        maxResults=5
+    )
+    response = request.execute()
+    return response
+
+# Execute search
+video_results = search_youtube_video()
+video_results
+```
+
+I will execute this code to find the relevant video. Please hold on while I gather this information.

@@ -1,0 +1,48 @@
+To enhance the accuracy of our final result, let's explore another option for extracting the polygon details from the image. Instead of relying solely on OCR, we could consider using an image processing library, such as OpenCV, to analyze the image for edges and shapes. This method may help us identify the polygon type and its dimensions directly from the image without the need for text recognition.
+
+Here’s a script that utilizes OpenCV for this purpose:
+
+```sh
+pip install opencv-python numpy
+```
+
+```python
+import cv2
+import numpy as np
+
+# Load the image
+image_path = '../2023/validation/6359a0b1-8f7b-499b-9336-840f9ab90688.png'
+image = cv2.imread(image_path)
+
+# Convert to grayscale
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+# Apply Canny edge detection
+edges = cv2.Canny(gray, 100, 200)
+
+# Find contours
+contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+# Approximate the contours and extract the polygon information
+for contour in contours:
+    epsilon = 0.01 * cv2.arcLength(contour, True)
+    approx = cv2.approxPolyDP(contour, epsilon, True)
+    
+    # Draw the polygon and output the number of vertices
+    cv2.drawContours(image, [approx], 0, (0, 255, 0), 3)
+    print(f"Number of vertices: {len(approx)}")
+    # Optionally, calculate side lengths and other properties here
+
+# Save the output image with detected polygons
+output_image_path = 'detected_polygon.png'
+cv2.imwrite(output_image_path, image)
+
+# Show the result
+cv2.imshow("Detected Polygon", image)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+```
+
+This script will help us visualize the polygon detected in the image and print the number of vertices, which is crucial for identifying the polygon type. After we extract the polygon details using this method, we can recalculate the area based on the exact type and dimensions found.
+
+Let's execute this script to gather accurate information about the green polygon before we finalize our calculations.

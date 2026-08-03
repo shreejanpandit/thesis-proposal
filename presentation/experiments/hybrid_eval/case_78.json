@@ -1,0 +1,27 @@
+{
+  "case": 78,
+  "gt_step": 9,
+  "gt_agent": "Neurology_Expert",
+  "candidates": [
+    {
+      "step": 1,
+      "agent": "Literature_Expert",
+      "deviation": 5.110493859566084
+    },
+    {
+      "step": 5,
+      "agent": "Neurology_Expert",
+      "deviation": 3.368658834139939
+    },
+    {
+      "step": 3,
+      "agent": "Neurology_Expert",
+      "deviation": 3.352934950569556
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Literature_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "Literature_Expert"
+  }
+}

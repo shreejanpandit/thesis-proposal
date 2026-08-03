@@ -1,0 +1,5 @@
+It seems there was a `FileNotFoundError` because the CSV file `apple_stock_data.csv` was not found in the current working directory. This indicates that the necessary data has not been downloaded and provided as specified.
+
+To proceed, please manually download the historical stock data for Apple from Google Finance (make sure it's unadjusted for stock splits), save it as a CSV file with an appropriate filename (e.g., `apple_stock_data.csv`), and place it in the current working directory before attempting to run the code again. Once this is done, we can verify the results accurately.
+
+Once you've ensured the file is correctly placed, please notify me or directly provide the path to the CSV file so I can adjust the script accordingly and proceed with verification.

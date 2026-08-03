@@ -1,0 +1,14 @@
+I will refine my approach to ensure that we retrieve accurate and detailed information regarding Mercedes Sosa's studio albums. Instead of relying solely on search results, I will directly access the Wikipedia page and extract the relevant discography section, focusing on the studio albums released between 2000 and 2009.
+
+To do this, I will use a more targeted query to fetch the specific content from the Wikipedia page. This will allow me to verify the data with greater precision. I'll proceed with a direct request to retrieve the relevant text.
+
+Here’s the adjusted code to extract the discography section specifically from Mercedes Sosa’s Wikipedia page.
+
+```python
+# filename: fetch_mercedes_sosa_discography.py
+from functions import fetch_wikipedia_page
+
+# Fetch the Wikipedia page for Mercedes Sosa
+wiki_page_content = fetch_wikipedia_page("Mercedes_Sosa")
+print(wiki_page_content)
+```

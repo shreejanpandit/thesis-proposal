@@ -1,0 +1,11 @@
+With the corrected code executed successfully, we have determined that the smallest \( n \) where the value of \( x_n \) using Newton's Method converges to four decimal places is 3. The converged value of \( x_n \) after this iteration is approximately -4.9361.
+
+To verify the result:
+- We need to ensure the convergence criteria (difference less than \( 10^{-4} \)) was met.
+- Confirm that no earlier iterations satisfied the convergence condition.
+
+From the output, it's clear that the method converged at \( n = 3 \), thus verifying our solution. The task is complete and verified:
+
+The smallest \( n \) where \( x_n \) converges to four decimal places: **3**
+
+The value of \( x_n \) after convergence: **-4.9361**

@@ -1,0 +1,104 @@
+To address the error encountered during the execution of the code, we need to modify the `find_revision_with_image` function to properly handle the structure of the revisions returned by the Wikipedia API. The error indicates that the 'slots' key may not exist in all revisions, which we should account for in our validation process.
+
+Here's an updated version of the code that includes error handling for the absence of the 'slots' key:
+
+```python
+import requests
+
+def get_wikipedia_page_revisions(page_title, limit=500):
+    URL = "https://en.wikipedia.org/w/api.php"
+    PARAMS = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvprop": "timestamp|ids|comment|content",
+        "rvlimit": limit
+    }
+
+    response = requests.get(URL, params=PARAMS)
+    data = response.json()
+    revisions = data['query']['pages'].popitem()[1]['revisions']
+    
+    return revisions
+
+def find_revision_with_image(revisions, image_keyword):
+    for revision in revisions:
+        # Check if 'comment' is present and contains the image keyword
+        if 'comment' in revision and image_keyword in revision['comment']:
+            return revision['timestamp'], revision['comment']
+        # Check if 'slots' key exists to retrieve content
+        if 'slots' in revision and 'main' in revision['slots']:
+            content = revision['slots']['main']['*']
+            if image_keyword in content:
+                return revision['timestamp'], revision['comment']
+    
+    return None
+
+# Get revisions for "Principle of double effect" page
+page_title = "Principle_of_double_effect"
+revisions = get_wikipedia_page_revisions(page_title)
+
+# Keyword to identify image addition
+image_keyword = "Thomas Aquinas"
+
+# Find the first revision where the image was added
+result = find_revision_with_image(revisions, image_keyword)
+
+if result:
+    print(f"First revision with image of St. Thomas Aquinas: {result[0]} with comment: {result[1]}")
+else:
+    print("Image of St. Thomas Aquinas not found in the revision history.")
+```
+
+Let's run this updated code to see if it correctly identifies the first revision date when the picture of St. Thomas Aquinas was added to the Wikipedia page.
+
+```python
+# filename: validate_image_addition.py
+import requests
+
+def get_wikipedia_page_revisions(page_title, limit=500):
+    URL = "https://en.wikipedia.org/w/api.php"
+    PARAMS = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvprop": "timestamp|ids|comment|content",
+        "rvlimit": limit
+    }
+
+    response = requests.get(URL, params=PARAMS)
+    data = response.json()
+    revisions = data['query']['pages'].popitem()[1]['revisions']
+    
+    return revisions
+
+def find_revision_with_image(revisions, image_keyword):
+    for revision in revisions:
+        if 'comment' in revision and image_keyword in revision['comment']:
+            return revision['timestamp'], revision['comment']
+        if 'slots' in revision and 'main' in revision['slots']:
+            content = revision['slots']['main']['*']
+            if image_keyword in content:
+                return revision['timestamp'], revision['comment']
+    
+    return None
+
+# Get revisions for "Principle of double effect" page
+page_title = "Principle_of_double_effect"
+revisions = get_wikipedia_page_revisions(page_title)
+
+# Keyword to identify image addition
+image_keyword = "Thomas Aquinas"
+
+# Find the first revision where the image was added
+result = find_revision_with_image(revisions, image_keyword)
+
+if result:
+    print(f"First revision with image of St. Thomas Aquinas: {result[0]} with comment: {result[1]}")
+else:
+    print("Image of St. Thomas Aquinas not found in the revision history.")
+```
+
+Let's execute this revised code to validate the date accurately.

@@ -1,0 +1,13 @@
+I will now proceed to load the `words_alpha` dictionary and ensure it's ready for use.
+
+```python
+import requests
+
+# Load words_alpha dictionary
+url = "https://raw.githubusercontent.com/dwyl/english-words/master/words.txt"
+response = requests.get(url)
+if response.status_code == 200:
+    words = set(word.strip().lower() for word in response.text.splitlines())
+else:
+    print(f"Failed to load the dictionary. Status code: {response.status_code}")
+```

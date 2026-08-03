@@ -1,0 +1,43 @@
+```python
+# filename: extract_page_numbers.py
+
+import speech_recognition as sr
+
+def extract_page_numbers(audio_file):
+    # Initialize recognizer
+    recognizer = sr.Recognizer()
+    
+    # Load the audio file
+    with sr.AudioFile(audio_file) as source:
+        audio_data = recognizer.record(source)
+    
+    # Recognize speech using Google Web Speech API
+    try:
+        transcript = recognizer.recognize_google(audio_data)
+        return transcript
+    except sr.UnknownValueError:
+        return "Could not understand audio"
+    except sr.RequestError as e:
+        return f"Could not request results from Google Speech Recognition service; {e}"
+
+def parse_page_numbers(transcript):
+    words = transcript.split()
+    page_numbers = []
+    for word in words:
+        if word.isdigit():
+            page_numbers.append(int(word))
+    return sorted(page_numbers)
+
+# Execute the process
+audio_file = 'Homework.mp3'
+transcript = extract_page_numbers(audio_file)
+page_numbers = parse_page_numbers(transcript)
+
+print(', '.join(map(str, page_numbers)))
+```
+
+Let's execute this script to extract the page numbers from the audio recording. 
+
+```sh
+python extract_page_numbers.py
+```

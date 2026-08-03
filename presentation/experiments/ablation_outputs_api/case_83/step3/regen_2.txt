@@ -1,0 +1,30 @@
+## Plan to resolve the issue:
+
+1. Verify if the placeholder dataset (`nonindigenous_aquatic_species.csv`) was downloaded correctly and is in the expected format.
+2. If the file is not valid, I will search for the correct URL to download the USGS Nonindigenous Aquatic Species dataset.
+3. Once I have the correct URL, I will download the dataset and ensure it's saved properly.
+4. Confirm that the new dataset is accessible and in the correct format for analysis.
+
+# Step 1: Search for the correct URL to download the USGS Nonindigenous Aquatic Species dataset.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Searching for the USGS Nonindigenous Aquatic Species database
+search_url = "https://www.usgs.gov/mission-areas/water-resources/science/nonindigenous-aquatic-species"
+response = requests.get(search_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting dataset link
+dataset_links = []
+for link in soup.find_all('a'):
+    href = link.get('href')
+    if 'nonindigenous' in href:
+        dataset_links.append(href)
+
+# Printing the links found
+print(dataset_links)
+```
+
+This code will help identify any relevant links to the dataset on the USGS website, allowing us to download the correct dataset for our analysis.

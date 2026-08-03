@@ -1,0 +1,32 @@
+I will now initiate the process to extract the content of the latest 2022 Lego English Wikipedia article. Once I retrieve the content, I will count the number of images present in the article. 
+
+Here's the plan for the extraction:
+
+1. Use the `requests` library to fetch the HTML content of the latest 2022 Lego English Wikipedia article.
+2. Parse the HTML using `BeautifulSoup` to locate all image tags (`<img>`).
+3. Count the total number of image tags found.
+
+Let's execute this plan using the following Python code:
+
+```python
+# filename: extract_lego_images.py
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the latest 2022 Lego English Wikipedia article
+url = "https://en.wikipedia.org/wiki/Lego"
+
+# Fetch the content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find all image tags
+images = soup.find_all('img')
+
+# Count the number of images
+image_count = len(images)
+
+print(image_count)
+``` 
+
+I will now proceed to execute this code.

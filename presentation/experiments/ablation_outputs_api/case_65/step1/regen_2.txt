@@ -1,0 +1,31 @@
+To identify the command clicked on in the last video of the 2018 VSCode blog post on replit.com, I will first access the blog post and locate the video. Then, I will analyze the video content to pinpoint the specific command used to remove extra lines. 
+
+Here’s the plan:
+
+1. Retrieve the 2018 VSCode blog post from replit.com.
+2. Locate the last video embedded in the blog post.
+3. Analyze the video for the command clicked to remove extra lines.
+
+I will proceed with these steps to gather the necessary information. 
+
+# Code to extract video content from the blog post
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the blog post
+url = "https://replit.com/blog/2018-vscode"
+
+# Fetch the blog post
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract the last video element
+videos = soup.find_all('video')
+last_video = videos[-1] if videos else None
+
+# Output the last video element for further analysis
+print(last_video)
+``` 
+
+I will execute this code to extract the last video from the blog post.

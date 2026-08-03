@@ -1,0 +1,11 @@
+To rectify the previous code error, we need to ensure the population figures are defined correctly without any formatting issues. Here’s the updated code to calculate the population difference:
+
+```python
+population_seattle = 737015  # Corrected formatting
+population_colville = 4965    # Corrected formatting
+
+population_difference = population_seattle - population_colville
+print(population_difference)
+```
+
+Please execute this code, and we can proceed with validating the result.

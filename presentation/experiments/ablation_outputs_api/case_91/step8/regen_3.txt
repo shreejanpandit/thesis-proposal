@@ -1,0 +1,30 @@
+It seems that the filtered DataFrame for Blu-Ray entries is empty, which is why we're encountering an "IndexError" when trying to access the oldest Blu-Ray. Let's investigate if there are any Blu-Ray entries present in the original DataFrame by printing the relevant columns specifically for Blu-Ray titles. I will also ensure the correct filtering is applied to check if 'Blu-Ray' exists in the 'Platform' column.
+
+Here's the updated code to check for Blu-Ray entries:
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame, skipping the first two rows and using the third row as the header
+df = pd.read_excel(file_path, skiprows=2)
+
+# Display the unique values in the 'Platform' column to check if 'Blu-Ray' exists
+print(df['Platform'].unique())
+
+# Filter the DataFrame to include only Blu-Ray entries
+blu_ray_df = df[df['Platform'] == 'Blu-Ray']
+
+# Display the filtered DataFrame to see if any Blu-Ray entries are present
+print(blu_ray_df)
+
+# If there are Blu-Ray entries, proceed to find the oldest one
+if not blu_ray_df.empty:
+    oldest_blu_ray = blu_ray_df.sort_values(by='Year').iloc[0]
+    oldest_blu_ray_title = oldest_blu_ray['Title']
+    print("The title of the oldest Blu-Ray recorded in the inventory is:", oldest_blu_ray_title)
+else:
+    print("No Blu-Ray entries found in the inventory.")
+```

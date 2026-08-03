@@ -1,0 +1,53 @@
+I need to revise the scraping approach to ensure we handle cases where specific elements may not be found in the HTML. Instead of directly trying to access the `reviewCount` and average rating, I will add checks to verify their existence before attempting to extract the text. This will prevent the AttributeError we encountered previously. 
+
+Here's the updated code to address this issue and improve the robustness of our data extraction:
+
+```python
+# filename: yosemite_trail_scraper.py
+
+import requests
+from bs4 import BeautifulSoup
+
+trail_urls = [
+    "https://www.tripadvisor.com/Attractions-g61000-Activities-c61-t87-Yosemite_National_Park_California.html",
+    "https://www.tripadvisor.com/Attractions-g61000-Activities-c57-t95-Yosemite_National_Park_California.html",
+    "https://www.tripadvisor.com/Attraction_Review-g61000-d483482-Reviews-Mist_Trail-Yosemite_National_Park_California.html",
+]
+
+def get_trail_info(trail_url):
+    response = requests.get(trail_url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Initialize variables
+    number_of_reviews = 0
+    average_rating = 0.0
+    accessibility_mentions = 0
+    
+    # Attempt to find number of reviews
+    review_count_elem = soup.find('span', class_='reviewCount')
+    if review_count_elem:
+        number_of_reviews = int(review_count_elem.text.replace(',', ''))
+    
+    # Attempt to find average rating
+    rating_elem = soup.find('span', class_='ui_bubble_rating')
+    if rating_elem and 'alt' in rating_elem.attrs:
+        average_rating = float(rating_elem['alt'].split()[0])
+    
+    # Find mentions of "wheelchair accessible" in the reviews
+    reviews = soup.find_all('div', class_='review-container')
+    accessibility_mentions = sum(1 for review in reviews if 'wheelchair accessible' in review.text.lower())
+    
+    return {
+        "number_of_reviews": number_of_reviews,
+        "average_rating": average_rating,
+        "accessibility_mentions": accessibility_mentions
+    }
+
+trail_data = []
+for url in trail_urls:
+    trail_data.append(get_trail_info(url))
+
+print(trail_data)
+```
+
+Please execute this revised code to gather the necessary information about the trails. This should provide a more accurate extraction of data and allow us to proceed with our analysis.

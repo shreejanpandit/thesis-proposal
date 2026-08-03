@@ -1,0 +1,35 @@
+## Analysis
+The error indicates that the script couldn't find a `<pre>` element with the class `cpp`, suggesting that the C++ code might not be contained in that format on the webpage. We need to adjust our approach to locate the C++ code properly.
+
+## Revised Plan
+1. Inspect the HTML structure of the page to find the correct way to extract the C++ code.
+2. Modify the script to correctly identify and fetch the C++ code segment.
+
+Let's proceed to update the Python script accordingly to ensure we correctly locate the C++ source code.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate all <pre> tags and print them to understand the structure
+pre_tags = soup.find_all('pre')
+
+# Print the first few pre tags to inspect
+for i, tag in enumerate(pre_tags):
+    print(f"Pre tag {i}: {tag.text[:100]}")  # Print the first 100 characters of each tag
+
+# Assuming the C++ code is in the first <pre> tag after inspection
+cpp_code = pre_tags[0].get_text() if pre_tags else ""
+
+# Save the C++ code to a file
+with open('quicksort.cpp', 'w') as file:
+    file.write(cpp_code)
+
+print("C++ code fetched and saved to quicksort.cpp")
+```
+
+Let’s execute this updated script to fetch and save the C++ code to a file.

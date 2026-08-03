@@ -1,0 +1,27 @@
+{
+  "case": 98,
+  "gt_step": 1,
+  "gt_agent": "Probability_Expert",
+  "candidates": [
+    {
+      "step": 4,
+      "agent": "Probability_Expert",
+      "deviation": 3.8266281161951143
+    },
+    {
+      "step": 5,
+      "agent": "TheoreticalChemistry_Expert",
+      "deviation": 3.774835456762574
+    },
+    {
+      "step": 0,
+      "agent": "TheoreticalChemistry_Expert",
+      "deviation": 3.6043286879401557
+    }
+  ],
+  "judge_raw": "{\"step\":4,\"agent\":\"Probability_Expert\"}",
+  "pred": {
+    "step": 4,
+    "agent": "Probability_Expert"
+  }
+}

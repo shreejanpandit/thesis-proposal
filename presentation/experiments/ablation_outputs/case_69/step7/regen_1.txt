@@ -1,0 +1,12 @@
+It appears there was an issue with fetching the captions directly using `get_youtube_caption`. Since we have already downloaded the video, let's use a different approach to extract subtitles or listen to the audio to find Teal'c’s response.
+
+Let's proceed by downloading the captions manually and then searching for "Isn't that hot?" in the transcript:
+
+```sh
+# Downloading YouTube caption file (subtitles)
+yt-dlp -o '%(id)s.%(ext)s' --write-sub --skip-download https://www.youtube.com/watch?v=1htKBjuUWec
+```
+
+Please execute this command to download the captions and proceed from there.
+
+TERMINATE

@@ -1,0 +1,10 @@
+From the information provided by Fashion_Vogue_Expert and Geography_Expert, we can see that the landmark in question is the Eiffel Tower. Now let's find out its height in yards.
+
+Let me search for the exact height of the Eiffel Tower in yards.
+```python
+from functions import perform_web_search
+
+query = "height of eiffel tower in yards"
+results = perform_web_search(query, count=1)
+results
+```

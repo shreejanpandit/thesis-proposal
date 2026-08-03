@@ -1,0 +1,32 @@
+Given the results from the web search, I will analyze the relevant articles for those associated with DDC 633 from the year 2020 and attempt to identify any that are in an unknown language with a unique flag. 
+
+**Plan:**
+1. Review the search results for any articles explicitly mentioning DDC 633 and the year 2020.
+2. Identify the article titled "Threatening Facial Expressions Impact Goal-Directed Actions Only if ...", as it appears to be a research paper and likely falls under DDC 633.
+3. Investigate the language of this article and determine its country of origin to check if it has a unique flag.
+
+I will create a function to analyze the details of the identified article.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def analyze_article(url):
+    response = requests.get(url)
+    
+    if response.status_code == 200:
+        soup = BeautifulSoup(response.content, 'html.parser')
+        language = soup.find('div', class_='language').text.strip() if soup.find('div', class_='language') else 'unknown'
+        country = soup.find('div', class_='country').text.strip() if soup.find('div', class_='country') else 'unknown'
+        
+        return language, country
+    else:
+        return None, None
+
+# Analyzing the identified article
+article_url = "https://iris.unibs.it/retrieve/ddc633e4-2998-4e2e-e053-3705fe0a4c80/2020_Mancini_et_al_2020_Brain_Sciences.pdf"
+language, country = analyze_article(article_url)
+print(language, country)
+``` 
+
+This code will help us determine the language and country of the article.

@@ -1,0 +1,27 @@
+{
+  "case": 85,
+  "gt_step": 6,
+  "gt_agent": "BenAndJerrysFlavors_Expert",
+  "candidates": [
+    {
+      "step": 7,
+      "agent": "DataVerification_Expert",
+      "deviation": 7.207599313855175
+    },
+    {
+      "step": 6,
+      "agent": "BenAndJerrysFlavors_Expert",
+      "deviation": 3.2601150100618526
+    },
+    {
+      "step": 1,
+      "agent": "WebServing_Expert",
+      "deviation": 3.082074853500968
+    }
+  ],
+  "judge_raw": "{\"step\":7,\"agent\":\"DataVerification_Expert\"}",
+  "pred": {
+    "step": 7,
+    "agent": "DataVerification_Expert"
+  }
+}

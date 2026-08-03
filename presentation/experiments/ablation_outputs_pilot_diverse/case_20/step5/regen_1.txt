@@ -1,0 +1,46 @@
+```python
+import requests
+
+def fetch_edit_count(title, token):
+    url = 'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvprop': 'timestamp',
+        'continue': ''
+    }
+    headers = {
+        'Authorization': f'Bearer {token}'
+    }
+
+    total_edits = 0
+    while True:
+        response = requests.get(url, headers=headers, params=params)
+        data = response.json()
+
+        if 'query' in data:
+            page_id = list(data['query']['pages'].keys())[0]
+            revisions = data['query']['pages'][page_id].get('revisions', [])
+            total_edits += len(revisions)
+
+            if 'continue' in data:
+                params['continue'] = data['continue']['continue']
+            else:
+                break
+        else:
+            raise ValueError("Error fetching data from API.")
+
+    return total_edits
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    token = 'YOUR_ACCESS_TOKEN'  # Replace with your actual token
+    total_edits = fetch_edit_count(title, token)
+    print(f'Total edits made to the Wikipedia page on {title}: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```

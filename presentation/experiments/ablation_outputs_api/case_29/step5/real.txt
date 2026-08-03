@@ -1,0 +1,7 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_604b37651b592289fc731f303573fc7b.py", line 39, in <module>
+    result = find_revision_with_image(revisions, image_keyword)
+  File "/home/CaptainAgent/groupchat/tmp_code_604b37651b592289fc731f303573fc7b.py", line 24, in find_revision_with_image
+    elif 'slots' in revision['slots']:
+KeyError: 'slots'

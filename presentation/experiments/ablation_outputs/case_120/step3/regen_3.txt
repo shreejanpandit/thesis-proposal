@@ -1,0 +1,10 @@
+It seems that there was an issue with importing the `googlemaps` library due to it not being installed in the current environment. Let's proceed by first installing the required package and then running the code again.
+
+```sh
+# Install googlemaps library
+pip install googlemaps
+
+# Then run the Python script for verification steps as previously mentioned.
+```
+
+Please execute this setup command before attempting to verify restaurant information with proximity, dine-in options, and vegan dishes pricing constraints.

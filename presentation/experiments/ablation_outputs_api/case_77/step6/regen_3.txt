@@ -1,0 +1,81 @@
+To verify the number of bird species captured in the frames extracted from the video, I will need to analyze the frames for bird detection. This will require the application of a computer vision model to identify and count the unique bird species present in each frame. 
+
+I will utilize a pre-trained object detection model, such as YOLO or a similar framework, to detect birds in the extracted frames. The plan includes the following steps:
+
+1. **Load the Extracted Frames**: Access the frames that were previously extracted.
+2. **Load the Pre-trained Model**: Use a pre-trained model capable of detecting bird species.
+3. **Analyze Each Frame**: Process each frame to detect and count the number of unique bird species visible.
+4. **Compile Results**: Keep track of the maximum count of different species detected in any single frame.
+
+Next, I will draft the Python code for these steps, specifically for loading the frames and using a pre-trained model to analyze them.
+
+```python
+# filename: bird_detection.py
+import cv2
+import os
+import numpy as np
+
+# Load the pre-trained model (assuming a model is available in 'yolo_weights' folder)
+def load_model(weights_path):
+    net = cv2.dnn.readNet(weights_path)
+    return net
+
+# Function to detect birds in a frame
+def detect_birds(frame, net, output_layers):
+    height, width = frame.shape[:2]
+    blob = cv2.dnn.blobFromImage(frame, 0.00392, (416, 416), (0, 0, 0), True, crop=False)
+    net.setInput(blob)
+    outputs = net.forward(output_layers)
+    
+    class_ids = []
+    confidences = []
+    boxes = []
+    for output in outputs:
+        for detection in output:
+            scores = detection[5:]
+            class_id = np.argmax(scores)
+            confidence = scores[class_id]
+            if confidence > 0.5:  # Adjust confidence threshold as needed
+                center_x = int(detection[0] * width)
+                center_y = int(detection[1] * height)
+                w = int(detection[2] * width)
+                h = int(detection[3] * height)
+                x = int(center_x - w / 2)
+                y = int(center_y - h / 2)
+                boxes.append([x, y, w, h])
+                confidences.append(float(confidence))
+                class_ids.append(class_id)
+
+    return class_ids, boxes, confidences
+
+# Analyze the frames in the specified folder
+def analyze_frames(frames_folder, net):
+    max_species_count = 0
+    unique_species = set()
+    
+    for filename in os.listdir(frames_folder):
+        if filename.endswith(".jpg"):
+            frame_path = os.path.join(frames_folder, filename)
+            frame = cv2.imread(frame_path)
+            class_ids, boxes, confidences = detect_birds(frame, net, output_layers)
+
+            # Update unique species
+            unique_species.update(class_ids)
+
+            # Count unique species in this frame
+            current_count = len(set(class_ids))
+            max_species_count = max(max_species_count, current_count)
+
+    return max_species_count, unique_species
+
+# Load the model and define output layers
+weights_path = "yolo_weights/yolov3.weights"  # Adjust to your weights file path
+output_layers = [...]  # Define the output layers based on your model
+
+net = load_model(weights_path)
+max_species, unique_species = analyze_frames("extracted_frames", net)
+print(f"Maximum number of bird species detected in a single frame: {max_species}")
+print(f"Unique bird species IDs detected: {unique_species}")
+```
+
+Now, I will proceed to execute this script to find the highest number of bird species that appeared on camera simultaneously. Please ensure that the appropriate model weights are accessible in the specified path before running the script.

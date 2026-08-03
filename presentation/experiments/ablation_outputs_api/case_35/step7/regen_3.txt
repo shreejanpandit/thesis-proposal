@@ -1,0 +1,42 @@
+[Step 7 | WebServing_Expert]
+Address: https://en.wikipedia.org/w/index.php?title=Dragon&action=history
+Title: Dragon - Wikipedia Edit History
+Viewport position: Showing page 1 of 10.
+=======================
+To find the specific joke that was removed from the Wikipedia page for "Dragon" on a leap day before 2008, I will now check the edit history of the "Dragon" page for changes made on February 29 in years prior to 2008.
+
+# Plan
+1. Open the edit history for the "Dragon" page.
+2. Filter the edits to locate those made specifically on February 29.
+3. Look for an edit that indicates a joke removal.
+4. Extract the phrase that was removed.
+5. Format the phrase without punctuation.
+
+# Execution
+Let's proceed with retrieving the edit history.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL for the edit history of the Dragon Wikipedia page
+url = "https://en.wikipedia.org/w/index.php?title=Dragon&action=history"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract the edit dates and summaries
+edits = soup.find_all('li', class_='mw-changeslist-line')
+leap_day_edits = []
+
+# Check for edits made on February 29
+for edit in edits:
+    date = edit.find('a', class_='mw-changeslist-date').text
+    if 'February 29' in date:
+        leap_day_edits.append(edit)
+
+# Now print the results to analyze
+leap_day_edits
+```
+
+# Next Steps
+I will analyze the extracted leap day edits for any indication of a joke removal and determine if it matches the criteria specified in the task.

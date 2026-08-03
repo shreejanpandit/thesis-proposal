@@ -1,0 +1,40 @@
+```python
+import requests
+
+# Define the bars to search for
+bars = [
+    "Grace and Proper, Philadelphia, PA",
+    "2nd Street Brew House, Philadelphia, PA",
+    "O'Jung's Tavern Bar, Philadelphia, PA",
+    "Garage Passyunk, Philadelphia, PA"
+]
+
+# Define the Bing Search API endpoint and parameters
+endpoint = "https://api.bing.microsoft.com/v7.0/search"
+subscription_key = "YOUR_BING_SEARCH_API_KEY"  # Replace with your actual API key
+
+# Function to search for each bar's address
+def get_bar_addresses(bars):
+    addresses = {}
+    for bar in bars:
+        params = {
+            "q": bar,
+            "count": 1,
+            "textDecorations": True,
+            "textFormat": "HTML"
+        }
+        headers = {"Ocp-Apim-Subscription-Key": subscription_key}
+        response = requests.get(endpoint, headers=headers, params=params)
+        search_results = response.json()
+        
+        if "webPages" in search_results and search_results["webPages"]["value"]:
+            address = search_results["webPages"]["value"][0]["snippet"]
+            addresses[bar] = address
+        else:
+            addresses[bar] = "Address not found"
+    return addresses
+
+# Execute the function
+bar_addresses = get_bar_addresses(bars)
+print(bar_addresses)
+```

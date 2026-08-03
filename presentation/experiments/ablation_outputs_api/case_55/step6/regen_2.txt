@@ -1,0 +1,25 @@
+[Step 6 | WebServing_Expert]
+I encountered a CAPTCHA on the IOPScience website, which is preventing access to the linked paper. I will need to find an alternative method to retrieve the required information regarding the NASA award number for R. G. Arendt.
+
+### Next Steps:
+1. Search for the paper title in a different academic database or repository that might not have the same CAPTCHA restriction.
+2. If the paper is available, review the acknowledgments or funding section to find the NASA award number.
+3. Report the findings back to the user.
+
+Let me perform a search for the paper in alternative databases. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+paper_title = "The Population of the Galactic Center Filaments: Position Angle Distribution Reveals a Degree-scale Collimated Outflow from Sgr A* along the Galactic Plane"
+search_url = f"https://scholar.google.com/scholar?q={'+'.join(paper_title.split())}"
+
+response = requests.get(search_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+results = soup.find_all('h3', class_='gs_rt')
+
+for result in results:
+    print(result.text)
+```
+I'll execute the search now and check for an accessible version of the paper.

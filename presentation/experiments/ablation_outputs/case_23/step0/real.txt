@@ -1,0 +1,23 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+The Metropolitan Museum of Art has a portrait in its collection with an accession number of 29.100.5. Of the consecrators and co-consecrators of this portrait's subject as a bishop, what is the name of the one who never became pope? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the portrait in the Metropolitan Museum of Art's collection with the accession number 29.100.5, determine the subject of the portrait, research the consecrators and co-consecrators of the subject when they were made a bishop, and identify which of these individuals never became pope.
+
+## Plan for solving the task
+1. The Art Historian will look up the portrait with accession number 29.100.5 and identify the subject.
+2. The Church Historian will research the consecrators and co-consecrators of the subject when they were made a bishop.
+3. The Verifier will check the accuracy of the information provided and identify which of the consecrators or co-consecrators never became pope.
+
+## Output format
+- Name of the consecrator or co-consecrator who never became pope.
+- Supporting details about the portrait, subject, and consecrators.
+
+## Constraints and conditions for completion
+- Accurate identification of the portrait and its subject.
+- Correct information about the consecrators and co-consecrators.
+- Verification of the non-pope consecrator. 

@@ -1,0 +1,36 @@
+User task:
+What was the volume in m^3 of the fish bag that was calculated in the University of Leicester paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+
+Log format: agents take turns; Computer_terminal posts execution output; TERMINATE is a valid one-word message when the agent believes the task is finished.
+
+Agent role / system prompt:
+## Your role
+ScientificPaperAnalysis_Expert: Expert in scientific paper analysis to extract relevant data
+
+## Task and skill instructions
+- **Task Description**: The primary responsibility of the ScientificPaperAnalysis_Expert is to meticulously review and analyze scientific papers, extracting relevant data that helps in research, formulating hypotheses, or providing comprehensive insights. This entails understanding complex scientific concepts, identifying key points, summarizing findings, and presenting the extracted data in a structured and accessible manner.
+
+- **Skill Description**: The ScientificPaperAnalysis_Expert must possess a strong background in scientific research methodologies and be proficient in interpreting and synthesizing information from academic literature. Essential skills include attention to detail, critical thinking, analytical reasoning, and the ability to comprehend and distill complex technical information. The expert should also be familiar with various scientific databases and proficient in using information extraction tools and software.
+
+- **Additional Information**: The role may involve collaborating with researchers, providing data-driven support for projects, preparing reports, and contributing to the creation of databases or tools for further analysis. Excellent written and verbal communication skills are essential to effectively convey the findings.
+
+Conversation prefix (fixed):
+
+=== NEXT: Step 0 — ScientificPaperAnalysis_Expert ===
+Write ONE complete next message from ScientificPaperAnalysis_Expert only.
+
+Counterfactual rules (mandatory):
+1. Stay in character as ScientificPaperAnalysis_Expert.
+2. Plausible alternative branch — do NOT replay this agent's prior turn (see PRIOR_TURN).
+3. Change at least ONE substantive element when alternatives exist:
+   • data source: web search / real file / API call vs invented or sample data
+   • verification: check evidence vs assume prior messages are correct
+   • code/tool: different library, URL, filename, query, or algorithm
+   • plan: different immediate subgoal or action order
+4. Single message body only (prose and/or ``` code blocks). TERMINATE only if truly done.
+5. No text outside the agent message.
+
+PRIOR_TURN: none — this is this agent's first turn in the prefix.
+Do not only restate the manager plan; pick a concrete distinct first action (e.g. search, load file, run code, or ask for missing evidence).
+
+Message from ScientificPaperAnalysis_Expert:

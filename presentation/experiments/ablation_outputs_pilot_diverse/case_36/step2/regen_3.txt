@@ -1,0 +1,13 @@
+```python
+from sympy import Rational
+
+# Extracted fractions for simplification
+fractions = [(3, 4), (1, 4), (2, 4), (5, 35), (1, 21), (30, 5)]
+
+# Simplifying and solving the fractions
+simplified_fractions = [Rational(num, denom).simplify() for num, denom in fractions]
+
+# Preparing the output in the specified format
+output = ','.join(str(fraction) for fraction in simplified_fractions)
+print(output)
+```

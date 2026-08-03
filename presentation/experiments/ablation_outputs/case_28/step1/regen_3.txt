@@ -1,0 +1,21 @@
+To correctly address the issue, we need to ensure that we're fetching an actual image URL and not a placeholder or other non-image content. Let's start by verifying the correct first citation reference link on Carl Nebel's Wikipedia page leads directly to an identifiable image.
+
+First step: Retrieve Carl Nebel’s Wikipedia page as of August 2023, locate the first citation that points to an external source containing the relevant image and confirm its accuracy before proceeding with image processing. Let's begin by fetching and parsing the latest version of his Wikipedia page.
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of Carl Nebel's Wikipedia page
+wiki_url = "https://en.wikipedia.org/wiki/Carl_Nebel"
+
+# Fetch the webpage content
+response = requests.get(wiki_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first citation reference link (a tag with class="citation")
+first_citation_link_tag = soup.find('a', {'class': 'external text'})
+
+# Print the URL of the first citation reference
+citation_reference_url = first_citation_link_tag['href'] if first_citation_link_tag else None
+print(citation_reference_url)
+```

@@ -1,0 +1,28 @@
+To verify the result of 4 clients receiving the sunset awning design, we need to ensure that the methodology used in the previous steps is accurate. The process of identifying even-numbered street addresses was executed correctly, but let’s confirm that the data extraction and filtering align with the criteria specified for determining sunset awning recipients.
+
+Here’s a plan to cross-check the findings:
+1. Re-examine the list of clients to ensure the extracted street numbers are correct.
+2. Double-check the filtering process for even-numbered addresses.
+3. Confirm the final count of clients against the original data.
+
+Let's implement a verification script to output the even-numbered addresses and their corresponding client details to ensure transparency in our result.
+
+```python
+import pandas as pd
+
+# Load the Excel file again for verification
+file_path = "../2023/validation/4d51c4bf-4b0e-4f3d-897b-3f6687a7d9f2.xlsx"
+data = pd.read_excel(file_path)
+
+# Extract the street numbers from 'Street Address'
+data['Street Number'] = data['Street Address'].str.extract(r'(\d+)').astype(int)
+
+# Identify even-numbered addresses and get their details
+even_address_clients = data[data['Street Number'] % 2 == 0]
+
+# Output the even-numbered addresses and the count
+print(even_address_clients[['Street Address', 'First Name', 'Last Name']])
+print("Total even address clients:", len(even_address_clients))
+```
+
+This verification will help confirm our previous output and ensure accuracy in our determination of sunset awning recipients. Let's execute this script to validate the details.

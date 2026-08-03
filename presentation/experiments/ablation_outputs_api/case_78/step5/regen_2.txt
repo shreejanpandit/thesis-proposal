@@ -1,0 +1,19 @@
+It seems that the web search attempts are not yielding results due to a language issue. I will now try a different approach to locate the book. Instead of performing a web search, I will attempt to access the book directly using an appropriate library or database access. I will look for institutional access to check if the book is available through an online library service.
+
+Here’s the plan:
+1. Use an online library database to access the book with the DOI 10.1353/book.24372.
+2. Navigate to Chapter 2 and find the author who influenced the neurologist’s belief in "endopsychic myths."
+3. Extract and provide the last name of that author.
+
+Let's proceed with this new approach.
+
+```python
+from functions import access_online_library
+
+# Attempt to access the book through an online library database
+doi = "10.1353/book.24372"
+book_content = access_online_library(doi)
+
+# Output the content of the book for further processing
+print(book_content)
+```

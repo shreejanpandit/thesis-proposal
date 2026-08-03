@@ -1,0 +1,10 @@
+Based on the findings so far and the constraints of the task, it appears we need to take a manual approach for searching the BASE database directly. Here's what you should do:
+
+1. Visit [BASE website](https://www.base-search.net/).
+2. Use the search bar to enter "ddc:633 AND year:2020".
+3. Browse through the results and identify articles in an unknown language.
+4. For each article, check if it has a unique flag compared to others.
+
+Since we can't automate this process due to connection issues and potential restrictions on automated scraping, manual inspection is the most reliable method at this point.
+
+Please proceed with these steps and let me know if you find any relevant articles that meet our criteria.

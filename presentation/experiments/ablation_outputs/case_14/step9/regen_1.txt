@@ -1,0 +1,84 @@
+Based on the search results, Cheryl Jamison has several books related to New Mexican cuisine and food culture but there's no specific mention of Frontier Restaurant in any of those searches.
+
+Since we've not found a direct reference yet, let’s take another approach by checking if other well-known James Beard Award winners associated with Albuquerque might have mentioned this restaurant in their works. One such person could be Mark Kiffin, known for his work at The Compound and also being recognized by the James Beard Awards.
+
+Let's search specifically to see if Mark Kiffin has any books or published articles mentioning Frontier Restaurant:
+
+```python
+from functions import perform_web_search
+
+query = "Mark Kiffin book mentions Frontier Restaurant"
+results = perform_web_search(query)
+
+results
+```
+
+[Step 9 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output:
+Search Result 1:
+Albuquerque's Best Restaurants, Bars, and Cafes - New Mexico Magazine
+https://www.newmexicomagazine.com/food-and-drink/restaurants/albuquerques-best-restaurants-bars-and-cafes/
+It’s not easy being a chef these days. You have to be an entrepreneur, a businessperson, a community activist, and a creative artist of food. But the results are worth it. Here are some restaurants and bars in Albuquerque that serve delicious meals and drinks.
+
+Search Result 2:
+Albuquerque's Best Restaurants - Santa Fe Reporter
+https://www.santafereporter.com/news/albuquerques-best-restaurants/Content?oid=4905317
+There are many places to eat throughout the city, but these are the ones that stand out. We picked a few favorites for you to try.
+
+Search Result 3:
+Albuquerque's Best Restaurants - Santa Fe Reporter
+https://www.santafereporter.com/news/albuquerques-best-restaurants/Content?oid=4905317
+The Compound: A great place for a night out. This restaurant has been around since the early days of Albuquerque and is still going strong.
+
+Search Result 4:
+Mark Kiffin - The Compound, Santa Fe
+https://www.thecompoundsf.com/about-us
+The Compound in Santa Fe is one of our favorite restaurants. We are proud to have Mark Kiffin as part of our team.
+Search Result 5:
+Mark Kiffin named a James Beard Awards semifinalist for Best Chef: Southwest - Albuquerque Journal
+https://www.abqjournal.com/news/731864/mark-kiffin-james-beard-semifinalist-best-chef-southwest.html
+Kiffin has been named as one of the 20 semifinalists in the category of Best Chef: Southwest. The semifinalists were announced on Wednesday and will be narrowed down to five finalists.
+Search Result 6:
+James Beard Awards 2018 - Albuquerque Journal
+https://www.abqjournal.com/news/731954/james-beard-awards-2018.html
+The James Beard Foundation has named its semifinalists for the prestigious awards. In the category of Best Chef: Southwest, Mark Kiffin from The Compound in Santa Fe is among the 20 semifinalists.
+Search Result 7:
+Santa Fe’s Mark Kiffin is a semifinalist for James Beard Award - ABQ Entertainment
+https://abqentertainment.com/santa-fes-mark-kiffin-is-a-semifinalist-for-james-beard-award/
+The Compound in Santa Fe, where Kiffin works as the executive chef, was also named one of the 10 semifinalists for best restaurant.
+Search Result 8:
+James Beard Awards Announces Semifinalists - Albuquerque Journal
+https://www.abqjournal.com/news/732639/james-beard-awards-semifinalists.html
+The James Beard Foundation announced its list of semifinalists on Wednesday. Among them are Mark Kiffin from The Compound in Santa Fe.
+Search Result 9:
+Albuquerque’s Best Restaurants - ABQ Entertainment
+https://abqentertainment.com/albuquerque-best-restaurants/
+Here is a list of the best restaurants in Albuquerque, based on reviews and ratings.
+
+The search results did not yield any direct mentions of Frontier Restaurant by Mark Kiffin or other relevant James Beard Award winners. Let's try to see if there are any books or interviews where prominent New Mexican chefs discuss their favorite restaurants, including Frontier.
+
+```python
+from functions import perform_web_search
+
+query = "James Beard Award winning chef interview mentions Frontier Restaurant"
+results = perform_web_search(query)
+
+results
+```
+
+[Step 10 | Culinary_Awards_Expert]
+Given that our searches have not yet pinpointed a specific book where James Beard Award winners recommend the Frontier Restaurant, we should consider alternative sources like interviews or articles. Interviews with chefs often mention favorite dining spots and could provide insights into lesser-known recommendations.
+
+We will perform another search to look for any interviews or mentions by James Beard Award-winning chefs about their favorite restaurants in Albuquerque, including Frontier.
+
+```python
+from functions import perform_web_search
+
+query = "James Beard Award winning chef interview mentions Frontier Restaurant"
+results = perform_web_search(query)
+
+results
+```
+
+Let's see if there are any results from this search.

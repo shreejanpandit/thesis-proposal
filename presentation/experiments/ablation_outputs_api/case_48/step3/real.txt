@@ -1,0 +1,25 @@
+As I do not have direct access to the image, I cannot manually verify the polygon type and side lengths from the image located at ../2023/validation/6359a0b1-8f7b-499b-9336-840f9ab90688.png. However, I can suggest a method to parse the image using OCR to extract the necessary details about the polygon and its side lengths.
+
+Let's proceed with a script to read the image using OCR and extract the relevant information:
+
+```sh
+pip install pytesseract pillow
+```
+
+```python
+import pytesseract
+from PIL import Image
+
+# Load the image
+image_path = '../2023/validation/6359a0b1-8f7b-499b-9336-840f9ab90688.png'
+image = Image.open(image_path)
+
+# Use pytesseract to do OCR on the image
+text = pytesseract.image_to_string(image)
+
+# Output the text found in the image
+print("Extracted text from the image:")
+print(text)
+```
+
+This script will help us extract the text from the image, which should include the polygon type and side lengths. Let's execute the script to get the necessary details.

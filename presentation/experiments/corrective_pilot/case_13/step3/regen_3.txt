@@ -1,0 +1,35 @@
+To accurately assess which of the twelve animals of the Chinese zodiac have a hand visible in the 2015 Metropolitan Museum of Art exhibition, we should first focus on the most relevant source found in our previous search: the exhibit specifically titled "Twelve animals of the Chinese zodiac." 
+
+I will extract images and descriptions from that link and analyze them to determine the visibility of hands among the zodiac animals represented in the exhibition. If the images are suitable, I will use the `image_qa` function to analyze them for hands. 
+
+Let's formulate the code to extract the necessary details from the relevant source and proceed with the analysis. 
+
+```python
+# filename: analyze_zodiac_exhibit.py
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the relevant source
+url = "https://www.metmuseum.org/art/collection/search/42102"
+
+# Fetching the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extracting relevant information (images and descriptions)
+images = soup.find_all('img')
+descriptions = soup.find_all('p')
+
+# Collecting image URLs and descriptions
+zodiac_info = []
+for img in images:
+    img_url = img['src'] if 'src' in img.attrs else None
+    description = img.find_next('p').text if img.find_next('p') else "No description available"
+    zodiac_info.append((img_url, description))
+
+# Printing the collected information for further analysis
+for info in zodiac_info:
+    print(info)
+```
+
+Let me execute this code to gather the necessary information from the exhibition.

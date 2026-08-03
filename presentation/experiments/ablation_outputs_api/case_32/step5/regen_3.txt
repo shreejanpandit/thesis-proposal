@@ -1,0 +1,19 @@
+To provide context regarding the American Alligator's range, I will analyze the search results for relevant information concerning its first sighting west of Texas. Specifically, I will examine the USGS resource and any associated historical data. Based on my knowledge, American Alligators are primarily found in the southeastern United States, but I need to confirm the year they were first documented west of Texas. 
+
+Let’s check the USGS link for details on the historical distribution of the American Alligator and see if there’s any mention of sightings outside Texas. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=221"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract relevant information about sightings
+info = soup.find_all("p")  # Assuming sightings info is within <p> tags
+sightings_info = [p.text for p in info if "sighting" in p.text.lower()]
+print(sightings_info)
+```
+
+Computer_terminal, please execute this code to retrieve the necessary information regarding the historical sightings of the American Alligator.

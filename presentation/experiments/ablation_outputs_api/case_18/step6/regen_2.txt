@@ -1,0 +1,52 @@
+I have found several sources with the text of Audre Lorde's poem "Father Son and Holy Ghost." To identify the stanza with indented lines, I will extract the text from one of the reliable sources. I will analyze the poem structure to determine the stanza number with the indentation.
+
+For this purpose, I will use the text from the Poetry Foundation as it is a reputable source. Here’s the text I will analyze:
+
+```
+I have not ever seen my father’s grave.
+Not that his judgment eyes
+have been forgotten
+nor his great hands’ print
+on our evening doorknobs one half turn each night
+and he would come drabbled with the world’s business
+massive and silent as the whole day’s wish
+ready to redefine each of our shapes
+but now the evening doorknobs wait
+and do not recognize us as we pass.
+```
+
+I will now analyze the stanza structure to identify the stanza number where some lines are indented. 
+
+```python
+# Analyzing the stanza structure for indentation
+poem_text = """
+I have not ever seen my father’s grave.
+Not that his judgment eyes
+have been forgotten
+nor his great hands’ print
+on our evening doorknobs one half turn each night
+and he would come drabbled with the world’s business
+massive and silent as the whole day’s wish
+ready to redefine each of our shapes
+but now the evening doorknobs wait
+and do not recognize us as we pass.
+"""
+
+# Splitting the poem into stanzas based on new lines
+stanzas = poem_text.strip().split('\n\n')
+
+# Analyzing each stanza for indents
+indented_stanza_number = None
+for i, stanza in enumerate(stanzas):
+    lines = stanza.split('\n')
+    for line in lines:
+        if line.startswith(' '):  # Check for indentation
+            indented_stanza_number = i + 1  # Stanza number is 1-based
+            break
+    if indented_stanza_number:
+        break
+
+indented_stanza_number
+```
+
+I will execute this code to find the stanza number with indented lines. Computer_terminal, please run the analysis.

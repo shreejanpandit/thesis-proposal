@@ -1,0 +1,21 @@
+To retrieve the specific endnote you mentioned, I will first access the book linked to the DOI 10.2307/j.ctv9b2xdv and navigate to page 11 to find the endnote in question. This will help me determine the date in November when the Wikipedia article was accessed. I will proceed with this action now.
+
+```python
+import requests
+
+doi = "10.2307/j.ctv9b2xdv"
+url = f"https://doi.org/{doi}"
+
+response = requests.get(url)
+content = response.text
+
+# Assuming a function to extract text from HTML content
+# This is a placeholder for actual extraction logic
+extracted_text = extract_text_from_html(content)
+
+# Searching for the specific paragraph and endnote
+page_11_text = get_page_text(extracted_text, page_number=11)
+endnote_date = extract_endnote_date(page_11_text)
+
+endnote_date
+```

@@ -1,0 +1,23 @@
+To verify the accurate list of stops on the MBTA’s Franklin-Foxboro line, I will conduct a web search to find the most recent information as of May 2023. This will ensure that I have the correct stops, especially to check for any redundancy or errors in the previous count. 
+
+Here's the plan:
+1. Search for the official MBTA website or a reliable transportation source for the complete list of stops on the Franklin-Foxboro line.
+2. Extract the relevant information regarding the stops and focus specifically on identifying the stops between South Station and Windsor Gardens.
+
+Now, I will perform the search.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://www.mbta.com/routes/franklin-foxboro-line"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, "html.parser")
+
+# Extract the stops from the webpage
+stops = []
+for stop in soup.find_all("h3", class_="stop-name"):
+    stops.append(stop.get_text(strip=True))
+
+print(stops)
+```

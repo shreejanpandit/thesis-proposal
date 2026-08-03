@@ -1,0 +1,50 @@
+To verify the solution, I will re-evaluate the calculations step by step and ensure there are no discrepancies.
+
+Given data:
+- Daily ticket price for an adult: \$25
+- Daily ticket price for a student: \$14
+- Annual pass price for an adult: \$100
+- Annual pass price for a student: \$50
+
+Calculations:
+
+**Total cost for daily tickets:**
+\[ \text{Cost for 4 adults} = 4 \times 25 \times 5 = 500 \]
+\[ \text{Cost for 1 student} = 1 \times 14 \times 5 = 70 \]
+\[ \text{Total cost for daily tickets} = 500 + 70 = 570 \]
+
+**Total cost for annual passes:**
+\[ \text{Cost for 4 adults with annual passes} = 4 \times 100 = 400 \]
+\[ \text{Cost for 1 student with an annual pass} = 1 \times 50 = 50 \]
+\[ \text{Total cost for annual passes} = 400 + 50 = 450 \]
+
+**Savings:**
+\[ \text{Total savings} = \text{Total cost for daily tickets} - \text{Total cost for annual passes} \]
+\[ \text{Total savings} = 570 - 450 = 120 \]
+
+The calculations match the provided solution. To confirm, let's re-run these calculations in Python.
+
+```python
+# Define ticket and pass prices
+adult_daily_price = 25
+student_daily_price = 14
+adult_annual_pass_price = 100
+student_annual_pass_price = 50
+
+# Calculate total cost for daily tickets
+total_cost_adults_daily = 4 * adult_daily_price * 5
+total_cost_student_daily = 1 * student_daily_price * 5
+total_cost_daily_tickets = total_cost_adults_daily + total_cost_student_daily
+
+# Calculate total cost for annual passes
+total_cost_adults_annual_passes = 4 * adult_annual_pass_price
+total_cost_student_annual_pass = 1 * student_annual_pass_price
+total_cost_annual_passes = total_cost_adults_annual_passes + total_cost_student_annual_pass
+
+# Calculate savings
+total_savings = total_cost_daily_tickets - total_cost_annual_passes
+
+print(f"Total cost for daily tickets: ${total_cost_daily_tickets}")
+print(f"Total cost for annual passes: ${total_cost_annual_passes}")
+print(f"Total savings: ${total_savings}")
+```

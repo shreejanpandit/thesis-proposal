@@ -1,0 +1,80 @@
+Since no specific code has been provided yet for debugging, I will outline a plan to gather and analyze the necessary information about former United States secretaries of homeland security before April 2019 who have bachelor's degrees. Then I'll write the Python script to extract the westernmost and easternmost cities where these universities are located.
+
+Step-by-step plan:
+- Identify all individuals who formally held the position of US Secretary of Homeland Security before April 2019.
+- Exclude any individuals who served in an acting capacity.
+- Determine if each person has a bachelor's degree.
+- Collect information about their bachelor's degrees, including university names and city locations.
+- Use geographic coordinates to determine the westernmost and easternmost cities.
+
+Next I will write the Python code that performs these steps:
+
+```python
+# filename: secretary_universities.py
+
+import requests
+from bs4 import BeautifulSoup
+
+def get_secretary_data():
+    # URL for list of US Secretaries of Homeland Security
+    url = "https://en.wikipedia.org/wiki/List_of_United_States_Secretaries_of_Homeland_Security"
+    
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    secretaries = []
+    table = soup.find('table', {'class': 'wikitable'})
+    for row in table.findAll('tr')[1:]:
+        cells = row.findAll(['th','td'])
+        name = cells[0].text.strip()
+        terms = [term.strip() for term in cells[2].text.split(';')]
+        
+        # Filter out acting secretaries
+        if not any(term.endswith("(acting)") for term in terms):
+            start_date, end_date = terms[-1].split('–')
+            if end_date != 'Incumbent' and int(end_date) < 2019:
+                secretaries.append(name)
+    
+    return secretaries
+
+def get_degree_info(secretaries):
+    degree_info = []
+    for secretary in secretaries:
+        url = f"https://en.wikipedia.org/wiki/{secretary.replace(' ', '_')}"
+        
+        response = requests.get(url)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        education_section = soup.find(id="Education")
+        if education_section:
+            degree_info.append({"name": secretary, "degree": [edu.text.strip() for edu in education_section.findAll("li")][0]})
+    
+    return degree_info
+
+def get_university_city(degree_info):
+    cities = []
+    for info in degree_info:
+        # Assuming the university is mentioned first after degree type
+        university_name = info["degree"].split(", ")[1]
+        
+        url = f"https://en.wikipedia.org/wiki/{university_name.replace(' ', '_')}"
+        
+        response = requests.get(url)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        location_section = soup.find(id="Location")
+        if location_section:
+            city = [loc.text.strip() for loc in location_section.findAll("li")][0]
+            
+            # Extract the city name
+            cities.append(city.split(", ")[0])
+    
+    return sorted(cities)
+
+secretaries = get_secretary_data()
+degree_info = get_degree_info(secretaries)
+cities = get_university_city(degree_info)
+
+# Output westernmost and easternmost cities
+print(f"{min(cities)}, {max(cities)}")
+```

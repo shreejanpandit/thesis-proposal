@@ -1,0 +1,10 @@
+To determine the specific work referenced in footnote 397 of my 2014 dissertation, I will first locate the dissertation and examine the footnote in question. Once identified, I will then cross-reference the titles of the two paintings in the Smithsonian American Art Museum's collection that are derived from this work to find their corresponding chapter numbers. 
+
+Let me proceed with this task by reviewing the dissertation and locating footnote 397. 
+
+```python
+# Assuming I have access to the dissertation text, I will search for footnote 397.
+dissertation_text = open('Federico_Lauria_2014_dissertation.txt').read()
+footnote_397 = dissertation_text.split('Footnote 397:')[1].split('\n')[0]  # Extracting the footnote text
+footnote_397
+```

@@ -1,0 +1,14 @@
+To begin, I will conduct a search for detailed documentation and exhibition catalogs related to the 2015 Metropolitan Museum of Art exhibition focused on the Year of the Goat. This should provide insights into the specific artworks displayed, including images and descriptions that detail the visibility of hands in the representations of the twelve Chinese zodiac animals. 
+
+Here is the search query I will use: "2015 Metropolitan Museum of Art exhibition Chinese zodiac animals catalog". 
+
+```python
+import requests
+
+query = "2015 Metropolitan Museum of Art exhibition Chinese zodiac animals catalog"
+url = f"https://api.example.com/search?query={query}"
+response = requests.get(url)
+data = response.json()
+
+data
+```

@@ -1,0 +1,48 @@
+To retrieve the necessary information, I'll refine the approach to ensure we accurately find the date when the "Regression" label was added to the oldest closed issue. I will implement a new code snippet that includes error handling and clear requests to the GitHub API. Here’s the updated code for the Computer_terminal to execute:
+
+```python
+import requests
+
+# Function to fetch issues with the 'Regression' label
+def fetch_oldest_closed_regression_issue(owner, repo):
+    url = f"https://api.github.com/repos/{owner}/{repo}/issues"
+    params = {'state': 'closed', 'labels': 'Regression', 'per_page': 100}
+    response = requests.get(url, params=params)
+    response.raise_for_status()
+    return response.json()
+
+# Function to retrieve the timeline events for a specific issue
+def fetch_issue_timeline(owner, repo, issue_number):
+    url = f"https://api.github.com/repos/{owner}/{repo}/issues/{issue_number}/events"
+    response = requests.get(url)
+    response.raise_for_status()
+    return response.json()
+
+# Main execution flow
+owner = "numpy"
+repo = "numpy"
+issues = fetch_oldest_closed_regression_issue(owner, repo)
+
+# Find the oldest closed issue with 'Regression' label
+oldest_issue = min(issues, key=lambda x: x['created_at']) if issues else None
+
+if oldest_issue:
+    timeline_events = fetch_issue_timeline(owner, repo, oldest_issue['number'])
+    # Find the date when 'Regression' label was added
+    regression_date = None
+    for event in timeline_events:
+        if event['event'] == 'labeled' and event['label']['name'] == 'Regression':
+            regression_date = event['created_at']
+            break
+
+    if regression_date:
+        # Format the date
+        formatted_date = datetime.fromisoformat(regression_date[:-1]).strftime('%m/%d/%y')
+        print(formatted_date)
+    else:
+        print("The 'Regression' label was never added to this issue.")
+else:
+    print("No closed issues with 'Regression' label found.")
+```
+
+Please execute the code, and let's see what results we get regarding the oldest closed issue with the "Regression" label.

@@ -1,0 +1,29 @@
+Now that my previous colleague has completed their part of the debugging process, I will proceed to address your initial request regarding extracting page numbers from an audio file.
+
+Firstly, we need to transcribe the audio content into text for further analysis. For this task, we'll use a Python library called `speech_recognition` which is capable of converting speech into written text. Afterward, we can extract and sort out the page numbers mentioned in the transcript.
+
+Let's proceed with transcribing the attached mp3 file first.
+```sh
+pip install SpeechRecognition pydub moviepy
+python -m pip install --upgrade google-auth-oauthlib google-auth-httplib2 google-api-python-client
+
+# filename: Homework_transcription.py
+import speech_recognition as sr
+from pydub import AudioSegment
+
+def transcribe_audio(file_path):
+    # Convert mp3 to wav (required format for SpeechRecognition)
+    sound = AudioSegment.from_mp3(file_path)
+    sound.export("transcribed.wav", format="wav")
+
+    r = sr.Recognizer()
+    
+    with sr.AudioFile('transcribed.wav') as source:
+        audio_data = r.record(source)  # Read the entire file
+        text = r.recognize_google(audio_data, language='en-US')
+        
+    return text
+
+# Call the function and print output for debugging purposes
+print(transcribe_audio("Homework.mp3"))
+```

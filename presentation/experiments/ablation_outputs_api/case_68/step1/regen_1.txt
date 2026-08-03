@@ -1,0 +1,22 @@
+```python
+# filename: verify_distance.py
+import math
+
+def haversine(lat1, lon1, lat2, lon2):
+    R = 6371  # Earth radius in kilometers
+
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+    distance = R * c
+    return distance
+
+# Coordinates of Honolulu, Hawaii and Quincy, Massachusetts
+lat1, lon1 = 21.3156, -157.8581  # Honolulu
+lat2, lon2 = 42.2529, -71.0023    # Quincy
+
+# Verify the distance calculation
+print(f"Distance: {haversine(lat1, lon1, lat2, lon2)} km")
+```

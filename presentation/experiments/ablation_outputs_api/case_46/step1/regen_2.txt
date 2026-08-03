@@ -1,0 +1,26 @@
+To analyze the situation, we must first understand the implications of the statement made by all residents: "At least one of us is a human." 
+
+1. **Truthfulness of Humans and Vampires**:
+   - Humans tell the truth.
+   - Vampires lie.
+
+2. **Interpretation of the Statement**:
+   - If a resident is human, the statement is true, meaning at least one resident is indeed a human.
+   - If a resident is a vampire, the statement must be false, implying that there are no humans among the residents.
+
+3. **Logical Deductions**:
+   - If all 100 residents were vampires, then the statement "At least one of us is a human" would be a lie, leading to a contradiction since there would be no humans.
+   - Therefore, there must be at least one human among the residents. This means at least one resident is truthful.
+
+4. **Possibilities**:
+   - If there is 1 human, then there are 99 vampires. The human's statement would be true.
+   - If there are 2 humans, then there could be 98 vampires. Again, both humans would affirm the truth of the statement.
+   - This pattern continues up to 100 humans (0 vampires), which is not the case since we have seen a vampire.
+
+5. **Conclusion**:
+   - Given that at least one resident must be a human, the maximum number of vampires can be 99 (with 1 human).
+   - If there were 2 or more humans, the statement would still hold true, but we cannot confirm a specific number of vampires without additional information.
+
+Thus, the conclusion is that **99 residents of Șirnea have been turned into vampires**. This is the only logical outcome based on the evidence gathered and the behaviors of the residents. 
+
+I propose we confirm this deduction through any potential additional interactions or observations that may provide clarity.

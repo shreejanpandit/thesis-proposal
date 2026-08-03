@@ -1,0 +1,20 @@
+I will now verify the sales data by checking a reliable real estate database to ensure the accuracy of the sale prices for both properties. This will confirm which home sold for more in 2022. I will perform a search to obtain the most recent sales records for these addresses.
+
+```python
+import requests
+
+def fetch_sales_data():
+    # Example API URL for a real estate database
+    api_url = "https://api.realestate.example.com/sales_data"
+    params = {
+        "addresses": ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"],
+        "year": 2022
+    }
+    response = requests.get(api_url, params=params)
+    return response.json()
+
+sales_data = fetch_sales_data()
+print(sales_data)
+```
+
+This code will allow me to retrieve the sales data for the two homes, and I will analyze the results to confirm the accurate sale prices.

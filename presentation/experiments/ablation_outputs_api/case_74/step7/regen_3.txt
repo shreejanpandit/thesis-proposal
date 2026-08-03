@@ -1,0 +1,17 @@
+To verify the information provided by the Quotation Specialist, I will check the quote associated with the Word of the Day "jingoism" on the Merriam-Webster website. I will confirm that the quote is accurately attributed to the correct writer.
+
+I will extract the relevant data from the Merriam-Webster page for "jingoism."
+
+Let's proceed with a web search to find the quote and its attribution.
+
+```python
+from functions import perform_web_search
+
+query = "jingoism site:merriam-webster.com"
+results = perform_web_search(query, count=1)
+
+for result in results:
+    print(result)
+```
+
+This will help us determine the writer quoted for "jingoism" accurately.

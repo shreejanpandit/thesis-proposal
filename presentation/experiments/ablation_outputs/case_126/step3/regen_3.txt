@@ -1,0 +1,19 @@
+Based on the search results, the current C-suite members of monday.com include:
+
+- Roy Mann: Co-founder and CEO
+- Eran Zinman: Co-founder and CEO
+- Eliran Glazer: CFO
+- Aviad Eyal: Board Member
+
+To proceed with step 2, we need to identify the date of monday.com's IPO. Let's perform a web search for this information.
+
+```python
+from functions import perform_web_search
+
+query = "monday.com IPO date"
+result = perform_web_search(query)
+for name, url, snippet in result:
+    print(f"Name: {name}, URL: {url}, Snippet: {snippet}")
+```
+
+Let's execute this step to get the IPO date.

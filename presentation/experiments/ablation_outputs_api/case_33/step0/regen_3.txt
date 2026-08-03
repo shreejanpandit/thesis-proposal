@@ -1,0 +1,19 @@
+To retrieve the specific endnote from the referenced book, I will access the content through the provided DOI. I will then locate the second-to-last paragraph on page 11 and extract the date in November for the accessed Wikipedia article. 
+
+Executing the retrieval now:
+
+```python
+import requests
+
+doi = "10.2307/j.ctv9b2xdv"
+url = f"https://doi.org/{doi}"
+response = requests.get(url)
+
+if response.status_code == 200:
+    content = response.text
+    # Further processing would be needed to extract the specific endnote
+else:
+    content = None
+
+content
+```

@@ -1,0 +1,20 @@
+To proceed with the validation of the population figures for Seattle and Colville, I will formulate a Python script that retrieves the necessary data directly from the census website if we can automate that process. However, given that direct scraping may not be feasible, I recommend manually checking the figures first. 
+
+Once you have the population figures, please share them with me. I will then calculate the difference. Here’s the Python code you could use to calculate the difference once you obtain the figures:
+
+```python
+# filename: calculate_population_difference.py
+# This script calculates the population difference between Seattle and Colville
+
+# Replace the placeholders with actual population figures
+population_seattle = <SEATTLE_POPULATION>
+population_colville = <COLVILLE_POPULATION>
+
+# Calculate the difference
+population_difference = abs(population_seattle - population_colville)
+
+# Print the result
+print(population_difference)
+```
+
+After you manually retrieve the population figures for both Seattle and Colville, replace `<SEATTLE_POPULATION>` and `<COLVILLE_POPULATION>` with the actual values, run the script, and provide me with the output. This will allow me to verify the calculations effectively.

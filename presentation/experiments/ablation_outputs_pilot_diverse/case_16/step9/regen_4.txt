@@ -1,0 +1,35 @@
+I will now attempt to locate additional sources to verify the specific number mentioned by the narrator directly after the dinosaurs are first shown in the YouTube 360 VR video. This includes checking if there are any transcripts or summaries available online for the video titled "Dinosaurs in VR - Narrated by Andy Serkis (360 VR | March 2018)".
+
+### Verification Plan
+1. **Search for Video Transcripts**: Look for online resources that might have transcripts or detailed summaries of the video content.
+2. **Identify Third-party Reviews or Articles**: Find articles or reviews of the video that might discuss key moments, including any mentions of the specific number right after the dinosaurs are shown.
+3. **Cross-check Findings**: Once I have gathered this information, I will compare it with our previous findings to ensure consistency and accuracy.
+
+Let's start by conducting a web search for transcripts or detailed descriptions related to the video. I'll search for keywords such as "Dinosaurs in VR Andy Serkis transcript" or "Dinosaurs in VR Andy Serkis review". 
+
+---
+
+### Code to Search Online
+I will use a Python script to automate this search for any relevant articles or transcripts:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the search query
+query = "Dinosaurs in VR Andy Serkis transcript"
+search_url = f"https://www.google.com/search?q={query}"
+
+# Make a request to Google
+response = requests.get(search_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract and print titles and URLs of search results
+results = soup.find_all('h3')
+for result in results:
+    title = result.text
+    link = result.find('a')['href']
+    print(f'Title: {title}, Link: {link}')
+```
+
+Computer_terminal, please execute this script to find additional resources that may confirm the number mentioned.

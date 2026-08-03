@@ -1,0 +1,64 @@
+It appears there is a persistent issue with the Chrome WebDriver not being able to start a session. This could be due to various factors, including compatibility issues between the ChromeDriver and the installed version of Chrome, or environmental constraints within the execution environment.
+
+To troubleshoot and resolve this, I will modify the WebDriver setup to include options that may help mitigate the issue, such as running Chrome in headless mode and disabling GPU acceleration. Here's the updated script:
+
+```python
+# filename: extract_neurips_2022_papers.py
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.options import Options
+import time
+import pandas as pd
+
+# Set up Chrome options
+chrome_options = Options()
+chrome_options.add_argument("--headless")  # Run in headless mode
+chrome_options.add_argument("--no-sandbox")  # Bypass OS security model
+chrome_options.add_argument("--disable-dev-shm-usage")  # Overcome limited resource problems
+
+# Initialize the WebDriver with options
+driver = webdriver.Chrome(options=chrome_options)
+
+# Open the NeurIPS 2022 conference page on Openreview.net
+driver.get('https://openreview.net/group?id=NeurIPS.cc/2022/Conference')
+
+# Allow the page to load fully
+time.sleep(10)
+
+# Load more papers if necessary (this step depends on the website's structure)
+# Example: Click a 'Load more' button if available
+while True:
+    try:
+        load_more_button = driver.find_element(By.XPATH, '//button[text()="Show More"]')
+        load_more_button.click()
+        time.sleep(5)
+    except:
+        break
+
+# Extract paper information (titles, authors, recommendations)
+papers = []
+paper_elements = driver.find_elements(By.CLASS_NAME, 'note')
+for paper in paper_elements:
+    title = paper.find_element(By.CLASS_NAME, 'title').text
+    authors = paper.find_element(By.CLASS_NAME, 'authors').text
+    recommendation = paper.find_element(By.CLASS_NAME, 'recommendation').text
+    papers.append({
+        'title': title,
+        'authors': authors,
+        'recommendation': recommendation
+    })
+
+# Close the WebDriver
+driver.quit()
+
+# Convert the list of papers to a DataFrame
+df = pd.DataFrame(papers)
+
+# Save the DataFrame to a CSV file
+df.to_csv('neurips_2022_papers.csv', index=False)
+
+print("Data extraction complete. Data saved to 'neurips_2022_papers.csv'.")
+```
+
+Please execute this modified script. Once the data extraction is successful, I will proceed with filtering the results to find the number of papers authored by Yuri that were accepted with a "certain" recommendation.

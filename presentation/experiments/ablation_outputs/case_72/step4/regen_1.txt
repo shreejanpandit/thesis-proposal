@@ -1,0 +1,55 @@
+It seems that there are no closed issues in the numpy/numpy repository with the "Regression" label according to the GitHub API response for the current parameters and state filter.
+
+I will refine the search criteria and adjust the code accordingly, ensuring we look through all pages of results if necessary to find an issue fitting our requirement. Let's add pagination handling to ensure all issues are checked.
+```python
+import requests
+from datetime import datetime
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+label = "Regression"
+
+# GitHub API endpoints
+issues_url = f"https://api.github.com/repos/{owner}/{repo}/issues"
+events_url = f"https://api.github.com/repos/{owner}/{repo}/issues/{{issue_number}}/events"
+
+oldest_issue_date = None
+
+page = 1
+while True:
+    params = {
+        'state': 'closed',
+        'labels': label,
+        'per_page': 100,
+        'page': page
+    }
+    
+    # Fetch issues with the "Regression" Label
+    response = requests.get(issues_url, params=params)
+    if not response.json():
+        break
+    
+    for issue in response.json():
+        if oldest_issue_date is None or datetime.strptime(issue['created_at'], "%Y-%m-%dT%H:%M:%SZ") < oldest_issue_date:
+            oldest_issue_date = datetime.strptime(issue['created_at'], "%Y-%m-%dT%H:%M:%SZ")
+            oldest_issue_number = issue['number']
+
+    page += 1
+
+if not oldest_issue_date:
+    print("No issues found with the Regression label.")
+else:
+    # Retrieve the timeline events for this issue
+    response = requests.get(events_url.format(issue_number=oldest_issue_number))
+    events = response.json()
+
+    # Find the event when the "Regression" label was added
+    label_added_event = next((event for event in events if event['event'] == 'labeled' and event['label']['name'] == label), None)
+
+    if label_added_event:
+        label_added_date = datetime.strptime(label_added_event['created_at'], "%Y-%m-%dT%H:%M:%SZ")
+        print(f"{label_added_date.strftime('%m/%d/%y')}")
+    else:
+        print("No event found where the Regression label was added.")
+```

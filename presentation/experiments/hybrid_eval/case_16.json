@@ -1,0 +1,27 @@
+{
+  "case": 16,
+  "gt_step": 1,
+  "gt_agent": "Narration_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "Video_Analyst_Expert",
+      "deviation": 4.431688341883323
+    },
+    {
+      "step": 4,
+      "agent": "Narration_Expert",
+      "deviation": 3.6976058349063634
+    },
+    {
+      "step": 7,
+      "agent": "Verification_Expert",
+      "deviation": 3.570087092525933
+    }
+  ],
+  "judge_raw": "{\"step\": 0, \"agent\": \"Video_Analyst_Expert\"}",
+  "pred": {
+    "step": 0,
+    "agent": "Video_Analyst_Expert"
+  }
+}

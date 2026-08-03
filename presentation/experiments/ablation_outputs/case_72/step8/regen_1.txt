@@ -1,0 +1,50 @@
+From the output, we can see that "Regression" is indeed one of the labels in the numpy/numpy repository.
+
+Let's revisit our previous approach to fetch closed issues with the Regression label and find the oldest issue among them:
+
+```python
+import requests
+from datetime import datetime
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+label = "Regression"
+
+# GitHub API endpoint for fetching issues
+issues_url = f"https://api.github.com/repos/{owner}/{repo}/issues"
+
+# Fetch closed issues with the Regression label
+params = {
+    'state': 'closed',
+    'labels': label,
+    'per_page': 100
+}
+response = requests.get(issues_url, params=params)
+issues = response.json()
+
+if not issues:
+    print("No issues found with the Regression label.")
+else:
+    # Filter to find the oldest closed issue
+    oldest_issue = min(issues, key=lambda x: datetime.strptime(x['created_at'], "%Y-%m-%dT%H:%M:%SZ"))
+    
+    # Issue number of the oldest closed issue
+    issue_number = oldest_issue['number']
+    
+    # Retrieve the timeline events for this issue
+    events_url = f"https://api.github.com/repos/{owner}/{repo}/issues/{{issue_number}}/events"
+    response = requests.get(events_url.format(issue_number=issue_number))
+    events = response.json()
+    
+    # Find the event when the "Regression" label was added
+    label_added_event = next((event for event in events if event['event'] == 'labeled' and event['label']['name'] == label), None)
+    
+    if label_added_event:
+        label_added_date = datetime.strptime(label_added_event['created_at'], "%Y-%m-%dT%H:%M:%SZ")
+        print(f"{label_added_date.strftime('%m/%d/%y')}")
+    else:
+        print("No event found where the Regression label was added.")
+```
+
+Computer_terminal, please execute the corrected code above.

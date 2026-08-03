@@ -1,0 +1,46 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Compute the check digit the Tropicos ID for the Order Helotiales would have if it were an ISBN-10 number. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Compute the check digit for the Tropicos ID for the Order Helotiales as if it were an ISBN-10 number.
+
+## Plan for solving the task
+1. Retrieve the Tropicos ID for the Order Helotiales.
+2. Multiply each digit of the Tropicos ID by its position (1 to 9).
+3. Sum the results of these multiplications.
+4. Compute the modulo 11 of the sum.
+5. Determine the check digit based on the result of the modulo operation.
+
+## Output format
+The check digit for the Tropicos ID as an ISBN-10 number.
+
+## Constraints and conditions for completion
+- The Tropicos ID must be a valid numeric ID.
+- The calculation must follow the ISBN-10 check digit method accurately.
+
+The Tropicos ID for the Order Helotiales is 8200000.
+
+```python
+# Python code to calculate the ISBN-10 check digit for the Tropicos ID 8200000
+
+# Tropicos ID for the Order Helotiales
+tropicos_id = "8200000"
+
+# Ensure the ID is 9 digits long by padding with leading zeros if necessary
+tropicos_id = tropicos_id.zfill(9)
+
+# Calculate the sum of the products of each digit and its position
+total_sum = sum(int(digit) * (index + 1) for index, digit in enumerate(tropicos_id))
+
+# Compute the modulo 11 of the sum
+check_digit_value = total_sum % 11
+
+# Determine the check digit
+check_digit = 'X' if check_digit_value == 10 else str(check_digit_value)
+
+check_digit
+``` 

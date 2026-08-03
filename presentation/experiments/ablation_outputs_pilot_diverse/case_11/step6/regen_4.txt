@@ -1,0 +1,29 @@
+I'll adjust my approach to directly extract data regarding Mercedes Sosa's studio albums from a reliable music database API, rather than relying solely on Wikipedia. This will help ensure that I capture the most accurate and detailed information regarding her discography.
+
+I will use the MusicBrainz API to fetch the relevant information about her albums released between 2000 and 2009.
+
+Here is the code that will access the MusicBrainz API to retrieve this data:
+
+```python
+import requests
+
+# Function to fetch albums from MusicBrainz API
+def fetch_mercedes_sosa_albums():
+    url = "https://musicbrainz.org/ws/2/artist/?query=Mercedes%20Sosa&fmt=json"
+    response = requests.get(url)
+    data = response.json()
+    
+    if data['artists']:
+        artist_id = data['artists'][0]['id']
+        albums_url = f"https://musicbrainz.org/ws/2/release?artist={artist_id}&release-group.level=1&fmt=json"
+        albums_response = requests.get(albums_url)
+        albums_data = albums_response.json()
+        return albums_data['releases']
+    return []
+
+# Fetching the albums
+albums = fetch_mercedes_sosa_albums()
+print(albums)
+```
+
+Computer_terminal, please run this code to retrieve the album data from the MusicBrainz API.

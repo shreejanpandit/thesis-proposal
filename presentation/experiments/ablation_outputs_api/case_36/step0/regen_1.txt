@@ -1,0 +1,25 @@
+To proceed with the extraction of fractions from the provided image, I will apply an optical character recognition (OCR) algorithm to identify and extract any fractions formatted with a '/' character. This will be followed by processing the extracted data to ensure it is correctly formatted and ordered as requested. 
+
+I will execute the following code to perform the OCR on the image and extract the fractions:
+
+```python
+import pytesseract
+from PIL import Image
+
+# Load the image
+image_path = 'path_to_image.jpg'  # Replace with actual image path
+image = Image.open(image_path)
+
+# Perform OCR on the image
+extracted_text = pytesseract.image_to_string(image)
+
+# Identify fractions in the extracted text
+import re
+fractions = re.findall(r'\d+/\d+', extracted_text)
+
+# Prepare the comma-separated list of fractions
+fractions_list = ','.join(fractions)
+fractions_list
+```
+
+I will run this code to obtain the fractions from the image. Please hold on while I process the image.

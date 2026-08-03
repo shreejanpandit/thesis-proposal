@@ -1,0 +1,23 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+The longest-lived vertebrate is named after an island.  According to Wikipedia as of January 1, 2021, what is the 2020 estimated population of that island, to the nearest thousand? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Verify the 2020 estimated population of Greenland according to Wikipedia as of January 1, 2021, ensuring the accuracy of the data.
+
+## Plan for solving the task
+1. Access the Wikipedia page for Greenland as of January 1, 2021.
+2. Locate the specific population data for 2020.
+3. Verify and confirm the population data.
+
+## Output format
+The 2020 estimated population of Greenland, rounded to the nearest thousand.
+
+## Constraints and conditions for completion
+- The information must be accurate and verified from Wikipedia as of January 1, 2021.
+
+## Results from last response
+The estimated population of Greenland in 2020, rounded to the nearest thousand, is 57,000. This was based on interpolation from 2022 data. 

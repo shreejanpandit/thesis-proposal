@@ -1,0 +1,24 @@
+{
+  "case": 107,
+  "gt_step": 6,
+  "gt_agent": "Verification_Expert",
+  "candidates": [
+    {
+      "step": 7,
+      "agent": "Genomics_Expert",
+      "deviation": 4.6971230061433245
+    },
+    {
+      "step": 0,
+      "agent": "Genomics_Expert",
+      "deviation": 3.5213086146255996
+    },
+    {
+      "step": 4,
+      "agent": "Bioinformatics_Expert",
+      "deviation": 3.389417128844715
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Genomics_Expert\"}",
+  "pred": null
+}

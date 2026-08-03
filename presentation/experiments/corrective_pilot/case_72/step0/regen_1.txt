@@ -1,0 +1,48 @@
+To gather accurate information, I'll update the plan slightly to ensure we correctly retrieve the necessary data regarding the Regression label. Here's how I'll proceed:
+
+1. **Fetch Closed Issues**: Use the GitHub API to query closed issues in the `numpy/numpy` repository that have the Regression label.
+2. **Identify the Oldest Issue**: Sort the issues based on their creation date to find the oldest closed issue with the Regression label.
+3. **Check Label History**: Instead of assuming the label was added at the time of issue creation, I will check the label events for that issue to determine when the Regression label was actually added.
+
+Let's implement this with the following Python code:
+
+```python
+import requests
+from datetime import datetime
+
+# GitHub API endpoint for issues
+url = "https://api.github.com/repos/numpy/numpy/issues"
+params = {
+    "state": "closed",
+    "labels": "Regression",
+    "per_page": 100
+}
+
+# Fetch closed issues with the Regression label
+response = requests.get(url, params=params)
+issues = response.json()
+
+# Find the oldest closed issue
+oldest_issue = min(issues, key=lambda x: datetime.strptime(x['created_at'], "%Y-%m-%dT%H:%M:%SZ"))
+
+# Fetch issue events to find when the Regression label was added
+issue_events_url = f"https://api.github.com/repos/numpy/numpy/issues/{oldest_issue['number']}/events"
+events_response = requests.get(issue_events_url)
+events = events_response.json()
+
+# Search for the addition of the Regression label
+label_added_date = None
+for event in events:
+    if event['event'] == 'labeled' and event['label']['name'] == 'Regression':
+        label_added_date = event['created_at']
+        break
+
+# Print the date in MM/DD/YY format
+if label_added_date:
+    label_added_date_obj = datetime.strptime(label_added_date, "%Y-%m-%dT%H:%M:%SZ")
+    print(label_added_date_obj.strftime("%m/%d/%y"))
+else:
+    print("Regression label not found.")
+```
+
+This code will help us accurately find the date when the Regression label was added to the oldest closed issue in the numpy.polynomial repository. Please execute this script to retrieve the information.

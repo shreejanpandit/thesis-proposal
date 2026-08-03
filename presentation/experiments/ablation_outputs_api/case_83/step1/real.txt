@@ -1,0 +1,21 @@
+# Plan to solve the task:
+
+1. Confirm the exact name of the dataset file and the correct URL for downloading the dataset from the USGS Nonindigenous Aquatic Species database.
+2. Download the dataset using the correct URL and ensure it is available in the working directory.
+3. Extract data from the downloaded dataset for nonindigenous crocodiles in Florida from 2000 to 2020.
+4. Analyze the extracted data to count the number of nonindigenous crocodiles found during this period.
+5. Interpret the results and ensure the data is accurately reported.
+6. Verify the extracted and interpreted data for accuracy.
+
+# Step 1: Confirm the exact name of the dataset file and the correct URL for downloading the dataset from the USGS Nonindigenous Aquatic Species database.
+
+To proceed, we will first explore the already downloaded placeholder dataset (`nonindigenous_aquatic_species.csv`). This will help us determine if it contains the necessary information for the analysis.
+
+```python
+from functions import explore_csv
+
+# Exploring the dataset to understand its structure
+explore_csv('nonindigenous_aquatic_species.csv')
+```
+
+This command will give us the necessary information about the dataset structure, including column names, data types, and a preview of the data. Based on this, we can move forward with the extraction and analysis steps.

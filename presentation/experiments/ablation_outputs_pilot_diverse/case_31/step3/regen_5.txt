@@ -1,0 +1,28 @@
+To proceed with the verification of the contributors to OpenCV version 4.1.2, I will directly examine the changelog available on the OpenCV GitHub repository. This will help confirm the list of contributors without relying on a web search that has previously failed.
+
+### Action: Retrieve the Contributor Information
+
+I will extract the contributor information from the changelog URL provided in the search results.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Fetching the OpenCV changelog page
+url = "https://github.com/opencv/opencv/wiki/ChangeLog"
+response = requests.get(url)
+
+# Parsing the response to find the contributor information
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the contributors
+contributors = []
+for item in soup.find_all('li'):
+    text = item.get_text()
+    if 'contributed' in text:
+        contributors.append(text)
+
+# Output the list of contributors found
+for contributor in contributors:
+    print(contributor)
+```

@@ -1,0 +1,18 @@
+I will start by loading the data into a pandas DataFrame and then calculate the ratio of revenue to rent for each vendor to identify which one makes the least money relative to its rent. After identifying that vendor, I'll retrieve the "type" column value for it.
+
+Let's begin with reading the CSV file.
+```python
+import pandas as pd
+
+# Load the data from the CSV file provided by the user
+vendors_df = pd.read_csv('vendors.csv')
+
+# Calculate the revenue-to-rent ratio for each vendor and find the one with the minimum ratio
+vendors_df['revenue_to_rent_ratio'] = vendors_df['monthly_revenue'] / vendors_df['rent']
+
+# Find the vendor making the least money relative to rent it pays
+least_efficient_vendor = vendors_df.loc[vendors_df['revenue_to_rent_ratio'].idxmin()]
+
+# Output the 'type' of this vendor
+print(least_efficient_vendor['type'])
+```

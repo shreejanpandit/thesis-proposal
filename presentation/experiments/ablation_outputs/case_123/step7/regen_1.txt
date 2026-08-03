@@ -1,0 +1,36 @@
+It appears that we've encountered an issue with the Google Maps API key as well, likely due to it being invalid or not properly set up for geocoding.
+
+Let's switch to using a different approach for geocoding. We can use the `geopy` library again but this time configure it differently to avoid hitting rate limits. Alternatively, if you have access to another service like OpenStreetMap's Nominatim with an API key that allows more requests or has fewer restrictions, we could use that instead.
+
+However, since the issue might also be related to how addresses are formatted, let’s try using a known working geocoding tool and double-checking address formats. Here is a revised script for `geopy`:
+
+```python
+import geopy.geocoders
+
+def geocode_address(address):
+    geolocator = Nominatim(user_agent="geoapiExercises", timeout=10)
+    location = geolocator.geocode(f"{address}, Cologne, Germany")
+    if location:
+        return (location.latitude, location.longitude)
+    else:
+        return None
+
+karting_addresses = [
+    "Ottostr. 7, 50859",
+    "Am Aspel 6, 46485",  # This one is outside Cologne
+    "Max-Planck-Str. 11, 50769"
+]
+
+karting_coordinates = []
+
+for address in karting_addresses:
+    coordinates = geocode_address(address)
+    if coordinates: 
+        karting_coordinates.append(coordinates)
+
+print("Karting coordinates:", karting_coordinates)
+```
+
+This script formats the addresses more specifically to Germany and Cologne. Let’s run this revised version of the `geopy` code and see if it works better.
+
+Could you please execute this code? If there are still issues, we may need a different geocoding service or API key that doesn’t have such restrictive limits.

@@ -1,0 +1,22 @@
+```python
+import requests
+
+# URL to fetch the latest MBTA Franklin-Foxboro line data
+url = "https://api.mbta.com/v3/stops?filter[route]=Franklin-Foxboro"
+
+response = requests.get(url)
+data = response.json()
+
+# Extract stop names
+stops = [stop['attributes']['name'] for stop in data['data']]
+
+# Identify South Station and Windsor Gardens indices
+south_station_index = stops.index("South Station")
+windsor_gardens_index = stops.index("Windsor Gardens")
+
+# Count stops between South Station and Windsor Gardens
+stops_between = stops[south_station_index + 1:windsor_gardens_index]
+
+# Output the number of stops between the two stations
+print(len(stops_between))
+```

@@ -1,0 +1,29 @@
+To accurately validate the population figures, I will create a script that can fetch the necessary data directly from the 2020 census website. This will ensure we are using the most reliable and up-to-date information for Seattle and Colville. 
+
+Here’s a Python script that utilizes the requests library to retrieve the population data. Please execute the following code to get the population figures:
+
+```python
+# filename: fetch_population.py
+import requests
+
+# Function to fetch population data
+def fetch_population(city_name):
+    base_url = "https://api.census.gov/data/2019/pep/population?get=NAME,POP,NAME&for=place:*&in=state:53"
+    response = requests.get(base_url)
+    data = response.json()
+    
+    for item in data[1:]:
+        if city_name.lower() in item[0].lower():
+            return int(item[1])
+    return None
+
+# Fetch populations for Seattle and Colville
+seattle_population = fetch_population("Seattle")
+colville_population = fetch_population("Colville")
+
+# Print the populations
+print(f"Seattle Population: {seattle_population}")
+print(f"Colville Population: {colville_population}")
+```
+
+This script will retrieve the population data for both cities. After running it, please share the output so we can calculate the difference between the populations.

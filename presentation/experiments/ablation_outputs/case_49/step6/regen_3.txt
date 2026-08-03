@@ -1,0 +1,72 @@
+Now that we have successfully extracted the text content of the document, let's organize the data according to employees' profiles and their assigned gifts.
+
+From the output:
+
+- There are 12 employees listed with three likes or hobbies each.
+- There are eleven specific gifts described in the last section of the extract.
+
+Let’s proceed by organizing this information into a structured format for analysis. We'll first create a dictionary mapping employees to their interests, then analyze the gift assignments based on these interests. 
+
+Next step: I will organize the extracted text into a more usable data structure.
+
+```python
+# filename: process_docx_text.py
+
+employee_interests = {}
+gift_recipients = {}
+
+employees = [
+    "Harry", "Rebecca", "Georgette", 
+    "Micah", "Perry", "Tyson", "Lucy",
+    "Jun", "Sara", "Miguel", "Fred", "Alex"
+]
+
+profiles_start_index = 3
+profiles_end_index = profiles_start_index + len(employees) * 2
+
+# Parsing the employee interests from text
+for i in range(profiles_start_index, profiles_end_index, 2):
+    name = extracted_text.split('\n')[i].split(':')[0]
+    likes = [like.strip() for like in extracted_text.split('\n')[i+1].split(',')]
+    
+    # Assuming we have the gift assignments starting from a known index 
+    # and can map each gift to its recipient based on interests.
+    # For now, just organize employee_interests dictionary.
+
+    employee_interests[name] = likes
+
+print(employee_interests)
+
+# Parsing gifts section
+gift_section_start_index = extracted_text.index('Gifts:') + len('Gifts:')
+gifts_list = [gift.strip() for gift in extracted_text[gift_section_start_index:].split('\n') if gift]
+
+# Assuming we have a mapping of employees to recipients as per secret santa rules 
+# and each gift is specific to one recipient's interests.
+for i, employee in enumerate(employees):
+    # This section would involve matching gifts with the corresponding employees' interests
+    # which requires more detailed parsing based on the exact gift descriptions.
+    
+print(gifts_list)
+```
+
+Computer_terminal, execute this script to organize the data and identify who did not give a gift.
+
+[Step 7 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output:
+{'Harry': ['Fishing', 'Camping', 'Wine'], 
+'Rebecca': ['Cars', 'Dogs', 'Chocolate'], 
+'Georgette': ['Yoga', 'Cooking', 'Green Energy'], 
+'Micah': ['Knitting', 'Rainy Weather', 'Books'], 
+'Perry': ['Old Movies', 'Rats', 'Journaling'], 
+'Tyson': ['Historical Fiction Novels', 'Biking', 'Parakeets'], 
+'Lucy': ['Coffee', 'Physics', 'Board Games'], 
+'Jun': ['Woodworking', 'Barbecue', 'JavaScript'], 
+'Sara': ['Tabletop RPGs', 'Spas', 'Music'], 
+'Miguel': ['Astronomy', 'Decorative Washi Tape', 'Ketchup'], 
+'Fred': ['Chemistry', 'Perl', 'Cats'], 
+'Alex': ['Surfing', 'Audrey Hepburn', 'Manga']}
+['Galileo Galilei biography', 'Fishing reel', 'Raku programming guide', 'Chisel set', 'Custom dice', '"War and Peace" American film copy', 'Yarn', '"One Piece" graphic novel', '"War and Peace" novel', 'Starbucks gift card', 'Foam exercise mat']
+
+The next speaker is Validation_Expert.

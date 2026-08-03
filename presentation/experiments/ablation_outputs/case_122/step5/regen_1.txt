@@ -1,0 +1,31 @@
+It seems I missed defining `perform_web_search` function which should utilize Bing Search API to fetch addresses of bars. Let me correct this by suggesting a revised script for the Computer_terminal.
+
+```python
+# Define perform_web_search function and use it in get_bar_address()
+def perform_web_search(query):
+    # Use the Bing search API here to find information based on query.
+    from bing_image_urls import bing_search
+    return bing_search(query)
+
+def get_bar_address():
+    bars = ["Grace and Proper bar address Philadelphia", 
+            "2nd Street Brew House address Philadelphia", 
+            "O'Jung's Tavern Bar address Philadelphia", 
+            "Garage Passyunk bar address Philadelphia"]
+    
+    results = {}
+    for bar in bars:
+        result = perform_web_search(bar)
+        if result['statusCode'] == 200 and len(result['value']) > 0:
+            webpage = result['value'][0]['url']
+            # To get the exact address we need to scrape the webpage.
+            print("Webpage URL for bar search: ", webpage)
+            results[bar] = webpage
+        else:
+            results[bar] = "Address not found"
+            
+    return results
+
+results = get_bar_address()
+print(results)
+```

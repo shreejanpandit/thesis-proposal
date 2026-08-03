@@ -1,0 +1,15 @@
+[Step 5 | ScientificPaperAnalysis_Expert]
+Assuming we have obtained the PDF of the paper, I will extract the text to locate the section that calculates the volume of the fish bag. 
+
+Let's define a hypothetical path for the PDF file and proceed with the text extraction.
+
+```python
+from functions import extract_text_from_pdf
+
+# Hypothetical path to the PDF document
+pdf_path = "/path/to/Can_Hiccup_Supply_Enough_Fish.pdf"
+pdf_text = extract_text_from_pdf(pdf_path)
+print(pdf_text)
+```
+
+Computer_terminal, please execute the code to extract the text from the provided PDF path. Once we have the text, I will search for the relevant calculations regarding the volume of the fish bag.

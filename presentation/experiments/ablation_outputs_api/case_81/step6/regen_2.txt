@@ -1,0 +1,11 @@
+The height of the Eiffel Tower is approximately 1,083 feet. To convert this height into yards, we can use the conversion factor of 1 yard = 3 feet.
+
+Calculating the height in yards:
+
+```python
+height_feet = 1083
+height_yards = round(height_feet / 3)
+height_yards
+```
+
+I'll execute this calculation now.

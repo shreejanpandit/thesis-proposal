@@ -1,0 +1,20 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Fetch the Wikipedia page for Mercedes Sosa
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract the discography section
+discography_section = soup.find('span', id='Discography').find_parent('h2').find_next_sibling('ul')
+albums = [li.text for li in discography_section.find_all('li')]
+
+# Filter albums released between 2000 and 2009
+studio_albums_2000s = [album for album in albums if '200' in album]  # Adjust this condition based on album details
+
+# Count the filtered albums
+number_of_albums = len(studio_albums_2000s)
+print(number_of_albums)
+```

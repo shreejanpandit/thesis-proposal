@@ -1,0 +1,37 @@
+Great! We have successfully obtained the coordinates for two of the karting tracks in Cologne:
+
+- Kartcenter Cologne: Ottostr. 7, 50859 Cologne - Coordinates: (50.949401050000006, 6.8393294533857)
+- Karting North: Max-Planck-Str. 11, 50769 Cologne - Coordinates: (50.9213521, 6.8527741)
+
+The address for Michael Schumacher Kartcenter in Wesel is outside of Cologne and we have excluded it from our list.
+
+Next, let's geocode the paintball places' addresses to get their coordinates:
+
+### Paintball Places in Cologne:
+1. Paintball Arena Cologne: Dieselstr. 30, 50735 Cologne
+2. Paintball Sports Park: Mathias-Brüggen-Str. 10, 50829 Cologne
+
+Let's proceed with geocoding these addresses using the `requests` library as done previously.
+
+Here is the script to geocode the paintball places:
+
+```python
+paintball_addresses = [
+    "Dieselstr. 30, 50735 Cologne",
+    "Mathias-Brüggen-Str. 10, 50829 Cologne"
+]
+
+paintball_coordinates = []
+
+for address in paintball_addresses:
+    coordinates = geocode_address_osm(address)
+    paintball_coordinates.append(coordinates)
+
+print("Paintball places coordinates:", paintball_coordinates)
+```
+
+Let's execute this script to get the coordinates of the paintball places.
+
+[Step 9 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output: Paintball places coordinates: [('50.921484', '6.735954'), ('50.8828947', '6.639619')]

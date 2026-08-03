@@ -1,0 +1,41 @@
+[Step 8 | Research_Expert]
+I will analyze the provided URLs to extract the joining years of Fubo's Management Team members. I will compile the information to identify who joined in 2020, the same year as Fubo's IPO.
+
+1. **Access the Management Team Information:**
+   - I will check the relevant sections from the following links:
+     - https://ir.fubo.tv/governance/management-team/default.aspx
+     - https://simplywall.st/stocks/us/media/nyse-fubo/fubotv/management
+     - https://theorg.com/org/fubotv/teams/leadership-team
+
+2. **Extract Joining Years:**
+   - I will note the joining years of each member mentioned and specifically highlight those who joined in 2020.
+
+3. **Compile and Verify:**
+   - Once I gather the information, I will verify it against multiple sources to ensure accuracy.
+
+Let's proceed with extracting the necessary data from the mentioned sources. 
+
+```python
+# This step is conceptual since I cannot execute web scraping directly.
+# I'll outline the code structure that would be used if web scraping were possible.
+
+from bs4 import BeautifulSoup
+import requests
+
+urls = [
+    "https://ir.fubo.tv/governance/management-team/default.aspx",
+    "https://simplywall.st/stocks/us/media/nyse-fubo/fubotv/management",
+    "https://theorg.com/org/fubotv/teams/leadership-team"
+]
+
+def extract_joining_years(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    # Logic to parse the relevant information goes here
+    # This would involve finding elements containing names and joining years
+
+for url in urls:
+    extract_joining_years(url)
+```
+
+Since I can't execute web scraping, I will need to rely on user-provided information from those links. Please share the joining years of the management team members if you can access those pages.

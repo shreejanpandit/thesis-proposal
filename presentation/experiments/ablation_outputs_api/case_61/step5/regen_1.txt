@@ -1,0 +1,16 @@
+```python
+import requests
+url = 'https://rosettacode.org/wiki/Sorting_algorithms/Quicksort'
+response = requests.get(url)
+cpp_code = response.text
+
+# Extract the C++ source code from the HTML
+import re
+cpp_source = re.search(r'<source>(.*?)</source>', cpp_code, re.DOTALL).group(1)
+
+# Save the C++ source code to a file
+with open('quicksort.cpp', 'w') as f:
+    f.write(cpp_source)
+
+print("C++ source code has been fetched and saved.")
+```

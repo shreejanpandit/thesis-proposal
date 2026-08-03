@@ -1,0 +1,26 @@
+Here are the relevant steam locomotive configurations based on the Whyte notation:
+```
+['0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', '2-8-4']
+```
+
+Next, we will calculate the total number of wheels for each configuration using the Whyte notation pattern. Then, we will sum up the total number of wheels for all configurations.
+
+Here is the code to perform this calculation:
+
+```python
+# Define a function to calculate the total number of wheels for a given Whyte notation
+def calculate_wheels(whyte_notation):
+    parts = list(map(int, whyte_notation.split('-')))
+    return sum(parts) * 2
+
+# List of Whyte notations for steam locomotives
+steam_locomotive_configurations = ['0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', '2-8-4']
+
+# Calculate the total number of wheels for each configuration
+total_wheels = sum(calculate_wheels(config) for config in steam_locomotive_configurations)
+
+# Output the total number of wheels
+print(total_wheels)
+```
+
+Let's execute the code to get the total number of wheels.

@@ -1,0 +1,36 @@
+It appears that there are entries with 'Platform' as NaN, which might cause issues during filtering. We need to refine our approach to handle this scenario effectively.
+
+We will:
+1. Skip rows until we reach the correct header.
+2. Filter the DataFrame to include only Blu-Ray entries correctly.
+3. Handle NaN values in the 'Platform' column.
+
+Here's the refined code:
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame, skipping the first two rows and using the third row as the header
+df = pd.read_excel(file_path, skiprows=2)
+
+# Filter the DataFrame to include only non-NaN 'Platform' entries
+df = df.dropna(subset=['Platform'])
+
+# Filter the DataFrame to include only Blu-Ray entries
+blu_ray_df = df[df['Platform'] == 'Blu-Ray']
+
+# Check if blu_ray_df is empty to prevent index errors
+if blu_ray_df.empty:
+    print("No Blu-Ray entries found in the inventory.")
+else:
+    # Sort the filtered records by 'Year' to find the oldest Blu-Ray
+    oldest_blu_ray = blu_ray_df.sort_values(by='Year').iloc[0]
+
+    # Extract the title of the oldest Blu-Ray
+    oldest_blu_ray_title = oldest_blu_ray['Title']
+
+    print("The title of the oldest Blu-Ray recorded in the inventory is:", oldest_blu_ray_title)
+```

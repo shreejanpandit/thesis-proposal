@@ -1,0 +1,27 @@
+{
+  "case": 19,
+  "gt_step": 0,
+  "gt_agent": "Debugging_Problem_Solving_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "Debugging_Problem_Solving_Expert",
+      "deviation": 5.762569215762883
+    },
+    {
+      "step": 7,
+      "agent": "Debugging_Problem_Solving_Expert",
+      "deviation": 4.500473193610036
+    },
+    {
+      "step": 3,
+      "agent": "Debugging_Problem_Solving_Expert",
+      "deviation": 4.367288028222031
+    }
+  ],
+  "judge_raw": "{\"step\": 0, \"agent\": \"Debugging_Problem_Solving_Expert\"}",
+  "pred": {
+    "step": 0,
+    "agent": "Debugging_Problem_Solving_Expert"
+  }
+}

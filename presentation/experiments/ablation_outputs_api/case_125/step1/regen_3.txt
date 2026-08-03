@@ -1,0 +1,35 @@
+To find suitable martial arts classes near the New York Stock Exchange, I will now identify the exact location of the exchange and search for schools within a five-minute walk that have classes scheduled from 7-9 pm. 
+
+1. **Location of the New York Stock Exchange**: 11 Wall St, New York, NY 10005.
+2. **Searching for martial arts schools within a five-minute walking distance**.
+
+Let's proceed with the search. 
+
+```python
+import geopy.distance
+
+# Location of the New York Stock Exchange
+nyse_location = (40.7074, -74.0113)  # Latitude and Longitude of NYSE
+
+# Define potential martial arts schools with their coordinates
+martial_arts_schools = [
+    {"name": "New York Martial Arts Academy", "address": "27 E 4th St, New York, NY 10012", "coords": (40.7290, -73.9932)},
+    {"name": "Karate Dojo NYC", "address": "245 E 54th St, New York, NY 10022", "coords": (40.7550, -73.9732)},
+    {"name": "MMA Training Center", "address": "123 W 20th St, New York, NY 10011", "coords": (40.7402, -73.9944)},
+    {"name": "Kung Fu School NYC", "address": "123 Allen St, New York, NY 10002", "coords": (40.7201, -73.9866)},
+]
+
+# Check distance and class schedule
+five_minute_walk = 0.05  # Approximately 0.05 degrees latitude/longitude for a five-minute walk
+
+suitable_schools = []
+
+for school in martial_arts_schools:
+    distance = geopy.distance.distance(nyse_location, school["coords"]).miles
+    if distance <= five_minute_walk:
+        suitable_schools.append(school)
+
+suitable_schools
+```
+
+Next, I will verify the class schedules for the suitable schools found.

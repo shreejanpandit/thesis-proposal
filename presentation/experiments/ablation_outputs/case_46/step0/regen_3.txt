@@ -1,0 +1,23 @@
+Given that everyone claims "At least one of us is a human," let's analyze this statement in light of what we know about vampires and humans: vampires always lie, while humans always tell the truth.
+
+Suppose there are \(v\) vampires and \(h = 100 - v\) humans. If a vampire says "At least one of us is a human," they must be lying because there would be no reason for them to say that if it were true (since a vampire lies about everything). However, this means there cannot be any situation where all residents are vampires; otherwise, every resident's statement wouldn't hold since at least one person's claim ("At least one of us is a human") should be false.
+
+If only humans reside in the village, their statements would be truthful and accurate. But if there were just 1 human (\(v=99\)), the human’s statement "At least one of us is a human" remains true whereas all vampires' claims ("At least one of us is a human") would still be lies which contradicts our setup.
+
+Therefore, we conclude that there must be at least two humans to uphold everyone's statement truthfully. Let's deduce the exact number of vampires.
+
+We need exactly 1 vampire for each human to ensure every resident (including those who are vampires) would falsely state "At least one of us is a human," because with \(h\) humans, there must be \((100-h)\) vampires making false statements. This leaves us only one scenario where the number of humans and vampires align perfectly according to their truthfulness.
+
+Therefore, \(v=98\), meaning 98 residents are vampires while only 2 are human.
+
+Let's verify this with a simple Python script.
+```python
+# Let n be total number of people in village
+n = 100
+
+# Since everyone says "At least one of us is a human", there must be at least two humans for the rest to lie correctly.
+h = 2 # Number of humans
+v = n - h # Number of vampires
+
+print(f"Number of vampires: {v}")
+```

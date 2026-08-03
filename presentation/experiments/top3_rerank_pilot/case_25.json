@@ -1,0 +1,24 @@
+{
+  "case": 25,
+  "gt_step": 4,
+  "gt_agent": "ModelEvaluation_Interpretation_Expert",
+  "candidates": [
+    {
+      "step": 4,
+      "agent": "ModelEvaluation_Interpretation_Expert",
+      "deviation": 3.914032260198925
+    },
+    {
+      "step": 3,
+      "agent": "Verification_Expert",
+      "deviation": 3.455702640723525
+    },
+    {
+      "step": 6,
+      "agent": "ModelEvaluation_Interpretation_Expert",
+      "deviation": 3.137151368414193
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"ModelEvaluation_Interpretation_Expert\"}",
+  "pred": null
+}

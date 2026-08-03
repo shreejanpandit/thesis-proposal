@@ -1,0 +1,21 @@
+## Plan
+I will execute a search query to find the world record time for the track "Sweet Sweet Canyon" in 150cc mode as of June 7, 2023. After retrieving the relevant data, I will verify its accuracy and prepare the final output.
+
+## Search Query
+I will utilize the Bing Search API to find the specific information regarding the world record time.
+
+```python
+import requests
+
+def search_world_record():
+    query = "Sweet Sweet Canyon Mario Kart 8 Deluxe world record time 150cc June 7 2023"
+    url = f"https://api.bing.microsoft.com/v7.0/search?q={query}"
+    headers = {"Ocp-Apim-Subscription-Key": "YOUR_API_KEY"}
+    response = requests.get(url, headers=headers)
+    return response.json()
+
+results = search_world_record()
+print(results)
+```
+
+Please execute the code above to retrieve the world record information.

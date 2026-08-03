@@ -1,0 +1,48 @@
+There appears to be an error due to a missing key in some revisions where images are added, causing issues with how I've structured my code to identify slots directly. To correct this and validate the date properly, let's refine our approach by focusing on comments that explicitly mention adding an image of St. Thomas Aquinas.
+
+The comment field is more reliable for such specific changes. Therefore, we will search through the comments specifically for mentions of adding a picture of St. Thomas Aquinas to pinpoint the exact revision where this occurred and validate the date accordingly.
+
+Let's try again with refined code that only checks comments:
+
+```python
+import requests
+
+def get_wikipedia_page_revisions(page_title, limit=500):
+    URL = "https://en.wikipedia.org/w/api.php"
+    PARAMS = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": page_title,
+        "rvprop": "timestamp|ids|comment",
+        "rvlimit": limit
+    }
+
+    response = requests.get(URL, params=PARAMS)
+    data = response.json()
+    revisions = data['query']['pages'].popitem()[1]['revisions']
+    
+    return revisions
+
+def find_revision_with_image(revisions, image_keyword):
+    for revision in revisions:
+        if 'comment' in revision and image_keyword in revision['comment']:
+            return revision['timestamp'], revision['comment']
+
+    return None
+
+# Get revisions for "Principle of double effect" page
+page_title = "Principle_of_double_effect"
+revisions = get_wikipedia_page_revisions(page_title)
+
+# Keyword to identify image addition
+image_keyword = "Thomas Aquinas"
+
+# Find the first revision where the image was added by checking comments
+result = find_revision_with_image(revisions, image_keyword)
+
+if result:
+    print(f"First revision with image of St. Thomas Aquinas: {result[0]}")
+else:
+    print("Image of St. Thomas Aquinas not found in the revision history.")
+```

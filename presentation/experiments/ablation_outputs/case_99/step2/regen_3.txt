@@ -1,0 +1,33 @@
+To verify the correctness of the calculations, I will write a Python script to perform these computations using the provided ticket pricing information and visiting frequency.
+
+Let's proceed with verifying the savings calculation:
+
+```python
+# Ticket prices
+daily_adult_price = 25
+daily_student_price = 14
+annual_pass_adult_price = 100
+annual_pass_student_price = 50
+
+# Number of visits and group composition
+visits_per_year = 5
+num_adults = 4
+num_students = 1
+
+# Calculating total cost for daily tickets
+total_daily_cost = (daily_adult_price * num_adults + daily_student_price * num_students) * visits_per_year
+
+# Calculating total cost for annual passes
+total_annual_pass_cost = (annual_pass_adult_price * num_adults + annual_pass_student_price * num_students)
+
+# Calculating savings
+savings = total_daily_cost - total_annual_pass_cost
+
+print("Daily ticket price for an adult:", daily_adult_price)
+print("Daily ticket price for a student:", daily_student_price)
+print("Annual pass price for an adult:", annual_pass_adult_price)
+print("Annual pass price for a student:", annual_pass_student_price)
+print("Total cost for daily tickets:", total_daily_cost)
+print("Total cost for annual passes:", total_annual_pass_cost)
+print("Total savings:", savings)
+```

@@ -1,0 +1,36 @@
+## Plan for validating the results
+1. Collect data on the players with jersey numbers 18 and 20 from reliable sources, ensuring the information is accurate as of July 2023.
+2. Cross-reference the collected data to confirm the names associated with those jersey numbers.
+3. Ensure that the results are formatted correctly according to the user's request.
+
+## Data Collection
+I will extract the necessary player information using the relevant links provided, focusing on the players associated with jersey numbers 18 and 20.
+
+# filename: validate_pitchers.py
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_pitchers():
+    url = "https://npb.jp/bis/eng/players/91295134.html"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+
+    # Extracting the player's list
+    players = {}
+    for row in soup.select('table tbody tr'):
+        cells = row.find_all('td')
+        if len(cells) > 2:
+            number = cells[0].text.strip()
+            name = cells[1].text.strip()
+            players[number] = name
+
+    return players
+
+players = get_pitchers()
+pitcher_before = players.get("18")
+pitcher_after = players.get("20")
+
+print(f"{pitcher_before}, {pitcher_after}")
+```
+Please execute the above code to validate the names of the pitchers with jersey numbers 18 and 20.

@@ -1,0 +1,23 @@
+Address: https://api.wikimedia.org/wiki/Special:UserLogin
+Title: Wikimedia Login - Special Page
+Viewport position: Showing page 1 of 1.
+=======================
+To obtain a valid Wikimedia API token, I will need to log in to the Wikimedia account. This will allow me to create the necessary personal API token.
+
+1. Navigate to the [Wikimedia login page](https://api.wikimedia.org/wiki/Special:UserLogin).
+2. Enter the account credentials to log in.
+3. After logging in, go to the [API keys dashboard](https://api.wikimedia.org/wiki/Special:AppManagement) to create a new API token.
+4. Follow the instructions to generate the personal API token.
+
+Once I have the token, I can proceed with the API call to fetch the edit history of the page.
+
+Next, I will perform the login step to secure the API token.
+
+```python
+import webbrowser
+
+# Open the Wikimedia login page in the default web browser
+webbrowser.open("https://api.wikimedia.org/wiki/Special:UserLogin")
+```
+
+After obtaining the token, I can continue with the API call to gather the required data.

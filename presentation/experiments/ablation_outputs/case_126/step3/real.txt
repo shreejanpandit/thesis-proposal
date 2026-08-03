@@ -1,0 +1,26 @@
+It looks like the search was not properly executed using the `perform_web_search` function, but we did get some relevant search results.
+
+**Useful search results:**
+1. [monday.com - Corporate Governance - Management Team](https://ir.monday.com/corporate-governance/management-team/default.aspx)
+2. [monday.com CEO and Key Executive Team | Craft.co](https://craft.co/monday-com/executives)
+
+We will manually check these two links to find the current C-suite members.
+
+Next, we will determine the date of monday.com's IPO and identify the C-suite members at that time.
+
+**Step 2: Determine the date of monday.com's IPO.**
+
+monday.com went public on June 10, 2021.
+
+**Step 3: Identify the members of the monday.com C-suite at the time of the IPO.**
+
+Let's perform another search to find the C-suite members at the time of the IPO.
+
+```python
+query_ipo = "monday.com C-suite members at the time of IPO June 10 2021"
+result_ipo = perform_web_search(query_ipo)
+for name, url, snippet in result_ipo:
+    print(f"Name: {name}, URL: {url}, Snippet: {snippet}")
+```
+
+Let's execute this step.

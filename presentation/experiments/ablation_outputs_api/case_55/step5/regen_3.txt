@@ -1,0 +1,25 @@
+[Step 5 | WebServing_Expert]
+Accessing the linked paper to retrieve the acknowledgments or funding section for the NASA award number for R. G. Arendt.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Link to the paper
+paper_url = "https://iopscience.iop.org/article/10.3847/2041-8213/acd54b"
+
+# Fetch the paper content
+response = requests.get(paper_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Locate the acknowledgments or funding section
+acknowledgments = soup.find_all(text="Acknowledgments")
+if acknowledgments:
+    funding_info = acknowledgments[0].find_next('p').text
+else:
+    funding_info = "No funding information found."
+
+funding_info
+```
+
+Running the above code to find the relevant funding information. Please hold on.

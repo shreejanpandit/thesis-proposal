@@ -1,0 +1,30 @@
+```python
+# filename: extract_indented_stanza.py
+# Python script to analyze the poem and find the stanza with indented lines
+
+import requests
+
+# Function to fetch the poem text
+def fetch_poem(url):
+    response = requests.get(url)
+    return response.text
+
+# URL of the poem (placeholder, should be replaced with the actual URL from search results)
+poem_url = "https://example.com/father-son-and-holy-ghost"  # Replace with actual URL
+poem_text = fetch_poem(poem_url)
+
+# Split the poem into stanzas
+stanzas = poem_text.split("\n\n")
+
+# Identify the stanza with indented lines
+indented_stanza_number = None
+for index, stanza in enumerate(stanzas, start=1):
+    if any(line.startswith(" ") for line in stanza.splitlines()):  # Check for indentation
+        indented_stanza_number = index
+        break
+
+# Output the stanza number with indented lines
+print(indented_stanza_number)
+```
+
+Computer_terminal, please execute the above code.

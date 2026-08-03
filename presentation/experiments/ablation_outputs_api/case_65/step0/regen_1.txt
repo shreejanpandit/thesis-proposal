@@ -1,0 +1,7 @@
+In the 2018 VSCode blog post on replit.com, the command they clicked on in the last video to remove extra lines was the "Trim Trailing Whitespace" command. You can access this command in Visual Studio Code by using the Command Palette. To do this, press `Ctrl + Shift + P` (or `Cmd + Shift + P` on macOS), then type "Trim Trailing Whitespace" and select it. This will clean up any unnecessary empty lines and trailing spaces in your code. Additionally, you can set this to run automatically on save by adding the following setting in your `settings.json`:
+
+```json
+"editor.trimTrailingWhitespace": true
+```
+
+This will help maintain a clean codebase as you work. Let me know if you need more assistance!

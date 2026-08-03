@@ -1,0 +1,25 @@
+## Plan
+I will first verify that the document has been read correctly and that the data about employees, their assigned recipients, and their interests have been accurately extracted. Then, I will check if there are any inconsistencies in the data, particularly focusing on identifying the employee who did not give a gift.
+
+## Code Execution
+Since the data extraction is crucial, I will write a Python script that reads the document and outputs the relevant information in a structured format.
+
+```python
+# filename: extract_secret_santa_data.py
+import docx
+
+def extract_secret_santa_data(doc_path):
+    doc = docx.Document(doc_path)
+    employees = []
+    for para in doc.paragraphs:
+        if para.text.strip():
+            employees.append(para.text.strip())
+    return employees
+
+# Update the path to the document
+doc_path = '../2023/validation/cffe0e32-c9a6-4c52-9877-78ceb4aaa9fb.docx'
+employees_data = extract_secret_santa_data(doc_path)
+print(employees_data)
+```
+
+I will now execute this code to extract the necessary information from the document.

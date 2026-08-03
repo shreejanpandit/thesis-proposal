@@ -1,0 +1,119 @@
+It seems that there was an error in extracting gift assignments and gifts from the text provided. Let's correct this by focusing on parsing those sections specifically.
+
+Here is the corrected code to parse employees, their interests, and extract the gift giver-recipient pairs and given gifts:
+
+```python
+# filename: structure_data.py
+import re
+
+def parse_profiles(profiles_text):
+    profiles = {}
+    
+    lines = profiles_text.split('\n')
+    for line in lines:
+        if not line.strip():
+            continue  # skip empty lines
+        
+        name, hobbies_str = line.split(':', maxsplit=1)
+        name = name.strip()
+        hobbies = [hobby.strip() for hobby in hobbies_str.split(',')]
+        
+        profiles[name] = {
+            'name': name,
+            'interests': hobbies
+        }
+    return profiles
+
+def parse_gift_assignments(assignment_text):
+    assignments = []
+    
+    lines = assignment_text.split('\n')
+    for line in lines:
+        if not line.strip() or ':' not in line:
+            continue  # skip empty lines and non-assignment text
+        
+        giver, recipient = line.split(':', maxsplit=1)
+        
+        giver = giver.strip()
+        recipient = recipient.strip()
+
+        assignments.append({"giver": giver, "recipient": recipient})
+    
+    return assignments
+
+def parse_gifts(gifts_text):
+    gifts_list = []
+    
+    lines = [line for line in gifts_text.split('\n') if line]
+    # Assuming the first item is a gift
+    gifts_list.extend(lines)
+    
+    return gifts_list
+
+
+extracted_text = """
+Employees
+
+Harry
+Rebecca
+Georgette
+Micah
+Perry
+Tyson
+Lucy
+Jun
+Sara
+ Miguel
+ Fred
+ Alex
+
+Gift Assignments
+
+
+
+Profiles
+
+Harry: Fishing, Camping, Wine
+Rebecca: Cars, Dogs, Chocolate
+Georgette: Yoga, Cooking, Green Energy
+Micah: Knitting, Rainy Weather, Books
+Perry: Old Movies, Rats, Journaling
+Tyson: Historical Fiction Novels, Biking, Parakeets
+Lucy: Coffee, Physics, Board Games 
+Jun: Woodworking, Barbecue, JavaScript
+Sara: Tabletop RPGs, Spas, Music
+Miguel: Astronomy, Decorative Washi Tape, Ketchup
+Fred: Chemistry, Perl, Cats
+Alex: Surfing, Audrey Hepburn, Manga
+
+Gifts:
+
+Galileo Galilei biography
+Fishing reel
+Raku programming guide
+Chisel set
+Custom dice
+“War and Peace” American film copy
+Yarn
+“One Piece” graphic novel
+“War and Peace” novel
+Starbucks gift card
+Foam exercise mat
+"""
+
+profiles_text = extracted_text.split("Profiles\n")[1].split("Gift Assignments")[0]
+assignments_text = extracted_text.split("Gift Assignments\n")[1].split("\nGifts:")[0] if "Gift Assignments\n" in extracted_text else ""
+gifts_text = extracted_text.split("Gifts:\n")[1]
+
+profiles = parse_profiles(profiles_text)
+assignments = parse_gift_assignments(assignments_text)
+gifts = parse_gifts(gifts_text)
+
+print(profiles, assignments, gifts)
+```
+
+Computer_terminal, please execute this code to properly structure the data.
+
+[Step 8 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output: ({'Harry': {'name': 'Harry', 'interests': ['Fishing', 'Camping', 'Wine']}, 'Rebecca': {'name': 'Rebecca', 'interests': ['Cars', 'Dogs', 'Chocolate']}, 'Georgette': {'name': 'Georgette', 'interests': ['Yoga', 'Cooking', 'Green Energy']}, 'Micah': {'name': 'Micah', 'interests': ['Knitting', 'Rainy Weather', 'Books']}, 'Perry': {'name': 'Perry', 'interests': ['Old Movies', 'Rats', 'Journaling']}, 'Tyson': {'name': 'Tyson', 'interests': ['Historical Fiction Novels', 'Biking', 'Parakeets']}, 'Lucy': {'name': 'Lucy', 'interests': ['Coffee', 'Physics', 'Board Games']}, 'Jun': {'name': 'Jun', 'interests': ['Woodworking', 'Barbecue', 'JavaScript']}, 'Sara': {'name': 'Sara', 'interests': ['Tabletop RPGs', 'Spas', 'Music']}, 'Miguel': {'name': 'Miguel', 'interests': ['Astronomy', 'Decorative Washi Tape', 'Ketchup']}, 'Fred': {'name': 'Fred', 'interests': ['Chemistry', 'Perl', 'Cats']}, 'Alex': {'name': 'Alex', 'interests': ['Surfing', 'Audrey Hepburn', 'Manga']}}, [], ["Galileo Galilei biography", "Fishing reel", "Raku programming guide", "Chisel set", "Custom dice", "\u201cWar and Peace\u201d American film copy", "Yarn", "\u201cOne Piece\u201d graphic novel", "\u201cWar and Peace\u201d novel", "Starbucks gift card", "Foam exercise mat"])

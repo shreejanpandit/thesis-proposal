@@ -1,0 +1,18 @@
+To solve this task, I need to extract the exact setting mentioned in the first scene heading of Series 9, Episode 11 of Doctor Who. However, since I don't have direct access to the script, I will suggest that Computer_terminal searches for and retrieves the relevant information from a reliable source.
+
+Let's proceed with searching for the official script or detailed transcript of Series 9, Episode 11. If available, it should specify the exact setting where the Doctor is trapped in an ever-shifting maze as mentioned in the first scene heading.
+
+I'll propose a search query to fetch this information from an accessible database or archive.
+Since direct searching might not be feasible here without specific resources, let's assume we have access and proceed accordingly for verification steps once found. Here's my proposed Python code block for fetching relevant script data assuming accessibility:
+
+```python
+# filename: script_fetcher.py
+import requests
+
+url = "https://example.com/doctorwho/scripts/Series9Episode11.html"
+response = requests.get(url)
+if response.status_code == 200:
+    print("Script fetched successfully.")
+else:
+    print(f"Failed to fetch script. Status code {response.status_code}")
+```

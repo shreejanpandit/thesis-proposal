@@ -1,0 +1,30 @@
+It seems like there might have been a misunderstanding in the approach to directly extract images via tables since Wikipedia image data isn't stored within typical table structures but rather as HTML elements such as `<img>` tags.
+
+Let's proceed with scraping the actual HTML content of the Lego article, and specifically parse it for image tags. We will then count how many unique `<img>` tags there are which should correspond to the number of images displayed on the page.
+
+I will write a Python script that fetches the page source code and extracts the image URLs.
+
+```python
+import requests
+
+def get_image_count(url):
+    response = requests.get(url)
+    
+    if response.status_code != 200:
+        return "Failed to retrieve webpage"
+
+    # Count unique images using regex to match <img src=".*?>
+    import re
+    img_url_pattern = '<img [^>]*src=["\']([^"\']+)'
+    image_urls = set(re.findall(img_url_pattern, response.text))
+    
+    print(f"Number of distinct images: {len(image_urls)}")
+    return len(image_urls)
+
+# URL for Lego Wikipedia page
+url = "https://en.wikipedia.org/wiki/Lego"
+
+get_image_count(url)
+```
+
+Computer_terminal, please execute the above code to determine and display the number of unique images present on the latest 2022 Lego English Wikipedia article.

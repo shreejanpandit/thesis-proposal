@@ -1,0 +1,24 @@
+I will perform a search on YouTube for 360 VR videos from March 2018 that are narrated by the voice actor of Gollum from the Lord of the Rings series. I will use specific keywords to refine the search results effectively.
+
+```python
+import requests
+from googleapiclient.discovery import build
+
+# Set up YouTube API parameters
+api_key = 'YOUR_API_KEY'
+youtube = build('youtube', 'v3', developerKey=api_key)
+
+# Search for 360 VR videos narrated by Gollum's voice actor from March 2018
+search_query = "360 VR Gollum voice actor March 2018"
+request = youtube.search().list(
+    q=search_query,
+    type='video',
+    publishedAfter='2018-03-01T00:00:00Z',
+    publishedBefore='2018-03-31T23:59:59Z',
+    videoDefinition='high',
+    maxResults=5
+)
+
+response = request.execute()
+response
+```

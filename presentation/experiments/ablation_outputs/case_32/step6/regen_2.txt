@@ -1,0 +1,18 @@
+Upon reviewing Search Result 1, there wasn't a direct mention of the specific year when the American Alligator was first found west of Texas (not including Texas). However, another source might contain this information. Let's look at other search results and also specifically check if the USGS has any detailed reports or historical records about alligators' distribution.
+
+From Search Result 2:
+- The History of Alligators in Texas - TPWD: This link discusses the history but may not provide specific westward sightings outside Texas.
+  
+From Search Result 6:
+- Alligators | U.S. Geological Survey (USGS): General information on American Alligator habitat and range, might include relevant historical data.
+
+Given this, I'll refine our search focus to pinpoint when alligators were first documented in states immediately west of Texas by the USGS or related scientific literature.
+
+```python
+from functions import perform_web_search
+
+results = perform_web_search("first sighting of American Alligator in Oklahoma USGS")
+print(results)
+```
+
+Computer_terminal, please execute the above code.

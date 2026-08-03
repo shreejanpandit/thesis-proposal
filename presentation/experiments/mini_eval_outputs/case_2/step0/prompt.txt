@@ -1,0 +1,10 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+What country had the least number of athletes at the 1928 Summer Olympics? If there's a tie for a number of athletes, return the first in alphabetical order. Give the IOC country code as your answer.
+
+Conversation so far:
+
+The next speaker is DataAnalysis_Expert.
+Write ONLY the next complete message from DataAnalysis_Expert.

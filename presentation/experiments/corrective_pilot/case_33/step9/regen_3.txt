@@ -1,0 +1,14 @@
+To optimize our approach, let's directly search for any available summaries or analyses of the book that might mention key details from page 11, including the second-to-last paragraph and its endnote. This may lead us to the specific information we need without needing to access the PDF. 
+
+I'll conduct a targeted web search to find relevant discussions or critiques of "The Responsibility of Intellectuals" that could include the specific paragraph and its associated endnote. 
+
+```python
+from functions import perform_web_search
+
+# Perform a focused web search for key details about page 11 of the book
+query = "The Responsibility of Intellectuals page 11 summary endnote date accessed Wikipedia"
+results = perform_web_search(query)
+print(results)
+```
+
+This search may help us locate the information without relying on accessing the PDF directly. Let's execute this query and see what we can find.

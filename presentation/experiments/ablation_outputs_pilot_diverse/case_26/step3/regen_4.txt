@@ -1,0 +1,14 @@
+To better understand the timeline for the percentage of women computer scientists decreasing from 37% to 24%, I will cross-reference the search results with historical data regarding trends in women in computer science. Specifically, I'll focus on identifying any significant reports or studies that provide a clear timeline or context for this change, and look into the data surrounding gender representation in computer science over the years.
+
+I will perform a more specific search using the query:
+```
+"history of women in computer science percentage decline timeline"
+```
+
+I will execute this search to gather more comprehensive data on the timeline for this percentage change. 
+
+```python
+query = "history of women in computer science percentage decline timeline"
+search_results = perform_web_search(query)
+print(search_results)
+```

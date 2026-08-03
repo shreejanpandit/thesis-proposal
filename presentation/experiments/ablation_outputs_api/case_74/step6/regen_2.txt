@@ -1,0 +1,15 @@
+I have identified the Word of the Day for June 27, 2022, as "Jingoism." Now, I will look for the writer or source quoted in relation to this word. 
+
+I will perform a web search to find any associated quotations or notable writers linked to "Jingoism" on that date.
+
+```python
+from functions import perform_web_search
+
+query = "Jingoism quote"
+results = perform_web_search(query, count=5)
+
+for result in results:
+    print(result)
+```
+
+This will help me pinpoint the writer quoted by Merriam-Webster for the Word of the Day.

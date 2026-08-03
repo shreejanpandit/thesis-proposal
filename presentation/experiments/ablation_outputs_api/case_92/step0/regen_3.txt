@@ -1,0 +1,64 @@
+To determine which of the given logical equivalences is not equivalent to the rest, I will analyze each expression and verify their logical equivalence. I will implement a Python script to evaluate the truth tables for each expression. This will help identify the statement that stands out.
+
+Here’s the plan:
+1. Define the logical expressions as functions.
+2. Generate truth values for all combinations of A and B (True/False).
+3. Compare the outputs of each expression to identify any discrepancies.
+
+Now, I will proceed with the implementation.
+
+```python
+# filename: logical_equivalence.py
+def expr1(A, B):
+    return not (A and B) == (not A or not B)
+
+def expr2(A, B):
+    return not (A or B) == (not A and not B)
+
+def expr3(A, B):
+    return (A <= B) == (not B <= not A)
+
+def expr4(A, B):
+    return (A <= B) == (not A or B)
+
+def expr5(A, B):
+    return (not A <= B) == (A or not B)
+
+def expr6(A, B):
+    return not (A <= B) == (A and not B)
+
+# Generate truth values
+results = { 
+    'expr1': [],
+    'expr2': [],
+    'expr3': [],
+    'expr4': [],
+    'expr5': [],
+    'expr6': []
+}
+
+for A in [True, False]:
+    for B in [True, False]:
+        results['expr1'].append(expr1(A, B))
+        results['expr2'].append(expr2(A, B))
+        results['expr3'].append(expr3(A, B))
+        results['expr4'].append(expr4(A, B))
+        results['expr5'].append(expr5(A, B))
+        results['expr6'].append(expr6(A, B))
+
+# Check equivalence
+equivalence = [
+    all(results['expr1']) == all(results['expr2']),
+    all(results['expr1']) == all(results['expr3']),
+    all(results['expr1']) == all(results['expr4']),
+    all(results['expr1']) == all(results['expr5']),
+    all(results['expr1']) == all(results['expr6']),
+]
+
+# Identify the unique expression
+not_equivalent = [i for i, eq in enumerate(equivalence) if not eq]
+
+print(f"The expression that is not logically equivalent is: expr{not_equivalent[0] + 1}")
+```
+
+Now, I will execute the script to find the expression that is not logically equivalent.

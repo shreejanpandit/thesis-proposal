@@ -1,0 +1,17 @@
+## Simulation Plan
+
+To address this problem, I will write Python code that simulates the described game mechanics. We'll simulate 100,000 iterations of the game to gather enough data for statistical analysis.
+
+The simulation steps are as follows:
+
+- Initialize the ramp with balls numbered from 1 to 100.
+- Start with the first three balls (numbered 1, 2, and 3) on the platform.
+- Randomly select a piston to fire at each step.
+- Adjust ball positions according to the rules:
+    - If the piston fires on the first position: The second ball moves to the first position, the third ball moves to the second position, and the next ball from the ramp advances to the third position.
+    - If the piston fires on the second position: The first ball is ejected, the third ball moves to the first position, and two new balls advance to occupy the second and third positions respectively.
+    - If the piston fires on the third position: The first ball is ejected, the second ball moves to the first position, and two new balls advance to occupy the second and third positions respectively.
+
+- Record which ball was ejected at each iteration of the game.
+
+After running this simulation for 100,000 iterations, I will analyze the data to determine the frequency with which each numbered ball is ejected. The ball that gets ejected most frequently should be selected as the optimal choice to maximize winning chances.

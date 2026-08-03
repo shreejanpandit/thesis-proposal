@@ -1,0 +1,34 @@
+### Step 1: Manual Identification of Papers
+
+Since the automated search for the June 2022 AI regulation paper did not yield results, I will guide the experts to manually locate the necessary papers.
+
+1. **For the June 2022 AI regulation paper**:
+   - Go to the [arXiv search page](https://arxiv.org/search/).
+   - Enter "AI regulation" in the search box.
+   - Set the filter to include only submissions from June 2022.
+   - Identify and note the arXiv identifier for the relevant paper (e.g., `arXiv:2206.XXXX`).
+
+2. **For the August 2016 Physics and Society article**:
+   - Navigate to the [arXiv search page](https://arxiv.org/search/).
+   - Input "Physics and Society" in the search box.
+   - Set the date filter to August 11, 2016.
+   - Find and note the arXiv identifier for this article (e.g., `arXiv:1608.XXXX`).
+
+### Step 2: Extract Label Words
+
+Once the June 2022 AI regulation paper is identified:
+- Download the PDF and locate the figure with three axes.
+- Extract the label words at both ends of each axis.
+
+### Step 3: Verify Against August 2016 Article
+
+After obtaining the label words:
+- Download the August 2016 Physics and Society article.
+- Check for occurrences of the extracted label words to find which one describes a type of society.
+
+### Final Coordination:
+
+**AI Regulation Expert**: Please proceed with identifying and extracting the label words from the June 2022 paper.  
+**Physics and Society Expert**: Simultaneously, locate the August 2016 article and prepare to check for the label words once identified.
+
+After these steps, we will consolidate our findings and verify the accuracy of the label words and their context. Let's move forward with this plan.

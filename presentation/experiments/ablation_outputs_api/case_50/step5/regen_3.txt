@@ -1,0 +1,19 @@
+It appears that there was an issue with extracting the specified columns from the Excel file. The KeyError indicates that the column names provided may not match those in the dataset. I will first check the column names in the DataFrame to identify the correct ones.
+
+Here’s the modified code to inspect the columns in the DataFrame:
+
+```python
+# filename: check_columns.py
+import pandas as pd
+
+# Load the Excel file
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+
+# Read the Excel file
+df = pd.read_excel(file_path)
+
+# Print the column names to identify the correct ones
+print(df.columns.tolist())
+```
+
+Computer_terminal, please execute the above code to check the column names in the dataset. Once I have the correct column names, I can proceed with extracting the necessary data for analysis.

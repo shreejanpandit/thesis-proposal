@@ -1,0 +1,41 @@
+### Step 1: Verify proximity to Washington Square Park using Google Maps
+
+Now that the `googlemaps` package is installed, we can proceed with verifying the proximity of the restaurants to Washington Square Park.
+
+Let's execute the verification process again:
+
+```python
+import googlemaps
+
+def verify_proximity(restaurants):
+    gmaps = googlemaps.Client(key='YOUR_API_KEY')  # Replace 'YOUR_API_KEY' with a valid API key
+    results = []
+    washington_square_park_coords = (40.730823, -73.997332)  # Coordinates of Washington Square Park
+    for restaurant in restaurants:
+        name, address = restaurant
+        geocode_result = gmaps.geocode(address)
+        if geocode_result:
+            restaurant_coords = geocode_result[0]['geometry']['location']
+            distance = gmaps.distance_matrix(
+                washington_square_park_coords,
+                (restaurant_coords['lat'], restaurant_coords['lng']),
+                mode='walking'
+            )['rows'][0]['elements'][0]['distance']['value']
+            if distance <= 160:  # Approximately 1 block
+                results.append(restaurant)
+    return results
+
+restaurants = [
+    ("By Chloe", "185 Bleecker Street, New York, NY 10012"),
+    ("Saigon Shack", "114 MacDougal Street, New York, NY 10012"),
+    ("Greenwich Village Bistro", "13 Carmine Street, New York, NY 10014"),
+    ("Peacefood Cafe", "41 E 11th Street, New York, NY 10003"),
+    ("Murray's Falafel & Grill", "261 6th Avenue, New York, NY 10014"),
+    ("Mamouns Falafel", "119 MacDougal Street, New York, NY 10012")
+]
+
+proximity_verified_restaurants = verify_proximity(restaurants)
+print(proximity_verified_restaurants)
+```
+
+I will now execute this code to verify the proximity of the restaurants to Washington Square Park.

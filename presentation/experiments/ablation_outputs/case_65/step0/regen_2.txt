@@ -1,0 +1,5 @@
+In the context of the 2018 VSCode blog post on replit.com, if you're referring to removing extra lines or whitespace in a file using commands within Visual Studio Code, you can use the command `Editor: Remove Lines with Blank Characters`. However, please verify that this matches exactly what was demonstrated in the video, as my reference might be slightly outdated given it's from 2018 and new features are continually added to VSCode.
+
+To run this command, open the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) and type `Remove Lines with Blank Characters`. This action will remove any lines that contain only whitespace characters. If you need a specific line range removed, you might want to explore other commands or use regular expressions in Find & Replace.
+
+Let me know if this matches the exact command from the blog post or if there's another feature or shortcut you're looking for!

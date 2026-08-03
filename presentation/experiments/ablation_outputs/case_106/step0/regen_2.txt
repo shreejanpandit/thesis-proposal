@@ -1,0 +1,23 @@
+To answer your question about finding the highest price for a high-rise apartment sold in Mission Bay, San Francisco, in 2021, I'll need to analyze real estate data from that specific area and year. Could you provide me with the necessary dataset or source file containing this information? If not available, we may need to look into public records or APIs that offer such detailed property transaction histories. Let's proceed by fetching the appropriate dataset if it’s publicly accessible.
+
+Since I don't have direct access to a specific dataset provided by you, let's assume there is a CSV file named `mission_bay_sales_2021.csv` which contains the relevant information for our analysis. This hypothetical file would need columns like 'Property Type', 'Price', and 'Date of Sale' at minimum.
+
+I'll start with an example Python script to load this dataset, filter it according to your criteria (high-rise apartments sold in Mission Bay during 2021), and then find the maximum sale price. If you have a specific file or source for real data, please provide that instead so we can use actual information.
+
+```python
+# filename: analyze_real_estate_data.py
+import pandas as pd
+
+# Load the hypothetical dataset (replace with your own CSV path if available)
+df = pd.read_csv('mission_bay_sales_2021.csv')
+
+# Filter for high-rise apartments sold in Mission Bay, San Francisco in 2021
+filtered_df = df[(df['Property Type'] == 'High-Rise') & 
+                 (df['Area'] == 'Mission Bay') & 
+                 (df['Date of Sale'].str.contains('2021'))]
+
+# Find the maximum sale price
+max_price = filtered_df['Price'].max()
+
+print(f"The highest price for a high-rise apartment sold in Mission Bay, San Francisco in 2021 is: {max_price}")
+```

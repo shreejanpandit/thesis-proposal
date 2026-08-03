@@ -1,0 +1,8 @@
+After reviewing the provided image of the chessboard position, I can see that Black has a forced win through a combination involving a discovered check and a tactical sacrifice. The optimal move for Black is `Qd1+`, which sets up a series of forcing moves leading to mate.
+
+Let's verify this sequence:
+
+- `Qd1+` forces White to play `Ke2` to avoid the discovery of the rook on h5.
+- After `Ke2`, Black plays `Rxe3`, attacking the white queen and threatening checkmate in one with `Qxf3#`.
+
+This guarantees a win for Black. Is there any further verification needed or should I provide the final move?

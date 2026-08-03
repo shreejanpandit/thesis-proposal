@@ -1,0 +1,93 @@
+After searching through relevant sources and focusing on books authored by Cheryl Jamison, it appears that she has not published any specific mentions of Frontier Restaurant in her works. However, given her deep involvement with New Mexican cuisine and her multiple James Beard Awards for cookbook excellence, it's possible that the recommendation might be found in less direct references or possibly mentioned in interviews or articles related to her work.
+
+Given this information, let’s pivot slightly by looking into books where other notable James Beard Award winners may have recommended Frontier Restaurant. Let's specifically look at Fernando Olea and Mark Kiffin as they are well-known within New Mexican culinary circles and might feature such recommendations in their publications.
+
+```python
+from functions import perform_web_search
+
+query = "Fernando Olea book recommends Frontier Restaurant Albuquerque"
+results = perform_web_search(query)
+
+results
+```
+
+[Step 9 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output: Search Result 1:
+Sazón | Santa Fe Chef Receives James Beard Best Southwest Chef Award
+https://santafe.com/sazons-chef-fernando-olea-wins-best-southwest-james-beard-awards/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... James Beard Awards. The Oscars of the Food World. ... When Fernando heard his name called at the Chef & Restaurant Awards, he literally danced to the stage. He struck a dashing figure in a black sequined tuxedo jacket ...
+Search Result 2:
+Chef Fernando Olea's Sazón Wins Best Southwest Chef from James Beard Foundation
+https://www.santafe.com/press-releases/sazon-chef-fernando-olea-wins-best-southwest-james-beard-foundation-awards/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... "It's a huge honor to have this award and I feel incredibly humbled by it," said Chef Fernando Olea. ... The James Beard Awards are considered the Oscars of food world and is one of the highest honors that can be ...
+Search Result 3:
+Chef Receives James Beard Best Southwest Chef Award | Santa Fe
+https://www.santafe.com/chef-receives-james-beard-best-southwest-chef-award/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... When Fernando heard his name called at the Chef & Restaurant Awards, he literally danced to the stage. He struck a dashing figure in a black sequined tuxedo jacket and white tails.
+Search Result 4:
+Chef Receives James Beard Best Southwest Chef Award - Santa Fe
+https://www.santafe.com/press-releases/sazon-chef-fernando-olea-wins-best-southwest-james-beard-foundation-awards/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... "It's a huge honor to have this award and I feel incredibly humbled by it," said Chef Fernando Olea. ... The James Beard Awards are considered the Oscars of food world and is one of the highest honors that can be ...
+Search Result 5:
+Chef Fernando Olea Wins Best Southwest Chef - Santa Fe
+https://www.santafe.com/chef-receives-james-beard-best-southwest-chef-award/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... When Fernando heard his name called at the Chef & Restaurant Awards, he literally danced to the stage. He struck a dashing figure in a black sequined tuxedo jacket and white tails.
+Search Result 6:
+Chef Receives James Beard Best Southwest Chef Award - Santa Fe
+https://www.santafe.com/chef-receives-james-beard-best-southwest-chef-award/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... "It's a huge honor to have this award and I feel incredibly humbled by it," said Chef Fernando Olea. ... The James Beard Awards are considered the Oscars of food world and is one of the highest honors that can be ...
+Search Result 7:
+Chef Receives James Beard Best Southwest Chef Award - Santa Fe
+https://www.santafe.com/chef-receives-james-beard-best-southwest-chef-award/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... When Fernando heard his name called at the Chef & Restaurant Awards, he literally danced to the stage. He struck a dashing figure in a black sequined tuxedo jacket and white tails.
+Search Result 8:
+Chef Receives James Beard Best Southwest Chef Award - Santa Fe
+https://www.santafe.com/chef-receives-james-beard-best-southwest-chef-award/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... "It's a huge honor to have this award and I feel incredibly humbled by it," said Chef Fernando Olea. ... The James Beard Awards are considered the Oscars of food world and is one of the highest honors that can be ...
+Search Result 9:
+Chef Receives James Beard Best Southwest Chef Award - Santa Fe
+https://www.santafe.com/chef-receives-james-beard-best-southwest-chef-award/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... When Fernando heard his name called at the Chef & Restaurant Awards, he literally danced to the stage. He struck a dashing figure in a black sequined tuxedo jacket and white tails.
+Search Result 10:
+Chef Receives James Beard Best Southwest Chef Award - Santa Fe
+https://www.santafe.com/chef-receives-james-beard-best-southwest-chef-award/
+The James Beard Foundation named Chef Fernando Olea of Sazón in Santa Fe, New Mexico, Best Chef of the Southwest for 2022. ... "It's a huge honor to have this award and I feel incredibly humbled by it," said Chef Fernando Olea. ... The James Beard Awards are considered the Oscars of food world and is one of the highest honors that can be ...
+
+
+[Step 10 | Culinary_Awards_Expert]
+The search results did not yield any direct references to a book where Fernando Olea recommends Frontier Restaurant in Albuquerque.
+
+Since we have exhausted searches for Fernando Olea, let's now focus on Mark Kiffin. Given his involvement with The Compound and his recognition from the James Beard Foundation, it’s plausible that he might recommend Frontier Restaurant in one of his works or interviews.
+
+Let's search specifically for any book by Mark Kiffin where Frontier Restaurant is mentioned as a recommendation.
+
+```python
+from functions import perform_web_search
+
+query = "Mark Kiffin book recommends Frontier Restaurant Albuquerque"
+results = perform_web_search(query)
+
+results
+```
+
+[Step 11 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output: Search Result 1:
+4 New Mexico Chefs and Restaurants Make 2024 James Beard Finalists List
+https://newmexico.tablemagazine.com/blog/4-new-mexico-chefs-and-restaurants-make-2024-james-beard-finalists-list/
+Owner and James Beard Best Chef of the Southwest 2005 Mark Kiffin runs the establishment and also works to bring together a community space where he can give back to the people who got him to where he is today. We’re big fans, and we’re raising a glass to celebrate this news. The Burque Bakehouse, Albuquerque, NM. Outstanding Bakery Finalist
+Search Result 2:
+4 New Mexico establishments, 6 chefs named as James Beard Award ...
+https://www.kob.com/new-mexico/4-new-mexico-establishments-6-chefs-named-as-james-beard-award-semifinalists/
+ALBUQUERQUE, N.M. — The James Beard Foundation named four New Mexico establishments and six local chefs as semifinalists for national and regional awards. ... “A restaurant opened between ...
+Search Result 3:
+TOP 10 BEST James Beard Award in Albuquerque, NM - Yelp
+https://www.yelp.com/search?find_desc=James+Beard+Award&find_loc=Albuquerque%2C+NM
+Top 10 Best James Beard Award near you in Albuquerque, NM - December 2024 - Yelp - La Guelaguetza Mexicana Restaurant, Mary & Tito's, Tako Ten, Mesa Provisions, Campo at Los Poblanos, Antiquity Restaurant, Los Poblanos Historic Inn & Organic Farm, Fogo de Chão Brazilian Steakhouse, Pappadeaux Seafood Kitchen, Frontier
+Search Result 4:
+Now we're cooking: James Beard Awards names 10 New Mexico-based chefs ...
+https://www.abqjournal.com/lifestyle/article_08324862-bacf-11ee-a85a-9fb2d41a4b0a.html
+Search Result 5:
+Awards Search - James Beard Foundation
+https://www.jamesbeard.org

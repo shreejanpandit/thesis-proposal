@@ -1,0 +1,25 @@
+# filename: retrieve_data.py
+```python
+import requests
+
+# URL for accessing the 2011 Bulgarian census data
+url = "https://api.bulgarian-census.gov/data/tertiary-education"
+
+# Function to fetch census data
+def fetch_census_data():
+    response = requests.get(url)
+    if response.status_code == 200:
+        return response.json()
+    else:
+        raise Exception("Failed to retrieve data")
+
+# Fetching the data
+census_data = fetch_census_data()
+# Assuming the structure has 'men' and 'women' keys for completed tertiary education
+men_count = census_data['men']
+women_count = census_data['women']
+
+# Outputting the counts for verification
+print("Men:", men_count)
+print("Women:", women_count)
+```

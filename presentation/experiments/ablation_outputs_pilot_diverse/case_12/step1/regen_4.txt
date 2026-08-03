@@ -1,0 +1,20 @@
+I will verify the stops on the MBTA's Franklin-Foxboro line as of May 2023 by querying the MBTA API for the latest schedule information. This will help ensure the accuracy of the stop list and identify any discrepancies. 
+
+Here is the plan: I will fetch the list of all stops on the Franklin-Foxboro line and extract the stops between South Station and Windsor Gardens.
+
+```python
+import requests
+
+# Define the URL for the MBTA API
+url = "https://api-v3.mbta.com/stops?filter[route]=Franklin-Foxboro"
+
+# Fetch the stops data from the MBTA API
+response = requests.get(url)
+data = response.json()
+
+# Extract stop names and filter by line
+stops = [stop['attributes']['name'] for stop in data['data']]
+
+# Output the stops for verification
+print(stops)
+```

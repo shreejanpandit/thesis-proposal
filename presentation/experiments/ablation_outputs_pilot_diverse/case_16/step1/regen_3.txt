@@ -1,0 +1,17 @@
+I will perform a web search to find the specific YouTube 360 VR video from March 2018 narrated by the voice actor of Lord of the Rings' Gollum. Once located, I will extract the video ID to facilitate further analysis. 
+
+```python
+import requests
+
+# Search for the video using YouTube Data API
+API_KEY = 'YOUR_YOUTUBE_API_KEY'
+SEARCH_QUERY = 'Gollum narration dinosaurs March 2018'
+url = f'https://www.googleapis.com/youtube/v3/search?part=snippet&q={SEARCH_QUERY}&key={API_KEY}'
+
+response = requests.get(url)
+video_data = response.json()
+
+# Extract video ID if found
+video_id = video_data['items'][0]['id']['videoId'] if 'items' in video_data and video_data['items'] else None
+video_id
+```

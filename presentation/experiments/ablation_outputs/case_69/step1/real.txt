@@ -1,0 +1,9 @@
+To begin the task, I will first download the video and then analyze the captions to find the question "Isn't that hot?" and determine Teal'c's response. Let's start by downloading the video.
+
+```python
+url = "https://www.youtube.com/watch?v=1htKBjuUWec"
+download_link = youtube_download(url)
+print(download_link)
+```
+
+Let's execute this and see the download link for the video first.

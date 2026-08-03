@@ -1,0 +1,38 @@
+```python
+import requests
+from datetime import datetime
+
+def get_revision_count(title, release_month_year):
+    url = "https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": title,
+        "rvprop": "timestamp",
+        "rvlimit": "max"
+    }
+
+    response = requests.get(url, params=params)
+    data = response.json()
+
+    page = next(iter(data["query"]["pages"].values()))
+    revisions = page.get("revisions", [])
+
+    release_date = datetime.strptime(release_month_year, "%B %Y")
+    count = 0
+    for revision in revisions:
+        rev_timestamp = revision["timestamp"]
+        rev_datetime = datetime.strptime(rev_timestamp, "%Y-%m-%dT%H:%M:%SZ")
+        if rev_datetime < release_date:
+            count += 1
+
+    return count
+
+title = "God of War (2018 video game)"
+release_month_year = "April 2018"
+revision_count = get_revision_count(title, release_month_year)
+print(f"Name of the game: God of War")
+print(f"Release month and year: {release_month_year}")
+print(f"Number of revisions before the release month: {revision_count}")
+```

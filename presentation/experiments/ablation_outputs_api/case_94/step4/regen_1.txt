@@ -1,0 +1,7 @@
+# I will analyze the web search results to determine if the video contains relevant information about the bird species featured. If the video is found, I will proceed to extract the necessary details about the bird's characteristics for identification.
+
+video_link = results.get('video_link')  # Assuming the search result contains a key for the video link
+if video_link:
+    print(f"Found video link: {video_link}")
+else:
+    print("Video not found. Further action required.")

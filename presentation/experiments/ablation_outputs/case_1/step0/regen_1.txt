@@ -1,0 +1,22 @@
+To determine how many clients will receive the sunset awning design, we need to identify which houses have even-numbered street addresses since they face west and thus require a sunset-blocking awning.
+
+Let's follow these steps:
+1. Filter or use a formula to isolate even-numbered addresses.
+2. Count those entries to get our answer.
+
+I'll begin by running some code to achieve this in the spreadsheet context.
+```python
+# Load data and perform analysis based on given criteria
+import pandas as pd
+
+# Assuming 'clients.xlsx' is already loaded into DataFrame df_clients with necessary columns
+df_clients = pd.read_excel('clients.xlsx')
+
+# Filter clients with even-numbered addresses (facing west, requiring sunset awnings)
+sunset_awning_design_clients = df_clients[df_clients['Street Address'].astype(int) % 2 == 0]
+
+# Count these filtered rows to get the number of clients receiving sunset design
+number_of_sunset_design_clients = len(sunset_awning_design_clients)
+
+number_of_sunset_design_clients
+```

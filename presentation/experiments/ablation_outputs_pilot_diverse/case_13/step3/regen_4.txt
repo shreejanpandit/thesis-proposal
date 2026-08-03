@@ -1,0 +1,13 @@
+Let's verify the details of the twelve animals from the Chinese zodiac in relation to the exhibition by checking specific descriptions and images available on the Metropolitan Museum of Art's website. I will perform a targeted web search to find images or descriptions that clearly indicate the visibility of hands for each animal.
+
+```python
+from functions import perform_web_search
+
+# Searching for images and descriptions of the zodiac animals in the 2015 exhibition
+query = "2015 Metropolitan Museum of Art exhibition Year of the Goat zodiac animals with hands"
+results = perform_web_search(query, count=10)
+
+# Display the search results to analyze which animals have visible hands
+for result in results:
+    print(result['name'], result['url'], result['snippet'])
+```

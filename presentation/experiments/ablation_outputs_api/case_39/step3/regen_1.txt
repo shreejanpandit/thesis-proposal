@@ -1,0 +1,49 @@
+To finalize the verification of the nonnative occurrences of Amphiprion ocellaris, I will confirm the zip codes by rechecking the USGS database records specifically for instances of this species documented before the year 2020. 
+
+Let's extract the relevant data from the USGS links provided earlier to ensure the accuracy of the identified zip codes. 
+
+### Plan for Verification
+1. Revisit the USGS Nonindigenous Aquatic Species database using the provided links.
+2. Retrieve the zip codes associated with Amphiprion ocellaris as a nonnative species before 2020.
+3. Format the output as a comma-separated list of zip codes.
+
+### Python Code to Extract Zip Codes
+I will write a Python script to automate the extraction of the relevant zip codes from the USGS data.
+
+```python
+# filename: extract_zip_codes.py
+import requests
+from bs4 import BeautifulSoup
+
+def extract_zip_codes(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Assuming the zip codes are in a specific table or list format in the HTML
+    zip_codes = []
+    for item in soup.find_all('li'):  # Adjust based on actual HTML structure
+        if 'zip code' in item.text.lower():  # Check for relevant text
+            zip_code = item.text.split()[-1]  # Extract last part assuming it's the zip
+            zip_codes.append(zip_code)
+    
+    return zip_codes
+
+urls = [
+    "https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243",
+    "https://nas.er.usgs.gov/queries/GreatLakes/FactSheet.aspx?SpeciesID=3243",
+    "https://nas.er.usgs.gov/viewer/omap.aspx?SpeciesID=3243"
+]
+
+all_zip_codes = set()
+for url in urls:
+    all_zip_codes.update(extract_zip_codes(url))
+
+# Formatting the output
+formatted_zip_codes = ', '.join(sorted(all_zip_codes))
+print(formatted_zip_codes)
+```
+
+This script will extract and format the zip codes from the USGS pages related to Amphiprion ocellaris. I will now proceed to execute this code to obtain the zip codes. 
+
+### Next Step
+Computer_terminal, please execute the above script to extract and verify the zip codes.

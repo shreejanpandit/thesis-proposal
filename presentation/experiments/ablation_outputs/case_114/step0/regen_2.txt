@@ -1,0 +1,35 @@
+To solve this task, I will need to filter the dataset for properties that meet the criteria (Prince Edward Island, 2 beds, 2 baths, sold between June 1, 2022 and May 15, 2024) and then find the house with the smallest square footage. Since we don't have a direct link to Zillow's database, I'll assume you've provided or will provide me with a CSV file containing this information.
+
+Given no specific dataset is mentioned yet, let's first write a Python script that can be used once the data becomes available. This script will filter and sort based on your criteria.
+
+```python
+# filename: zillow_data_analysis.py
+
+import pandas as pd
+
+def find_smallest_house(file_path):
+    # Load dataset from CSV file
+    df = pd.read_csv(file_path)
+    
+    # Filter for properties in Prince Edward Island with 2 beds, 2 baths,
+    # and sold between June 1, 2022 and May 15, 2024
+    start_date = '2022-06-01'
+    end_date = '2024-05-15'
+    
+    filtered_df = df[(df['state_or_province'] == 'Prince Edward Island') &
+                     (df['beds'] >= 2) & 
+                     (df['baths'] >= 2) &
+                     (pd.to_datetime(df['sold_date']) >= pd.Timestamp(start_date)) &
+                     (pd.to_datetime(df['sold_date']) <= pd.Timestamp(end_date))]
+    
+    # Find the smallest house based on square footage
+    if not filtered_df.empty:
+        smallest_house = filtered_df.loc[filtered_df['sqft'].idxmin()]
+        print(smallest_house[['address', 'state_or_province', 'beds', 'baths', 'sold_date', 'sqft']])
+    else:
+        print("No houses found that meet the criteria.")
+
+# Replace with actual CSV file path
+file_path = "path/to/your/zillow_data.csv"
+find_smallest_house(file_path)
+```

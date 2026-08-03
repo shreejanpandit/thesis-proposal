@@ -1,0 +1,27 @@
+{
+  "case": 15,
+  "gt_step": 6,
+  "gt_agent": "Boggle_Board_Expert",
+  "candidates": [
+    {
+      "step": 6,
+      "agent": "Verification_Expert",
+      "deviation": 3.349985521705012
+    },
+    {
+      "step": 8,
+      "agent": "Boggle_Board_Expert",
+      "deviation": 3.092738577819027
+    },
+    {
+      "step": 3,
+      "agent": "Boggle_Board_Expert",
+      "deviation": 2.9998649578481693
+    }
+  ],
+  "judge_raw": "{\"step\": 3, \"agent\": \"Boggle_Board_Expert\"}",
+  "pred": {
+    "step": 3,
+    "agent": "Boggle_Board_Expert"
+  }
+}

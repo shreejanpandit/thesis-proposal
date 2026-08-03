@@ -1,0 +1,9 @@
+It looks like the path to the downloaded video has not been updated in the Python script yet. After downloading the video using `yt-dlp`, please provide me with the correct file path of the downloaded video, and I will update the script accordingly for frame extraction.
+
+To download the video:
+
+```shell
+yt-dlp https://www.youtube.com/watch?v=L1vXCYZAYYM -o "bird_species_video.mp4"
+```
+
+Once you have the file path of `bird_species_video.mp4`, we can proceed with updating and running the Python script for frame extraction.

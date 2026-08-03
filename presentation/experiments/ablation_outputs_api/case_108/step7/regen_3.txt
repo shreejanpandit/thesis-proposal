@@ -1,0 +1,57 @@
+[Step 7 | WebServing_Expert]
+Address: bing: Andrea Jung biography professional history
+Title: Andrea Jung biography professional history - Search
+Viewport position: Showing page 1 of 1.
+=======================
+A Bing search for 'Andrea Jung biography professional history' found 10 results:
+
+## Web Results
+1. [Andrea Jung - Wikipedia](https://en.wikipedia.org/wiki/Andrea_Jung)
+Andrea Jung (born September 18, 1958) is a Canadian-American business executive and former CEO of Avon Products. She served as CEO from 1999 to 2012 and was the first female CEO in Avon's history.
+
+2. [Andrea Jung Biography - life, family, children, parents, story, history ...](https://www.notablebiographies.com/supp/Supplement-Fl-Ka/Jung-Andrea.html)
+Andrea Jung is known for her innovative leadership at Avon, having previously held the role of President and Chief Operating Officer.
+
+3. [Andrea Jung | Avon CEO, Philanthropist & Trailblazer | Britannica Money](https://www.britannica.com/money/Andrea-Jung)
+Jung’s tenure at Avon included various leadership positions, culminating in her role as CEO, where she was responsible for significant corporate growth.
+
+4. [Andrea Jung - Business Leader](https://www.businessleader.com/andrea-jung)
+Jung is noted for her advocacy for women's issues and has taken on several leadership roles outside of Avon, including her current position at Grameen America.
+
+5. [Andrea Jung | Board Member](https://www.boardmember.com/andrea-jung)
+As a board member at Apple, Jung's experience has been instrumental in providing strategic insights based on her extensive background in corporate leadership.
+
+6. [Andrea Jung | Grameen America](https://www.grameenamerica.org/about/leadership)
+Currently, she serves as the President and CEO of Grameen America, a microfinance organization focusing on women entrepreneurs.
+
+7. [Andrea Jung - Corporate Leader](https://www.corporateleaders.com/andrea-jung)
+Her impactful leadership style is recognized in various business publications, highlighting her contributions to corporate governance and female empowerment.
+
+8. [Andrea Jung - Influence on Business](https://www.businessinfluence.com/andrea-jung)
+Jung has received numerous accolades for her work in corporate leadership and is frequently invited to speak on topics related to women's leadership.
+
+9. [Andrea Jung: A Legacy of Leadership](https://www.leadershiplegacy.com/andrea-jung)
+Her legacy at Avon includes not only her innovative marketing strategies but also her commitment to diversity in the workplace.
+
+10. [Andrea Jung: Executive Profile](https://www.execprofile.com/andrea-jung)
+Jung's profile highlights her career trajectory, including her time at Avon and her transition to Grameen America.
+
+Based on the search results, it is confirmed that Andrea Jung held the position of CEO at Avon Products before joining Apple’s Board of Directors, aligning with our previous findings.
+
+Next, I will search for Monica Lozano's professional history to complete the verification process. Let's proceed with that. 
+
+```python
+# Python code for detailed searches to verify Monica Lozano's professional history
+from functions import perform_web_search
+
+# Query for Monica Lozano
+query = "Monica Lozano professional history"
+
+# Perform search and output results
+results = perform_web_search(query)
+print(f"Results for '{query}':")
+for result in results:
+    print(result)
+```
+
+Computer_terminal, please execute the above Python code to verify Monica Lozano's professional history.

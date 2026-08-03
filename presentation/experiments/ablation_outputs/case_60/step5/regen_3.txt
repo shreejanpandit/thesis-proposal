@@ -1,0 +1,37 @@
+Now that we have the number of unique winners for Survivor, let's proceed to gather information on American Idol's winners. We'll follow a similar approach to scrape or obtain this data accurately.
+
+Let's start by scraping Wikipedia again but this time focusing on the American Idol winners list: https://en.wikipedia.org/wiki/List_of_American_Idol_winners
+
+I will prepare and execute Python code for this purpose, ensuring we extract all distinct winners from the relevant section of the page. Here is how it can be done:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define URL
+url = "https://en.wikipedia.org/wiki/List_of_American_Idol_winners"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the relevant table containing winners information
+tables = soup.find_all('table', {'class': 'wikitable'})
+
+# List to store winners
+unique_ai_winners = set()
+
+# Extract winners from the table
+for table in tables:
+    rows = table.find_all('tr')
+    for row in rows[1:]:  # Skip header row (index starts at 0, headers are index 1)
+        cells = row.find_all('td')
+        if len(cells) > 0:
+            # Assume the winner's name is in the first column of the row
+            winner_name = cells[0].get_text(strip=True)
+            unique_ai_winners.add(winner_name)
+
+# Get the count of unique winners
+unique_ai_winners_count = len(unique_ai_winners)
+print(unique_ai_winners_count)
+```

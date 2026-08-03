@@ -1,0 +1,33 @@
+To ensure the accuracy of the sales data, I will perform a web search for the sales records of the two properties in Pearl City, Hawaii, specifically looking for the sale prices in 2022. This will help confirm the values provided earlier and ensure they are correct.
+
+Here is the plan:
+1. Conduct a web search for the sales records of both homes: 2072 Akaikai Loop and 2017 Komo Mai Drive.
+2. Extract the sale prices from a reliable real estate database or official records.
+3. Validate the extracted data against the previously provided information to confirm which home sold for more.
+
+I will now initiate the search for the sales data.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to fetch sales data from a real estate website
+def fetch_sales_data(address):
+    # Replace with the actual URL of a real estate site that lists sales data
+    url = f"https://www.realestatewebsite.com/search?address={address.replace(' ', '+')}"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Extract the sale price from the page (this will depend on the actual structure of the website)
+    price = soup.find('span', class_='sale-price').text.strip()
+    return price
+
+# Fetch sales data for the two addresses
+akaikai_loop_price = fetch_sales_data("2072 Akaikai Loop, Pearl City, Hawaii")
+komo_mai_price = fetch_sales_data("2017 Komo Mai Drive, Pearl City, Hawaii")
+
+print(akaikai_loop_price)
+print(komo_mai_price)
+```
+
+I will run this code to retrieve the most accurate and up-to-date sales prices for both homes. Once I have the results, I will compare them and determine which home sold for more.

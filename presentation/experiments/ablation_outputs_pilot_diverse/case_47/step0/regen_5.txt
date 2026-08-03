@@ -1,0 +1,24 @@
+To accurately convert the given cuneiform symbols 𒐜 (which represents 10 in the sexagesimal system) and 𒐐𒐚 (which represents 20 in the same system) into Arabic numerals, I will first verify the numerical values of each symbol based on historical sources. I will then compute the total value using their respective weights in the base-60 number system. 
+
+Let’s calculate the value: 
+
+- 𒐜 = 10
+- 𒐐𒐚 = 20
+
+Now, I will calculate the decimal value as follows:
+
+```python
+# Mesopotamian number conversion
+def mesopotamian_to_decimal(value1, value2):
+    return (value1 * 60) + value2
+
+# Values based on the cuneiform symbols
+value1 = 10  # value of 𒐜
+value2 = 20  # value of 𒐐𒐚
+
+# Calculate decimal representation
+decimal_value = mesopotamian_to_decimal(value1, value2)
+decimal_value
+```
+
+Executing this will provide the decimal equivalent of the cuneiform number. I will run the calculation now.

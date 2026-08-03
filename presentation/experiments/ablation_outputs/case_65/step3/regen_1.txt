@@ -1,0 +1,15 @@
+From the search result, it appears that there might be an issue with the initial web search function. However, based on the given information and context, I can infer that we need to look for a specific blog post related to VSCode in 2018 on replit.com.
+
+Since the provided results did not return the exact blog post from 2018, let's refine our search query or explore other means to locate the correct blog post and video. We will use an alternative approach by manually searching through the replit blog archive for posts related to VSCode in the year 2018.
+
+Let’s attempt a more targeted search directly on the replit.com website:
+
+```python
+from functions import navigate_website
+
+url = "https://blog.replit.com/archive"
+response = navigate_website(url)
+print(response.content.decode("utf-8"))
+```
+
+# filename: archive_search.py

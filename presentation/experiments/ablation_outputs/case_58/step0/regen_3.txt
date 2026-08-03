@@ -1,0 +1,14 @@
+To address this question, I will review the Scikit-Learn changelog for July 2017 to find out what other predictor base command received a bug fix alongside the Random Forest Classifier. Let me fetch that information.
+```python
+# filename: sklearn_changelog_july_2017.txt
+from sklearn import __changelogs__
+
+changelog = __changelogs__.get('v0.19.0', None)
+if changelog:
+    changes = changelog.get('Changes', [])
+    for change in changes:
+        if "RandomForestClassifier" in change and "bug fix" in change:
+            other_predictors = [c for c in changes if "bug fix" in c and "RandomForestClassifier" not in c]
+            for predictor in other_predictors:
+                print(predictor)
+```

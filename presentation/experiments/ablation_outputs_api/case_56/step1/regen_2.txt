@@ -1,0 +1,27 @@
+## RecyclingRate_Expert
+I will now verify the current recycling rate for water bottles using the Wikipedia link. 
+
+1. **Verify Recycling Rate**: Check the recycling rate for PET plastic bottles, which are commonly used for water bottles. 
+
+2. **Calculate Total Amount**: Once I confirm the rate, I will recalculate the total amount of money received from recycling based on the number of water bottles consumed. 
+
+Let me extract the necessary information from Wikipedia now.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Fetch the Wikipedia page for recycling rates
+url = "https://en.wikipedia.org/wiki/Recycling"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting relevant recycling rate information for water bottles (PET)
+recycling_rate = None
+for paragraph in soup.find_all('p'):
+    if 'water bottles' in paragraph.text:
+        recycling_rate = paragraph.text
+        break
+
+recycling_rate
+```

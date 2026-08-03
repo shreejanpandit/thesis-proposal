@@ -1,0 +1,26 @@
+First, I will identify the exact location of Harkness Memorial State Park. Then, I will search for eateries near the park using location-based services and filter to find those open until at least 11pm on Wednesdays. Let's proceed step by step.
+
+### Step 1: Identify the Location of Harkness Memorial State Park
+Harkness Memorial State Park is located in Waterford, Connecticut. The exact address is:
+- **Address:** 275 Great Neck Rd, Waterford, CT 06385, USA
+
+### Step 2: Search for Eateries Near Harkness Memorial State Park
+I'll use a map-based service to search for eateries within a reasonable distance from the park.
+
+### Step 3: Filter Results for Eateries Open Until 11 PM on Wednesdays
+We need to filter the results to make sure the eatery is open at 11 PM on Wednesdays.
+
+I'll now perform the search for eateries and filter the results. 
+
+```python
+from functions import perform_web_search
+
+# Search for eateries near Harkness Memorial State Park
+query = "eateries near Harkness Memorial State Park Waterford CT open until 11 PM Wednesday"
+results = perform_web_search(query, count=20)
+
+# Print results to analyze further
+print(results)
+```
+
+Let me perform this search first.

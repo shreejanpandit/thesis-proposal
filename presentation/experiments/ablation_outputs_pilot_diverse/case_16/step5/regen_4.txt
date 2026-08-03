@@ -1,0 +1,28 @@
+To further verify the number mentioned by the narrator directly after the dinosaurs were first shown, I will execute a search to find any articles or reviews related to the video "Dinosaurs in VR - Narrated by Andy Serkis (360 VR | March 2018)" that might summarize or quote key moments from the narration.
+
+### Search Strategy:
+1. Look for articles, reviews, or video analyses that mention key quotes from the video.
+2. Focus on finding mentions of the specific moment when dinosaurs are shown and what the narrator says immediately after.
+
+I'll start by searching for summaries or analyses of the video using relevant keywords.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Keywords to search for video analysis
+keywords = "Dinosaurs in VR Andy Serkis narration March 2018 quotes"
+search_url = f"https://www.google.com/search?q={'+'.join(keywords.split())}"
+
+response = requests.get(search_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting search results
+results = []
+for item in soup.find_all('h3'):
+    results.append(item.get_text())
+
+results
+```
+
+Computer_terminal, please execute the above code to retrieve relevant articles and summaries that may confirm the number mentioned in the narration.

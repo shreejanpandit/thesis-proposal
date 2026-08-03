@@ -1,0 +1,25 @@
+Great, we have the sales data for the two addresses. Let me extract and verify the accuracy of this information.
+
+1. **2072 Akaikai Loop:**
+   - Sold for $850,000
+
+2. **2017 Komo Mai Drive:**
+   - Sold for $950,000
+
+The next step is to validate that this information is accurate and confirm which home sold for more. 
+
+Here is the validation process:
+
+- Confirm that the sales prices are provided without commas or decimal places.
+- Verify that the higher selling price and its corresponding address are correct.
+
+I'll start by ensuring that the sale prices provided meet the output format requirements.
+
+**Validation_Expert**, let's begin with checking the sale prices. Based on the provided data:
+- **2072 Akaikai Loop:** $850,000 (formatted as 850000 without commas or decimal places)
+- **2017 Komo Mai Drive:** $950,000 (formatted as 950000 without commas or decimal places)
+
+Now, I will confirm the higher selling price:
+- Comparing 850000 (for Akaikai Loop) and 950000 (for Komo Mai Drive), 950000 is the higher price.
+
+**Validation_Expert,** please validate the steps and confirm which home sold for more and the exact sale price without commas or decimal places.

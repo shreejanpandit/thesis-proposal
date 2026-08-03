@@ -1,0 +1,8 @@
+Now that we have the video file, let's proceed to extract and analyze the captions to find the exact moment where Teal'c responds to the question "Isn't that hot?" I will download the captions using `yt-dlp` with the appropriate options.
+
+```sh
+# Downloading captions from YouTube in VTT format
+yt-dlp -o 'captions.%(ext)s' --write-auto-sub --skip-download https://www.youtube.com/watch?v=1htKBjuUWec
+```
+
+The Computer_terminal should run this command to extract the captions.

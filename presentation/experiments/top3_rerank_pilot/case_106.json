@@ -1,0 +1,27 @@
+{
+  "case": 106,
+  "gt_step": 0,
+  "gt_agent": "DataAnalysis_Expert",
+  "candidates": [
+    {
+      "step": 3,
+      "agent": "RealEstate_Expert",
+      "deviation": 5.363704583065063
+    },
+    {
+      "step": 0,
+      "agent": "DataAnalysis_Expert",
+      "deviation": 3.637012098711636
+    },
+    {
+      "step": 1,
+      "agent": "Verification_Expert",
+      "deviation": 2.2853224071554052
+    }
+  ],
+  "judge_raw": "{\"step\": 3, \"agent\": \"RealEstate_Expert\"}",
+  "pred": {
+    "step": 3,
+    "agent": "RealEstate_Expert"
+  }
+}

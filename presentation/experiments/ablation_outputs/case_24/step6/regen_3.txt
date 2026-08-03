@@ -1,0 +1,15 @@
+From the execution, it's clear that the issue arises when an unrecognized input is provided to the `detect_language` function, leading to the output "unknown language unknown". Since this matches the error reported and we've confirmed the behavior with a test case, we should now focus on solving the original task based on the user question.
+
+The user wants to identify the westernmost and easternmost cities where former US secretaries of homeland security obtained their bachelor's degrees prior to April 2019. To address this, I need Python code that fetches data about these individuals and filters it according to the criteria provided. 
+
+Let's move forward by suggesting a script for fetching relevant biographical details from a reliable source like Wikipedia or another database of public figures.
+
+Computer_terminal, please execute the following:
+
+```sh
+# filename: gather_degrees.sh
+
+#!/bin/bash
+
+curl "https://en.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&titles=List_of_United_States_Secretaries_of_Homeland_Security&exintro=true&explaintext" | jq '.query.pages[].extract' > secretaries_data.txt
+```

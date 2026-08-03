@@ -1,0 +1,65 @@
+```python
+# I will verify the karting track addresses and ensure they are accurate, as well as reattempt geocoding for any problematic addresses.
+import googlemaps
+
+# Initialize Google Maps client
+gmaps = googlemaps.Client(key='YOUR_API_KEY')
+
+# List of known karting tracks in Cologne
+karting_tracks = [
+    "Kartbahn Köln, Köln, Germany",
+    "Köln Kart, Köln, Germany"
+]
+
+# Geocode the karting track addresses
+geocoded_tracks = {}
+for track in karting_tracks:
+    geocode_result = gmaps.geocode(track)
+    if geocode_result:
+        geocoded_tracks[track] = geocode_result[0]['geometry']['location']
+
+geocoded_tracks
+```
+
+# The next step is to ensure these addresses are valid and proceed with calculating the distances to paintball places.
+```python
+# Function to calculate distances to paintball places after confirming karting track addresses
+def calculate_distances_to_paintball_places(karting_locations, paintball_places):
+    distances = {}
+    for track_name, track_location in karting_locations.items():
+        for place_name, place_location in paintball_places.items():
+            distance = gmaps.distance_matrix(track_location, place_location, mode='walking')
+            distances[(track_name, place_name)] = distance['rows'][0]['elements'][0]['duration']['value'] / 60  # Convert seconds to minutes
+    return distances
+
+# Placeholder for paintball places, to be filled later
+paintball_places = {
+    "Paintball Köln, Köln, Germany": None,
+    "Paintball Arena Köln, Köln, Germany": None
+}
+
+# Verify paintball places to get their locations
+for place in paintball_places.keys():
+    geocode_result = gmaps.geocode(place)
+    if geocode_result:
+        paintball_places[place] = geocode_result[0]['geometry']['location']
+
+# Calculate the distances to the paintball places
+distances = calculate_distances_to_paintball_places(geocoded_tracks, paintball_places)
+distances
+```
+
+# Once the distances are calculated, I will filter the results for those within a 10-minute walk.
+```python
+# Filter results for those within a 10-minute walk
+def filter_within_10_minutes(distances):
+    within_10_min = {k: v for k, v in distances.items() if v <= 10}
+    return within_10_min
+
+# Apply filter
+filtered_results = filter_within_10_minutes(distances)
+filtered_results
+```
+
+# I will execute the code and return the filtered results next.
+```

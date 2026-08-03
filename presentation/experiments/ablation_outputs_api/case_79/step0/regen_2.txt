@@ -1,0 +1,26 @@
+To identify the main course that was on the dinner menu for Virtue restaurant & bar on March 22, 2021, but not on April 21, 2021, I will retrieve the archived menu pages from the Wayback Machine for both dates. 
+
+First, I will search for the Virtue restaurant's website to locate the specific snapshots for those two dates. 
+
+Executing the search now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_archived_menu(url, date):
+    wayback_url = f"http://archive.org/wayback/available?url={url}&timestamp={date}"
+    response = requests.get(wayback_url)
+    return response.json()
+
+# Define the URL and dates
+url = "https://virtuechicago.com/menu"
+march_date = "20210322"
+april_date = "20210421"
+
+# Fetch the archived menus
+march_menu = fetch_archived_menu(url, march_date)
+april_menu = fetch_archived_menu(url, april_date)
+
+march_menu, april_menu
+```

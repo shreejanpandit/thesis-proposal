@@ -1,0 +1,19 @@
+Based on the task to find the closest wheelchair accessible bar near Mummers Museum in Philadelphia, I will now execute a search using the Bing Search API for the addresses of the bars listed:
+
+- Grace and Proper
+- 2nd Street Brew House
+- O'Jung's Tavern Bar
+- Garage Passyunk
+
+The query will be structured to return relevant web pages that contain address information about these establishments.
+```sh
+# filename: search_addresses.sh
+curl -s "https://api.bing.com/v7.0/search?q=Grace+and+Proper+address" \
+-H 'Ocp-Apim-Subscription-Key: <your-api-key>' | jq '.webPages.value[]'
+curl -s "https://api.bing.com/v7.0/search?q=2nd+Street+Brew+House+address" \
+-H 'Ocp-Apim-Subscription-Key: <your-api-key>' | jq '.webPages.value[]'
+curl -s "https://api.bing.com/v7.0/search?q=O%27Jung%27s+Tavern+Bar+address" \
+-H 'Ocp-Apim-Subscription-Key: <your-api-key>' | jq '.webPages.value[]'
+curl -s "https://api.bing.com/v7.0/search?q=Garage+Passyunk+address" \
+-H 'Ocp-Apim-Subscription-Key: <your-api-key>' | jq '.webPages.value[]'
+```

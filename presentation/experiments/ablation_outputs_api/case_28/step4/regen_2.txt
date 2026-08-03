@@ -1,0 +1,30 @@
+[Step 4 | WebServing_Expert]
+I will now extract the correct image URL from the first citation reference link found on Carl Nebel's Wikipedia page. Then I will perform OCR on that image to find the latest chronological year date.
+
+## Updated Plan
+1. Fetch the first citation reference link from the Wikipedia page.
+2. Extract the image URL from the citation link page.
+3. Perform OCR on the extracted image URL to get the text.
+4. Analyze the text for the latest chronological year date.
+
+# Citation extraction code
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Carl Nebel Wikipedia page
+wikipedia_url = "https://en.wikipedia.org/wiki/Carl_Nebel"
+
+# Fetch the Wikipedia page content
+response = requests.get(wikipedia_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first citation reference link
+citation_reference = soup.find('sup', class_='reference')
+citation_link = citation_reference.find('a')['href'] if citation_reference else None
+
+# Print the first citation link
+print(f"First citation link: {citation_link}")
+```
+
+Once I have the citation link, I will fetch the content of that page to identify the image URL. After that, I will conduct the OCR process to extract the necessary date. Let’s proceed with the citation extraction first.

@@ -1,0 +1,28 @@
+It looks like there was an issue with the API key, causing a `401 Client Error`. Let me provide an alternative approach that doesn't rely on API keys.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Performing a web search using BeautifulSoup to find the portrait's information
+def web_search(query):
+    search_url = f"https://www.bing.com/search?q={query.replace(' ', '+')}"
+    headers = {'User-Agent': 'Mozilla/5.0'}
+    response = requests.get(search_url, headers=headers)
+    response.raise_for_status()
+    return response.text
+
+# Query to search for the portrait with accession number 29.100.5
+query = "Metropolitan Museum of Art portrait accession number 29.100.5"
+search_results = web_search(query)
+
+# Parsing the search results
+soup = BeautifulSoup(search_results, 'html.parser')
+snippets = [snippet.get_text() for snippet in soup.select('.b_caption p')]
+for snippet in snippets:
+    if "Metropolitan Museum of Art" in snippet:
+        print(snippet)
+        break
+```
+
+Please execute the above code. This should fetch the information about the portrait with accession number 29.100.5 from the Metropolitan Museum of Art. Once we identify the subject, we can move to the next step.

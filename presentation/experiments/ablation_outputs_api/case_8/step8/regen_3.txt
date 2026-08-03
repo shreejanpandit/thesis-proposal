@@ -1,0 +1,57 @@
+[Step 8 | Excel_Expert]
+Since both the final position after 11 turns and its adjacent cells do not contain any color information, it appears that we may need to revise our pathfinding approach. To ensure we explore all possible valid moves while avoiding blue cells, I will implement a more exhaustive search strategy.
+
+Here’s the revised plan:
+1. Implement a backtracking algorithm to explore all possible paths while adhering to the movement constraints.
+2. Maintain a record of the colors encountered along valid paths.
+3. Identify the color of the cell landed on after the eleventh turn or its adjacent cells if no color is found at the final position.
+
+I'll proceed with coding this backtracking algorithm.
+
+```python
+# filename: path_finding_exhaustive.py
+
+import pandas as pd
+
+# Load the Excel file
+file_path = '../2023/validation/65afbc8a-89ca-4ad5-8d62-355bb401f61d.xlsx'
+sheet_data = pd.read_excel(file_path, sheet_name='Sheet1', header=None)
+
+# Directions for moving two cells
+directions = [(0, 2), (2, 0), (0, -2), (-2, 0)]
+
+# Function to check if a move is valid
+def is_valid_move(x, y, sheet_data):
+    return 0 <= x < sheet_data.shape[0] and 0 <= y < sheet_data.shape[1] and sheet_data.iloc[x, y] != 'blue'
+
+# Backtracking algorithm
+def backtrack(position, turns, path, colors, sheet_data):
+    if turns == 0:
+        colors.append(sheet_data.iloc[position[0], position[1]])
+        return
+    for dx, dy in directions:
+        nx, ny = position[0] + dx, position[1] + dy
+        if is_valid_move(nx, ny, sheet_data) and (nx, ny) not in path:
+            backtrack((nx, ny), turns - 1, path + [(nx, ny)], colors, sheet_data)
+
+# Start from the initial position
+start_loc = (0, 0)
+colors_found = []
+backtrack(start_loc, 11, [start_loc], colors_found, sheet_data)
+
+# Filter for valid colors and retrieve the hex code
+valid_colors = [color for color in colors_found if pd.notna(color) and color != '']
+if valid_colors:
+    final_color = valid_colors[-1]  # Get the last color found after all paths
+    import matplotlib.colors as mcolors
+    def convert_to_hex(color_value):
+        if isinstance(color_value, str) and color_value.startswith('#'):
+            return color_value[1:]
+        raise ValueError("Unsupported color format")
+    final_hex_code = convert_to_hex(final_color)
+    print("Final hex code found:", final_hex_code)
+else:
+    print("No valid color information found after exhaustive search.")
+```
+
+Let's run this exhaustive search algorithm to see if we can retrieve any color information.

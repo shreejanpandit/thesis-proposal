@@ -1,0 +1,14 @@
+```python
+# Step 1: Obtain a list of feature films starring Isabelle Adjani
+import requests
+
+def get_adjani_films():
+    url = "https://api.example.com/films?actor=Isabelle%20Adjani"
+    response = requests.get(url)
+    films = response.json()
+    return films
+
+# Fetch the films
+adjani_films = get_adjani_films()
+adjani_films
+```

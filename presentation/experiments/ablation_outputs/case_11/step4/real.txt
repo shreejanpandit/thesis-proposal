@@ -1,0 +1,23 @@
+Based on the search results, the most relevant link for obtaining Mercedes Sosa's discography is the Wikipedia page titled "Mercedes Sosa - Wikipedia".
+
+Next, I will scrape the Wikipedia page for Mercedes Sosa to extract the discography section, and then identify the studio albums published between 2000 and 2009.
+
+I'll use the `scrape_wikipedia_tables` function to extract the necessary data from the Wikipedia page and analyze it.
+
+Here is the code to scrape the table data from the Wikipedia page:
+
+```python
+from functions import scrape_wikipedia_tables
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Keyword to find the relevant table
+header_keyword = "Discography"
+
+# Scrape the Wikipedia table
+table_data = scrape_wikipedia_tables(url, header_keyword)
+print(table_data)
+```
+
+Computer_terminal, please run this code to scrape the table data from the Wikipedia page.

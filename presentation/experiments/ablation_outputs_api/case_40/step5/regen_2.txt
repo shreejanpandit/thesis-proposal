@@ -1,0 +1,54 @@
+The results from the previous execution indicate that the smallest \( n \) where \( x_n \) converges to four decimal places is 3, and the corresponding value of \( x_n \) after convergence is approximately -4.9361 (when rounded to four decimal places). 
+
+Let's verify these results for correctness:
+
+1. The value of \( x_n \) should be checked to ensure it remains consistent when rounded to four decimal places across iterations.
+2. The convergence criterion should confirm that the difference between successive iterations is less than \( 0.0001 \).
+
+To confirm this, I will examine the convergence behavior of the iterations leading up to \( n = 3 \). I will modify the code to store and print the values of \( x_n \) at each iteration.
+
+Here’s the revised code:
+
+```python
+import sympy as sp
+
+def newtons_method(f, f_prime, x0, tol=1e-4, max_iter=100):
+    x_n = x0
+    values = [x_n]  # Store values for verification
+    for n in range(1, max_iter + 1):
+        f_val = f(x_n)
+        f_prime_val = f_prime(x_n)
+        
+        # Newton's Method formula
+        x_n1 = x_n - f_val / f_prime_val
+        
+        # Store the value for verification
+        values.append(x_n1)
+        
+        # Check for convergence
+        if abs(x_n1 - x_n) < tol:
+            return n, float(x_n1), values
+        
+        x_n = x_n1
+    
+    return None, None, values  # If not converged within max_iter
+
+# Define the symbol x
+x = sp.symbols('x')
+
+# Define the function f(x) and its derivative f'(x)
+f = sp.Lambda(x, x**3 + 4*x**2 - 3*x + 8)
+f_prime = sp.Lambda(x, 3*x**2 + 8*x - 3)
+
+# Initial guess
+x0 = -5
+
+# Run Newton's Method
+n, x_n_converged, values = newtons_method(f, f_prime, x0)
+
+print(f"The smallest n where x_n converges to four decimal places: {n}")
+print(f"The value of x_n after convergence: {x_n_converged}")
+print(f"Values at each iteration: {values}")
+```
+
+Let's execute this code to verify the convergence behavior.

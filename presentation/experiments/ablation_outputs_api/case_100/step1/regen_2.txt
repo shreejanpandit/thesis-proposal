@@ -1,0 +1,7 @@
+```python
+# Verifying the availability of Casino Royale (2006) on Netflix US
+result_casino_royale = perform_web_search("Casino Royale 2006 Netflix US availability")
+
+# Print the result for verification
+print(result_casino_royale)
+```

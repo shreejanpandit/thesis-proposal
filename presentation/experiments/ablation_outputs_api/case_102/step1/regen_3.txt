@@ -1,0 +1,12 @@
+```python
+# Step 1: Obtain a list of feature films starring Isabelle Adjani
+import requests
+
+def fetch_adjani_films():
+    url = "https://api.example.com/filmography?actor=Isabelle+Adjani"
+    response = requests.get(url)
+    return response.json() if response.status_code == 200 else []
+
+adjani_films = fetch_adjani_films()
+```
+I will now proceed to filter the films based on their runtime and check their availability on Vudu.

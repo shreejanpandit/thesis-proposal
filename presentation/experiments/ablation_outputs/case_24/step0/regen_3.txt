@@ -1,0 +1,29 @@
+To solve this problem, we need to gather information about the individuals who held the position of United States Secretary of Homeland Security prior to April 2019 (excluding acting secretaries), and then identify the universities where they received their bachelor's degrees. After that, we'll determine which university is located in the westernmost city and easternmost city.
+
+I'll write a Python script to extract the necessary information from an online source or API. Let's start by identifying the relevant data points: names of former Secretaries of Homeland Security, years they served, their bachelor's degrees' universities, and the cities where these universities are located.
+
+```python
+# filename: secretary_info.py
+
+import requests
+
+url = 'https://api.example.com/homeland_security_secretaries'
+
+response = requests.get(url)
+if response.status_code != 200:
+    print('Failed to fetch data')
+    exit()
+
+secretaries_data = response.json()
+filtered_secretaries = [s for s in secretaries_data if not s['acting'] and 'university' in s]
+bachelor_degrees_universities = [(s['name'], s['university']['city']) for s in filtered_secretaries]
+
+westernmost_city, easternmost_city = None, None
+for city in bachelor_degrees_universities:
+    if westernmost_city is None or city[1] < westernmost_city:
+        westernmost_city = city[1]
+    if easternmost_city is None or city[1] > easternmost_city:
+        easternmost_city = city[1]
+
+print(f"{westernmost_city}, {easternmost_city}")
+```

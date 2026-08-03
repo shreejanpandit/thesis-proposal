@@ -1,0 +1,12 @@
+To find the specific book that includes recommendations for the Frontier Restaurant from James Beard Award winners, we should focus on notable chefs who have a strong association with New Mexican cuisine and who might have authored relevant culinary literature. One prominent figure is Chef Cheryl Jamison, known for her contributions to Southwestern cooking and her James Beard Award-winning cookbook, "The Border Cookbook: Authentic Home Cooking of the American Southwest and Northern Mexico." 
+
+I will conduct a search for any mentions of the Frontier Restaurant in the works of Cheryl Jamison or other notable chefs who might have recommended it. 
+
+```python
+from functions import perform_web_search
+
+query = "Cheryl Jamison Frontier Restaurant recommendation"
+results = perform_web_search(query)
+
+results
+```

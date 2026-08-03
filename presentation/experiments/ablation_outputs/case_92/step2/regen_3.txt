@@ -1,0 +1,29 @@
+To solve this task, I will use Python and SymPy to verify logical equivalences for each of the given statements. SymPy can be used to symbolically manipulate Boolean expressions and check their equivalence.
+
+Let's start by verifying these expressions one by one:
+
+1. ¬(A ∧ B) ↔ (¬A ∨ ¬B)
+2. ¬(A ∨ B) ↔ (¬A ∧ ¬B)
+3. (A → B) ↔ (¬B → ¬A)
+4. (A → B) ↔ (¬A ∨ B)
+5. (¬A → B) ↔ (A ∨ ¬B)
+6. ¬(A → B) ↔ (A ∧ ¬B)
+
+To verify these statements, we will use SymPy's logical functions to check if the left side of each equivalence is equivalent to its right side.
+
+Let's start with verifying the first statement.
+```python
+from sympy import symbols, Not, And, Or, Implies
+
+# Define symbols
+A, B = symbols('A B')
+
+# Statement 1: ¬(A ∧ B) ↔ (¬A ∨ ¬B)
+statement_1_left = Not(And(A, B))
+statement_1_right = Or(Not(A), Not(B))
+
+# Verify if statement 1 is true
+equivalence_statement_1 = statement_1_left.simplify() == statement_1_right.simplify()
+
+print(equivalence_statement_1)
+```

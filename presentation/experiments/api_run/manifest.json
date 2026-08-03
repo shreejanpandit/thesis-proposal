@@ -1,0 +1,516 @@
+{
+  "prompt_version": "1.0",
+  "model": "gpt-4o-mini",
+  "k": 3,
+  "temperature": 0.8,
+  "include_terminal": true,
+  "prepared_at": "2026-07-27T15:32:26.330580+00:00",
+  "cases": {
+    "1": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "2": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "3": {
+      "steps": 8,
+      "status": "prepared"
+    },
+    "4": {
+      "steps": 8,
+      "status": "prepared"
+    },
+    "5": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "6": {
+      "steps": 8,
+      "status": "prepared"
+    },
+    "7": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "8": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "9": {
+      "steps": 5,
+      "status": "prepared"
+    },
+    "10": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "11": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "12": {
+      "steps": 5,
+      "status": "prepared"
+    },
+    "13": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "14": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "15": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "16": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "17": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "18": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "19": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "20": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "21": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "22": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "23": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "24": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "25": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "26": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "27": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "28": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "29": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "30": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "31": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "32": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "33": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "34": {
+      "steps": 8,
+      "status": "prepared"
+    },
+    "35": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "36": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "37": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "38": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "39": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "40": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "41": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "42": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "43": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "44": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "45": {
+      "steps": 5,
+      "status": "prepared"
+    },
+    "46": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "47": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "48": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "49": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "50": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "51": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "52": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "53": {
+      "steps": 5,
+      "status": "prepared"
+    },
+    "54": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "55": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "56": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "57": {
+      "steps": 5,
+      "status": "prepared"
+    },
+    "58": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "59": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "60": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "61": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "62": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "63": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "64": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "65": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "66": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "67": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "68": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "69": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "70": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "71": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "72": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "73": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "74": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "75": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "76": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "77": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "78": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "79": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "80": {
+      "steps": 8,
+      "status": "prepared"
+    },
+    "81": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "82": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "83": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "84": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "85": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "86": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "87": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "88": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "89": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "90": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "91": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "92": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "93": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "94": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "95": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "96": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "97": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "98": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "99": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "100": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "101": {
+      "steps": 8,
+      "status": "prepared"
+    },
+    "102": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "103": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "104": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "105": {
+      "steps": 8,
+      "status": "prepared"
+    },
+    "106": {
+      "steps": 6,
+      "status": "prepared"
+    },
+    "107": {
+      "steps": 8,
+      "status": "prepared"
+    },
+    "108": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "109": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "110": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "111": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "112": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "113": {
+      "steps": 9,
+      "status": "prepared"
+    },
+    "114": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "115": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "116": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "117": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "118": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "119": {
+      "steps": 8,
+      "status": "prepared"
+    },
+    "120": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "121": {
+      "steps": 7,
+      "status": "prepared"
+    },
+    "122": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "123": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "124": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "125": {
+      "steps": 10,
+      "status": "prepared"
+    },
+    "126": {
+      "steps": 8,
+      "status": "prepared"
+    }
+  },
+  "total_steps": 1099,
+  "expected_api_calls": 3297
+}

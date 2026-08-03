@@ -1,0 +1,53 @@
+From the output of the executed code, we can see that the label "Regression" does exist in the numpy/numpy repository.
+
+Let's revisit our initial approach to fetch closed issues with the "Regression" label and ensure there are no typos or mistakes. We'll also verify if the issues list is empty due to API rate limits or lack of matching issues. If it's a valid scenario where no such issue exists, we will document this finding.
+
+```python
+import requests
+from datetime import datetime
+
+# GitHub repository details
+owner = "numpy"
+repo = "numpy"
+label = "Regression"
+
+# GitHub API endpoint for fetching issues with the given label and state
+issues_url = f"https://api.github.com/repos/{owner}/{repo}/issues"
+
+params = {
+    'state': 'closed',
+    'labels': label,
+    'per_page': 100
+}
+
+response = requests.get(issues_url, params=params)
+if response.status_code == 200:
+    issues = response.json()
+    if not issues:
+        print("No closed issues found with the Regression label.")
+    else:
+        # Assuming there is at least one issue
+        oldest_issue = min(issues, key=lambda x: datetime.strptime(x['created_at'], "%Y-%m-%dT%H:%M:%SZ"))
+
+        # Step 3: Retrieve the Timeline Events for the Issue
+        issue_number = oldest_issue['number']
+        events_url = f"https://api.github.com/repos/{owner}/{repo}/issues/{{issue_number}}/events"
+        
+        response = requests.get(events_url.format(issue_number=issue_number))
+        if response.status_code == 200:
+            events = response.json()
+            label_added_event = next((event for event in events if event['event'] == 'labeled' and event['label']['name'] == label), None)
+
+            if label_added_event:
+                label_added_date = datetime.strptime(label_added_event['created_at'], "%Y-%m-%dT%H:%M:%SZ")
+                print(f"{label_added_date.strftime('%m/%d/%y')}")
+            else:
+                print("No event found where the Regression label was added.")
+        else:
+            print(f"Failed to fetch events for issue {issue_number}. Status code: {response.status_code}")
+else:
+    print(f"Failed to fetch issues. Status code: {response.status_code}")
+```
+
+Computer_terminal, please execute the above code block.
+```

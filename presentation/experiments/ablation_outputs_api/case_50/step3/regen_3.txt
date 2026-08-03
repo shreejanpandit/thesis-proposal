@@ -1,0 +1,12 @@
+```python
+# filename: read_vendors.py
+import pandas as pd
+
+# Read the Excel file
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+data = pd.read_excel(file_path)
+
+# Extract necessary columns
+vendors_data = data[['vendor_name', 'monthly_revenue', 'rent', 'type']]
+print(vendors_data)
+```

@@ -1,0 +1,46 @@
+```python
+import requests
+
+def get_access_token():
+    # Placeholder function to simulate getting an access token.
+    # In a real scenario, this would retrieve an actual token from a secure source.
+    return 'YOUR_ACTUAL_ACCESS_TOKEN'
+
+def get_page_edits(title):
+    token = get_access_token()
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvprop': 'timestamp|user|comment'
+    }
+    headers = {
+        'Authorization': f'Bearer {token}'
+    }
+
+    response = requests.get(url, headers=headers, params=params)
+
+    if response.status_code != 200:
+        raise Exception(f"API request failed with status code {response.status_code}")
+
+    data = response.json()
+
+    if 'query' not in data:
+        raise ValueError("API response does not contain 'query' key.")
+
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    total_edits = get_page_edits(title)
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```

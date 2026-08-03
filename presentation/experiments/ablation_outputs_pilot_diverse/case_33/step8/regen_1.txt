@@ -1,0 +1,12 @@
+To expedite the process, let's perform a targeted search for the specific endnote associated with the second-to-last paragraph of page 11 of the book. This may help us find the information without needing to access the PDF directly.
+
+I will search for the endnote content related to the DOI and the specific page reference.
+
+```python
+from functions import perform_web_search
+
+# Perform a targeted web search for the endnote of page 11 of the book
+query = "endnote second-to-last paragraph page 11 site:jstor.org"
+results = perform_web_search(query)
+print(results)
+```

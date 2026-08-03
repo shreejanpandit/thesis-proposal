@@ -1,0 +1,8 @@
+We encountered an issue with the Google Maps API due to an invalid API key. To proceed, we need a valid API key to access the Google Maps services for verifying the proximity of the restaurants to Washington Square Park. 
+
+### Next Steps
+1. Obtain a valid Google Maps API key.
+2. Update the code with the new API key.
+3. Re-run the verification process for restaurant proximity.
+
+Please provide a valid Google Maps API key so that we can continue.

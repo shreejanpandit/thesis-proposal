@@ -1,0 +1,19 @@
+From the provided search results, Fubo's IPO occurred in October 2020. However, the detailed joining years for each member of the management team are not clearly listed in these results. To accurately validate the solution and ensure we have all necessary information, I will review the gathered data again carefully.
+
+The next step is to cross-reference this information with any other reliable sources that might provide specific dates or a more complete list of management team members and their joining years for Fubo. 
+
+Let's focus on validating the findings by checking if there are explicit mentions of the IPO year (2020) alongside the joining years of management team members in the provided links.
+
+```python
+from functions import extract_relevant_info
+
+# Assuming we have the list of search results from previous steps.
+search_results = [
+    "Search Result 1: Meet the Leadership Team - Fubo Careers",
+    # Include all other search results here as strings.
+]
+
+relevant_data = extract_relevant_info(search_results, year='2020')
+
+print(relevant_data)
+```

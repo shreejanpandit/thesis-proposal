@@ -1,0 +1,32 @@
+To determine the minimum amount of money Bob can win using the optimal strategy, we first need to analyze the conditions for distributing the coins among the three boxes. Given the constraints that one box must contain at least 2 coins, and one box must contain 6 more coins than another box, we can set up the following equations:
+
+Let:
+- \(x\) be the number of coins in the first box,
+- \(y\) be the number of coins in the second box,
+- \(z\) be the number of coins in the third box.
+
+The constraints can be expressed as:
+1. \(x + y + z = 30\)
+2. One box (let's assume \(x\)) must have at least 2 coins: \(x \geq 2\)
+3. One box (let's assume \(y\)) has 6 more coins than another box (let's assume \(z\)): \(y = z + 6\)
+
+From these equations, we can express the problem in terms of two variables and find the optimal distribution. Let's solve these equations step by step in Python. 
+
+Here’s the code to calculate the minimum amount of money Bob can win:
+
+```python
+# filename: calculate_minimum_win.py
+def calculate_minimum_win():
+    total_coins = 30
+    for z in range(2, total_coins // 2):  # z must be at least 2 and less than half of total coins
+        y = z + 6
+        x = total_coins - (y + z)
+        if x >= 2:  # Ensure x has at least 2 coins
+            # Bob's optimal guess strategy
+            min_win = min(x, y, z)  # He will guess the minimum in each box
+            print(f"Distribution: x={x}, y={y}, z={z} -> Minimum Win: ${min_win * 1000}")
+
+calculate_minimum_win()
+```
+
+I will execute this code to find the minimum amount Bob can win.

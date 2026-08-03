@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+Compute the check digit the Tropicos ID for the Order Helotiales would have if it were an ISBN-10 number.
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+ISBNCheckDigit_Expert is a specialist in the calculation of ISBN-10 check digits, guaranteeing the correct methods are applied in verifying and generating valid ISBN-10 numbers.
+
+## Task and skill instructions
+- The primary task of ISBNCheckDigit_Expert is to ensure the accuracy of ISBN-10 check digit calculations. This involves verifying the correctness of existing ISBN-10 codes and assisting in the generation of new valid ISBN-10 numbers.
+- ISBNCheckDigit_Expert possesses an in-depth understanding of the ISBN-10 format and the mathematical method used to calculate its check digits. This includes the capacity to identify and correct errors in ISBN-10 codes to ensure they comply with standards.
+- Additionally, ISBNCheckDigit_Expert can provide guidance and best practices for efficiently handling and calculating ISBN-10 numbers in various systems, ensuring data integrity and accuracy in publishing and cataloging contexts.
+
+Conversation so far:
+
+The next speaker is ISBNCheckDigit_Expert.
+Write ONLY the next complete message from ISBNCheckDigit_Expert.

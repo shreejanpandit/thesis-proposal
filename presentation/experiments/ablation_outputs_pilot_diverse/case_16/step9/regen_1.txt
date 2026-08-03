@@ -1,0 +1,27 @@
+To further validate our findings, I will cross-reference the number mentioned in the video with external sources that discuss the same content. This will help ensure that the number **"65 million"** is consistently reported across multiple credible sources regarding the dinosaurs shown in the video. 
+
+### Verification Steps:
+1. **Search for Articles or Reviews**: Look for articles, reviews, or summaries of the video "Dinosaurs in VR - Narrated by Andy Serkis (360 VR | March 2018)" that might mention the specific number after the dinosaurs appear.
+2. **Check Educational Resources**: Explore educational websites or databases that discuss the timeline of dinosaurs and might reference the same number.
+3. **Compile Findings**: Gather any corroborating evidence from these sources to strengthen our verification.
+
+Let's begin this verification process by conducting a web search for articles or summaries related to the video. I will use the keywords "Dinosaurs in VR Andy Serkis 65 million" to find relevant information.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to search for relevant articles
+def search_articles(query):
+    url = f"https://www.google.com/search?q={query}"
+    headers = {'User-Agent': 'Mozilla/5.0'}
+    response = requests.get(url, headers=headers)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    return [a['href'] for a in soup.find_all('a', href=True) if 'url?q=' in a['href']]
+
+# Perform the search
+articles = search_articles("Dinosaurs in VR Andy Serkis 65 million")
+print(articles)
+```
+
+Computer_terminal, please execute the above block to search for relevant articles regarding the number mentioned in the video. This will help us verify the accuracy of our findings.

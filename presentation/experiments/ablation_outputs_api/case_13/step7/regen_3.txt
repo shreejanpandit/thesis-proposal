@@ -1,0 +1,23 @@
+Based on the analysis of the sources, it seems that neither provided detailed images or descriptions necessary for identifying the visibility of hands in the zodiac representations. Therefore, I will now proceed to gather images relevant to the twelve animals of the Chinese zodiac from reliable online resources.
+
+Once I have collected the images, I will utilize the `image_qa` function to analyze these images to determine how many of the twelve animals have a hand visible. 
+
+Here’s the plan:
+
+1. Collect images of each of the twelve zodiac animals.
+2. Use the `image_qa` function to analyze the images for hand visibility.
+
+Let's start by gathering the images of the twelve zodiac animals. I will execute a web search to find suitable images.
+
+```python
+from functions import perform_web_search
+
+query = "images of twelve animals of the Chinese zodiac"
+results = perform_web_search(query, count=12)
+
+# Display the search results to identify relevant images
+for result in results:
+    print(result['name'], result['url'])
+```
+
+Now, I will execute this code to find and display images of the twelve zodiac animals.

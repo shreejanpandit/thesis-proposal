@@ -1,0 +1,14 @@
+Based on the search results, it appears that we didn't find an explicit book mentioning the Frontier Restaurant recommended by James Beard Award winners.
+
+Next, let’s perform a more refined search focusing specifically on books where James Beard Award winners might recommend the Frontier Restaurant.
+
+I will refine the search query to focus on books and recommendations by James Beard Award winners, specifically mentioning the Frontier Restaurant.
+
+```python
+from functions import perform_web_search
+
+query = "book James Beard Award winners recommend Frontier Restaurant Albuquerque"
+results = perform_web_search(query)
+
+results
+```

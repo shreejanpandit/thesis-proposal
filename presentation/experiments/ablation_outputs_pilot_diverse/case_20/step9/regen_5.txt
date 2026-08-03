@@ -1,0 +1,47 @@
+Address: https://en.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&titles=Antidisestablishmentarianism&rvlimit=max&rvstart=2001-01-01T00:00:00Z&rvend=2023-06-30T23:59:59Z
+Title: Fetching revision count - Wikipedia API
+Viewport position: Sending request for edit history.
+=======================
+Now I will directly call the Wikipedia API to check the number of edits for the page on Antidisestablishmentarianism. I will use a public endpoint and verify the response. 
+
+Here’s the adjusted code to fetch the data without the need for authentication:
+
+```python
+import requests
+
+def fetch_edit_count(title, start_date, end_date):
+    url = 'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date
+    }
+
+    response = requests.get(url, params=params)
+    data = response.json()
+    
+    if 'query' not in data:
+        raise ValueError("API response does not contain 'query' key.")
+
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+
+    edit_count = fetch_edit_count(title, start_date, end_date)
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {edit_count}')
+
+if __name__ == '__main__':
+    main()
+```
+
+This code will retrieve the number of revisions without needing an access token. I will run this to check the total edits now.

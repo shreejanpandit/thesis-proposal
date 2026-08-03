@@ -1,0 +1,12 @@
+To compute the check digit for the Tropicos ID if it were an ISBN-10 number, we first need to understand the ISBN-10 check digit calculation method. The check digit is calculated using the first 9 digits of the ISBN, multiplying each digit by its position (from 1 to 10), summing these products, and then taking the modulus 11 of the result.
+
+Here’s the step-by-step process:
+
+1. Let's denote the first 9 digits of the Tropicos ID as \( d_1, d_2, d_3, d_4, d_5, d_6, d_7, d_8, d_9 \).
+2. The check digit \( C \) is calculated using the formula:
+   \[
+   C = (d_1 \times 1 + d_2 \times 2 + d_3 \times 3 + d_4 \times 4 + d_5 \times 5 + d_6 \times 6 + d_7 \times 7 + d_8 \times 8 + d_9 \times 9) \mod 11
+   \]
+3. If \( C = 10 \), then the check digit is represented as 'X'.
+
+Please provide the first 9 digits of the Tropicos ID for the Order Helotiales so that I can perform the calculation.

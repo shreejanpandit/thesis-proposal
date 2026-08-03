@@ -1,0 +1,94 @@
+It appears the "gift_assignments" section is empty in the current output. We need to fill in the gift assignments with details of who gave each gift. The information for gifts was provided in the document but not correctly parsed.
+
+We need to manually map the gifts given to the recipients and ensure that we correctly identify the missing gift assignment.
+
+Here's a plan to tackle this:
+1. Create a list of employees and their profiles.
+2. Create a list of gifts.
+3. Analyze the data to match each gift with the likely recipient based on their profiles.
+
+Let's start by making a detailed analysis.
+
+The extracted text for gift recipients, based on hobbies, are:
+- Galileo Galilei biography
+- Fishing reel (likely for Harry based on his hobby of fishing)
+- Raku programming guide
+- Chisel set
+- Custom dice
+- “War and Peace” American film copy
+- Yarn
+- “One Piece” graphic novel
+- “War and Peace” novel
+- Starbucks gift card
+- Foam exercise mat
+
+Let's match these gifts to recipients based on their profiles.
+
+We can then identify the missing assignment through elimination.
+
+```python
+# filename: match_gifts.py
+
+def match_gifts_to_profiles(profiles, gifts):
+    matched_gifts = []
+
+    potential_matches = {
+        "Galileo Galilei biography": "Miguel",  # Astronomy hobby
+        "Fishing reel": "Harry",  # Fishing hobby
+        "Raku programming guide": "Fred",  # Perl hobby (assumed similar)
+        "Chisel set": "Jun",  # Woodworking hobby
+        "Custom dice": "Sara",  # Tabletop RPGs hobby
+        "War and Peace American film copy": "Perry",  # Old Movies hobby
+        "Yarn": "Micah",  # Knitting hobby
+        "One Piece graphic novel": "Alex",  # Manga hobby
+        "War and Peace novel": "Tyson",  # Historical Fiction Novels hobby
+        "Starbucks gift card": "Lucy",  # Coffee hobby
+        "Foam exercise mat": "Georgette"  # Yoga hobby
+    }
+
+    for gift, recipient in potential_matches.items():
+        matched_gifts.append({"gift": gift, "recipient": recipient})
+
+    return matched_gifts
+
+profiles = {
+    'Harry': ['Fishing', 'Camping', 'Wine'],
+    'Rebecca': ['Cars', 'Dogs', 'Chocolate'],
+    'Georgette': ['Yoga', 'Cooking', 'Green Energy'],
+    'Micah': ['Knitting', 'Rainy Weather', 'Books'],
+    'Perry': ['Old Movies', 'Rats', 'Journaling'],
+    'Tyson': ['Historical Fiction Novels', 'Biking', 'Parakeets'],
+    'Lucy': ['Coffee', 'Physics', 'Board Games'],
+    'Jun': ['Woodworking', 'Barbecue', 'JavaScript'],
+    'Sara': ['Tabletop RPGs', 'Spas', 'Music'],
+    'Miguel': ['Astronomy', 'Decorative Washi Tape', 'Ketchup'],
+    'Fred': ['Chemistry', 'Perl', 'Cats'],
+    'Alex': ['Surfing', 'Audrey Hepburn', 'Manga']
+}
+
+gifts = [
+    "Galileo Galilei biography",
+    "Fishing reel",
+    "Raku programming guide",
+    "Chisel set",
+    "Custom dice",
+    "War and Peace American film copy",
+    "Yarn",
+    "One Piece graphic novel",
+    "War and Peace novel",
+    "Starbucks gift card",
+    "Foam exercise mat"
+]
+
+matched_gifts = match_gifts_to_profiles(profiles, gifts)
+
+# Check who didn't give a gift
+all_employees = set(profiles.keys())
+givers = set([gift['recipient'] for gift in matched_gifts])
+non_giver = all_employees - givers
+
+print("Matched Gifts:", matched_gifts)
+print("Non-giver:", non_giver)
+```
+
+Computer_terminal, please execute this code to match the gifts and identify who did not give a gift.

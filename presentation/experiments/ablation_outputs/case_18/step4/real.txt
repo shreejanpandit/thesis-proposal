@@ -1,0 +1,21 @@
+To move forward with the analysis, I will perform a web search for the text of the poem "Father Son and Holy Ghost" by Audre Lorde. Here is the plan:
+
+1. Perform a web search using the Bing API for the full text of the poem.
+2. Review the search results to find a reliable source with the poem text.
+3. Extract the poem text and analyze it to identify the stanza with indented lines.
+
+Let's start by performing the web search.
+
+```python
+# Python script to perform a web search for the poem "Father Son and Holy Ghost" by Audre Lorde
+from functions import perform_web_search
+
+query = "Father Son and Holy Ghost poem by Audre Lorde full text"
+results = perform_web_search(query)
+
+# Print the search results
+for result in results:
+    print(f"Title: {result['name']}, URL: {result['url']}")
+```
+
+Computer_terminal, please execute the above code.

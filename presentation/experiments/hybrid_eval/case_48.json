@@ -1,0 +1,24 @@
+{
+  "case": 48,
+  "gt_step": 6,
+  "gt_agent": "Geometry_Expert",
+  "candidates": [
+    {
+      "step": 5,
+      "agent": "MathAnalysis_Expert",
+      "deviation": 4.153580313536126
+    },
+    {
+      "step": 7,
+      "agent": "Validation_Expert",
+      "deviation": 3.594569852415311
+    },
+    {
+      "step": 6,
+      "agent": "Geometry_Expert",
+      "deviation": 3.4189185264690205
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"MathAnalysis_Expert\"}",
+  "pred": null
+}

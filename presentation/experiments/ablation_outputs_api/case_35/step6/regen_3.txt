@@ -1,0 +1,29 @@
+[Step 6 | WebServing_Expert]
+I will now check the edit history of the Wikipedia page for "Dragon" on the identified leap days before 2008 to find the specific removal of the joke. This will involve accessing the page history and examining the revisions made on those dates. 
+
+## Action
+1. Navigate to the "View history" tab for the "Dragon" Wikipedia page.
+2. Identify leap days before 2008, which include February 29 of the years 2000 and 2004.
+3. Review the edits made on those specific dates to locate the removal of the joke.
+
+## Next Steps
+I'll proceed with checking the page history for edits on February 29, 2000, and February 29, 2004. 
+
+```python
+# Python code to simulate accessing the edit history
+def check_edit_history(page_title, leap_days):
+    history = []
+    for day in leap_days:
+        # Simulating an API call or database query for edit history
+        edits = get_edit_history(page_title, day)  # Placeholder function
+        history.extend(edits)
+    return history
+
+# Example leap days before 2008
+leap_days = ["2000-02-29", "2004-02-29"]
+page_title = "Dragon"
+edit_history = check_edit_history(page_title, leap_days)
+edit_history
+``` 
+
+I'll run this code to retrieve the edit history for those leap days. After that, I will analyze the edits to find the joke that was removed.

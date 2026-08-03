@@ -1,0 +1,109 @@
+Since we cannot use TripAdvisor's API directly, I will proceed with web scraping to gather the necessary information. However, please note that this approach may not comply with TripAdvisor’s terms of service and could be against their policy.
+
+Let me start by writing a Python script to scrape data from TripAdvisor for the hikes listed. We'll extract the average ratings and number of reviews for each hike.
+
+I will focus on scraping the following hikes:
+1. Mammoth Terraces
+2. Pelican Creek Nature Trail
+3. Trout Lake
+4. Old Faithful Area Trails (Geyser Hill and Observation Point Loop)
+5. Elephant Back Trail
+6. Fountain Paint Pots
+7. Mount Washburn
+8. West Thumb Geyser Basin
+
+Here is a Python script to begin scraping TripAdvisor for these hikes:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# List of hikes with their respective TripAdvisor URLs (assuming these are correct)
+hikes = {
+    "Mammoth Terraces": "https://www.tripadvisor.com/Attraction_Review-g60713-d59259-Reviews-Mammoth_Terrace_Yellowstone_National_Park-Park_County_Wyoming.html",
+    "Pelican Creek Nature Trail": "https://www.tripadvisor.com/Attraction_Review-g60748-d4834537-Reviews-Pelican_Creek_Nature_Trail-Yellowstone_National_Park_Wyoming.html", 
+    "Trout Lake": "https://www.tripadvisor.com/Attraction_Review-g60713-d299877-Reviews-Trout_Lake_Yellowstone_National_Park-Park_County_Wyoming.html",
+    "Old Faithful Area Trails (Geyser Hill and Observation Point Loop)": "https://www.tripadvisor.com/Attraction_Review-g60741-d3532986-Reviews-Observation_Point_Loop_Trail_Yellowstone_National_Park-Yellowstone_National_Park_Wyoming.html",
+    "Elephant Back Trail": "https://www.tripadvisor.com/Attraction_Review-g60741-d3532939-Reviews-Elephant_Back_Trail_Yellowstone_National_Park-Yellowstone_National_Park_Wyoming.html",
+    "Fountain Paint Pots": "https://www.tripadvisor.com/Attraction_Review-g60713-d348875-Reviews-Fountain_Paint_Pots_Yellowstone_National_Park-Park_County_Wyoming.html", 
+    "Mount Washburn": "https://www.tripadvisor.com/Attraction_Review-g60713-d298845-Reviews-Mount_Washburn-Yellowstone_National_Park_Wyoming.html",
+    "West Thumb Geyser Basin": "https://www.tripadvisor.com/Attraction_Review-g60713-d299875-Reviews-West_Thumb_Geyser_Basin-Yellowstone_National_Park_Wyoming.html"
+}
+
+def scrape_tripadvisor(hikes):
+    results = []
+    for hike, url in hikes.items():
+        response = requests.get(url)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # Extracting the average rating and number of reviews
+        try:
+            avg_rating = float(soup.find('span', {'class': '_3Pwzwu'}).get_text())
+            num_reviews = int(soup.find('span', {'class': '_1YjZqWv'}).get_text().split()[0])
+            
+            results.append({
+                'Hike Name': hike,
+                'Average Rating': avg_rating,
+                'Number of Reviews': num_reviews
+            })
+        except Exception as e:
+            print(f"Error processing {hike}: {e}")
+    
+    return results
+
+# Scrape the data and filter based on criteria
+data = scrape_tripadvisor(hikes)
+
+filtered_data = [d for d in data if d['Average Rating'] >= 4.5 and d['Number of Reviews'] >= 50]
+
+print(filtered_data)
+```
+
+Let's run this code to gather the required information.
+Please note that web scraping can be unreliable due to changes in website structure, so we may need adjustments based on any errors encountered during execution.
+
+[Step 3 | Computer_terminal]
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# List of hikes with their respective TripAdvisor URLs (assuming these are correct)
+hikes = {
+    "Mammoth Terraces": "https://www.tripadvisor.com/Attraction_Review-g60713-d59259-Reviews-Mammoth_Terrace_Yellowstone_National_Park-Park_County_Wyoming.html",
+    "Pelican Creek Nature Trail": "https://www.tripadvisor.com/Attraction_Review-g60748-d4834537-Reviews-Pelican_Creek_Nature_Trail-Yellowstone_National_Park_Wyoming.html", 
+    "Trout Lake": "https://www.tripadvisor.com/Attraction_Review-g60713-d299877-Reviews-Trout_Lake_Yellowstone_National_Park-Park_County_Wyoming.html",
+    "Old Faithful Area Trails (Geyser Hill and Observation Point Loop)": "https://www.tripadvisor.com/Attraction_Review-g60741-d3532986-Reviews-Observation_Point_Loop_Trail_Yellowstone_National_Park-Yellowstone_National_Park_Wyoming.html",
+    "Elephant Back Trail": "https://www.tripadvisor.com/Attraction_Review-g60741-d3532939-Reviews-Elephant_Back_Trail_Yellowstone_National_Park-Yellowstone_National_Park_Wyoming.html",
+    "Fountain Paint Pots": "https://www.tripadvisor.com/Attraction_Review-g60713-d348875-Reviews-Fountain_Paint_Pots_Yellowstone_National_Park-Park_County_Wyoming.html", 
+    "Mount Washburn": "https://www.tripadvisor.com/Attraction_Review-g60713-d298845-Reviews-Mount_Washburn-Yellowstone_National_Park_Wyoming.html",
+    "West Thumb Geyser Basin": "https://www.tripadvisor.com/Attraction_Review-g60713-d299875-Reviews-West_Thumb_Geyser_Basin-Yellowstone_National_Park_Wyoming.html"
+}
+
+def scrape_tripadvisor(hikes):
+    results = []
+    for hike, url in hikes.items():
+        response = requests.get(url)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # Extracting the average rating and number of reviews
+        try:
+            avg_rating = float(soup.find('span', {'class': '_3Pwzwu'}).get_text())
+            num_reviews = int(soup.find('span', {'class': '_1YjZqWv'}).get_text().split()[0])
+            
+            results.append({
+                'Hike Name': hike,
+                'Average Rating': avg_rating,
+                'Number of Reviews': num_reviews
+            })
+        except Exception as e:
+            print(f"Error processing {hike}: {e}")
+    
+    return results
+
+# Scrape the data and filter based on criteria
+data = scrape_tripadvisor(hikes)
+
+filtered_data = [d for d in data if d['Average Rating'] >= 4.5 and d['Number of Reviews'] >= 50]
+
+print(filtered_data)
+```

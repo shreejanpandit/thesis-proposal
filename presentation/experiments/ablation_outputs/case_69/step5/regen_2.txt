@@ -1,0 +1,8 @@
+The video has been successfully downloaded as `downloaded_video.mp4`. Now we need to extract and analyze its captions to find Teal'c's response to "Isn't that hot?". Let me proceed with extracting subtitles using `yt-dlp`.
+
+```sh
+# Extracting the subtitles in vtt format
+yt-dlp -o 'subtitles.%(ext)s' --write-auto-sub --skip-download https://www.youtube.com/watch?v=1htKBjuUWec
+```
+
+Please execute this command to extract the auto-generated subtitles.

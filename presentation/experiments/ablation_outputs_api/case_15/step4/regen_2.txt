@@ -1,0 +1,47 @@
+[Step 4 | Boggle_Board_Expert]
+Now that we have represented the Boggle board, let's implement the Depth-First Search (DFS) algorithm to explore all possible words that can be formed. This algorithm will traverse adjacent letters on the board and check each generated word against our loaded dictionary.
+
+Here's the code to perform the DFS and find the longest valid word:
+
+```python
+# Python code to implement DFS for Boggle board
+
+def is_valid_word(word, dictionary):
+    return word in dictionary
+
+def dfs(board, word, x, y, visited, longest_words):
+    if len(word) > 1 and is_valid_word(word, dictionary):
+        longest_words.add(word)
+
+    # Directions for moving in the board (8 directions)
+    directions = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+    
+    for dx, dy in directions:
+        new_x, new_y = x + dx, y + dy
+        if 0 <= new_x < len(board) and 0 <= new_y < len(board[0]) and not visited[new_x][new_y]:
+            visited[new_x][new_y] = True
+            dfs(board, word + board[new_x][new_y], new_x, new_y, visited, longest_words)
+            visited[new_x][new_y] = False
+
+def find_longest_words(board):
+    visited = [[False for _ in range(len(board[0]))] for _ in range(len(board))]
+    longest_words = set()
+    
+    for i in range(len(board)):
+        for j in range(len(board[0])):
+            visited[i][j] = True
+            dfs(board, board[i][j], i, j, visited, longest_words)
+            visited[i][j] = False
+            
+    return longest_words
+
+# Find longest words from the Boggle board
+longest_words_set = find_longest_words(boggle_board)
+
+# Get the longest word(s)
+longest_word = max(longest_words_set, key=lambda w: (len(w), -ord(w[0])), default="")
+print(f"The longest word(s) found: {longest_words_set}")
+print(f"The longest word is: {longest_word}")
+```
+
+Now, I will run this code to find the longest word(s) that can be generated from the Boggle board. Let's proceed!

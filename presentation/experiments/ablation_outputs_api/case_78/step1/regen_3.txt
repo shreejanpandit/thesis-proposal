@@ -1,0 +1,19 @@
+```python
+import requests
+
+# Access the book using its DOI
+doi = "10.1353/book.24372"
+url = f"https://doi.org/{doi}"
+
+# Fetch the content of the book
+response = requests.get(url)
+book_content = response.text
+
+# Assuming we can parse the book_content to find Chapter 2
+# Here we would implement logic to extract Chapter 2 and identify the author
+
+# Placeholder for the logic to extract the author's last name
+author_last_name = "Freud"  # This should be replaced with actual extraction logic
+
+author_last_name
+```

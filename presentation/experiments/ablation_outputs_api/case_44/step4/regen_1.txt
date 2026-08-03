@@ -1,0 +1,20 @@
+```python
+# Accessing the YouTube page to find the personal website link
+import requests
+from bs4 import BeautifulSoup
+
+youtube_url = "https://www.youtube.com/c/EvaDraconis/videos"
+response = requests.get(youtube_url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Searching for the personal website link in the YouTube page
+website_link = soup.find('a', string='Website')
+if website_link:
+    personal_website_url = website_link['href']
+else:
+    personal_website_url = None
+
+personal_website_url
+```
+
+Let's run this code to locate Eva Draconis's personal website and proceed with the analysis of the top banner.

@@ -1,0 +1,9 @@
+It seems there was an execution error due to indentation issues rather than a problem with the logic or file path. However, since the main issue remains unresolved (the absence of the CSV file), let's address that first.
+
+To proceed effectively:
+
+1. Manually download the Apple stock historical data from Google Finance in CSV format.
+2. Ensure the downloaded file is named `apple_stock_data.csv` and placed in a directory you know the path to, such as your project directory or desktop.
+3. Provide this exact file path in the Python code so that it can correctly locate the file.
+
+Once these steps are taken care of, I'll update the Python script with the correct path and attempt running it again for verification. Please ensure you provide an accurate file path after downloading to avoid further execution issues related to file location or naming conventions.

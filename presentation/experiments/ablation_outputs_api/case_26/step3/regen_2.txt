@@ -1,0 +1,23 @@
+Based on the information retrieved from Girls Who Code, we have confirmed that in 1995, 37% of computer scientists were women, and today, this percentage has dropped to 24%. This indicates a change of 13% over the period from 1995 to the present. 
+
+To calculate the number of years it took for this percentage to decline, we will identify the current year from the data provided. Since the most recent information cites today's statistics without a specific year, I will assume the present year to be 2023 for the calculation. 
+
+Thus, the years elapsed from 1995 to 2023 is calculated as follows:
+
+```python
+start_year = 1995
+current_year = 2023
+years_elapsed = current_year - start_year
+years_elapsed
+```
+
+Let me now calculate that. 
+
+```python
+start_year = 1995
+current_year = 2023
+years_elapsed = current_year - start_year
+years_elapsed
+```
+
+The answer will provide the number of years it took for the percentage of women in computer science to decrease by 13%. I'll proceed with this calculation now.

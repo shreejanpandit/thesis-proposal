@@ -1,0 +1,29 @@
+I will conduct a web search to gather more recent findings on the nonnative occurrences of Amphiprion ocellaris, especially focusing on any additional zip codes that might not have been included in the previous search. This will ensure that I have the most comprehensive data available.
+
+### Steps for this web search:
+1. Utilize the USGS Nonindigenous Aquatic Species database.
+2. Search specifically for Amphiprion ocellaris and filter results to only include records before 2020.
+3. Identify and extract any new or additional zip codes that indicate the presence of this species in nonnative locations.
+
+I will execute this search now and compile any new findings to present the most accurate and complete list of zip codes. 
+
+### Expected Output Format
+Once the search is completed, I will format the results in a comma-separated list of five-digit zip codes.
+
+### Initiating Web Search
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Example search URL for Amphiprion ocellaris in USGS database
+url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Placeholder for extracting zip codes from the page content
+zip_codes = []
+# Code to find and extract relevant zip codes goes here
+
+# Output the collected zip codes
+zip_codes
+```

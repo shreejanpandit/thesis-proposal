@@ -1,0 +1,43 @@
+To calculate the time it would take Eliud Kipchoge to run the distance from the Earth to the Moon at his marathon pace, we need the minimum perigee distance of the Moon. According to Wikipedia, the minimum perigee distance is approximately 363,300 kilometers.
+
+Eliud Kipchoge's marathon record pace is approximately 2:01:39 for 42.195 kilometers. Converting this pace to hours per kilometer:
+
+1. Convert the marathon time to total hours:
+   \[
+   2 \text{ hours} + \frac{1 \text{ minute}}{60} + \frac{39 \text{ seconds}}{3600} \approx 2.0275 \text{ hours}
+   \]
+
+2. Calculate the pace per kilometer:
+   \[
+   \text{Pace per km} = \frac{2.0275 \text{ hours}}{42.195 \text{ km}} \approx 0.048 \text{ hours/km}
+   \]
+
+3. Calculate the total time to run the distance to the Moon:
+   \[
+   \text{Total time} = \text{Distance} \times \text{Pace per km} = 363,300 \text{ km} \times 0.048 \text{ hours/km} \approx 17,460.4 \text{ hours}
+   \]
+
+4. Round to the nearest 1000 hours:
+   \[
+   \text{Rounded time} \approx 17,000 \text{ hours}
+   \]
+
+Now, I will verify this calculation with code. 
+
+```python
+# Constants
+marathon_time_hours = 2 + (1 / 60) + (39 / 3600)  # 2:01:39 in hours
+distance_km = 363300  # Minimum perigee distance in kilometers
+
+# Pace per kilometer
+pace_per_km = marathon_time_hours / 42.195  # hours per km
+
+# Total time to run the distance to the Moon
+total_time_hours = distance_km * pace_per_km
+
+# Round to the nearest 1000 hours
+rounded_time = round(total_time_hours, -3)
+rounded_time
+```
+
+I'll now run this code to confirm the result.

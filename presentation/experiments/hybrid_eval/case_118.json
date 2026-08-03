@@ -1,0 +1,27 @@
+{
+  "case": 118,
+  "gt_step": 1,
+  "gt_agent": "Statistics_Expert",
+  "candidates": [
+    {
+      "step": 9,
+      "agent": "WeatherData_Expert",
+      "deviation": 8.076010059303876
+    },
+    {
+      "step": 5,
+      "agent": "Verification_Expert",
+      "deviation": 6.916994913197975
+    },
+    {
+      "step": 7,
+      "agent": "Statistics_Expert",
+      "deviation": 3.062873996530297
+    }
+  ],
+  "judge_raw": "{\"step\":9,\"agent\":\"WeatherData_Expert\"}",
+  "pred": {
+    "step": 9,
+    "agent": "WeatherData_Expert"
+  }
+}

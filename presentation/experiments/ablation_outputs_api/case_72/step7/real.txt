@@ -1,0 +1,31 @@
+exitcode: 0 (execution succeeded)
+Code output: 00 - Bug
+01 - Enhancement
+03 - Maintenance
+04 - Documentation
+05 - Testing
+06 - Regression
+07 - Deprecation
+08 - Backport
+09 - Backport-Candidate
+10 - Forwardport-Candidate
+14 - Release
+15 - Discussion
+16 - Development
+17 - Task
+23 - Wish List
+24 - PyPy
+25 - WIP
+26 - Compiler
+28 - Benchmark
+29 - Intel/Anaconda
+30 - API
+31 - Third-party binaries
+32 - Installation
+33 - Question
+34 - Reversion
+35 - How-To candidate
+36 - Build
+38 - Cross compilation
+39 - free-threading
+40 - array API standard

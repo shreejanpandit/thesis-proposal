@@ -1,0 +1,24 @@
+To verify the information provided by the MiddleEasternHistory_Expert regarding Amir-Abbas Hoveyda as the Prime Minister of Iran in April 1977, I will check reputable historical sources and databases for confirmation of his term and the context of his premiership.
+
+I will use a Python script to fetch relevant data from an online historical database to ensure accuracy. Here is the code for the verification:
+
+```python
+import requests
+
+def verify_prime_minister():
+    url = "https://api.example.com/iran/prime_ministers"  # Placeholder for actual data source
+    response = requests.get(url)
+    data = response.json()
+    
+    # Search for Amir-Abbas Hoveyda and his term
+    for pm in data['prime_ministers']:
+        if pm['name'] == 'Amir-Abbas Hoveyda':
+            return pm['term']
+    
+    return None
+
+term_details = verify_prime_minister()
+print(term_details)
+```
+
+I will execute this code to check for the confirmation of Amir-Abbas Hoveyda's term as Prime Minister of Iran during the specified period.

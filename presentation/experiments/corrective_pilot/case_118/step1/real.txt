@@ -1,0 +1,44 @@
+Sure, I will outline the steps required to solve the task:
+
+1. **Collect Historical Weather Data:**
+   - Obtain the daily weather data for Houston, Texas, focusing on the maximum temperature for June from 2020 to 2023.
+
+2. **Load and Analyze the Data:**
+   - Load the weather data into a Pandas DataFrame.
+   - Filter the data to include only the month of June for each year.
+   - Determine the number of days in June where the maximum temperature exceeded 95°F for each year.
+
+3. **Calculate the Percentage:**
+   - Calculate the total number of days in June over the four years.
+   - Calculate the number of days with a maximum temperature over 95°F.
+   - Compute the percentage of such days.
+
+4. **Verify the Results:**
+   - Cross-check the calculations to ensure accuracy.
+
+Let me provide a Python script to achieve this. We'll assume we have a CSV file named `houston_weather_june_2020_2023.csv` with the columns `Date` and `MaxTemperatureF`.
+
+```python
+# filename: analyze_houston_weather.py
+
+import pandas as pd
+
+# Step 1: Load the data
+csv_file = 'houston_weather_june_2020_2023.csv'
+data = pd.read_csv(csv_file)
+
+# Step 2: Filter the data for the month of June
+data['Date'] = pd.to_datetime(data['Date'])
+june_data = data[data['Date'].dt.month == 6]
+
+# Step 3: Determine the number of days where the max temperature exceeded 95°F
+days_over_95 = june_data[june_data['MaxTemperatureF'] > 95].shape[0]
+total_days_june = june_data.shape[0]
+
+# Step 4: Calculate the percentage
+percentage_days_over_95 = (days_over_95 / total_days_june) * 100
+
+print(f"Percentage of days in June from 2020 to 2023 where the maximum temperature exceeded 95°F: {percentage_days_over_95:.2f}%")
+```
+
+Please run this script to get the desired percentage. Once executed, it will provide the likelihood in the format specified.

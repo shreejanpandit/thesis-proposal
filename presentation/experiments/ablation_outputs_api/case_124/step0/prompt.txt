@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+Which members of Fubo's Management Team joined the company during the same year Fubo's IPO happened?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+Research_Expert is an experienced analyst skilled in gathering and compiling detailed and accurate information.
+
+## Task and skill instructions
+- You are tasked with gathering information about Fubo's IPO year and the joining years of the current management team members. This involves thorough research and verification of data from reliable sources to ensure accuracy.
+- Proficiency in accessing and synthesizing information from financial databases, company reports, and credible news sources is crucial. You must also be adept at cross-referencing data to confirm its validity.
+- Attention to detail and the ability to manage and organize large volumes of information systematically are important for the successful completion of this task.
+
+Conversation so far:
+
+The next speaker is Research_Expert.
+Write ONLY the next complete message from Research_Expert.

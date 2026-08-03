@@ -1,0 +1,31 @@
+Given that both Chrome and Firefox WebDrivers are encountering issues, we might need to explore alternative methods of extracting data or investigate potential environment-specific problems.
+
+Since scraping directly via Selenium has proven challenging, let's attempt a different approach: using Bing Search API to find relevant pages with the required information about accepted NeurIPS 2022 papers by an author named Yuri. This avoids direct web scraping issues and leverages powerful search capabilities.
+
+Let's start with a query designed to fetch relevant Openreview.net entries for NeurIPS 2022 papers authored by Yuri with "certain" recommendation status:
+
+```python
+# filename: bing_search.py
+import requests
+
+subscription_key = 'your_subscription_key'
+search_url = "https://api.bing.microsoft.com/v7.0/search"
+
+def search_bing(query):
+    headers = {"Ocp-Apim-Subscription-Key": subscription_key}
+    params = {"q": query, "textDecorations": True, "textFormat": "HTML"}
+    
+    response = requests.get(search_url, headers=headers, params=params)
+    response.raise_for_status()
+    return response.json()
+
+query = 'site:openreview.net NeurIPS 2022 Yuri certain recommendation'
+results = search_bing(query)
+
+# Process the results to count papers by Yuri with "certain" recommendation
+print(results)
+```
+
+Please execute this script and provide me with the output so that I can analyze it further for extracting the required information.
+
+[The next step will be analyzing Bing search results for relevant pages containing the specified criteria.]

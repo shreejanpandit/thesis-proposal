@@ -1,0 +1,107 @@
+It appears there's an issue with the authentication method used in the API request. The error `mwoauth-invalid-authorization` suggests that the access token might not be correctly applied or recognized by the endpoint.
+
+Let's adjust our approach to use OAuth 2.0 instead of Bearer tokens for a more secure and correct form of authentication. Below is an example of how you can obtain an access token via OAuth 2.0 and modify your code accordingly:
+
+1. **Register Your Application**:
+   - Go to the [OAuth Developer Tools](https://meta.wikimedia.org/wiki/OAuth/Developer_tools).
+   - Register a new application with the required details.
+
+2. **Generate Access Token**:
+   - Use the client ID and secret from registration to request an access token via OAuth 2.0 authorization flow.
+
+3. **Update Code**:
+   - Modify your Python code to use this obtained OAuth access token in place of Bearer tokens for authentication.
+
+Here's how you can implement these steps:
+
+### Step-by-Step Guide
+
+#### Register Application
+1. Navigate to the [OAuth Developer Tools](https://meta.wikimedia.org/wiki/OAuth/Developer_tools).
+2. Fill out and submit your application details.
+3. Once approved, retrieve your client ID (`client_id`) and secret key (`client_secret`).
+
+#### Generate Access Token via OAuth 2.0
+Use a library like `requests-oauthlib`.
+
+```python
+from requests.auth import HTTPBasicAuth
+import requests
+
+def get_oauth_access_token(client_id, client_secret):
+    url = 'https://id.wikipedia.org/w/rest.php/oauth/consumer/token'
+    auth = HTTPBasicAuth(client_id, client_secret)
+    
+    response = requests.post(url, auth=auth)
+    data = response.json()
+    
+    if 'access_token' in data:
+        return data['access_token']
+    else:
+        raise ValueError('Failed to retrieve OAuth access token')
+
+# Replace with your actual client ID and secret
+client_id = 'YOUR_CLIENT_ID'
+client_secret = 'YOUR_CLIENT_SECRET'
+
+oauth_access_token = get_oauth_access_token(client_id, client_secret)
+print(f"OAuth Access Token: {oauth_access_token}")
+```
+
+#### Update Your Code
+Replace the `Authorization` header with OAuth 2.0 token format.
+
+```python
+import requests
+
+def get_page_edits(title, start_date, end_date, oauth_access_token):
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date
+    }
+    
+    headers = {
+        'Authorization': f'Bearer {oauth_access_token}'
+    }
+
+    response = requests.get(url, params=params)
+    data = response.json()
+
+    if 'query' not in data:
+        raise ValueError("API response does not contain 'query' key. Please check the API request and token.")
+
+    page_id = list(data['query']['pages'].keys())[0]
+    revisions = data['query']['pages'][page_id].get('revisions', [])
+
+    return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+    
+    # Replace with your actual OAuth access token
+    oauth_access_token = 'YOUR_OAUTH_ACCESS_TOKEN'
+
+    total_edits = 0
+    more_edits = True
+    while more_edits:
+        count = get_page_edits(title, start_date, end_date, oauth_access_token)
+        total_edits += count
+        more_edits = count == 500  # If 500 edits are fetched, there might be more
+
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+Replace `'YOUR_CLIENT_ID'`, `'YOUR_CLIENT_SECRET'`, and `'YOUR_OAUTH_ACCESS_TOKEN'` with your actual credentials. Execute this updated code to fetch the correct number of edits.
+
+[Next speaker is Computer_terminal.]

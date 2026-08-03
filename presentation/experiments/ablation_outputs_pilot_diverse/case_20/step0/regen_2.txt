@@ -1,0 +1,28 @@
+```python
+import requests
+
+# Define the URL for the Wikipedia API to get the edit history of the page
+url = "https://en.wikipedia.org/w/api.php"
+
+# Parameters for the API request
+params = {
+    "action": "query",
+    "format": "json",
+    "prop": "revisions",
+    "titles": "Antidisestablishmentarianism",
+    "rvprop": "timestamp",
+    "rvlimit": "max",
+    "rvstart": "2003-01-01T00:00:00Z",  # Starting from the page creation
+    "rvend": "2023-06-30T23:59:59Z"  # Until the end of June 2023
+}
+
+# Making the API call to fetch revisions
+response = requests.get(url, params=params)
+data = response.json()
+
+# Extracting the number of edits from the response
+page_id = next(iter(data['query']['pages']))
+edits_count = len(data['query']['pages'][page_id]['revisions'])
+
+edits_count
+```

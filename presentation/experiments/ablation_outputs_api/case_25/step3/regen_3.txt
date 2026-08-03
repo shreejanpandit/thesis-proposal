@@ -1,0 +1,35 @@
+To resolve the issue encountered with the previous execution, we must first ensure that the variable `june_2022_paper` is properly defined. Since the search for the June 2022 AI regulation paper did not yield a result, I will modify the code to check for any existing errors during the search and to handle cases where the paper is not found.
+
+### Step 1: Update the search for the June 2022 AI regulation paper
+I will add error handling to ensure that we can proceed even if the paper is not found. Additionally, I'll include a search for the August 2016 Physics and Society paper as well.
+
+```python
+from functions import arxiv_search
+
+# Searching for papers on AI regulation submitted in June 2022
+query = "AI regulation"
+max_results = 10
+search_results = arxiv_search(query, max_results=max_results, sortby='submittedDate')
+
+# Attempt to find the paper submitted in June 2022
+june_2022_paper = next((result for result in search_results if "2022-06" in result['published']), None)
+
+if june_2022_paper is None:
+    print("No AI regulation paper found for June 2022.")
+else:
+    print("Found June 2022 paper:", june_2022_paper['title'])
+
+# Searching for the Physics and Society article submitted in August 2016
+query = "Physics and Society"
+search_results = arxiv_search(query, max_results=max_results, sortby='submittedDate')
+
+# Attempt to find the paper submitted on August 11, 2016
+aug_2016_paper = next((result for result in search_results if result['published'] == "2016-08"), None)
+
+if aug_2016_paper is None:
+    print("No Physics and Society paper found for August 2016.")
+else:
+    print("Found August 2016 paper:", aug_2016_paper['title'])
+```
+
+I will execute this updated code to verify whether we can successfully locate either of the relevant papers. If both papers are found, we will then proceed to extract the necessary information. If either paper is not found, we will need to revise our approach accordingly. Let's execute this code.

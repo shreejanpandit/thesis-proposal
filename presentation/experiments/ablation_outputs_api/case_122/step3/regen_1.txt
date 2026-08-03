@@ -1,0 +1,29 @@
+```python
+import requests
+
+# Define the Bing Search API endpoint and parameters
+api_key = 'YOUR_BING_API_KEY'
+endpoint = 'https://api.bing.microsoft.com/v7.0/search'
+
+# List of queries for the bars
+queries = {
+    "Grace and Proper": "Grace and Proper bar address Philadelphia",
+    "2nd Street Brew House": "2nd Street Brew House address Philadelphia",
+    "O'Jung's Tavern Bar": "O'Jung's Tavern Bar address Philadelphia",
+    "Garage Passyunk": "Garage Passyunk bar address Philadelphia"
+}
+
+addresses = {}
+
+# Perform search for each query
+for bar, query in queries.items():
+    headers = {'Ocp-Apim-Subscription-Key': api_key}
+    response = requests.get(endpoint, headers=headers, params={'q': query})
+    results = response.json()
+    
+    # Extract the address from the search results
+    if 'webPages' in results and results['webPages']['value']:
+        addresses[bar] = results['webPages']['value'][0]['snippet']  # Assuming snippet contains the address
+
+addresses
+```

@@ -1,0 +1,26 @@
+I will retrieve the relevant data from the Monterey Bay Aquarium website regarding the maximum length of #9 in the first National Geographic short on YouTube. Please hold on while I conduct this search.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Monterey Bay Aquarium website
+url = "https://www.montereybayaquarium.org/"
+response = requests.get(url)
+
+# Parsing the content
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Searching for specific information about #9 from the National Geographic short
+# Assuming there's a specific section for National Geographic shorts
+shorts_info = soup.find_all('section', class_='national-geographic-shorts')
+
+# Extracting information
+max_length = None
+for short in shorts_info:
+    if 'first' in short.text and 'National Geographic' in short.text:
+        # Placeholder: This logic depends on the actual content structure
+        max_length = short.find('span', class_='max-length').text
+
+max_length
+```

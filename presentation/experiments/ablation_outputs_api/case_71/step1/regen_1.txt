@@ -1,0 +1,26 @@
+## Plan
+To accomplish the task, I will first create a script to scrape the latest version of the Lego article from the English Wikipedia. I will then parse the HTML content to count the number of images present in the article. This will include images in infoboxes, galleries, and other sections. 
+
+## Implementation
+I will use the `requests` library to fetch the article and `BeautifulSoup` from the `bs4` library to parse the HTML. 
+
+Here’s the code that will perform these actions:
+
+```python
+# filename: count_images_in_wikipedia_article.py
+import requests
+from bs4 import BeautifulSoup
+
+# Fetch the latest Lego article from English Wikipedia
+url = 'https://en.wikipedia.org/wiki/Lego'
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Count the number of images in the article
+images = soup.find_all('img')
+image_count = len(images)
+
+print(image_count)
+```
+
+I will now execute this code to count the number of images in the article.

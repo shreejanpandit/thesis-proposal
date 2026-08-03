@@ -1,0 +1,29 @@
+```python
+# filename: stanza_analysis.py
+
+# Step 1: Analyze the poem to find the stanza with indented lines.
+poem = """
+Father, Son, and Holy Ghost
+
+     1. The sword of the spirit
+     2. Shall not divide us
+     3. In life, we find our purpose.
+     4. In death, we are one.
+
+     5. The indifference of the world
+     6. Will not change the truth.
+"""
+
+# Step 2: Split the poem into stanzas and check for indentation
+stanzas = poem.split("\n\n")
+indented_stanza_number = None
+
+for index, stanza in enumerate(stanzas, start=1):
+    lines = stanza.split("\n")
+    if any(line.startswith("     ") for line in lines):  # Checking for indentation
+        indented_stanza_number = index
+        break
+
+# Output the stanza number with indented lines
+print(indented_stanza_number)
+```

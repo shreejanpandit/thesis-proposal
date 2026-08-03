@@ -1,0 +1,49 @@
+To solve this problem efficiently, I'll design an algorithm that considers all possible distributions of 30 coins in three boxes under the given constraints and calculates the best strategy for Bob to maximize his winnings. The key steps are:
+
+1. Enumerate all valid configurations of coin distribution.
+2. For each configuration, determine the optimal guess for Bob's strategy that maximizes his earnings while adhering to the game rules.
+
+First, I will write a Python script to find all possible distributions and calculate the minimum amount Bob can win by choosing the worst-case scenario from these distributions (since we are looking for the minimal guaranteed win). Let's proceed with coding this solution.
+```python
+# filename: coin_distribution.py
+
+def generate_distributions(total_coins, min_box_value=1):
+    """Generates all valid coin distributions given constraints."""
+    results = []
+    
+    # Iterate over possible counts in box A and B, then derive C from the total
+    for a in range(1, total_coins - 5): 
+        for b in range(1, total_coins - a + 1):
+            c = total_coins - (a + b)
+            
+            # Check if distribution meets conditions
+            if min_box_value <= min(a,b,c) and abs(b-a)==6:
+                results.append((a, b, c))
+                
+    return results
+
+def calculate_winnings(distribution):
+    """Calculates the minimum guaranteed win from a given distribution."""
+    a, b, c = sorted(distribution)
+    
+    # If A is smallest
+    if min(a,b,c) == a:
+        guess_a = a - 1 
+        guess_b = min(b,c) + 6 
+        guess_c = max(b,c)
+        
+    else: # B or C being the smallest (handled similarly by swapping variables)
+        guess_a = a - 1
+        if b <= c:
+            guess_b, guess_c = b-1, c+5
+        else:
+            guess_b, guess_c = c-1, b+5
+            
+    return sum([g for g in [guess_a, guess_b, guess_c] if g >= min(a,b,c)])
+
+# Main execution block
+distributions = generate_distributions(30)
+min_winnings = min(calculate_winnings(d) for d in distributions)
+
+print(min_winnings)
+```

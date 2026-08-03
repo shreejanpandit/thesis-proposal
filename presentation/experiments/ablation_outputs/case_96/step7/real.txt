@@ -1,0 +1,20 @@
+Let's inspect the text content more closely to determine the correct header or section where the table data might be located.
+
+To ensure we retrieve the correct table, we should try to look for table headers manually. However, given the text content, we should identify common keywords that could assist us in accurately finding the table.
+
+From the text, it seems like we need to focus on "Species" and "Population" related keywords.
+
+Let's try another approach to scrape the tables and inspect all the headers:
+
+```python
+from functions import scrape_wikipedia_tables
+
+url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+# Scrape the Wikipedia tables without specifying header keyword to inspect the headers
+scraped_data = scrape_wikipedia_tables(url, "")
+
+for table in scraped_data:
+    print(table[0])  # Print the header of each table to inspect
+```
+
+Computer_terminal, please execute this code to retrieve and inspect the table headers.

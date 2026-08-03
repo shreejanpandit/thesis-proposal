@@ -1,0 +1,10 @@
+We need to ensure the correct file is present in the directory before proceeding. Please follow these steps:
+
+1. Go to [Google Finance](https://www.google.com/finance/).
+2. Search for historical Apple stock data.
+3. Download the data in CSV format.
+4. Save the file as `apple_stock_data.csv` in the current working directory.
+
+If the file path or the file name is different, please provide the exact file name and path.
+
+Once the file is in place, we can execute the provided code to find the first year Apple stock went above $50.

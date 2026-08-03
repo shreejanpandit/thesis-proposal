@@ -1,0 +1,24 @@
+{
+  "case": 58,
+  "gt_step": 1,
+  "gt_agent": "Verification_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "Python_ScikitLearn_StatisticalAnalysis_Expert",
+      "deviation": 2.850863167231587
+    },
+    {
+      "step": 3,
+      "agent": "Python_ScikitLearn_StatisticalAnalysis_Expert",
+      "deviation": 2.0852197037594595
+    },
+    {
+      "step": 1,
+      "agent": "Verification_Expert",
+      "deviation": 1.9335773961654068
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"Python_ScikitLearn_StatisticalAnalysis_Expert\"}",
+  "pred": null
+}

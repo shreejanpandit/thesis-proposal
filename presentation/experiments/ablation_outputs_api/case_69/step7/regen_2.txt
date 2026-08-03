@@ -1,0 +1,12 @@
+```python
+# Since the function to fetch captions is failing, let's extract captions using yt-dlp directly.
+# This command will download the subtitles along with the video.
+
+import subprocess
+
+video_id = "1htKBjuUWec"
+subprocess.run(["yt-dlp", "--write-auto-sub", "--skip-download", f"https://www.youtube.com/watch?v={video_id}"])
+
+# After running the command, we should check the directory for the downloaded subtitle file.
+print("Subtitles have been downloaded. Please check for a .vtt or .srt file in the current directory.")
+```

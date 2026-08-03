@@ -1,0 +1,16 @@
+[Step 1 | SpeciesSightingsData_Expert]
+I will begin by accessing the USGS databases to search for historical records of the American Alligator sightings. This will involve querying the database for records that specifically note sightings west of Texas, excluding Texas itself. 
+
+Let me execute the necessary database query to retrieve this information.
+
+```python
+# Pseudo code to query USGS database for American Alligator sightings west of Texas
+def query_alligator_sightings():
+    # Assuming a function `fetch_sightings` that queries the USGS database
+    sightings = fetch_sightings(species="American Alligator", region="west of Texas")
+    return sightings
+
+alligator_sightings = query_alligator_sightings()
+```
+
+I will analyze the returned data to determine the first year of sighting. Please hold on while I process this information.

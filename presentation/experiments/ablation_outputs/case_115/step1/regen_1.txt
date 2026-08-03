@@ -1,0 +1,11 @@
+To ensure accuracy, I will perform the following steps:
+1. Verify the cost of a daily ticket for California's Great America in San Jose for June, July, August, and September 2024 is indeed $60 per day.
+2. Confirm that the cost of a season pass for these months totals to $120.
+
+Let me start with verifying the daily ticket price by cross-referencing available data sources:
+
+```python
+# Cost verification script
+url = "https://www.californiasgreatamerica.com/tickets/summer-hours-prices/"
+print(f"Checking {url}...")
+```

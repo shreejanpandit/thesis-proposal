@@ -1,0 +1,35 @@
+To extract this information, I'll need to query Arxiv's API for High Energy Physics - Lattice category papers published in January 2020 and then filter out those that have a PS (PostScript) version available.
+
+Let me proceed with the extraction process.
+Computer_terminal, please run the following Python code snippet:
+
+```python
+import requests
+
+# Define search parameters
+params = {
+    'search_query': "cat:hep-lat AND submittedDate:[2020-01-01 TO 2020-01-31]",
+    'sortBy': "relevance",
+    'start': 0,
+    'max_results': 100
+}
+
+# Fetch results from arXiv API
+base_url = "http://export.arxiv.org/api/query?"
+response = requests.get(base_url, params=params)
+
+# Parse the XML response to extract necessary data and filter PS versions
+from xml.etree.ElementTree import XML
+entries = XML(response.text).findall('./outline')
+ps_count = 0
+
+for entry in entries:
+    links = [link.attrib['href'] for link in entry.findall('link') if 'format' in link.attrib]
+    
+    # Check if PS version is available
+    ps_url = next((url for url in links if 'PS' in url), None)
+    if ps_url:
+        ps_count += 1
+
+ps_count
+```

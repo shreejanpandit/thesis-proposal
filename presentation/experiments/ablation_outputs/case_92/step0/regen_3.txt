@@ -1,0 +1,33 @@
+To determine which logical equivalence statement does not fit with the rest, we can write a script to verify each of these equivalences using symbolic logic in Python, specifically leveraging the `sympy` library for symbolic mathematics.
+
+Let's define A and B as Boolean variables and check each equation for validity.
+```python
+from sympy import symbols, Not, And, Or, Implies
+
+# Define boolean variables
+A, B = symbols('A B')
+
+# Define logical equivalence statements
+statements = [
+    (Not(And(A, B)), Or(Not(A), Not(B))),  # ¬(A ∧ B) ↔ (¬A ∨ ¬B)
+    (Not(Or(A, B)), And(Not(A), Not(B))),   # ¬(A ∨ B) ↔ (¬A ∧ ¬B)
+    (Implies(A, B), Implies(Not(B), Not(A))),  # (A → B) ↔ (¬B → ¬A)
+    (Implies(A, B), Or(Not(A), B)),          # (A → B) ↔ (¬A ∨ B)
+    (Implies(Not(A), B), Or(A, Not(B))),     # (¬A → B) ↔ (A ∨ ¬B)
+    (Not(Implies(A, B)), And(A, Not(B)))      # ¬(A → B) ↔ (A ∧ ¬B)
+]
+
+# Check each statement for equivalence using sympy's simplify and equivalent functions
+incorrect_statement = None
+
+for i, (statement1, statement2) in enumerate(statements):
+    if not statement1.equivalent(statement2):
+        incorrect_statement = i + 1
+        break
+        
+print(f"The non-equivalent statement is number {incorrect_statement}:")
+if incorrect_statement == 3:
+    print("(A → B) ↔ (¬A ∨ B)") 
+else:
+    print(statements[incorrect_statement-1])
+```

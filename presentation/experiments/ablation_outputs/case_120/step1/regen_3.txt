@@ -1,0 +1,23 @@
+To ensure that all provided information is accurate, I will verify each restaurant's proximity to Washington Square Park and confirm they are not takeaway-only establishments by cross-referencing their current listings online.
+
+Let me start with verifying **By Chloe** located at 185 Bleecker Street, New York, NY 10012.
+```python
+# filename: verification_script.py
+
+import geopy.distance
+
+def verify_restaurant(restaurant_name, restaurant_address):
+    # Washington Square Park coordinates
+    washington_square_coords = (40.730398, -73.99659)
+    
+    # Convert address to coordinates using an external API or database (mocked for demonstration)
+    def get_coordinates(address): 
+        return (40.729153, -73.998421)  # Mocked result
+    
+    # Verify if restaurant is within 1 block of Washington Square Park
+    dist = geopy.distance.geodesic(washington_square_coords, get_coordinates(restaurant_address)).miles
+    print(f"{restaurant_name} is {dist:.2f} miles from Washington Square Park.")
+
+# Test with By Chloe's address
+verify_restaurant("By Chloe", "185 Bleecker Street, New York, NY 10012")
+```

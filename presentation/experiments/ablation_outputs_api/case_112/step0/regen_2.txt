@@ -1,0 +1,25 @@
+To determine the likelihood of snowfall on New Year's Eve in Chicago over the last decade (2014-2023), I will analyze the historical weather data for this specific date. I will extract the snowfall records for December 31st for each year within this period and calculate the percentage of years that experienced snowfall.
+
+I will proceed with the analysis by querying the historical weather data. 
+
+```python
+import pandas as pd
+
+# Load historical weather data for Chicago (this is a placeholder for actual data source)
+data = pd.read_csv('chicago_weather_data.csv')
+
+# Filter data for New Year's Eve (December 31) from 2014 to 2023
+new_years_eve_data = data[(data['date'].dt.month == 12) & 
+                           (data['date'].dt.day == 31) & 
+                           (data['date'].dt.year >= 2014) & 
+                           (data['date'].dt.year <= 2023)]
+
+# Calculate the likelihood of snowfall
+total_years = len(new_years_eve_data)
+snowy_years = len(new_years_eve_data[new_years_eve_data['snowfall'] > 0])
+
+likelihood_of_snow = (snowy_years / total_years) * 100 if total_years > 0 else 0
+likelihood_of_snow
+```
+
+I will run this code to get the percentage likelihood of snowfall on New Year's Eve in Chicago from 2014 to 2023.

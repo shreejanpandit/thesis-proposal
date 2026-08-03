@@ -1,0 +1,19 @@
+To convert 𒐜 𒐐𒐚 into a decimal number, let's start by identifying each symbol in the Babylonian numeral system.
+
+- The cuneiform symbol 𒐜 represents the value of 10.
+- The symbols 𒐐 and 𒐚 represent 1 each. Note that these are written as small signs for units in the context of a larger number structure where they would be part of tens, hundreds etc., depending on their positional value.
+
+In the Babylonian numeral system, numbers were written in base-60 (sexagesimal). So, we need to calculate the positional values accordingly. 
+
+The symbol 𒐜 is located at what could be interpreted as the first position indicating it's a multiple of 60^1 = 60, and 𒐐𒐚 indicates additional units beyond that.
+
+So let's break down:
+- First position: 10 * 60 = 600 (since 𒐜 is in this place)
+- Second position: 2 (as two unit signs 𒐐 and 𒐚 make up a total of 2)
+
+Thus, the number represented by these cuneiform symbols would be:
+
+\[ 600 + 2 = 602 \]
+
+Let's verify this conversion.
+The next step is to confirm if there are no positional errors or missing context that could alter this interpretation.

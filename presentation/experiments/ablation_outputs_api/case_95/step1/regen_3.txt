@@ -1,0 +1,17 @@
+[Step 1 | AcademicPublication_Expert]
+To address the issue with locating Pietro Murano's publication history, I will perform targeted searches across multiple academic databases. I will start with Google Scholar and ResearchGate to gather comprehensive publication data for Pietro Murano. 
+
+Let's execute the searches:
+
+1. **Search Google Scholar** for "Pietro Murano" to obtain his publication history and identify papers authored before 2015.
+2. **Search ResearchGate** for "Pietro Murano" to cross-verify the publication details and see if there are any earlier papers listed.
+
+I will perform these searches now.
+
+```python
+# Pseudocode for searching Google Scholar and ResearchGate
+search_google_scholar("Pietro Murano")
+search_researchgate("Pietro Murano")
+```
+
+Once I retrieve the publication data from these databases, I will analyze the results to identify the first paper authored by Pietro Murano prior to 2015.

@@ -1,0 +1,31 @@
+To streamline the process, instead of waiting for the PDF to be downloaded manually, we can attempt to access the text of page 11 directly from the JSTOR website using a web scraping approach. This will allow us to avoid any issues related to file availability.
+
+### Next Steps:
+1. Use web scraping to access the content of the book on the JSTOR page.
+2. Extract the text from page 11 directly from the HTML content.
+3. Locate the second-to-last paragraph and retrieve the endnote.
+
+Let's implement a web scraping approach to extract the necessary text from the JSTOR page.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the JSTOR book page
+url = 'https://www.jstor.org/stable/j.ctv9b2xdv'
+
+# Send a GET request to the JSTOR page
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract the content of page 11 (this might require inspecting the structure of the page)
+# Assuming the content is in a specific HTML element
+page_content = soup.find_all('div', class_='page-content')  # This class name might need adjustment
+if len(page_content) >= 11:
+    page_11_text = page_content[10].get_text()  # Get the text for page 11
+    print(page_11_text)
+else:
+    print("Page 11 content not found.")
+```
+
+This script attempts to scrape the content of page 11 from the JSTOR page directly. Please execute this code to retrieve the relevant text for analysis. After obtaining the text, we can then identify the second-to-last paragraph and extract the date from the endnote.

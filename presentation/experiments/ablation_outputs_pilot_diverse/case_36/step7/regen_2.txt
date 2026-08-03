@@ -1,0 +1,35 @@
+In order to ensure the robustness of our results, I will perform an additional validation step by checking the simplification of the fractions against an online API that specializes in mathematical calculations. This will serve as a secondary verification of our previously obtained results. 
+
+Here’s the plan:
+1. I will query the API with each fraction to confirm their simplified forms.
+2. Collect the responses and compare them with our current output.
+
+Here is the code to execute this verification:
+
+```python
+import requests
+
+# Function to verify fractions using an online API
+def verify_fractions(fractions):
+    verified_results = []
+    api_url = "https://api.mathjs.org/v4/"
+    
+    for frac in fractions:
+        response = requests.get(api_url, params={'expr': f'simplify({frac})'})
+        if response.status_code == 200:
+            verified_results.append(response.json())
+        else:
+            verified_results.append(None)  # Indicate failure to get response
+
+    return verified_results
+
+# Given fractions
+fractions = ["3/4", "1/4", "2/4", "5/35", "1/21", "30/5"]
+
+# Verify the fractions
+verification_results = verify_fractions(fractions)
+
+print(verification_results)
+```
+
+Executing this code will provide additional confirmation on the simplification of each fraction, ensuring the accuracy of our final output.

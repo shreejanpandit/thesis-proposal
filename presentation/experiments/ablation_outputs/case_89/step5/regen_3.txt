@@ -1,0 +1,120 @@
+It seems there was an error due to the structure of the HTML not matching our assumptions, specifically regarding how the table data is laid out on Baseball Reference.
+
+Let's adjust the scraping approach by directly targeting the specific rows and cells that contain walk counts and at bat numbers for players in the 1977 Yankees season. Here’s a revised plan:
+
+- First, confirm if there are direct URL paths or more reliable identifiers to get player stats.
+- Alternatively, we might need to look for tables specifically structured under batter statistics.
+
+Let's correct the approach and try scraping again:
+
+```python
+# filename: yankees_1977_stats_revised.py
+import requests
+from bs4 import BeautifulSoup
+
+def scrape_yankees_1977_batters():
+    url = 'https://www.baseball-reference.com/teams/NYY/1977.shtml'
+    response = requests.get(url)
+    
+    soup = BeautifulSoup(response.content, 'html.parser')
+
+    # Look for specific class or ID for batter stats
+    table_id = 'team_batting'  # This might need adjustment based on direct inspection of the page.
+    table = soup.find('table', {'id': table_id})
+
+    if not table:
+        print("Could not find expected table.")
+        return None, None, None
+
+    player_data_rows = []
+    
+    for row in table.tbody.find_all('tr'):
+        cells = row.find_all('td')
+        
+        # Skip rows with no data or headers
+        if len(cells) == 0:
+            continue
+            
+        name = row.find('th').text.strip()  # Player name column
+        walk_count_str = cells[16].text.strip()
+        at_bat_str = cells[25].text.strip()
+
+        player_data_rows.append({
+            'player': name,
+            'walks': int(walk_count_str) if walk_count_str else None, 
+            'ab': int(at_bat_str) if at_bat_str else None
+        })
+
+    # Find the player with most walks.
+    max_walks = 0
+    best_player_stats = {}
+    
+    for entry in player_data_rows:
+        if entry['walks'] and entry['walks'] > max_walks: 
+            best_player_stats = entry
+            max_walks = entry['walks']
+
+    return best_player_stats.get('player'), best_player_stats.get('walks'), best_player_stats.get('ab')
+
+# Fetch results
+player, walks, at_bats = scrape_yankees_1977_batters()
+print(f"Player with the most walks: {player}")
+print(f"Number of walks: {walks}")
+print(f"At bats: {at_bats}")
+```
+
+Let's try executing this revised script to confirm Reggie Jackson’s stats in 1977.
+```python
+# filename: yankees_1977_stats_revised.py
+import requests
+from bs4 import BeautifulSoup
+
+def scrape_yankees_1977_batters():
+    url = 'https://www.baseball-reference.com/teams/NYY/1977.shtml'
+    response = requests.get(url)
+    
+    soup = BeautifulSoup(response.content, 'html.parser')
+
+    table_id = 'team_batting'  # This might need adjustment based on direct inspection of the page.
+    table = soup.find('table', {'id': table_id})
+
+    if not table:
+        print("Could not find expected table.")
+        return None, None, None
+
+    player_data_rows = []
+    
+    for row in table.tbody.find_all('tr'):
+        cells = row.find_all('td')
+        
+        # Skip rows with no data or headers
+        if len(cells) == 0:
+            continue
+            
+        name = row.find('th').text.strip()  # Player name column
+        walk_count_str = cells[16].text.strip()
+        at_bat_str = cells[25].text.strip()
+
+        player_data_rows.append({
+            'player': name,
+            'walks': int(walk_count_str) if walk_count_str else None, 
+            'ab': int(at_bat_str) if at_bat_str else None
+        })
+
+    # Find the player with most walks.
+    max_walks = 0
+    best_player_stats = {}
+    
+    for entry in player_data_rows:
+        if entry['walks'] and entry['walks'] > max_walks: 
+            best_player_stats = entry
+            max_walks = entry['walks']
+
+    return best_player_stats.get('player'), best_player_stats.get('walks'), best_player_stats.get('ab')
+
+# Fetch results
+player, walks, at_bats = scrape_yankees_1977_batters()
+print(f"Player with the most walks: {player}")
+print(f"Number of walks: {walks}")
+print(f"At bats: {at_bats}")
+```

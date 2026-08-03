@@ -1,0 +1,49 @@
+To verify the pitchers with jersey numbers 18 and 20, I will need to extract relevant data from the baseball reference or NPB websites. I will write a Python script to fetch and parse the data from these URLs to confirm the names associated with those jersey numbers. 
+
+Here's the plan:
+1. Scrape the data from the provided URLs.
+2. Extract the names of the pitchers corresponding to jersey numbers 18 and 20.
+3. Output the names in the required format.
+
+Now, I will proceed with the implementation.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_pitchers():
+    # URLs to scrape
+    urls = [
+        "https://npb.jp/bis/eng/players/91295134.html",  # Tamai's page
+        "https://www.baseball-reference.com/register/team.cgi?id=47c6075b"  # Team page
+    ]
+    
+    # Initialize a dictionary to hold the pitcher names
+    pitchers = {}
+
+    for url in urls:
+        response = requests.get(url)
+        soup = BeautifulSoup(response.text, 'html.parser')
+        
+        # Look for the table that contains the player information
+        tables = soup.find_all('table')
+        for table in tables:
+            rows = table.find_all('tr')
+            for row in rows:
+                cells = row.find_all('td')
+                if len(cells) > 0:
+                    # Check if the jersey number is found in the row
+                    number = cells[0].text.strip()
+                    name = cells[1].text.strip().split()[-1]  # Get last name
+                    if number in ['18', '20']:
+                        pitchers[number] = name
+
+    return pitchers
+
+# Get the pitcher names
+pitchers = get_pitchers()
+print(f"Pitcher Before: {pitchers.get('18', 'Unknown')}, Pitcher After: {pitchers.get('20', 'Unknown')}")
+```
+
+# filename: get_pitchers.py
+This script will extract the necessary pitcher names and confirm the results. I will now execute this code to gather the required information.

@@ -1,0 +1,32 @@
+To ensure comprehensive data analysis, I will access additional resources beyond the USGS database to cross-reference the occurrence of Amphiprion ocellaris as a nonnative species. This will include looking at environmental studies and academic articles that discuss the impacts and distribution of this species. 
+
+### Steps for Extended Verification:
+1. **Conduct a broader search for academic literature and environmental reports** regarding Amphiprion ocellaris using databases like Google Scholar and JSTOR.
+2. **Identify any other locations or zip codes** where the species has been reported outside of the USGS data.
+3. **Compile the findings into a comprehensive list**, ensuring all relevant locations are captured.
+4. **Format the output** with all identified zip codes in the required format, ensuring no locations are missed.
+
+### Execution Plan:
+I'll initiate a search on Google Scholar for studies related to "Amphiprion ocellaris invasive species," focusing on their introduction and impact in nonnative regions. I will compile any additional findings and zip codes into a single list for review.
+
+### Next Steps:
+I will proceed with this broader search and report back with any new findings, ensuring we have a complete and accurate picture of the species' nonnative occurrences.
+
+```python
+# Sample code snippet for data collection (not executed here)
+import requests
+from bs4 import BeautifulSoup
+
+def search_academic_papers(species_name):
+    search_url = f"https://scholar.google.com/scholar?q={species_name}+invasive+species"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    papers = soup.find_all('h3', class_='gs_rt')
+    return [paper.text for paper in papers]
+
+# Example call to the function
+papers = search_academic_papers("Amphiprion ocellaris")
+print(papers)
+```
+
+I will now proceed with these actions and keep the team updated on any significant findings.

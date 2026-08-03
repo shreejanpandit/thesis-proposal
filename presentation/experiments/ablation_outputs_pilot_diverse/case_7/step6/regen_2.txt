@@ -1,0 +1,25 @@
+Next, I will conduct a web search to find the paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" in a different academic repository, possibly Google Scholar or ResearchGate, to locate the relevant section that calculates the volume of the fish bag.
+
+Let's initiate a search on Google Scholar.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Conducting a search on Google Scholar
+search_query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+url = f"https://scholar.google.com/scholar?q={search_query.replace(' ', '+')}"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the titles and links of the search results
+results = []
+for item in soup.find_all('h3', class_='gs_rt'):
+    title = item.get_text()
+    link = item.a['href'] if item.a else None
+    results.append({'title': title, 'link': link})
+
+print(results)
+```
+
+Computer_terminal, please execute the code above to search for the paper on Google Scholar and retrieve the results.

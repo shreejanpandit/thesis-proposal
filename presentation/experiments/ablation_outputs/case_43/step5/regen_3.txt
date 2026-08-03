@@ -1,0 +1,19 @@
+Now that we know the train ID with the most passengers on May 27, 2019 is 5, I will retrieve its scheduled arrival time in Pompano Beach using `train_schedule.csv`.
+
+Let's write a Python script to query for this information.
+
+```python
+# filename: find_scheduled_arrival_time.py
+import pandas as pd
+
+# Load train schedule data
+train_schedule = pd.read_csv('train_schedule.csv')
+
+# Filter the row with train ID 5 arriving in Pompano Beach on May 27, 2019.
+scheduled_arrival_row = train_schedule[(train_schedule['train_id'] == 5) & (train_schedule['arrival_date'] == '2019-05-27')]
+
+# Extract the scheduled arrival time
+scheduled_arrival_time = scheduled_arrival_row['scheduled_arrival_time'].values[0]
+
+print(scheduled_arrival_time)
+```

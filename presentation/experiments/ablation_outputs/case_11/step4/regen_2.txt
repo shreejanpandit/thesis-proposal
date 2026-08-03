@@ -1,0 +1,17 @@
+Based on the search results, it looks like we need to directly access Mercedes Sosa's Wikipedia page to find her discography information accurately. Let's extract the relevant sections that contain studio albums published between 2000 and 2009.
+
+Let me fetch the text content of the Wikipedia page for Mercedes Sosa and parse it for the necessary details.
+
+I'll use `get_wikipedia_text` function here to retrieve the complete content of her Wikipedia page:
+
+```python
+from functions import get_wikipedia_text
+
+# Retrieve text from Mercedes Sosa's Wikipedia page
+mercedes_sosa_page = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+page_content = get_wikipedia_text(mercedes_sosa_page)
+
+print(page_content)
+```
+
+Computer_terminal, please execute the above code to retrieve and print the content of the specified Wikipedia page.

@@ -1,0 +1,44 @@
+Based on the search results obtained, I will verify the relevance and accessibility of the files related to the dog genome that were most pertinent in May 2020. Here are the most relevant links identified:
+
+1. **Genome sequencing of 2000 canids by the Dog10K consortium**  
+   [Link to Article](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-03023-7)
+
+2. **Large-scale genomic analysis of the domestic dog**  
+   [Link to Article](https://pmc.ncbi.nlm.nih.gov/articles/PMC11293549/)
+
+3. **Dog Genome Assembly - Lindblad-Toh Lab**  
+   [Link to Assembly](https://lindbladtohlab.org/dog-genome-assembly/)
+
+4. **Dog10K: an integrated Dog10K database**  
+   [Link to Database](https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkae928/7831084)
+
+5. **A new long-read dog assembly uncovers thousands of exons**  
+   [Link to PDF](https://www.researchgate.net/publication/342688139_A_new_long-read_dog_assembly_uncovers_thousands_of_exons_and_functional_elements_missing_in_the_previous_reference)
+
+6. **A novel canine reference genome resolves genomic architecture**  
+   [Link to Article](https://pmc.ncbi.nlm.nih.gov/articles/PMC7875987/)
+
+Next, I will ensure that these links are still active and verify their relevance to the dog genome as of May 2020. I will check the first link for its accessibility. 
+
+```python
+import requests
+
+def check_link(link):
+    try:
+        response = requests.head(link)
+        return response.status_code == 200
+    except:
+        return False
+
+links_to_check = [
+    "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-03023-7",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11293549/",
+    "https://lindbladtohlab.org/dog-genome-assembly/",
+    "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkae928/7831084",
+    "https://www.researchgate.net/publication/342688139_A_new_long-read_dog_assembly_uncovers_thousands_of_exons_and_functional_elements_missing_in_the_previous_reference",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7875987/"
+]
+
+results = {link: check_link(link) for link in links_to_check}
+print(results)
+```

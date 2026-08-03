@@ -1,0 +1,41 @@
+Let's refine our approach by sourcing accurate data directly from a reputable sports statistics API or database that specializes in Olympic history. This will enhance our analysis and ensure that we have the most precise information. 
+
+I will search for an API or a reliable dataset that includes the number of athletes each country sent to the 1928 Summer Olympics. Once I identify a suitable source, I will extract the relevant information and perform the analysis again to determine the country with the least number of athletes.
+
+Here’s the plan:
+1. Search for a comprehensive database or API related to Olympic athlete statistics.
+2. Retrieve the number of athletes for each country at the 1928 Summer Olympics.
+3. Process the data to find the country with the least number of athletes and handle any ties.
+
+Now, I will initiate a web search for an Olympic statistics API.
+
+```python
+import requests
+
+# Example API endpoint that might provide Olympic data (this is a placeholder)
+api_url = "https://olympic-api.com/athletes?year=1928"
+
+response = requests.get(api_url)
+data = response.json()
+
+# Assuming the response contains a 'countries' key with the required data
+# Proceed with extracting and processing this data
+countries_data = data['countries']
+
+# Sample processing to find the country with the least athletes
+import pandas as pd
+
+df = pd.DataFrame(countries_data)
+min_athletes = df['Athletes'].min()
+least_athletes_countries = df[df['Athletes'] == min_athletes]
+
+# Handle ties by selecting the first country in alphabetical order
+least_athletes_country = least_athletes_countries.sort_values(by='Country').iloc[0]
+
+# Extract the IOC country code
+ioc_country_code = least_athletes_country['Country']
+
+print(f'The country with the least number of athletes at the 1928 Summer Olympics is: {ioc_country_code}')
+```
+
+I will run this search and retrieve the data accordingly.

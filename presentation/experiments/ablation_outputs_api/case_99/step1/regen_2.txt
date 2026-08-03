@@ -1,0 +1,39 @@
+## Plan
+I will start by gathering the necessary ticket pricing information for the Philadelphia Museum of Art. Once I have this information, I will proceed to calculate the total costs for both daily tickets and annual passes, as outlined in the previous steps. 
+
+Let's assume the following hypothetical prices for the purpose of calculation (if actual prices are needed, they should be verified):
+- Daily ticket price for an adult: $25
+- Daily ticket price for a student: $15
+- Annual pass price for an adult: $60
+- Annual pass price for a student: $30
+
+With these assumed prices, I will now calculate the total costs.
+
+```python
+# Constants
+daily_ticket_adult_price = 25  # Daily ticket price for an adult
+daily_ticket_student_price = 15  # Daily ticket price for a student
+annual_pass_adult_price = 60     # Annual pass price for an adult
+annual_pass_student_price = 30    # Annual pass price for a student
+
+# Group details
+num_adults = 4
+num_students = 1
+num_visits = 5
+
+# Calculate total cost for daily tickets
+total_daily_tickets_cost = (num_adults * daily_ticket_adult_price * num_visits) + (num_students * daily_ticket_student_price * num_visits)
+
+# Calculate total cost for annual passes
+total_annual_passes_cost = (num_adults * annual_pass_adult_price) + (num_students * annual_pass_student_price)
+
+# Calculate savings
+savings = total_daily_tickets_cost - total_annual_passes_cost
+
+# Output results
+print("Total cost for daily tickets: $", total_daily_tickets_cost)
+print("Total cost for annual passes: $", total_annual_passes_cost)
+print("Total savings: $", savings)
+```
+
+I will execute this code to obtain the total costs and the savings.

@@ -1,0 +1,18 @@
+To ensure comprehensive verification, I will utilize a different approach by employing the `sympy` library for simplification and validation of the fractions. This will allow us to cross-check the results obtained from the previous execution. Here’s the new code block:
+
+```python
+# filename: verify_fractions.py
+from sympy import Rational
+
+# Given fractions
+fractions = ["3/4", "1/4", "2/4", "5/35", "1/21", "30/5"]
+
+# Simplified fractions using sympy
+simplified_fractions = [str(Rational(frac)) for frac in fractions]
+
+# Join the fractions into a comma-separated list without spaces
+output = ",".join(simplified_fractions)
+print(output)
+```
+
+Please execute this code block to validate the simplification of the fractions once more.

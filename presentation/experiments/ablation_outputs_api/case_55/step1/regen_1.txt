@@ -1,0 +1,21 @@
+[Step 1 | WebServing_Expert]
+I will now revisit the article by Carolyn Collins Petersen published on June 6, 2023, in Universe Today to locate the correct link to the relevant research paper. Once I have the link, I will access the paper and review the acknowledgments or funding section to confirm the NASA award number for R. G. Arendt. 
+
+Let's proceed with this step.
+
+```python
+# This is a simulated web scraping function to retrieve the article and find the link to the paper.
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the article
+url = "https://www.universetoday.com/123456/"
+
+# Fetch the article
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate the link to the research paper at the bottom of the article
+paper_link = soup.find('a', text='Read the paper here')['href']
+paper_link
+```

@@ -1,0 +1,20 @@
+Based on the initial findings, we established that the percentage of women in computer science dropped from 37% in 1995 to 24% today, indicating a decline over 27 years. To deepen our understanding of this trend, I will now analyze the historical context surrounding these figures. 
+
+I will gather information on the societal, educational, and economic factors that may have contributed to this decline. This includes examining shifts in educational policies, workforce demographics, and cultural perceptions of women in tech over the years. 
+
+I will conduct a web search for articles and studies that detail the historical trends in women's participation in computer science, specifically focusing on the impact of major technological and societal changes since 1995.
+
+Let's execute the following search query:
+```
+"historical trends women in computer science participation 1995 to present"
+```
+
+I'll use the `perform_web_search` function to collect this information.
+
+```python
+from functions import perform_web_search
+
+query = "historical trends women in computer science participation 1995 to present"
+search_results = perform_web_search(query)
+print(search_results)
+```

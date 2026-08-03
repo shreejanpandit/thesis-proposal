@@ -1,0 +1,12 @@
+[Step 7 | WebServing_Expert]
+It seems that the API call failed again due to an invalid access token. Please double-check that you have copied the access token correctly from the Wikimedia API Portal, ensuring there are no extra spaces or characters.
+
+Once you have confirmed your access token, update the following line in the code with the correct token:
+
+```python
+token = 'YOUR_ACCESS_TOKEN'  # Replace this with your actual API token
+```
+
+After updating the token, run the code again to fetch the edit history of the Wikipedia page on Antidisestablishmentarianism. If the issue persists, consider generating a new API token following the steps previously outlined.
+
+Please share the results of the execution so we can proceed with the verification.

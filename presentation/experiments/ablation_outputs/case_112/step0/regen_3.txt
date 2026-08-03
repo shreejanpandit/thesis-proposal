@@ -1,0 +1,6 @@
+To determine the likelihood of snowfall on New Year's Eve in Chicago during the last decade (2014-2023), I will analyze historical weather data for each year within this period and calculate the percentage of occurrences when it snowed on December 31st.
+
+I'll start by gathering daily temperature and precipitation records from a reliable source such as NOAA, which provides detailed climate information dating back several decades. Once the dataset is available, I can proceed to extract relevant entries and perform the analysis.
+Let's begin with downloading the necessary data and running an initial analysis.
+Computer_terminal, could you please retrieve the historical weather data for Chicago from 2014 through 2023? Specifically, we're looking at daily temperature and precipitation records around December 31st. Once retrieved, HistoricalWeatherData_Expert will analyze it to answer our question about snowfall likelihood on New Year's Eve.
+ TERMINATE

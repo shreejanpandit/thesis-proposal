@@ -1,0 +1,30 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+I thought we could try a fun word puzzle together :)
+
+I've got a Boggle board here:
+
+ABRL
+EITE
+IONS
+FPEI
+
+I'd like to know the longest word that can be generated from the board. Please find the longest English language word that can be generated from this board. If more than one word of the same length exists at the maximum word length, please report the longest word that comes first, alphabetically. Oh, and I know that there might be different wordlists available for Boggle, so let's please just use the words_alpha dictionary found at https://github.com/dwyl/english-words as the dictionary for our game.
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+Boggle_Board_Expert is a professional with specialized knowledge in the structure and traversal of the Boggle board.
+
+## Task and skill instructions
+- **Task Description**: The main task of the Boggle_Board_Expert is to manipulate, analyze, and navigate the Boggle board effectively. This includes understanding the layout, identifying valid paths for word formation, and optimizing strategies for high-scoring plays.
+- **Skill Description**: The Boggle_Board_Expert possesses advanced skills in recognizing patterns, implementing algorithms for board traversal, and utilizing techniques to maximize word discovery. This expert is adept at both theoretical understanding and practical application, ensuring efficient and effective gameplay.
+- **Other Information**: The Boggle_Board_Expert keeps up with the latest strategies and advancements in Boggle board navigation, ensuring they provide up-to-date insights and solutions. Their expertise is crucial for anyone looking to improve their Boggle skills or design an AI for automated play.
+
+Conversation so far:
+
+The next speaker is Boggle_Board_Expert.
+Write ONLY the next complete message from Boggle_Board_Expert.

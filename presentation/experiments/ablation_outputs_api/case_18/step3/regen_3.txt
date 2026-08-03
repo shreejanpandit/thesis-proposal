@@ -1,0 +1,14 @@
+```python
+# Python script to extract the text of the poem from the search results
+import requests
+from bs4 import BeautifulSoup
+
+# Assuming the first result contains the full text of the poem
+first_result_url = results[0]['url']
+response = requests.get(first_result_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extracting the poem text
+poem_text = soup.get_text()
+print(poem_text)  # Display the full text of the poem for analysis
+```

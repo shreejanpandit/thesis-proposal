@@ -1,0 +1,21 @@
+[Step 4 | ArtHistory_Expert]
+I have reviewed the source titled "Twelve animals of the Chinese zodiac - The Metropolitan Museum of Art." This page contains a collection of images and descriptions related to the zodiac animals. 
+
+To accurately determine how many of the twelve animals have a hand visible, I will examine the images of each animal displayed in the exhibition. The focus will be on identifying the presence of a hand or a clear equivalent, in accordance with the cultural representations of each animal.
+
+I will proceed to analyze the images found on this page. If I find that the images are not clear enough for visual identification, I will then consider employing the `image_qa` function for a more thorough analysis. 
+
+Let's start by extracting the images associated with each zodiac animal and assessing their visibility.
+
+```python
+from functions import extract_images
+
+url = "https://www.metmuseum.org/art/collection/search/42102"
+images = extract_images(url)
+
+# Display the extracted images for further analysis
+for image in images:
+    print(image['title'], image['url'])
+```
+
+I will execute the code to extract the images and then analyze them for visibility of hands.

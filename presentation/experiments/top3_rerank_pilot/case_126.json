@@ -1,0 +1,24 @@
+{
+  "case": 126,
+  "gt_step": 5,
+  "gt_agent": "CorporateHistory_IPOs_MondayCom_Expert",
+  "candidates": [
+    {
+      "step": 5,
+      "agent": "CorporateHistory_IPOs_MondayCom_Expert",
+      "deviation": 4.7223583835020095
+    },
+    {
+      "step": 3,
+      "agent": "CorporateHistory_IPOs_MondayCom_Expert",
+      "deviation": 4.473985984626466
+    },
+    {
+      "step": 0,
+      "agent": "CorporateHistory_IPOs_MondayCom_Expert",
+      "deviation": 3.3862182894200163
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"CorporateHistory_IPOs_MondayCom_Expert\"}",
+  "pred": null
+}

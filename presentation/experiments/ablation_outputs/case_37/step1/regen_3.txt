@@ -1,0 +1,5 @@
+Given the standard Rubik's Cube layout, there are 12 edge pieces each with two different colored stickers and 8 corner pieces each having three different colors. Since all blue cubes have been found and green corners along with their adjacent yellows are located, we can rule out these edges for being missing.
+
+The constraint that the orange cube opposite faces' cubes have been located means the last remaining unaccounted edge or corner needs to be examined closely. Considering this, there's only one possible position left where an edge piece could exist without blue involvement and in relation to colors green/yellow already marked as found: it must involve red-orange and white-yellow setup for the edges or a red-white corner which doesn’t fit given all corners with two of those are already mentioned.
+
+Hence, considering all constraints, the removed cube has faces red and orange. Alphabetically ordered: **orange,red**.

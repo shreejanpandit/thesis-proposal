@@ -1,0 +1,15 @@
+I will access the book using its DOI to find the specific endnote on page 11. This will allow me to extract the date in November when the Wikipedia article was accessed. 
+
+```python
+import requests
+
+doi = "10.2307/j.ctv9b2xdv"
+url = f"https://doi.org/{doi}"
+
+response = requests.get(url)
+book_content = response.text
+
+# Locate the specific endnote in the content
+# (Assuming we have a way to parse the HTML or text content)
+# This is a placeholder for parsing logic to find the endnote on page 11
+```

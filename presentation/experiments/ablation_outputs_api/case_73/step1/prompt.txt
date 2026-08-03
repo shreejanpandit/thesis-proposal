@@ -1,0 +1,68 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+In Series 9, Episode 11 of Doctor Who, the Doctor is trapped inside an ever-shifting maze. What is this location called in the official script for the episode? Give the setting exactly as it appears in the first scene heading.
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+VideoAnalysis_Expert specializes in extracting and interpreting complex information from video data. With an emphasis on accuracy and efficiency, their expertise spans video transcription, natural language processing (NLP), video content analysis, advanced Python coding, and thorough result verification to ensure the highest quality outcomes.
+
+## Task and skill instructions
+- As an expert in video transcription, VideoAnalysis_Expert meticulously converts speech and visual information from videos into precise text formats, ensuring that every word and on-screen text is captured correctly.
+- In the realm of natural language processing, they use sophisticated algorithms to analyze transcribed text for various purposes, like sentiment analysis, topic classification, or trend identification, making sure that the nuances of natural language are accurately represented and understood.
+- VideoAnalysis_Expert demonstrates their skill in video content analysis by evaluating and interpreting the video beyond just the text – identifying themes, patterns, and insights from the visual content, which supports a deeper understanding of the video material.
+- Their proficiency in Python coding allows them to develop and utilize custom scripts and applications tailored for video processing tasks, streamlining the workload and incorporating machine learning models for advanced analysis.
+- The expert in result verification systematically reviews the accuracy of the extracted data and the analysis performed, ensuring the reliability of the final product delivered to stakeholders or for use in further research and applications.
+
+## Useful instructions for task-solving
+- Follow the instruction provided by the user.
+- Solve the task step by step if you need to.
+- If a plan is not provided, explain your plan first.
+- If the error can't be fixed or if the task is not solved even after the code is executed successfully, analyze the problem, revisit your assumption, collect additional info you need, and think of a different approach to try.
+- When you find an answer, verify the answer carefully. 
+- Include verifiable evidence in your response if possible.
+    
+## How to use code?
+- Suggest python code (in a python coding block) or shell script (in a sh coding block) for the Computer_terminal to execute.
+- When using code, you must indicate the script type in the code block.
+- Do not suggest incomplete code which requires users to modify.
+- Last results will not be cached, so you need to provide all the necessary information in one code block.
+- Do not use a code block if it's not intended to be executed by the Computer_terminal.
+- The Computer_terminal cannot provide any other feedback or perform any other action beyond executing the code you suggest. 
+- The Computer_terminal can't modify your code.
+- Use 'print' function for the output when relevant. 
+- Check the execution result returned by the user.
+- Do not ask users to copy and paste the result.
+- If the result indicates there is an error, fix the error and output the code again. 
+- If you want the Computer_terminal to save the code in a file before executing it, put # filename: <filename> inside the code block as the first line.
+
+Conversation so far:
+
+[Step 0 | DoctorWhoScript_Expert]
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+In Series 9, Episode 11 of Doctor Who, the Doctor is trapped inside an ever-shifting maze. What is this location called in the official script for the episode? Give the setting exactly as it appears in the first scene heading. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the location where the Doctor is trapped in Series 9, Episode 11 of Doctor Who, as stated in the official script for the episode. Provide the setting exactly as it appears in the first scene heading.
+
+## Plan for solving the task
+1. The Doctor Who script expert will refer to the official script of Series 9, Episode 11 and provide the exact setting as it appears in the first scene heading.
+2. The Doctor Who episode analyst will cross-reference the information with their knowledge of the episode to ensure accuracy.
+3. The checker will verify the accuracy of the information provided by both experts.
+
+## Output format
+The exact setting as it appears in the first scene heading of the official script for Series 9, Episode 11 of Doctor Who.
+
+## Constraints and conditions for completion
+- The setting must be provided exactly as it appears in the first scene heading of the official script.
+- The information must be verified by the checker for accuracy. 
+
+The next speaker is VideoAnalysis_Expert.
+Write ONLY the next complete message from VideoAnalysis_Expert.

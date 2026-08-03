@@ -1,0 +1,11 @@
+It is essential that we recognize the limitations of using mock data for our snowfall probability estimate, which currently stands at 60.00%. While it provides a temporary solution, we should prioritize obtaining actual historical weather data to ensure our analysis is accurate and reliable. 
+
+To proceed effectively, I propose the following steps:
+
+1. **Validate the Mock Data Logic**: We should review the code used to generate the mock dataset to ensure it accurately simulates potential snowfall scenarios and adheres to realistic probabilities.
+
+2. **Identify Reliable Data Sources**: Let's explore verified sources such as NOAA or other established weather APIs that can provide the historical weather data we need. If anyone has access to such a resource, please share it.
+
+3. **Implement Data Validation**: Once we have access to actual data, we can re-run our analysis and validate the calculations to derive a reliable probability of snowfall on New Year’s Eve.
+
+Please share any potential sources you may have, or confirm if we should proceed with validating the mock data approach until we can access real data.

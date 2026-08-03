@@ -1,0 +1,38 @@
+To proceed with the task, I will now analyze the search results to identify the hiking trails that lead to waterfalls in Yosemite National Park, have more than 1,000 reviews on TripAdvisor, and are recommended to be wheelchair accessible by at least three different reviewers. I will specifically focus on the trails mentioned in the results.
+
+### Step 1: Identify Potential Trails
+From the search results, I will extract relevant trails that lead to waterfalls and note their review counts and ratings.
+
+### Step 2: Review Analysis for Accessibility
+Next, I will need to collect user reviews for these identified trails and analyze them for mentions of wheelchair accessibility.
+
+### Step 3: Verify Ratings
+Finally, I will ensure that these trails have an average rating of 4.5/5 or more.
+
+Let's summarize the relevant trails from the results and check for their details:
+
+1. **Mist Trail** - Popular for its breathtaking views and high number of reviews.
+2. **Vernal and Nevada Falls via Mist Trail** - Mentioned with a significant rating and number of reviews (4.9 star rating from 18,767 reviews).
+3. **Upper Yosemite Falls** - Noted as challenging but a classic trail.
+
+Now, I will gather reviews for these trails to check for accessibility recommendations and average ratings.
+
+```python
+# Collect reviews for identified trails to analyze accessibility and ratings
+from functions import collect_reviews
+
+trails = [
+    {"name": "Mist Trail", "url": "https://www.tripadvisor.com/Attraction_Review-g61000-d483482-Reviews-Mist_Trail-Yosemite_National_Park_California.html"},
+    {"name": "Vernal and Nevada Falls via Mist Trail", "url": "https://www.alltrails.com/parks/us/california/yosemite-national-park/waterfall"},
+    {"name": "Upper Yosemite Falls", "url": "https://www.yosemite.com/guide-yosemite-hiking-trails-with-waterfalls/"}
+]
+
+reviews_data = []
+for trail in trails:
+    reviews = collect_reviews(trail["url"])
+    reviews_data.append({"trail": trail["name"], "reviews": reviews})
+
+print(reviews_data)
+```
+
+This will allow us to analyze the reviews for wheelchair accessibility and ensure that the ratings meet the specified criteria.

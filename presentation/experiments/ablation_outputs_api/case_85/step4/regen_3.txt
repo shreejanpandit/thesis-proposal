@@ -1,0 +1,35 @@
+To verify the last line of the rhyme under the flavor name on the headstone visible in the background of the photo of **Dastardly Mash**, I will cross-check the details from the Ben & Jerry's Flavor Graveyard. I will confirm if the last line extracted is indeed from the **Crème Brulee** headstone as stated. 
+
+I will perform a targeted search to confirm this information.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the URL for the Ben & Jerry's Flavor Graveyard
+url = "https://www.benjerry.com/flavors/flavor-graveyard"
+
+# Make a request to fetch the HTML content
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract all flavor names and their corresponding rhymes
+flavors = soup.find_all('div', class_='flavor-tombstone')
+rhyme_data = {}
+
+for flavor in flavors:
+    flavor_name = flavor.find('h3').text.strip()
+    rhyme = flavor.find('p').text.strip()
+    rhyme_data[flavor_name] = rhyme
+
+# Check if the last line for Crème Brulee matches the expected output
+expected_rhyme = "So it may not be beaucoup too late to save Crème Brulee from beyond the grave."
+actual_rhyme = rhyme_data.get("Crème Brulee", "")
+
+# Print the results for verification
+print("Expected Rhyme:", expected_rhyme)
+print("Actual Rhyme:", actual_rhyme)
+print("Verification Result:", expected_rhyme == actual_rhyme)
+```
+
+Please execute this code to verify the accuracy of the last line.

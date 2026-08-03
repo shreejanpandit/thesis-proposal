@@ -1,0 +1,8 @@
+```python
+from functions import perform_web_search
+
+# Perform web search for the specific content on page 11
+query = "second-to-last paragraph on page 11 of 'The Responsibility of Intellectuals: Reflections by Noam Chomsky'"
+results = perform_web_search(query)
+print(results)
+```

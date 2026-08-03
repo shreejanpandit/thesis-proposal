@@ -1,0 +1,50 @@
+Let's verify the result by accessing a reliable historical sports database to ensure accuracy. We'll search for the actual number of athletes sent by each country to the 1928 Summer Olympics to confirm our earlier findings and identify any discrepancies. I will write a Python script that utilizes the `requests` library to retrieve the data from an API (if available) or scrape the relevant information from a reputable website.
+
+Here’s the plan:
+
+1. Search for an API or reliable data source that provides details on the number of athletes by country for the 1928 Summer Olympics.
+2. Extract and process the data.
+3. Determine the country with the least number of athletes and verify if it aligns with our previous finding.
+
+Assuming we can scrape a webpage or call an API, here's an example of how we might implement the first part of this plan:
+
+```python
+import requests
+import pandas as pd
+from bs4 import BeautifulSoup
+
+# Example URL of a sports database (replace with a real URL if needed)
+url = "https://www.olympic.org/olympic-games/1928-amsterdam"
+
+# Fetch the data from the URL
+response = requests.get(url)
+
+# Parse the HTML content
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract the data (this is a placeholder; you need to adjust the selectors based on actual webpage structure)
+# Assuming there's a table with the athletes' information
+table = soup.find('table')
+data = []
+
+for row in table.find_all('tr')[1:]:  # Skip header
+    columns = row.find_all('td')
+    country = columns[0].text.strip()  # Adjust index based on the actual structure
+    athletes = int(columns[1].text.strip())
+    data.append({'Country': country, 'Athletes': athletes})
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+
+# Determine the country with the least number of athletes
+min_athletes = df['Athletes'].min()
+least_athletes_countries = df[df['Athletes'] == min_athletes]
+least_athletes_country = least_athletes_countries.sort_values(by='Country').iloc[0]
+
+# Extract the IOC country code
+ioc_country_code = least_athletes_country['Country']
+
+print(f'The country with the least number of athletes at the 1928 Summer Olympics is: {ioc_country_code}')
+```
+
+Next, I will run this code to obtain the updated information on the number of athletes and verify our previous findings.

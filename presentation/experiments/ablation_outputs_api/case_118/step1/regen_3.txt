@@ -1,0 +1,51 @@
+To determine the likelihood of hitting a day with a maximum temperature over 95°F in Houston, Texas during June from 2020 to 2023, I will proceed with the following steps:
+
+1. **Collect historical weather data** for Houston, Texas for the month of June from 2020 to 2023. I will retrieve the data that includes daily maximum temperatures.
+2. **Analyze the data** to count the number of days in June across the four years where the maximum temperature exceeded 95°F.
+3. **Calculate the percentage** of those days relative to the total number of days in June across the four years.
+4. **Verify the results** to ensure accuracy.
+
+I will write a Python script to perform these steps using the Pandas library. The code will be executed to fetch and process the necessary data.
+
+Here’s the code to execute:
+
+```python
+# filename: analyze_houston_weather.py
+import pandas as pd
+import numpy as np
+
+# Define the years and month of interest
+years = [2020, 2021, 2022, 2023]
+month = 6  # June
+
+# Initialize an empty DataFrame to store the results
+temperature_data = []
+
+# Loop through each year and collect weather data
+for year in years:
+    # Assuming we have a function to fetch weather data for Houston
+    # Replace this with actual data fetching code
+    # Example: fetch_weather_data(year, month) returns a DataFrame with 'date' and 'max_temp' columns
+    data = fetch_weather_data(year, month)  # Placeholder for actual data fetching
+    temperature_data.append(data)
+
+# Concatenate all years' data into a single DataFrame
+all_data = pd.concat(temperature_data)
+
+# Filter days where max temperature exceeded 95°F
+hot_days = all_data[all_data['max_temp'] > 95]
+
+# Calculate the total number of days in June across all years
+total_days = len(all_data)
+
+# Calculate the number of hot days
+num_hot_days = len(hot_days)
+
+# Calculate the percentage of days exceeding 95°F
+percentage_hot_days = (num_hot_days / total_days) * 100
+
+# Print the result
+print(percentage_hot_days)
+```
+
+Please execute this script to obtain the required percentage.

@@ -1,0 +1,18 @@
+I will access the USGS Nonindigenous Aquatic Species database directly to retrieve the most accurate and up-to-date information regarding the nonnative occurrences of Amphiprion ocellaris. This will ensure that I have the correct zip codes and locations before formatting the final response. 
+
+```python
+import requests
+
+# Define the species ID for Amphiprion ocellaris
+species_id = 3243
+url = f"https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID={species_id}"
+
+# Fetch the data from the USGS database
+response = requests.get(url)
+data = response.text
+
+# Assuming the data contains location zip codes, parsing logic will be applied here
+# (This part would typically involve BeautifulSoup or similar for HTML parsing)
+```
+
+I will extract the relevant zip codes from the response data once I receive it.

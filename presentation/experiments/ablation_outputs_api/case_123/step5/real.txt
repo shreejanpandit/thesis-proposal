@@ -1,0 +1,38 @@
+It seems like we encountered a `403 Forbidden` error, which indicates that the service we are trying to use is not accessible due to insufficient privileges. This could be due to rate limiting or other restrictions.
+
+Let's switch to another geocoding service. We can use the `googlemaps` library for this purpose. To use the `googlemaps` library, we will need an API key. If you have a Google Maps API key, we can proceed. Otherwise, please obtain an API key from the Google Cloud Console.
+
+Let's use the `googlemaps` library to geocode the addresses. Here is the modified script:
+
+```python
+import googlemaps
+
+def geocode_address_gmaps(address, api_key):
+    gmaps = googlemaps.Client(key=api_key)
+    geocode_result = gmaps.geocode(address)
+    if geocode_result:
+        location = geocode_result[0]['geometry']['location']
+        return (location['lat'], location['lng'])
+    else:
+        return None
+
+api_key = "YOUR_GOOGLE_MAPS_API_KEY"
+
+karting_addresses = [
+    "Ottostr. 7, 50859 Cologne",
+    "Am Aspel 6, 46485 Wesel",
+    "Max-Planck-Str. 11, 50769 Cologne"
+]
+
+karting_coordinates = []
+
+for address in karting_addresses:
+    coordinates = geocode_address_gmaps(address, api_key)
+    karting_coordinates.append(coordinates)
+
+print("Karting coordinates:", karting_coordinates)
+```
+
+Please replace `"YOUR_GOOGLE_MAPS_API_KEY"` with your actual Google Maps API key. Once you provide the key, we can execute this script to get the coordinates of the karting tracks.
+
+Could you please provide the Google Maps API key so we can proceed?

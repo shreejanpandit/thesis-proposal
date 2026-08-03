@@ -1,0 +1,10 @@
+To expedite the retrieval of the specific information required, I will formulate a more targeted search query directly for page 11 of the book "The Responsibility of Intellectuals" to locate the second-to-last paragraph and the associated endnote.
+
+```python
+from functions import perform_web_search
+
+# Targeted search for specific content on page 11 of the book
+query = "The Responsibility of Intellectuals page 11 endnote"
+results = perform_web_search(query)
+print(results)
+```

@@ -1,0 +1,33 @@
+To verify the 2020 estimated population of Greenland, I will use Python to scrape the population data from the Internet Archive's Wayback Machine. Below is the code that will help retrieve the historical data for the Wikipedia page of Greenland as of January 1, 2021.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Accessing the Wayback Machine's snapshot of the Wikipedia page for Greenland
+url = 'https://web.archive.org/web/20210101000000/https://en.wikipedia.org/wiki/Greenland'
+response = requests.get(url)
+
+# Parsing the HTML content
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Finding the population data for 2020
+population_info = soup.find('table', {'class': 'infobox'}).find_all('tr')
+
+# Extracting the relevant population data
+population_2020 = None
+for row in population_info:
+    if 'Population' in row.text:
+        population_2020 = row.find_all('td')[0].text.strip()
+        break
+
+# Cleaning the population data
+if population_2020:
+    population_2020 = population_2020.replace(',', '')  # Remove commas for conversion
+    population_2020 = int(population_2020)  # Convert to integer
+    print(round(population_2020, -3))  # Round to the nearest thousand
+else:
+    print("Population data not found.")
+```
+
+This code retrieves the population data for Greenland from the archived Wikipedia page and rounds the result to the nearest thousand. I will now execute this code to confirm the population estimate.

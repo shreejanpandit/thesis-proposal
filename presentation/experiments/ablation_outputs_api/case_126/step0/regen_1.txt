@@ -1,0 +1,15 @@
+During the IPO of monday.com, which took place on June 10, 2021, several key figures held prominent positions in the company’s C-suite. However, it is important to note that not all individuals currently in the C-suite had a similar role during the IPO. Specifically, Roy Mann, co-founder and CEO, and Eran Zinman, co-founder and CTO, were pivotal during the IPO process. However, other positions such as Chief Marketing Officer (CMO) or Chief Financial Officer (CFO) may have seen changes. 
+
+To verify the current C-suite roster against the one at the time of the IPO, I will extract the relevant historical data and compare it with the current C-suite structure. 
+
+Let's proceed to gather and analyze this information.
+
+```python
+# Assuming we have access to historical and current C-suite data of monday.com
+historical_c_suite = ['Roy Mann (CEO)', 'Eran Zinman (CTO)', 'Others...']  # Data to be filled
+current_c_suite = ['Roy Mann (CEO)', 'Eran Zinman (CTO)', 'New CMO', 'New CFO']  # Data to be filled
+
+# Determine which positions were not held during the IPO
+positions_not_in_c_suite_at_ipo = [position for position in current_c_suite if position not in historical_c_suite]
+positions_not_in_c_suite_at_ipo
+```

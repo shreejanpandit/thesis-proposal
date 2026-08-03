@@ -1,0 +1,18 @@
+Based on the provided search results, we have identified two potentially useful sources:
+
+1. ["Twelve animals of the Chinese zodiac - The Metropolitan Museum of Art"](https://www.metmuseum.org/art/collection/search/42102)
+2. ["#MetKids—Lunar New Year Festival 2015"](https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015)
+
+These links provide information related to the 2015 Metropolitan Museum of Art exhibition, which celebrated the Year of the Goat.
+
+The next step is to analyze these sources to determine which of the twelve animals have a hand visible. If images or detailed descriptions are provided, we can manually inspect the exhibits. If the images are too complex or not provided, we can use the function `image_qa` from the functions library to identify which animals have a visible hand.
+
+Here is the plan:
+
+1. Manually check the sources for relevant images or descriptions.
+2. If images are available and easily analyzable, determine which animals have a visible hand.
+3. If images are complex or descriptions are insufficient, use the `image_qa` function to assist in identifying animals with visible hands.
+
+Let's start by manually analyzing the first source: ["Twelve animals of the Chinese zodiac - The Metropolitan Museum of Art"](https://www.metmuseum.org/art/collection/search/42102).
+
+If manual analysis is insufficient, we will move on to the next step involving image analysis using the `image_qa` function.

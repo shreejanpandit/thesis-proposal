@@ -1,0 +1,15 @@
+[Step 7 | Literature_Expert]
+I have successfully accessed the book associated with the DOI 10.1353/book.24372. Now, I will navigate to Chapter 2 to identify the author who influenced the neurologist’s belief in “endopsychic myths.” 
+
+Let me extract the relevant information from Chapter 2.
+
+```python
+from functions import access_book_content
+
+# Access the content of the book with the specified DOI
+doi = "10.1353/book.24372"
+chapter_content = access_book_content(doi, chapter=2)
+
+# Output the content of Chapter 2 for analysis
+print(chapter_content)
+```

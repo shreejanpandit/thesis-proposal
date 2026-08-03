@@ -1,0 +1,19 @@
+To find the highest price for a high-rise apartment sold in Mission Bay, San Francisco in 2021, I need to load and analyze the relevant dataset. Assuming we have a CSV file with property sales data including location details and sale prices, let's proceed by loading that file into pandas and filtering the required information.
+
+First, I'll write Python code for Computer_terminal to execute to read the CSV file containing the San Francisco real estate transactions from 2021 and extract high-rise apartment sales in Mission Bay. The plan is to filter entries based on location ('Mission Bay') and property type ('high-rise'), then select only those with a sale date within 2021, finally returning the maximum value of the sale price for this filtered set.
+
+Let's do that now.
+```python
+# filename: real_estate_analysis.py
+import pandas as pd
+
+df = pd.read_csv('san_francisco_realestate_transactions_2021.csv')
+
+filtered_df = df[(df['location'] == 'Mission Bay') & 
+                 (df['property_type'] == 'high-rise') &
+                 (df['sale_date'].str.contains('-2021'))]
+
+highest_price = filtered_df['price'].max()
+
+print(highest_price)
+```

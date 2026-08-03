@@ -1,0 +1,32 @@
+First, I will formulate a plan to extract the required data from the USGS Nonindigenous Aquatic Species database. The steps will include:
+
+1. Accessing the database to retrieve data for nonindigenous crocodiles in Florida from 2000 to 2020.
+2. Importing the data into a pandas DataFrame for analysis.
+3. Filtering the dataset for the specified time frame and location.
+4. Counting the occurrences of nonindigenous crocodiles during this period.
+5. Verifying the counts to ensure accuracy.
+
+Next, I will write the Python code to perform these tasks. 
+
+```python
+# filename: crocodile_data_analysis.py
+import pandas as pd
+
+# Load the USGS Nonindigenous Aquatic Species dataset
+url = 'https://nas.er.usgs.gov/api/v1/NonindigenousAquaticSpecies'
+data = pd.read_csv(url)
+
+# Filter the dataset for nonindigenous crocodiles in Florida between 2000 and 2020
+filtered_data = data[(data['Common Name'] == 'Crocodile') & 
+                     (data['State'] == 'FL') & 
+                     (data['Year'] >= 2000) & 
+                     (data['Year'] <= 2020)]
+
+# Count the number of occurrences
+count_crocodiles = filtered_data.shape[0]
+
+# Output the result
+print(count_crocodiles)
+```
+
+Now, I will execute this code in the Computer_terminal.

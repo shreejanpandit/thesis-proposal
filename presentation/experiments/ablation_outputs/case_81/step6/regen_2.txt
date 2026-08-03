@@ -1,0 +1,11 @@
+The Eiffel Tower is approximately 1083 feet tall, including antennas. To convert this to yards and round it to the nearest yard:
+
+```python
+height_feet = 1083
+height_yards = round(height_feet / 3)
+height_yards
+```
+
+Computer_terminal will perform this calculation.
+Let's wait for the result.
+TERMINATE

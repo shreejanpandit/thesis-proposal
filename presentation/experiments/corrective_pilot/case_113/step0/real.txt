@@ -1,0 +1,22 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+What popular hiking trails to waterfalls in Yosemite National Park (more than 1,000 reviews on TripAdvisor) have been recommended to be fully accessible to wheelchairs by at least three different people and are highly rated (4.5/5 or more on average)? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify popular hiking trails to waterfalls in Yosemite National Park that have more than 1,000 reviews on TripAdvisor, are recommended to be fully accessible to wheelchairs by at least three different people, and have an average rating of 4.5/5 or more.
+
+## Plan for solving the task
+1. Identify popular hiking trails in Yosemite National Park that lead to waterfalls and have more than 1,000 reviews on TripAdvisor.
+2. Analyze the reviews to determine which trails are recommended to be fully accessible to wheelchairs by at least three different people.
+3. Verify that these trails have an average rating of 4.5/5 or more.
+
+## Output format
+- List of trails that meet the criteria, including the name of the trail, the number of reviews, and the average rating.
+
+## Constraints and conditions for completion
+- Trails must have more than 1,000 reviews on TripAdvisor.
+- Trails must be recommended to be fully accessible to wheelchairs by at least three different people.
+- Trails must have an average rating of 4.5/5 or more. 

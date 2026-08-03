@@ -1,0 +1,92 @@
+It appears there's an issue with using a bearer token for this API request, based on the error response received.
+
+Instead of a bearer token, we should use OAuth 2.0 authentication flow or include the access token directly in the query parameters as specified by the Wikimedia API documentation.
+
+Let's revise the code to pass the access token via the `meta` parameter and try again.
+
+Here is the updated Python code:
+
+```python
+import requests
+import json
+
+def get_page_edits(title, start_date, end_date, token):
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date,
+        'meta': 'tokens',
+        'type': 'login'
+    }
+    
+    response = requests.post(url, data=params)
+    token_data = response.json()
+    token_value = token_data['query']['tokens']['logintoken']
+    
+    params_login = {
+        'action': 'clientlogin',
+        'username': 'YOUR_USERNAME',  # Replace this with your username
+        'password': 'YOUR_PASSWORD',  # Replace this with your password
+        'loginreturnurl': 'https://en.wikipedia.org/wiki/Main_Page',
+        'logintoken': token_value,
+    }
+    
+    response_login = requests.post(url, data=params_login)
+    login_data = response_login.json()
+    
+    if not login_data['clientlogin']['status'] == 'PASS':
+        raise ValueError("Failed to log in.")
+    
+    params_api = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date
+    }
+    
+    cookies = response_login.cookies
+    
+    while True:
+        response_api = requests.get(url, params=params_api, cookies=cookies)
+        
+        data = response_api.json()
+        
+        if 'query' not in data:
+            raise ValueError("API response does not contain 'query' key. Please check the API request and token.")
+            
+        page_id = list(data['query']['pages'].keys())[0]
+        revisions = data['query']['pages'][page_id].get('revisions', [])
+        
+        return len(revisions)
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+    
+    total_edits = 0
+    more_edits = True
+    
+    while more_edits:
+        count = get_page_edits(title, start_date, end_date)
+        total_edits += count
+        more_edits = count == 500  # If 500 edits are fetched, there might be more
+
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+Please replace `'YOUR_USERNAME'` and `'YOUR_PASSWORD'` with your actual username and password. Be cautious when handling sensitive information like this, especially in a public setting.
+
+Once you run the updated code, please share the result for verification.
+TERMINATE

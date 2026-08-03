@@ -1,0 +1,14 @@
+Based on my search, Fubo's IPO took place in February 2020.
+
+Next, I will gather information about the joining years of the current members of Fubo's Management Team to determine who joined in 2020 as well.
+
+Query: "Fubo management team joining dates"
+
+```python
+from functions import perform_web_search
+
+query = "Fubo management team joining dates"
+results = perform_web_search(query, count=5)
+
+print(results)
+```

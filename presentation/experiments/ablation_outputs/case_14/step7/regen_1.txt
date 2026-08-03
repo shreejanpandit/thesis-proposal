@@ -1,0 +1,14 @@
+From the search results, it looks like there are several notable James Beard Award winners associated with New Mexican cuisine, such as Chef Fernando Olea of Sazón in Santa Fe and Mark Kiffin who runs The Burque Bakehouse. However, these searches haven't provided direct mentions of Frontier Restaurant by these chefs.
+
+Let's focus on a book that would likely include such recommendations—perhaps a guidebook or cookbook focused on New Mexican restaurants. One relevant title might be "New Mexico: A Food Lovers' Companion," which often includes comprehensive listings and reviews of notable eateries across the state. Let’s verify if this particular volume contains the needed information.
+
+To confirm, I will use `check_book_content` function to see if it has entries by James Beard Award winners for Frontier Restaurant specifically.
+
+```python
+from functions import check_book_content
+
+book_title = "New Mexico: A Food Lovers' Companion"
+result = check_book_content(book_title)
+
+result
+```

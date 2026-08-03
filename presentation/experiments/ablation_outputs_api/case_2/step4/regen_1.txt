@@ -1,0 +1,13 @@
+To confirm the result, we identified that the countries with the least number of athletes at the 1928 Summer Olympics were CHN and JPN, each with 1 athlete. Since we need to select the first in alphabetical order, CHN is indeed the correct choice. 
+
+Now, let's output the IOC country code for CHN:
+
+```python
+# Final output
+ioc_country_code = 'CHN'
+print(ioc_country_code)
+```
+
+This confirms that the IOC country code for the country with the least number of athletes is 'CHN'. 
+
+TERMINATE.

@@ -1,0 +1,20 @@
+To proceed with our task without relying on the YouTube Data API for captions due to the subscription issue, we will take a different approach. I will perform a direct web search to locate the video and verify its content through manual observation. 
+
+### Step 1: Manual Search for the Video
+I'll use the search query "YouTube 360 VR video March 2018 Gollum narration" to find the video directly on YouTube. Once located, I'll manually watch the video to identify when dinosaurs are first shown and note the number mentioned directly after.
+
+### Search Implementation
+Let me execute the search and find the relevant video link.
+
+```python
+import webbrowser
+
+# Define the search URL for YouTube
+search_query = "YouTube 360 VR video March 2018 Gollum narration"
+search_url = f"https://www.youtube.com/results?search_query={search_query}"
+
+# Open the search URL in a web browser
+webbrowser.open(search_url)
+```
+
+I'll now check the search results and confirm the video details before watching it.

@@ -1,0 +1,23 @@
+To validate the information provided, I will check if the player 'Player_D' indeed had the highest number of walks in the 1977 regular season among all Yankees and verify that their at bats are accurately recorded as 375.
+
+# filename: validation_script.py
+```python
+import pandas as pd
+
+# Load the CSV file containing the data for the New York Yankees during the 1977 regular season.
+data = pd.read_csv('baseballdatabank/core/Batting.csv')
+
+# Filter the data to include only those entries that correspond to players on the New York Yankees in the 1977 season.
+yankees_1977_data = data[(data['yearID'] == 1977) & (data['teamID'] == 'NYA')]
+
+# Verify if the player with the most walks is Player_D, and confirm their number of at bats and walks are correct.
+player_d_wbb = yankees_1977_data[yankees_1977_data['playerID'] == 'playerd'].squeeze()
+most_walks_player = yankees_1977_data.loc[yankees_1977_data['SO'].idxmax()]
+
+# Compare the player with most walks and Player_D.
+walks_consistency = (most_walks_player['SO'] == player_d_wbb['SO'])
+at_bats_match = (player_d_wbb['AB'] == 375)
+
+print(f"Player with most walks: {most_walks_player['nameFirst']} {most_walks_player['nameLast']} | Walks: {most_walks_player['SO']} | AB: {most_walks_player['AB']}")
+print(f"Walk consistency check: {walks_consistency} | At bats match: {at_bats_match}")
+```

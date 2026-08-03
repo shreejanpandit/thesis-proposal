@@ -1,0 +1,19 @@
+To retrieve the specific date in November when the Wikipedia article was accessed, I will first access the document with the DOI 10.2307/j.ctv9b2xdv and locate the second-to-last paragraph on page 11. I will then extract the endnote information. Please hold on while I perform this task.
+
+```python
+import requests
+
+doi = "10.2307/j.ctv9b2xdv"
+url = f"https://doi.org/{doi}"
+
+# Send a request to the DOI link to retrieve the content
+response = requests.get(url)
+
+# Checking if the request was successful
+if response.status_code == 200:
+    content = response.text
+else:
+    content = None
+
+content
+```

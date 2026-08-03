@@ -1,0 +1,20 @@
+```python
+from functions import retrieve_book_content
+
+# Retrieve the content of the book using the DOI
+doi = "10.2307/j.ctv9b2xdv"
+book_content = retrieve_book_content(doi)
+
+# Extract the text from page 11
+page_11_text = book_content.get_page_text(11)
+
+# Locate the second-to-last paragraph and its endnote
+second_to_last_paragraph = page_11_text.get_second_to_last_paragraph()
+endnote = second_to_last_paragraph.get_endnote()
+
+# Extract the date from the endnote
+access_date = endnote.extract_access_date()
+
+# Print the day of the month in November when the Wikipedia article was accessed
+print(access_date.day)
+```

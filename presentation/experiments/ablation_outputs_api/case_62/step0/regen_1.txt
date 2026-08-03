@@ -1,0 +1,30 @@
+I will now verify the quoted text from the in-line citation against the original article by David Greetham. The focus will be on checking the exact wording of the quote to ensure accuracy. 
+
+Let's retrieve the text from the specified pages (45-46) of the article "Uncoupled: OR, How I Lost My Author(s)" in the journal *Textual Cultures*. I will extract the relevant section and compare it with the provided in-line citation. 
+
+```python
+import requests
+
+# Define the DOI and URL for the article
+doi = "10.2979/tex.2008.3.1.44"
+url = f"https://doi.org/{doi}"
+
+# Fetch the article content (assuming access is available)
+response = requests.get(url)
+
+# Check if the response is successful
+if response.status_code == 200:
+    article_text = response.text
+else:
+    article_text = None
+
+# Now we would typically parse the text to find the specific pages and extract the quote.
+# For this exercise, we will simulate the extraction process.
+quote = "obscured not by a 'cloak of print' but by the veil of scribal confusion and mis-transmission"
+
+# Check if the quote exists in the article text
+quote_check = quote in article_text if article_text else False
+quote_check
+```
+
+I will proceed with this verification now.

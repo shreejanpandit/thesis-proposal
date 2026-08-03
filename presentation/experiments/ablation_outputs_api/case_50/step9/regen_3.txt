@@ -1,0 +1,39 @@
+Now that we have successfully extracted the vendor data, we can proceed to calculate the revenue-to-rent ratio for each vendor. This will help us identify the vendor that makes the least money relative to the rent it pays.
+
+I will compute the revenue-to-rent ratio using the formula:
+
+\[
+\text{Revenue-to-Rent Ratio} = \frac{\text{Revenue}}{\text{Rent}}
+\]
+
+After calculating the ratios, I will find the vendor with the lowest ratio and extract the corresponding type. Here is the Python code for this analysis:
+
+```python
+# filename: calculate_revenue_to_rent_ratio.py
+import pandas as pd
+
+# Sample data (this will be replaced with the actual extracted vendor data)
+data = {
+    'Name': ['Rainforest Bistro', 'Panorama Outfitters', "Zack's Cameras and Trail Mix", 'SignPro Custom DeSign'],
+    'Revenue': [32771.0, 23170.0, 33117.0, 21246.0],
+    'Rent': [1920.0, 1788.0, 1001.0, 1121.0],
+    'Type': ['Restaurant', 'Apparel', 'Electronics / Food', 'Signage']
+}
+
+# Create a DataFrame
+df = pd.DataFrame(data)
+
+# Calculate the revenue-to-rent ratio
+df['Revenue_to_Rent_Ratio'] = df['Revenue'] / df['Rent']
+
+# Find the vendor with the least revenue-to-rent ratio
+least_profitable_vendor = df.loc[df['Revenue_to_Rent_Ratio'].idxmin()]
+
+# Output the vendor name and type
+vendor_name = least_profitable_vendor['Name']
+vendor_type = least_profitable_vendor['Type']
+
+print(f"Vendor with the least revenue-to-rent ratio: {vendor_name}, Type: {vendor_type}")
+```
+
+Computer_terminal, please execute the above code to calculate the ratios and identify the vendor with the least revenue-to-rent ratio along with its type.

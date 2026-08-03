@@ -1,0 +1,31 @@
+```python
+# Step 1: Gather Information
+# Fetching the current pricing for daily tickets and annual passes at the Seattle Children's Museum
+
+# Define the cost of daily tickets
+adult_daily_ticket_price = 12  # Price per adult
+child_daily_ticket_price = 10    # Price per child (ages 3-12)
+infant_daily_ticket_price = 0    # Price for children under 3
+
+# Define the cost of annual passes
+adult_annual_pass_price = 80      # Price per adult
+child_annual_pass_price = 60       # Price per child (ages 3-12)
+infant_annual_pass_price = 0       # Price for children under 3
+
+# Define family composition
+num_adults = 2
+num_kids_age_5 = 1
+num_kids_age_2 = 1
+
+# Step 2: Calculate Total Cost for Daily Tickets for 4 visits
+total_daily_ticket_cost = (num_adults * adult_daily_ticket_price + 
+                            num_kids_age_5 * child_daily_ticket_price + 
+                            num_kids_age_2 * infant_daily_ticket_price) * 4
+
+# Step 3: Calculate Total Cost for Annual Passes
+total_annual_pass_cost = (num_adults * adult_annual_pass_price + 
+                           num_kids_age_5 * child_annual_pass_price + 
+                           num_kids_age_2 * infant_annual_pass_price)
+
+total_daily_ticket_cost, total_annual_pass_cost
+```

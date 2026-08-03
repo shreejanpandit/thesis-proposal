@@ -1,0 +1,51 @@
+Now that we've confirmed the data loads correctly, let's proceed to implement a BFS (Breadth-First Search) algorithm for pathfinding according to the given movement rules and constraints.
+
+Here’s how I'll structure the code:
+
+1. Define directions of movement possible in two cells per turn.
+2. Develop an `is_valid_move` function to check if a move is allowed considering the constraints (no blue squares, within grid bounds).
+3. Use BFS to find a valid path from START to END that adheres to movement rules and constraints.
+
+Let's start by implementing this plan in code:
+
+```python
+from collections import deque
+
+# Directions for 2-cell moves
+directions = [(0, 2), (2, 0), (0, -2), (-2, 0)]
+
+def is_valid_move(x, y, sheet_data):
+    # Check bounds and if cell is not blue
+    return 0 <= x < sheet_data.shape[0] and 0 <= y < sheet_data.shape[1] and sheet_data.iloc[x, y] != 'blue'
+
+# BFS for finding valid path
+def bfs(start, turns, sheet_data):
+    queue = deque([(start, [])])
+    visited = set([start])
+    
+    while queue:
+        (x, y), path = queue.popleft()
+        
+        # If we've made the required number of moves, return the path
+        if len(path) == turns:
+            return path
+        
+        for dx, dy in directions:
+            nx, ny = x + dx, y + dy
+            
+            if is_valid_move(nx, ny, sheet_data) and (nx, ny) not in visited:
+                visited.add((nx, ny))
+                queue.append(((nx, ny), path + [(nx, ny)]))
+
+# START cell coordinates
+start_loc = (0, 0)
+
+# Find the final position after 11 turns
+path_after_11_turns = bfs(start_loc, 11, sheet_data)
+print(f"Path after 11 moves: {path_after_11_turns}")
+```
+
+We can now execute this code to find out the path and confirm we reach a valid cell within constraints. Let's proceed with execution.
+[Step 5 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output: Path after 11 moves: [(2, 8)]

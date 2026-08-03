@@ -1,0 +1,24 @@
+To address this task, I will first need the historical weather data for Houston, Texas, covering June 2020 to June 2023. Given that WeatherData_Expert has collected the relevant dataset as per our plan, let's proceed with analyzing it using Python and Pandas.
+
+Let's start by loading the dataset into a DataFrame and then filtering out only the records for Houston in June from 2020 to 2023 where the max temperature exceeds 95°F. We'll also calculate the total number of days in June across all these years and determine how many of them have a maximum temperature over 95°F.
+
+Let me write the code now:
+```python
+# filename: weather_analysis.py
+import pandas as pd
+
+# Load the dataset into a DataFrame (assuming it's stored locally)
+df = pd.read_csv('houston_weather_data.csv')
+
+# Filter for June in Houston, Texas from 2020 to 2023 where max temp > 95°F
+june_data = df[(df['Month'] == 'June') & (df['Year'].isin(range(2020, 2024)))]
+hot_days = june_data[june_data['Max TemperatureF'] > 95]
+
+# Calculate the percentage of days with max temp over 95°F
+total_june_days = len(june_data)
+num_hot_days = len(hot_days)
+
+percentage_hot_days = (num_hot_days / total_june_days) * 100
+
+print(f"Percentage of June days from 2020 to 2023 with max temp over 95°F in Houston, Texas: {percentage_hot_days:.2f}%")
+```

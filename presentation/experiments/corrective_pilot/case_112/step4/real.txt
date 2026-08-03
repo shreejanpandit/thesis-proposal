@@ -1,0 +1,42 @@
+It appears that the CSV file `chicago_weather_data.csv` does not exist in the specified location. To proceed, we need to either:
+1. Obtain the actual historical weather data for Chicago from 2014 to 2023 for New Year's Eve, or
+2. Use an alternative data source or API that provides historical weather data.
+
+Let's proceed with the second option and try to fetch the data from an API. I'll provide corrected code for fetching the data from an API endpoint, assuming we have a valid API key and endpoint. If any member has an alternative way to obtain the data, please share.
+
+Please replace `API_ENDPOINT` and `YOUR_API_KEY` with actual values if you have them:
+
+```python
+# filename: fetch_weather_data_api.py
+import requests
+import pandas as pd
+
+API_KEY = 'YOUR_API_KEY'
+LOCATION = 'Chicago,IL'
+START_YEAR = 2014
+END_YEAR = 2023
+API_ENDPOINT = 'http://example.com/api/weather'  # Replace with actual API endpoint
+
+data = []
+for year in range(START_YEAR, END_YEAR + 1):
+    date = f'{year}-12-31'
+    response = requests.get(f'{API_ENDPOINT}?date={date}&location={LOCATION}&key={API_KEY}')
+    if response.status_code == 200:
+        weather_data = response.json()
+        snowfall = weather_data.get('snowfall', 0)
+        data.append({'Date': date, 'Snowfall': snowfall})
+    else:
+        print(f"Failed to retrieve data for {date}. Status Code: {response.status_code}")
+
+# Create a DataFrame
+weather_df = pd.DataFrame(data)
+
+# Calculate probability of snowfall
+snowfall_occurrences = weather_df[weather_df['Snowfall'] > 0].shape[0]
+total_years = weather_df.shape[0]
+probability = (snowfall_occurrences / total_years) * 100
+
+print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+```
+
+Note: The placeholders need to be replaced with actual values before running the script. If anyone has valid API credentials and endpoint, please share them, or else provide a way to access the relevant historical weather data.

@@ -1,0 +1,17 @@
+To facilitate our validation process effectively, I will outline a plan for calculating the population difference between Seattle and Colville. Once you have retrieved the population figures from data.census.gov, please provide them here.
+
+### Calculation Plan:
+1. **Obtain Population Figures**: Make sure you have the population counts for both Seattle and Colville from the 2020 census.
+2. **Compute the Difference**: Use the following formula to calculate the population difference:
+   \[
+   \text{Population Difference} = \text{Population of Seattle} - \text{Population of Colville}
+   \]
+
+### Example Calculation:
+If Seattle has a population of X and Colville has a population of Y, the difference will be:
+```python
+population_difference = X - Y
+print(population_difference)
+```
+
+Once you provide the population figures, I will ensure the calculations are accurate. Please proceed to retrieve the data and share the figures with me.

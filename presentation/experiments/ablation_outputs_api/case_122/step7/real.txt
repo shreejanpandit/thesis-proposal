@@ -1,0 +1,32 @@
+Here are the addresses of the identified bars based on the web search results:
+- **Grace and Proper**: 941 S 8th St, Philadelphia, PA 19147
+- **2nd Street Brew House**: 1700 S 2nd St, Philadelphia, PA 19148
+- **O'Jung's Tavern Bar**: 1625 S 2nd St, Philadelphia, PA 19148
+- **Garage Passyunk**: 1231 E Passyunk Ave, Philadelphia, PA 19147
+
+Now, let's calculate the distances from Mummers Museum (1100 S 2nd Street, Philadelphia, PA 19147) to each of these bars.
+
+```python
+from geopy.distance import geodesic
+
+def calculate_distance(address1, address2):
+    locations = {
+        "Mummers Museum": (39.9358, -75.1452),  # Coordinates for Mummers Museum
+        "Grace and Proper": (39.9368, -75.1571),  # Coordinates for 941 S 8th St
+        "2nd Street Brew House": (39.9284, -75.1508),  # Coordinates for 1700 S 2nd St
+        "O'Jung's Tavern Bar": (39.9299, -75.1504),  # Coordinates for 1625 S 2nd St
+        "Garage Passyunk": (39.9332, -75.1596)  # Coordinates for 1231 E Passyunk Ave
+    }
+
+    return geodesic(locations[address1], locations[address2]).meters
+
+distances = {}
+bars = ["Grace and Proper", "2nd Street Brew House", "O'Jung's Tavern Bar", "Garage Passyunk"]
+for bar in bars:
+    distance = calculate_distance("Mummers Museum", bar)
+    distances[bar] = distance
+
+print(distances)
+```
+
+Let's run this code to calculate the distances.

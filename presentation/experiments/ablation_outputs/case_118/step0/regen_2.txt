@@ -1,0 +1,29 @@
+To calculate how likely you are to encounter a day in June with a maximum temperature over 95°F in Houston, Texas for the years 2020-2023, I will gather historical weather data and run statistical analysis.
+
+I'll use an API like the National Oceanic and Atmospheric Administration (NOAA) or Weather Underground to obtain daily high temperatures for each June from 2020 through 2023. Then, I can determine how many days exceeded 95°F and divide this by the total number of days in those Junes to get a percentage likelihood.
+
+Let me retrieve the data and perform the analysis now.
+```python
+import requests
+
+# API endpoint for historical weather data from NOAA
+url = "https://www.ncdc.noaa.gov/cdo-web/api/v2/data"
+
+token = "<NOAA_API_TOKEN>"  # Replace with actual token, used here just as placeholder
+
+headers = {
+    'Token': token,
+}
+
+params = {
+    'datasetid': 'GHCND',       # Global Historical Climatology Network Daily
+    'station': 'GHCND:USW00012960',  # Houston Intercontinental Airport station ID
+    'startdate': '2020-06-01',
+    'enddate': '2023-06-30',
+    'datatypeid': ['TMAX'],
+    'units': 'US'
+}
+
+response = requests.get(url, headers=headers, params=params)
+data = response.json()
+```

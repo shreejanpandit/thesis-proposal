@@ -1,0 +1,22 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to perform web search using Bing API
+def perform_web_search(query):
+    headers = {"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"}  # Replace with your Bing API Key
+    params = {"q": query, "textDecorations": True, "textFormat": "HTML"}
+    response = requests.get("https://api.bing.microsoft.com/v7.0/search", headers=headers, params=params)
+    response.raise_for_status()
+    return response.json()
+
+# Query to search for the portrait with accession number 29.100.5
+query = "Metropolitan Museum of Art portrait accession number 29.100.5"
+search_results = perform_web_search(query)
+
+# Extracting relevant information from search results
+portrait_info = search_results['webPages']['value'][0]['snippet']
+print(portrait_info)
+```
+
+Please ensure to replace "YOUR_BING_API_KEY" with a valid Bing API key before executing the code. Once we retrieve the details about the portrait, we can proceed to the next steps regarding its subject and the associated consecrators.

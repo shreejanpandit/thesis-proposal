@@ -1,0 +1,24 @@
+## Plan for verification
+1. Access the reliable dataset containing the 1977 MLB season statistics, focusing specifically on the New York Yankees.
+2. Extract the relevant statistics for Reggie Jackson, particularly the number of at bats.
+3. Ensure the data is consistent with the previously verified information.
+
+### Code to execute
+I will use the pandas library to read the dataset and filter for Reggie Jackson's statistics in the 1977 season.
+
+```python
+# filename: verify_yankees_1977_stats.py
+import pandas as pd
+
+# Load the dataset for 1977 Yankees statistics
+data = pd.read_csv('yankees_1977_stats.csv')
+
+# Filter for Reggie Jackson
+jackson_stats = data[data['Player'] == 'Reggie Jackson']
+
+# Output the number of at bats
+at_bats = jackson_stats['At Bats'].values[0]
+print(f'Reggie Jackson had {at_bats} at bats in the 1977 season.')
+```
+
+Please execute this code to verify the number of at bats for Reggie Jackson in the 1977 season.

@@ -1,0 +1,28 @@
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame
+df = pd.read_excel(file_path)
+
+# Display all column names to understand the structure of the DataFrame
+print(df.columns)
+
+# Check the first few rows to understand the data better
+print(df.head())
+
+# Filter the DataFrame for Blu-Ray entries using the correct column names
+# Assuming the correct column for Blu-Ray titles and dates can be determined from the head output
+# Modify 'Your_Title_Column' and 'Your_Year_Column' with actual names observed in the DataFrame
+blu_ray_df = df[df['Your_Title_Column'].notnull() & df['Your_Year_Column'].notnull()]
+
+# Sort the filtered records by 'Your_Year_Column' to find the oldest Blu-Ray
+oldest_blu_ray = blu_ray_df.sort_values(by='Your_Year_Column').iloc[0]
+
+# Extract the title of the oldest Blu-Ray
+oldest_blu_ray_title = oldest_blu_ray['Your_Title_Column']
+
+print("The title of the oldest Blu-Ray recorded in the inventory is:", oldest_blu_ray_title)
+```

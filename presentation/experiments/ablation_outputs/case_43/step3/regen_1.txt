@@ -1,0 +1,24 @@
+Since we have sample data created, let's proceed with analyzing it. First, I'll load and inspect both CSV files (`passenger_data_may_27_2019.csv` and `train_schedule.csv`) to identify the train that carried the most passengers on May 27, 2019, and find its scheduled arrival time in Pompano Beach.
+
+```python
+# filename: analyze_sample_csv.py
+import pandas as pd
+
+# Load passenger data
+df_passenger_data = pd.read_csv('passenger_data_may_27_2019.csv')
+
+# Filter train schedule for May 27, 2019 and Pompano Beach
+df_train_schedule = pd.read_csv('train_schedule.csv')
+filtered_schedule = df_train_schedule[df_train_schedule['arrival_date'] == '2019-05-27']
+
+# Merge passenger data with filtered train schedule based on train_id to get the number of passengers per train in Pompano Beach on May 27, 2019
+merged_data = pd.merge(filtered_schedule, df_passenger_data, on='train_id')
+
+# Identify the train ID with the maximum number of passengers and its scheduled arrival time
+max_passengers_train = merged_data.loc[merged_data['passengers'].idxmax()]
+scheduled_arrival_time = max_passengers_train['scheduled_arrival_time']
+
+# Output the train id carrying most passengers and the corresponding schedule
+print(f"Train ID with most passengers: {max_passengers_train['train_id']}")
+print(f"Scheduled arrival time for this train in Pompano Beach on May 27, 2019: {scheduled_arrival_time}")
+```

@@ -1,0 +1,12 @@
+I will visit the provided links to gather the joining years of the current members of Fubo's Management Team.
+
+Let's start with the first link: https://ir.fubo.tv/governance/management-team/default.aspx
+
+I will perform a web search to find the relevant joining years.
+
+```python
+query = "Fubo management team joining years site:ir.fubo.tv"
+results = perform_web_search(query, count=1)
+
+print(results)
+```

@@ -1,0 +1,3 @@
+To retrieve this data, we would need to use the Wikimedia API or access the database directly since there isn't a public page listing all edits for each article history. Let's proceed with querying the API.
+
+Computer_terminal, can you run a script to fetch the edit count from Wikipedia's API for the "Antidisestablishmentarianism" page up until June 2023? Please make sure to handle any rate limits appropriately and provide an estimated time of completion if it takes more than a few seconds.

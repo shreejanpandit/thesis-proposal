@@ -1,0 +1,20 @@
+# Step 2: Organize the extracted data for analysis.
+Since the OCR extraction has failed, I'll attempt a different approach to read the document and extract the relevant information. I will use a library that can directly read `.docx` files instead of relying on OCR.
+
+Let’s read the document using the `python-docx` library to extract the necessary employee data.
+
+```python
+from docx import Document
+
+# Load the document
+doc_path = "../2023/validation/cffe0e32-c9a6-4c52-9877-78ceb4aaa9fb.docx"
+doc = Document(doc_path)
+
+# Extract employee data
+employee_data = []
+for para in doc.paragraphs:
+    employee_data.append(para.text)
+
+# Print the extracted employee data
+print(employee_data)
+```

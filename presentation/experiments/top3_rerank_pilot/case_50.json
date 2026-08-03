@@ -1,0 +1,27 @@
+{
+  "case": 50,
+  "gt_step": 3,
+  "gt_agent": "DataAnalysis_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "DataAnalysis_Expert",
+      "deviation": 4.575279029424672
+    },
+    {
+      "step": 2,
+      "agent": "Financial_Expert",
+      "deviation": 3.972850466925159
+    },
+    {
+      "step": 3,
+      "agent": "DataAnalysis_Expert",
+      "deviation": 3.647900568572312
+    }
+  ],
+  "judge_raw": "{\"step\": 0, \"agent\": \"DataAnalysis_Expert\"}",
+  "pred": {
+    "step": 0,
+    "agent": "DataAnalysis_Expert"
+  }
+}

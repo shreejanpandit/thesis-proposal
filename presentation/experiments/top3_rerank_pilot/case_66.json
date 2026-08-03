@@ -1,0 +1,27 @@
+{
+  "case": 66,
+  "gt_step": 1,
+  "gt_agent": "BiblicalScholar_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "BiblicalScholar_Expert",
+      "deviation": 4.007850535118957
+    },
+    {
+      "step": 2,
+      "agent": "MiddleEasternHistory_Expert",
+      "deviation": 2.794881034802143
+    },
+    {
+      "step": 1,
+      "agent": "BiblicalScholar_Expert",
+      "deviation": 2.677287468799308
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"BiblicalScholar_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "BiblicalScholar_Expert"
+  }
+}

@@ -1,0 +1,21 @@
+## Plan for Next Steps
+1. Confirm the exact URL for the USGS Nonindigenous Aquatic Species database to ensure the correct dataset is downloaded.
+2. Download the dataset using the confirmed URL and save it in the working directory.
+3. Once the dataset is successfully downloaded, proceed to extract the relevant data for nonindigenous crocodiles found in Florida from 2000 to 2020.
+
+# Suggested Code for Downloading the Dataset
+```python
+import pandas as pd
+
+# Confirm the URL for the USGS Nonindigenous Aquatic Species database
+url = "https://nas.er.usgs.gov/downloads/NAS_OneStop.zip"  # Replace with the correct URL if necessary
+
+# Download and extract the dataset
+df = pd.read_csv(url)
+
+# Save the downloaded dataset locally for further processing
+df.to_csv('nonindigenous_aquatic_species.csv', index=False)
+print("Dataset downloaded and saved as nonindigenous_aquatic_species.csv")
+```
+
+Please execute the above code to download the dataset, and then we can proceed to analyze the data for nonindigenous crocodiles in Florida from 2000 to 2020.

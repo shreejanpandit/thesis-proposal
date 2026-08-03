@@ -1,0 +1,32 @@
+To analyze the data regarding nonindigenous crocodiles in Florida from 2000 to 2020, I will first access the USGS Nonindigenous Aquatic Species database. I will retrieve the relevant dataset, filter it to include only the years of interest, and specifically focus on the nonindigenous crocodile species. 
+
+Here is the plan:
+1. Import necessary libraries (pandas).
+2. Load the dataset from the USGS Nonindigenous Aquatic Species database.
+3. Filter the dataset for records from the years 2000 to 2020.
+4. Count the occurrences of nonindigenous crocodile species in that timeframe.
+5. Output the result.
+
+Now, I will provide the code to execute this plan.
+
+```python
+# filename: crocodile_data_analysis.py
+import pandas as pd
+
+# Load the dataset
+url = "https://nas.er.usgs.gov/api/v1/NASDatabase.csv"  # Placeholder for the actual URL of the USGS dataset
+data = pd.read_csv(url)
+
+# Filter data for nonindigenous crocodiles and years 2000 to 2020
+filtered_data = data[(data['Species'].str.contains("Crocodile", case=False)) & 
+                     (data['Year'] >= 2000) & 
+                     (data['Year'] <= 2020)]
+
+# Count occurrences
+crocodile_count = filtered_data.shape[0]
+
+# Print the result
+print(crocodile_count)
+``` 
+
+Please execute this code to retrieve the desired count of nonindigenous crocodiles found in Florida between 2000 and 2020.

@@ -1,0 +1,27 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to fetch USGS Nonindigenous Aquatic Species data for Amphiprion ocellaris
+def fetch_nonindigenous_data():
+    url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Find relevant section for nonnative occurrences
+    occurrences_section = soup.find('table', {'class': 'occurrenceTable'})
+    
+    zip_codes = []
+    if occurrences_section:
+        for row in occurrences_section.find_all('tr')[1:]:  # Skip header row
+            cells = row.find_all('td')
+            if cells:
+                zip_code = cells[1].get_text(strip=True)  # Assuming zip code is in the second column
+                zip_codes.append(zip_code)
+    
+    return zip_codes
+
+# Execute the function and print the result
+nonnative_zip_codes = fetch_nonindigenous_data()
+print(", ".join(nonnative_zip_codes))
+```

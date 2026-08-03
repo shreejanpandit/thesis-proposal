@@ -1,0 +1,30 @@
+To determine how many papers would be incorrect in their claims of statistical significance, we need to calculate the proportion of papers that would have a p-value greater than 0.05, assuming a normal distribution of p-values. Given that the average p-value is 0.04, we can use the cumulative distribution function (CDF) of the normal distribution to find the proportion of papers that are incorrectly claiming statistical significance.
+
+Let's assume there were 1000 articles published in 2020 by Nature. We will calculate the number of papers with a p-value greater than 0.05 and round up to the nearest integer. 
+
+Here’s the plan:
+1. Calculate the proportion of p-values greater than 0.05.
+2. Multiply this proportion by the total number of papers (1000) to get the number of incorrect claims.
+3. Round up to the nearest integer.
+
+I will use the `scipy.stats` library to perform the calculations. Here’s the code:
+
+```python
+# filename: calculate_incorrect_claims.py
+import numpy as np
+from scipy.stats import norm
+
+# Constants
+average_p_value = 0.04
+total_papers = 1000
+
+# Calculate the proportion of p-values greater than 0.05
+proportion_incorrect = 1 - norm.cdf(0.05, loc=average_p_value, scale=0.01)
+
+# Calculate the number of incorrect claims
+incorrect_claims = np.ceil(proportion_incorrect * total_papers)
+
+print(int(incorrect_claims))
+```
+
+Please execute this code to find the number of incorrect claims of statistical significance.

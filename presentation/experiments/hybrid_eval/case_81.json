@@ -1,0 +1,27 @@
+{
+  "case": 81,
+  "gt_step": 5,
+  "gt_agent": "DataVerification_Expert",
+  "candidates": [
+    {
+      "step": 1,
+      "agent": "Fashion_Vogue_Expert",
+      "deviation": 5.846612878727606
+    },
+    {
+      "step": 7,
+      "agent": "DataVerification_Expert",
+      "deviation": 4.174283433517672
+    },
+    {
+      "step": 0,
+      "agent": "Fashion_Vogue_Expert",
+      "deviation": 4.08169597288493
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Fashion_Vogue_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "Fashion_Vogue_Expert"
+  }
+}

@@ -1,0 +1,34 @@
+First, let's gather the necessary ticket pricing information for the Philadelphia Museum of Art. These can usually be found on the museum's website or by contacting the museum directly. 
+
+Assuming we have the following pricing information (this is just an example and must be verified with actual data):
+
+- Daily ticket price for an adult: $25
+- Daily ticket price for a student: $14
+- Annual pass price for an adult: $100
+- Annual pass price for a student: $50
+
+Now, let’s follow the steps outlined in the plan:
+
+1. Calculate the total cost for daily tickets:
+   - Total cost for 4 adults visiting 5 times: \(4 \text{ adults} \times 5 \text{ visits} \times 25 \text{ dollars} = 500 \text{ dollars}\)
+   - Total cost for 1 student visiting 5 times: \(1 \text{ student} \times 5 \text{ visits} \times 14 \text{ dollars} = 70 \text{ dollars}\)
+   - Total cost for daily tickets: \(500 + 70 = 570 \text{ dollars}\)
+
+2. Calculate the total cost for annual passes:
+   - Total cost for 4 adults with annual passes: \(4 \text{ adults} \times 100 \text{ dollars} = 400 \text{ dollars}\)
+   - Total cost for 1 student with an annual pass: \(1 \text{ student} \times 50 \text{ dollars} = 50 \text{ dollars}\)
+   - Total cost for annual passes: \(400 + 50 = 450 \text{ dollars}\)
+
+3. Determine the savings:
+   - Total savings: \(570 - 450 = 120 \text{ dollars}\)
+
+Therefore, the savings by getting annual passes for a group of 4 adults and 1 student, if they visit 5 times in a year, would be $120.
+
+### Output:
+- Daily ticket price for an adult: $25
+- Daily ticket price for a student: $14
+- Annual pass price for an adult: $100
+- Annual pass price for a student: $50
+- Total cost for daily tickets: $570
+- Total cost for annual passes: $450
+- Total savings: $120

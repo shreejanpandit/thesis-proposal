@@ -1,0 +1,23 @@
+Given that no direct or adjacent cell contains any color information, and all previous steps have been correctly followed without finding a color value at the final position after 11 turns nor its immediate surroundings, we must conclude there might be an assumption error regarding expected data presence within the grid's cells.
+
+Since we've already performed exhaustive checks for the given requirements of moving two spaces per turn starting from 'START' to exactly where the BFS path ends and additionally verified adjacent cells, it leaves us with considering potential additional constraints or a different interpretation required by this task setup.
+
+However, strictly based on executed logic and provided data:
+
+```python
+# No color information found.
+```
+
+This concludes that either there's no such data in provided dataset or an alternative approach outside our current scope is necessary to derive the requested hex code. Further clarification might be needed from problem statement regarding expected presence of colors beyond initial assumptions.
+
+Since task completion based on given instructions reached end without finding expected result, concluding here for now:
+
+```python
+print("No valid color found at or near the final position after 11 turns.")
+```
+
+Would suggest reaching out for additional context if above output does not match expectations.
+Given current data and logic correctness up till this point:
+```python
+# Final Output: No valid color found at or near the final position after 11 turns.
+```

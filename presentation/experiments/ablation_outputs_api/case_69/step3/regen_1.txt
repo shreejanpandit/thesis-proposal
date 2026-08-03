@@ -1,0 +1,8 @@
+To resolve the error in the previous attempt, I will use `yt-dlp` to download the video directly from the YouTube link. I will create a shell script that invokes `yt-dlp` for this task. Let's proceed with that.
+
+```sh
+# filename: download_video.sh
+yt-dlp "https://www.youtube.com/watch?v=1htKBjuUWec" -o "tealc_video.mp4"
+```
+
+Now, I will execute this script to download the video.

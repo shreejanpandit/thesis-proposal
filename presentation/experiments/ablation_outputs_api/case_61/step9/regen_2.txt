@@ -1,0 +1,20 @@
+## Plan for solving the task
+It seems that our attempt to locate the C++ code on the Rosetta Code page was unsuccessful. To address this, we will:
+1. Manually verify the structure of the HTML on the Rosetta Code page to identify the correct location of the C++ code.
+2. Adjust our script accordingly to ensure we are capturing the C++ code correctly.
+
+Let’s first take a moment to analyze the webpage structure to understand how the C++ code is organized. Meanwhile, I will prepare a Python script that allows us to inspect the raw HTML content for easier identification.
+
+Here’s a script that will print the relevant sections of the HTML for review:
+
+```python
+import requests
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+
+# Print a portion of the HTML content to inspect
+print(response.text[:2000])  # Print the first 2000 characters for analysis
+```
+
+Let's execute this script to inspect the HTML and identify the correct way to extract the C++ code.

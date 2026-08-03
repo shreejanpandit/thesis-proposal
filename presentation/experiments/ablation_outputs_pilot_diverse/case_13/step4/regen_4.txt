@@ -1,0 +1,15 @@
+Next, I will utilize the second source, the "#MetKids—Lunar New Year Festival 2015" link, to find relevant images or descriptions that might indicate which of the twelve zodiac animals have a visible hand. Since this source is designed for children and families, it may provide engaging and illustrative content that can be helpful.
+
+I will analyze the content of the webpage to look for images or descriptions that specifically show the animals and check for visibility of their hands. If the images are present, I will then count how many have a hand visible.
+
+```python
+from functions import fetch_web_content
+
+url = "https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015"
+web_content = fetch_web_content(url)
+
+# Analyze the content for relevant images or descriptions
+print(web_content)
+```
+
+Let's execute this to gather further insights into the exhibition and determine the number of zodiac animals with a visible hand.

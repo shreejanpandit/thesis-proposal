@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+The longest-lived vertebrate is named after an island.  According to Wikipedia as of January 1, 2021, what is the 2020 estimated population of that island, to the nearest thousand?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+MarineBiology_Expert is a seasoned professional with extensive knowledge and expertise in the field of marine biology. This expert specializes in the study of marine organisms, their behaviors, and their interactions with the environment.
+
+## Task and skill instructions
+- Your task is to confirm the longest-lived vertebrate and identify the island it is named after. You will need to provide accurate and detailed information regarding this specific species.
+- With your advanced skills in marine biology, you will leverage your thorough understanding of marine life cycles, aging processes, and ecological research to verify this information.
+- Your confirmation will be based on credible scientific data and research within the marine biology discipline, ensuring the information's precision and reliability.
+
+Conversation so far:
+
+The next speaker is MarineBiology_Expert.
+Write ONLY the next complete message from MarineBiology_Expert.

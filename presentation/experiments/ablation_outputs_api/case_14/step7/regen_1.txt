@@ -1,0 +1,14 @@
+I have gathered valuable information regarding James Beard Award winners and their connection to New Mexican cuisine. The search results highlighted several notable chefs, including Cheryl Jamison, known for "The Border Cookbook," which may contain references to New Mexican restaurants.
+
+Next, I will look specifically for books authored by these chefs that may include recommendations for the Frontier Restaurant or similar establishments. I will refine my search to focus on Cheryl Jamison and her works, as she has been recognized for her contributions to Southwestern cuisine.
+
+Let's perform a targeted search to find books by Cheryl Jamison that might mention the Frontier Restaurant or New Mexican dining recommendations.
+
+```python
+from functions import perform_web_search
+
+query = "Cheryl Jamison books New Mexican cuisine recommendations"
+results = perform_web_search(query)
+
+results
+```

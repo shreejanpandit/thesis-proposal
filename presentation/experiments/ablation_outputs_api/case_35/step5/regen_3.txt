@@ -1,0 +1,37 @@
+[Step 5 | WebServing_Expert]
+Address: https://en.wikipedia.org/w/index.php?title=Dragon&action=history
+Title: Dragon - Wikipedia Edit History
+Viewport position: Showing page 1 of 43.
+=======================
+I will now check the edit history of the Wikipedia page for "Dragon" specifically on the leap days before 2008, which are February 29, 2004, and February 29, 2000. I will look for any edits made on these dates that include the removal of a joke.
+
+1. **Leap Day 2000:** Access the edit history for any changes made on February 29, 2000.
+2. **Leap Day 2004:** Access the edit history for any changes made on February 29, 2004.
+
+I will extract relevant edits to confirm the removal of the joke and ensure it aligns with the previously mentioned phrase. 
+
+Now, I will retrieve the edit history for February 29, 2000. 
+
+# Command to retrieve edit history for February 29, 2000
+```python
+# Python code to fetch the edit history from Wikipedia API
+import requests
+
+url = "https://en.wikipedia.org/w/api.php"
+params = {
+    "action": "query",
+    "format": "json",
+    "titles": "Dragon",
+    "prop": "revisions",
+    "rvlimit": "max",
+    "rvprop": "timestamp|user|comment|content",
+    "rvstart": "2000-02-29T00:00:00Z",
+    "rvend": "2000-02-29T23:59:59Z"
+}
+
+response = requests.get(url, params=params)
+data = response.json()
+data
+```
+
+After retrieving the data, I will analyze the edits for any joke removal. Following this, I will repeat the process for February 29, 2004.

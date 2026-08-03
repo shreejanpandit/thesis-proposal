@@ -1,0 +1,15 @@
+To begin, I will look up the portrait associated with the accession number 29.100.5 in the Metropolitan Museum of Art's collection. This will allow me to identify the subject of the portrait and gather necessary details regarding their consecrators and co-consecrators. 
+
+I'll proceed with the search now. 
+
+```python
+# Code to retrieve information about the portrait with accession number 29.100.5
+import requests
+
+accession_number = "29.100.5"
+url = f"https://www.metmuseum.org/art/collection/search/{accession_number}"
+
+response = requests.get(url)
+portrait_info = response.json()
+portrait_info
+```

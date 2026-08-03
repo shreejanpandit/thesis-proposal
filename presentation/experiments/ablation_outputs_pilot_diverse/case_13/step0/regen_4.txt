@@ -1,0 +1,16 @@
+I will conduct a search for detailed documentation or exhibition catalogs related to the 2015 Metropolitan Museum of Art exhibition focused on the Chinese zodiac, specifically looking for information regarding the visibility of hands among the twelve zodiac animals depicted. This should provide the necessary insights into the artworks presented. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def search_exhibition_catalog():
+    url = "https://www.metmuseum.org/exhibitions/listing/2015/chinese-zodiac"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Look for details related to the zodiac animals in the exhibition
+    return soup.find_all('div', class_='exhibition-details')
+
+catalog_data = search_exhibition_catalog()
+catalog_data
+```

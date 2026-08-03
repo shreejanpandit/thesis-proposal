@@ -1,0 +1,9 @@
+[Step 5 | Research_Expert]
+I will perform a web search to find the joining years of Fubo's current Management Team members.
+
+```python
+query = "FuboTV management team members and their joining years"
+results = perform_web_search(query, count=1)
+
+print(results)
+```

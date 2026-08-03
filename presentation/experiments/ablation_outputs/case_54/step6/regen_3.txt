@@ -1,0 +1,23 @@
+To ensure the accuracy of the provided information, I will cross-reference the details with the official NIH Clinical Trials database entry for NCT03480528.
+
+# filename: validation_script.py
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def validate_enrollment_count(nct_number):
+    url = f"https://clinicaltrials.gov/ct2/show/{nct_number}"
+    response = requests.get(url)
+    
+    if not response.ok:
+        raise Exception(f"Error accessing the page: {response.status_code}")
+
+    soup = BeautifulSoup(response.text, 'html.parser')
+    actual_enrollment_tag = soup.find("span", {"class": "actual-enrollment-value"})
+    
+    if actual_enrollment_tag is None or actual_enrollment_tag.get_text() != "100":
+        raise ValueError(f"Enrollment count does not match. Expected 100, found {actual_enrollment_tag.get_text()}")
+
+validate_enrollment_count("NCT03480528")
+print("Validation Successful: The enrollment count of the clinical trial matches the official NIH record.")
+```

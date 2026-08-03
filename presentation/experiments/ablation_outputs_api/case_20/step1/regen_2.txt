@@ -1,0 +1,8 @@
+[Step 1 | WebServing_Expert]
+I will now proceed to obtain a valid Wikimedia API token to facilitate the API calls for fetching the edit history of the Wikipedia page on Antidisestablishmentarianism. Once I have the token, I will re-execute the API call to gather the necessary data.
+
+## Next Steps
+1. Obtain a valid Wikimedia API token from the Wikimedia developer portal.
+2. Once I have the token, I will update the `token` variable in the code and re-run the `main()` function to fetch the edit history.
+
+I will provide an update after acquiring the token.

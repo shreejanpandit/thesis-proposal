@@ -1,0 +1,18 @@
+To establish the timeline for the percentage of women in computer science decreasing from 37% to 24%, I will now analyze the information gathered from Girls Who Code. The data indicates that this decline occurred from 1995 to a more recent year, which I will confirm. 
+
+Given that 1995 is our starting point with 37% representation, I need to identify the year when the percentage reached 24%. The search results suggest that the decline to 24% is noted as a current statistic, but I need to verify the exact year it was recorded. 
+
+I will conduct a focused search to find the specific year when the percentage of women in computer science was reported as 24%. 
+
+Let's proceed with a new query:
+```
+"year women in computer science reached 24% Girls Who Code"
+```
+
+I'll execute this search to find the relevant information. 
+
+```python
+query = "year women in computer science reached 24% Girls Who Code"
+search_results = perform_web_search(query)
+print(search_results)
+```

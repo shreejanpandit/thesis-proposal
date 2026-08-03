@@ -1,0 +1,20 @@
+Based on ArtHistory_Expert's inspection of the sources, we have not found specific images or descriptions that directly answer our question about which animals in the exhibition have visible hands. To proceed accurately, let's use the `image_qa` function to analyze any available visual content.
+
+I propose using the `image_qa` function on the source ["#MetKids—Lunar New Year Festival 2015"](https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015) as it may contain relevant images.
+
+```python
+from functions import image_qa
+
+url = "https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015"
+# Load the page content and identify any images that represent zodiac animals.
+page_content = fetch_page(url)  # Hypothetical function to load webpage
+images = extract_images(page_content, ['goat', 'zodiac'])  # Extract relevant images
+
+for img_url in images:
+    result = image_qa(img_url)
+    print(f"Analyzing {img_url}")
+    if "hand" in result['description']:
+        print(f"{result['image']}: Animal with visible hand - {'yes' if 'hand' in result['description'] else 'no'}")
+```
+
+Let's execute this code to analyze the images and identify which animals have a hand visible.

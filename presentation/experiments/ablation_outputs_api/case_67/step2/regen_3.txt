@@ -1,0 +1,31 @@
+The maximum length of #9, which refers to the Pacific Bluefin Tuna, has been confirmed as 3 meters according to the Monterey Bay Aquarium website. 
+
+To ensure the accuracy of this result, I will verify the information from the Monterey Bay Aquarium. I will perform a check by writing a script to retrieve the relevant data directly from the website. 
+
+Here’s the plan:
+1. Access the Monterey Bay Aquarium website.
+2. Search for the Pacific Bluefin Tuna information.
+3. Extract the maximum length data.
+
+I'll proceed with the following Python code to confirm the length of the Pacific Bluefin Tuna.
+
+```python
+# filename: verify_max_length.py
+import requests
+from bs4 import BeautifulSoup
+
+# Function to verify the maximum length of Pacific Bluefin Tuna
+def verify_max_length():
+    url = "https://www.montereybayaquarium.org/animals/animal-guide/pacific-bluefin-tuna"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+
+    # Extracting the relevant information about maximum length
+    max_length = soup.find(text="Maximum length:").find_next().text
+    return max_length
+
+max_length = verify_max_length()
+print(max_length)
+```
+
+I will run this code to ensure the information is accurate and up-to-date.

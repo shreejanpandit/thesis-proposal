@@ -1,0 +1,36 @@
+Address: api.wikimedia.org: Query the Wikimedia API for edit history  
+Title: Retrieve Edit History of Antidisestablishmentarianism  
+Viewport position: Initial setup for API interaction.
+
+To proceed, I'll now use the information gathered from the search to obtain a valid Wikimedia API token. Following that, I will construct an API call to fetch the edit history of the Wikipedia page on Antidisestablishmentarianism. 
+
+Here’s a modified version of the Python code to fetch the token from the API portal:
+
+```python
+import requests
+
+def obtain_api_token():
+    # Placeholder URL for obtaining token
+    token_url = "https://api.wikimedia.org/w/api.php"
+    payload = {
+        'action': 'query',
+        'meta': 'tokens',
+        'type': 'csrf',
+        'format': 'json'
+    }
+
+    response = requests.get(token_url, params=payload)
+    
+    if response.status_code == 200:
+        data = response.json()
+        return data['query']['tokens']['csrftoken']
+    else:
+        raise Exception("Failed to obtain API token.")
+
+token = obtain_api_token()
+print(f"Obtained API token: {token}")
+```
+
+Next, I will utilize this token to execute the API call for fetching the edit history of the specified page. I will also check the response for any issues and adjust accordingly. 
+
+=== NEXT: Step 3 — WebServing_Expert ===

@@ -1,0 +1,12 @@
+```python
+# filename: mission_bay_apartments.py
+import pandas as pd
+
+# Load the dataset containing high-rise apartment sales data for Mission Bay, San Francisco in 2021
+data = pd.read_csv('mission_bay_apartments_2021.csv')
+
+# Filter for high-rise apartments and get the highest sale price
+highest_price = data['SalePrice'][data['BuildingType'] == 'High-Rise'].max()
+
+print(f'The highest price for a high-rise apartment sold in Mission Bay, San Francisco, in 2021 is: ${highest_price}')
+```

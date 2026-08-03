@@ -1,0 +1,16 @@
+To further investigate the percentage change in women computer scientists, I will perform a search specifically focused on the timeline trends reported by Girls Who Code to ascertain the full context around the percentage changes. This will help verify if there were any significant events or data releases that may have influenced the percentage changes over the years.
+
+I'll use the following search query:
+```
+"Girls Who Code timeline percentage of women in computer science"
+```
+
+Now, I will execute the `perform_web_search` function with this query to gather relevant timeline information.
+
+```python
+from functions import perform_web_search
+
+query = "Girls Who Code timeline percentage of women in computer science"
+search_results = perform_web_search(query)
+print(search_results)
+```

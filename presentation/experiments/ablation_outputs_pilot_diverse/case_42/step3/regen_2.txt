@@ -1,0 +1,15 @@
+# filename: census_data_analysis.py
+```python
+# Step 1: Store the census data
+men_completed_tertiary = 685000  # Number of men who completed tertiary education
+women_completed_tertiary = 755000  # Number of women who completed tertiary education
+
+# Step 2: Calculate the difference
+difference = abs(women_completed_tertiary - men_completed_tertiary)
+
+# Step 3: Convert the difference into thousands
+difference_in_thousands = difference / 1000
+
+# Step 4: Return the difference in thousands of women
+print(difference_in_thousands)
+```

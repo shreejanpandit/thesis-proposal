@@ -1,0 +1,15 @@
+Let's proceed with the analysis of the second source: ["#MetKids—Lunar New Year Festival 2015"](https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015). This source may provide insights into how the animals were represented during the exhibition and could include images or descriptions relevant to our task.
+
+I will extract any available images or descriptions of the zodiac animals from this source to identify which of the twelve animals have a hand visible. If I find sufficient information, I'll note which animals display a hand. If not, I will consider employing the `image_qa` function to analyze any images for more accurate results.
+
+Let me check this source for relevant details. 
+
+```python
+from functions import extract_info_from_url
+
+url = "https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015"
+content = extract_info_from_url(url)
+
+# Display the content to identify relevant descriptions or images
+print(content)
+```

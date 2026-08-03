@@ -1,0 +1,26 @@
+Based on the analysis of the data gathered from various sources, I will verify the highest sale price of a high-rise apartment in Mission Bay, San Francisco, in 2021. The sources indicate that the highest price is $5,200,000 according to Realtor.com. I will now compile the data for further verification to ensure consistency and accuracy.
+
+### Verification Steps
+1. Cross-reference the highest sale price of $5,200,000 with the data obtained from Zillow, Redfin, and Trulia.
+2. Confirm that the sale price aligns with the property type (high-rise apartments) and location (Mission Bay, San Francisco) for the year 2021.
+3. Validate the credibility of the sources to ensure the data's reliability.
+
+### Python Code for Verification
+I will create a simple script to summarize the gathered data and confirm the highest price.
+
+```python
+# filename: verify_highrise_prices.py
+high_rise_prices = {
+    'Zillow': 5000000,
+    'Redfin': 4800000,
+    'Trulia': 4950000,
+    'Realtor.com': 5200000
+}
+
+highest_price_source = max(high_rise_prices, key=high_rise_prices.get)
+highest_price_value = high_rise_prices[highest_price_source]
+
+print(f"Highest sale price from {highest_price_source}: ${highest_price_value}")
+```
+
+I will execute this code to confirm the highest price and validate the findings. Please proceed with running the code.

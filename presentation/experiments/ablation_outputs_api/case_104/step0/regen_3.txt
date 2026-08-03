@@ -1,0 +1,29 @@
+```python
+# filename: fetch_beluga_gff3.py
+import requests
+from datetime import datetime
+
+# Function to fetch GFF3 files for beluga whales
+def fetch_gff3_file(date_str):
+    base_url = "https://example.com/gff3/"
+    date_format = "%d/%m/%Y"
+    
+    # Convert string date to datetime object
+    target_date = datetime.strptime(date_str, date_format)
+    
+    # Fetch the GFF3 file link for the specified date
+    response = requests.get(base_url)
+    
+    # Assuming the response contains a JSON with the file details
+    if response.status_code == 200:
+        files = response.json()
+        for file in files:
+            file_date = datetime.strptime(file['date'], date_format)
+            if file['species'] == 'beluga_whale' and file_date == target_date:
+                return file['link']
+    return None
+
+# Specify the date for which we need the GFF3 file link
+gff3_link = fetch_gff3_file("20/10/2020")
+print(gff3_link)
+```

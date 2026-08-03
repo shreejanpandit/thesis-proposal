@@ -1,0 +1,36 @@
+To find the smallest house with at least 2 beds and 2 baths sold in Prince Edward Island between June 1, 2022, and May 15, 2024, I will first create a plan:
+
+1. **Load the dataset**: I will load the dataset from Zillow that contains the house sales information.
+2. **Filter the data**: I will filter the dataset for properties located in Prince Edward Island, sold between the specified dates, and having at least 2 bedrooms and 2 bathrooms.
+3. **Identify the smallest house**: From the filtered dataset, I will find the property with the smallest square footage.
+4. **Verify the result**: I will double-check the resulting property to ensure it meets all criteria.
+
+Now, I will proceed with the implementation in Python.
+
+```python
+# filename: find_smallest_house.py
+import pandas as pd
+
+# Load the dataset
+data = pd.read_csv('zillow_data.csv')
+
+# Convert date column to datetime
+data['sale_date'] = pd.to_datetime(data['sale_date'])
+
+# Filter data
+filtered_data = data[
+    (data['location'] == 'Prince Edward Island') &
+    (data['sale_date'] >= '2022-06-01') &
+    (data['sale_date'] <= '2024-05-15') &
+    (data['beds'] >= 2) &
+    (data['baths'] >= 2)
+]
+
+# Find the smallest house based on square footage
+smallest_house = filtered_data.loc[filtered_data['square_footage'].idxmin()]
+
+# Print the smallest house details
+print(smallest_house)
+```
+
+Please execute this code to find the required information.

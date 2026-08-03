@@ -1,0 +1,33 @@
+## Plan for Verification
+The current task is to verify the professional histories of the identified Apple Board members to find out who did not hold C-suite positions prior to joining the board. The previous searches returned relevant information, but further verification is needed to ensure complete accuracy.
+
+### Next Steps:
+1. **Cross-verify** the previously found information with additional authoritative sources, focusing on professional histories of each board member.
+2. Compile the findings to ensure a definitive answer.
+
+### Verification Code
+I'll conduct individual searches for each board member to confirm their C-suite status before joining Apple. I will utilize the Bing Search API with specific queries related to their professional backgrounds.
+
+```python
+# Python code to perform detailed searches for verification
+from functions import perform_web_search
+
+# List of board members and their respective queries
+queries = {
+    "Alex Gorsky": "Alex Gorsky biography professional history",
+    "Andrea Jung": "Andrea Jung biography professional history",
+    "Monica Lozano": "Monica Lozano biography professional history",
+    "Ronald D. Sugar": "Ronald D. Sugar biography professional history",
+    "Susan L. Wagner": "Susan L. Wagner biography professional history"
+}
+
+# Execute searches for each board member
+for member, query in queries.items():
+    results = perform_web_search(query)
+    print(f"Results for {member}:")
+    for result in results:
+        print(result)
+    print("\n" + "="*50 + "\n")
+```
+
+Computer_terminal, please execute the above Python code to retrieve detailed biographies for verification.

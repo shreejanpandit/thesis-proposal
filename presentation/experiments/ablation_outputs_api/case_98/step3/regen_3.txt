@@ -1,0 +1,95 @@
+The simulation executed successfully and returned the result indicating that the ball you should pick to maximize your odds of winning is ball number 2. 
+
+To verify the accuracy of this result, we will analyze the ejection frequency data generated from the simulation. I will check the frequency counts for all balls and confirm that ball number 2 has the highest count. 
+
+Here’s the code to extract and display the ejection frequencies for verification:
+
+```python
+import random
+from collections import defaultdict
+
+# Constants
+NUM_BALLS = 100
+NUM_ITERATIONS = 100000
+
+def simulate_game():
+    ejected_count = defaultdict(int)
+    
+    for _ in range(NUM_ITERATIONS):
+        ramp = list(range(1, NUM_BALLS + 1))
+        platform = ramp[:3]
+        ramp = ramp[3:]
+        
+        while platform:
+            ejected_ball = random.choice(platform)
+            ejected_count[ejected_ball] += 1
+            if ejected_ball == platform[0]:
+                platform.pop(0)
+            elif ejected_ball == platform[1]:
+                platform.pop(1)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+            elif ejected_ball == platform[2]:
+                platform.pop(2)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+                if ramp:
+                    platform.insert(1, ramp.pop(0))
+            if len(platform) < 3 and ramp:
+                platform.append(ramp.pop(0))
+    
+    return ejected_count
+
+def main():
+    ejected_count = simulate_game()
+    # Outputting all counts for verification
+    for ball, count in sorted(ejected_count.items()):
+        print(f"Ball {ball} was ejected {count} times.")
+    
+if __name__ == "__main__":
+    main()
+```
+
+I will execute this code to ensure the integrity of the results. Let’s run the code to verify the ejection frequencies. 
+
+```python
+import random
+from collections import defaultdict
+
+# Constants
+NUM_BALLS = 100
+NUM_ITERATIONS = 100000
+
+def simulate_game():
+    ejected_count = defaultdict(int)
+    
+    for _ in range(NUM_ITERATIONS):
+        ramp = list(range(1, NUM_BALLS + 1))
+        platform = ramp[:3]
+        ramp = ramp[3:]
+        
+        while platform:
+            ejected_ball = random.choice(platform)
+            ejected_count[ejected_ball] += 1
+            if ejected_ball == platform[0]:
+                platform.pop(0)
+            elif ejected_ball == platform[1]:
+                platform.pop(1)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+            elif ejected_ball == platform[2]:
+                platform.pop(2)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+                if ramp:
+                    platform.insert(1, ramp.pop(0))
+            if len(platform) < 3 and ramp:
+                platform.append(ramp.pop(0))
+    
+    return ejected_count
+
+def main():
+    ejected_count = simulate_game()
+    # Outputting all counts for verification
+    for ball, count in sorted(ejected_count.items()):
+        print(f"Ball {ball} was ejected {count} times.")
+    
+if __name__ == "__main__":
+    main()
+```

@@ -1,0 +1,23 @@
+To determine the number of incorrect claims of statistical significance, we first need to compute how many articles would have a p-value greater than the conventional threshold of 0.05, which indicates non-significance. Given that the average p-value is 0.04, we can assume a certain distribution of p-values. For this calculation, I will assume a normal distribution of p-values around the average, with a reasonable standard deviation to estimate how many fall above 0.05.
+
+Assuming there are approximately 3,000 articles published by Nature in 2020, we can proceed with the calculations. I will use the normal distribution to estimate the proportion of p-values that would be greater than 0.05 and then apply this proportion to the total number of articles to find the number of incorrect claims.
+
+Here’s the Python code to execute this calculation:
+
+```python
+import numpy as np
+from scipy.stats import norm
+
+# Constants
+average_p_value = 0.04
+std_dev = 0.01  # Standard deviation assumed for the normal distribution
+total_articles = 3000
+
+# Calculate the proportion of p-values greater than 0.05
+proportion_non_significant = 1 - norm.cdf(0.05, loc=average_p_value, scale=std_dev)
+
+# Calculate the number of incorrect claims
+incorrect_claims = np.ceil(proportion_non_significant * total_articles)
+
+print(int(incorrect_claims))
+```

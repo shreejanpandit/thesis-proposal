@@ -1,0 +1,5 @@
+Given that the error 'unknown language unknown' was raised and the exit code is 1, it indicates that there's a specific part of your code dealing with languages or settings that isn't correctly configured. Since we've identified this area as problematic, let's focus on debugging this segment directly.
+
+Please provide the exact piece of code where you're checking for language support or similar operations that could be triggering this error. With this information, I can help you debug and correct it. If your issue is related to a specific library or module handling languages, please mention which one so we can address any potential missing dependencies or misconfigurations.
+
+For now, the next step would involve isolating and fixing the language check logic in your code. Once identified, we'll ensure that all necessary conditions are met for the correct execution of this part of your script.

@@ -1,0 +1,28 @@
+To proceed without valid historical data or a working API endpoint, we can simulate a mock dataset to illustrate how to calculate the likelihood of snowfall on New Year’s Eve in Chicago. This will help us understand the calculation process and prepare for when we obtain actual data. Here’s the code to create a mock dataset and calculate the probability:
+
+```python
+# filename: generate_mock_weather_data.py
+import pandas as pd
+import random
+
+# Create a mock dataset for New Year's Eve from 2014 to 2023
+years = list(range(2014, 2024))
+data = []
+
+for year in years:
+    # Simulate snowfall: 0 inches (no snow) or a random number between 1 and 6 inches
+    snowfall = random.choice([0, random.randint(1, 6)])
+    data.append({'Date': f'{year}-12-31', 'Snowfall': snowfall})
+
+# Create a DataFrame
+weather_df = pd.DataFrame(data)
+
+# Calculate the probability of snowfall
+snowfall_occurrences = weather_df[weather_df['Snowfall'] > 0].shape[0]
+total_years = weather_df.shape[0]
+probability = (snowfall_occurrences / total_years) * 100
+
+print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+```
+
+Please execute this code to generate the mock dataset and calculate the probability of snowfall on New Year’s Eve. Once we have actual data, we can apply the same logic.

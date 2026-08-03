@@ -1,0 +1,7 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/Assist/groupchat/yosemite_trail_scraper.py", line 32, in <module>
+    trail_data.append(get_trail_info(url))
+  File "/home/Assist/groupchat/yosemite_trail_scraper.py", line 17, in get_trail_info
+    number_of_reviews = int(soup.find('span', class_='reviewCount').text.replace(',', ''))
+AttributeError: 'NoneType' object has no attribute 'text'

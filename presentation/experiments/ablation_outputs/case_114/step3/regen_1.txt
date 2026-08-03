@@ -1,0 +1,42 @@
+It seems that the sample dataset file `sample_real_estate_data.csv` could not be found, leading to a `FileNotFoundError`. To proceed with verification, we need this file or an equivalent dataset to ensure the function operates correctly.
+
+Let's address this issue by:
+1. Confirming if the CSV file exists and is named correctly.
+2. If not available, using a fabricated sample dataset that adheres to the expected format and data distribution for testing purposes.
+
+To create a sample dataset manually, let's define a few properties including `beds`, `baths`, `location`, `sale_date`, and `square_footage`. The dataset should contain realistic examples of houses meeting the specified criteria: at least 2 beds and 2 baths, located in Prince Edward Island, sold between June 1, 2022, and May 15, 2024.
+
+Here's a sample data creation script to generate a small set of records manually:
+
+```python
+import pandas as pd
+
+# Sample dataset generation
+data = {
+    'location': ['Prince Edward Island', 'Prince Edward Island'],
+    'beds': [2, 3],
+    'baths': [2, 4],
+    'sale_date': ['2022-07-15', '2023-10-22'],
+    'square_footage': [800, 1200]
+}
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+
+# Save sample dataset to CSV file
+csv_file = 'sample_real_estate_data.csv'
+df.to_csv(csv_file, index=False)
+print("Sample dataset created and saved as", csv_file)
+
+# Load the newly generated sample dataset for verification
+df = pd.read_csv(csv_file)
+print(df.head())
+```
+
+Let's run this script to create a new `sample_real_estate_data.csv` file and then load it to verify if the function works correctly with our fabricated data.
+
+```sh
+python generate_sample_dataset.py
+```
+
+Let me know once you've run this script so we can proceed with verifying the function using the newly generated dataset.

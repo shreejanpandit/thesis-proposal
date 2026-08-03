@@ -1,0 +1,16 @@
+To further verify the latest year reported for the percentage of women in computer science, I will conduct a more focused search on reputable sources, specifically targeting recent publications or reports from Girls Who Code or similar organizations. This will help ensure that the data is not only accurate but also the most current. 
+
+I will use the following query:
+```
+"Girls Who Code latest statistics women in computer science 2023"
+```
+
+Let's execute this search to gather the most up-to-date information regarding the percentage of women in computer science.
+
+```python
+from functions import perform_web_search
+
+query = "Girls Who Code latest statistics women in computer science 2023"
+search_results = perform_web_search(query)
+print(search_results)
+```

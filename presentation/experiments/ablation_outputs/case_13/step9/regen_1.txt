@@ -1,0 +1,45 @@
+It seems there was an issue with executing the `image_qa` function due to missing imports or definitions related to image processing. To proceed, let's ensure that we have all necessary libraries imported and paths correctly specified for the images.
+
+We need to import the required modules for image handling such as PIL (Python Imaging Library) and adjust our script accordingly:
+
+```python
+from functions import perform_web_search
+import requests
+
+# Define a function to download an image from a URL
+def download_image(url, save_path):
+    response = requests.get(url)
+    if response.status_code == 200:
+        with open(save_path, 'wb') as file:
+            file.write(response.content)
+
+# Search for the images of zodiac animals in the Year of the Goat exhibition
+query = "zodiac animals of Chinese New Year celebration Met Museum"
+results = perform_web_search(query, count=10)
+
+# Download relevant images and save them to a local directory
+image_paths = []
+for result in results:
+    if 'url' in result and '/art/online-features/metkids/videos/' in result['url']:
+        image_url = result['url'] + '?download'
+        image_path = f"zodiac_{results.index(result)}.jpg"
+        download_image(image_url, image_path)
+        image_paths.append(image_path)
+
+# Use the image_qa function to analyze each image
+from functions import image_qa
+import PIL
+
+def check_visible_hand(image_path):
+    question = "Does this animal have a visible hand?"
+    answer = image_qa(image_path, question)
+    return 'yes' in answer['answer'].lower()
+
+animals_with_visible_hands = sum(check_visible_hand(path) for path in image_paths if path)
+
+print(animals_with_visible_hands)
+```
+
+This script includes functions to download images from web search results and uses the `image_qa` function to analyze them. Please run this adjusted code block to determine how many of the zodiac animals have a hand visible.
+
+If any errors persist, further adjustments might be needed based on additional details or alternative methods for image processing.

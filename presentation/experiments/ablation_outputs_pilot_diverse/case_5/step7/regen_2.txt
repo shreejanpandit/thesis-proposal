@@ -1,0 +1,43 @@
+Before finalizing our findings, I will double-check the total number of revisions recorded in the Wikipedia page's history to ensure that we are indeed capturing all relevant edits. This involves accessing the complete list of revisions, including any that may not have been retrieved in previous API calls. 
+
+Let's implement a method to fetch the total number of revisions using a different approach, focusing on counting the revisions directly from the Wikipedia page's history rather than relying solely on the API's limit. This will provide a comprehensive view of the revision history.
+
+Here’s an updated Python script that retrieves and counts all revisions directly:
+
+```python
+import requests
+
+def get_all_revisions_count(title):
+    url = "https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": title,
+        "rvprop": "timestamp",
+        "rvlimit": "max"
+    }
+
+    total_revisions = 0
+    cont = True
+    while cont:
+        response = requests.get(url, params=params)
+        data = response.json()
+        
+        page = next(iter(data["query"]["pages"].values()))
+        revisions = page.get("revisions", [])
+        total_revisions += len(revisions)
+        
+        if 'continue' in data:
+            params['rvcontinue'] = data['continue']['rvcontinue']
+        else:
+            cont = False
+            
+    return total_revisions
+
+title = "God of War (2018 video game)"
+total_revisions_count = get_all_revisions_count(title)
+print(f"Total number of revisions for '{title}': {total_revisions_count}")
+```
+
+Let’s execute this script on the Computer_terminal to retrieve the total number of revisions for the "God of War" Wikipedia page. This will give us a clearer picture and confirm the previous count.

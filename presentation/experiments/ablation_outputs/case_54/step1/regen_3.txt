@@ -1,0 +1,9 @@
+I will navigate to the clinicaltrials.gov website and use search filters to find the specific trial related to H. pylori in acne vulgaris patients conducted between January and May 2018. Then, I'll extract the enrollment count for this trial.
+
+Let me perform the search now.
+```python
+# Searching for the relevant clinical trial on H. pylori in acne vulgaris patients from Jan-May 2018
+search_terms = "H. pylori AND acne vulgaris AND (January OR February OR March OR April OR May) AND 2018"
+url_search = f"https://clinicaltrials.gov/ct2/results?cond=&term=&cntry=CH&state=&city=&dist=50&recrs=a&results_search_api=true&sortby=&intervention={search_terms}&rdo=false&count=10&pg=1"
+print(url_search)
+```

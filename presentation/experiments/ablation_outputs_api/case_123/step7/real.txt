@@ -1,0 +1,35 @@
+It seems the Google Maps API key provided is invalid. To proceed, we need a valid API key. Since we are unable to proceed with this method, let's switch back to using open data and APIs that do not require authentication. We can use OpenStreetMap's Nominatim service directly through the `requests` library.
+
+Here's an updated script using the `requests` library to geocode addresses using OpenStreetMap's Nominatim service:
+
+```python
+import requests
+
+def geocode_address_osm(address):
+    url = f"https://nominatim.openstreetmap.org/search?q={address}&format=json&limit=1"
+    response = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'})
+    if response.status_code == 200:
+        data = response.json()
+        if data:
+            return (data[0]['lat'], data[0]['lon'])
+        else:
+            return None
+    else:
+        return None
+
+karting_addresses = [
+    "Ottostr. 7, 50859 Cologne",
+    "Am Aspel 6, 46485 Wesel",
+    "Max-Planck-Str. 11, 50769 Cologne"
+]
+
+karting_coordinates = []
+
+for address in karting_addresses:
+    coordinates = geocode_address_osm(address)
+    karting_coordinates.append(coordinates)
+
+print("Karting coordinates:", karting_coordinates)
+```
+
+Let's execute this script to get the coordinates of the karting tracks.

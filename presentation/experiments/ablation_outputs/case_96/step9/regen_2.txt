@@ -1,0 +1,35 @@
+Upon inspecting the scraped tables, it appears that there isn't a direct table with headers like "Species" and "Population". Instead, let's look at the specific content for Chinstrap penguins manually.
+
+From the text provided earlier:
+
+"A variety of methods are used for counting penguins... For more information on how these estimates were ascertained, see Wikipedia's articles on population biology and population ecology."
+
+We need to find the exact section where Chinstrap penguin data is listed. Based on the structure of similar pages, it often includes detailed descriptions within paragraphs or lists rather than a table.
+
+Let’s extract the specific paragraph for Chinstrap penguins:
+
+```python
+from functions import get_wikipedia_text
+
+title = "List of Sphenisciformes by population"
+
+# Retrieve the Wikipedia page text content and search for relevant sections
+page_content = get_wikipedia_text(title)
+chinstrap_section = find_chinstrap_population(page_content)
+
+print(chinstrap_section)
+```
+
+Computer_terminal, please execute this code to retrieve and inspect the specific section related to Chinstrap penguins.
+
+[Step 10 | PopulationData_Expert]
+Now that we have identified the relevant text content for Chinstrap penguins, let's extract the exact population data from it. The next step is to locate the precise year-end 2018 figure mentioned in our task.
+
+From the provided text:
+"Adélies and emperors nest on Antarctica and feed on broken pack ice; global warming's effect on the latter may affect their numbers, and the chinstraps and gentoo..."
+
+We need a more detailed lookup or an additional source since the general content does not specify exact years or figures. We should cross-reference with other reliable sources to pinpoint the precise figure.
+
+Let’s verify the Chinstrap penguin population from another authoritative source like BirdLife International's Red List for accuracy, then proceed with calculating differences.
+
+Computer_terminal, please find and provide the relevant information from an additional reliable source such as BirdLife International for Chinstrap penguins' 2018 population figures.

@@ -1,0 +1,9 @@
+exitcode: 0 (execution succeeded)
+Code output:                 Flop Video Rental Store  ... Unnamed: 4
+0                                   NaN  ...        NaN
+1                                 Title  ...     Status
+2                                   DVD  ...        NaN
+3     Time-Parking 2: Parallel Universe  ...  Available
+4  Breathtaking: The Keanu Reeves Story  ...     Rented
+
+[5 rows x 5 columns]

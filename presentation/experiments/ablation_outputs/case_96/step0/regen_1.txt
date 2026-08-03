@@ -1,0 +1,36 @@
+I'll fetch the data on chinstrap penguin populations as of late 2018 from Wikipedia and compare it with the Nature.com article's population estimate, assuming two penguins per breeding pair.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_population_data(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Find table containing species populations
+    table = soup.find('table', {'class': 'wikitable'})
+    
+    if table:
+        rows = table.find_all('tr')
+        
+        for row in rows[1:]:  # Skip header row
+            cols = row.find_all('td')
+            
+            # Check if column contains "Chinstrap penguin"
+            if "Chinstrap penguin" in cols[0].text.strip():
+                population_str = cols[3].text.replace(',', '')  # Remove commas for easier parsing
+                return int(float(population_str))  # Return integer representation of population
+            
+    raise ValueError("Data not found")
+
+# Wikipedia page URL
+wiki_url = "https://en.wikipedia.org/wiki/Penguin#/media/File:Penguins_numbers.png"
+
+population_2018_wiki = get_population_data(wiki_url)
+
+nature_article_link = "https://www.nature.com/articles/d41586-020-03208-y"
+# Fetching Nature article data would require different scraping or manual lookup since direct API isn't available.
+
+print(f"Chinstrap penguin population from Wikipedia (end of 2018): {population_2018_wiki}")
+```

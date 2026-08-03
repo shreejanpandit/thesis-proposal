@@ -1,0 +1,27 @@
+{
+  "case": 91,
+  "gt_step": 8,
+  "gt_agent": "Blu-Ray_Expert",
+  "candidates": [
+    {
+      "step": 2,
+      "agent": "Data_Analysis_Expert",
+      "deviation": 12.093074406543849
+    },
+    {
+      "step": 8,
+      "agent": "Blu-Ray_Expert",
+      "deviation": 3.648780305963134
+    },
+    {
+      "step": 0,
+      "agent": "Data_Analysis_Expert",
+      "deviation": 3.5799937082307083
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"Data_Analysis_Expert\"}",
+  "pred": {
+    "step": 2,
+    "agent": "Data_Analysis_Expert"
+  }
+}

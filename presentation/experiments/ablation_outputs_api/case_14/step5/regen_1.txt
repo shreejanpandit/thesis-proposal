@@ -1,0 +1,14 @@
+Based on the refined search results, I still could not find a specific book that mentions the Frontier Restaurant and includes recommendations by two James Beard Award winners. It seems that additional sources may not be yielding the desired information. 
+
+To further my investigation, I will reach out to culinary literature databases and libraries to find books authored by James Beard Award winners that could potentially include restaurant recommendations. 
+
+I will perform a search for books by James Beard Award-winning chefs that may feature the Frontier Restaurant or similar New Mexican cuisine.
+
+```python
+from functions import perform_web_search
+
+query = "books by James Beard Award winners restaurant recommendations"
+results = perform_web_search(query)
+
+results
+```

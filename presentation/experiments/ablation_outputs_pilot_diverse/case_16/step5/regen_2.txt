@@ -1,0 +1,30 @@
+To verify the number mentioned by the narrator after the dinosaurs are shown, I will cross-reference the narration with the official transcript or captions of the video. I will look for the specific timestamp where the dinosaurs appear and check the surrounding text for accuracy.
+
+### Plan:
+1. Use an alternative method to obtain the captions for the video "Dinosaurs in VR - Narrated by Andy Serkis (360 VR | March 2018)".
+2. Analyze the transcript to find the exact phrasing used by the narrator following the appearance of the dinosaurs.
+
+### Execution:
+I will search for available online resources or transcripts related to the video. 
+
+```python
+# Search for online resources that may provide the transcript for the video
+video_url = "https://www.youtube.com/watch?v=example_video_id"  # Replace with actual video ID
+
+import requests
+from bs4 import BeautifulSoup
+
+# Function to extract captions from the video page
+def get_video_transcript(video_url):
+    response = requests.get(video_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Assuming there's a specific tag that contains the transcript
+    transcript = soup.find_all('div', class_='transcript')  # Example class name
+    return transcript
+
+# Retrieve the transcript
+transcript = get_video_transcript(video_url)
+print(transcript)
+```
+
+Computer_terminal, please execute the above code to retrieve the transcript for the video. This will help in confirming the number mentioned by the narrator.

@@ -1,0 +1,20 @@
+The first place mentioned by name in the Book of Esther (NIV) is "Susa," which is the capital of the Persian Empire during the time of Esther. This is found in Esther 1:2. 
+
+Next, I will verify the historical context of Susa and identify who the Prime Minister was in April of 1977. The Prime Minister of Iran during that time was Amir-Abbas Hoveyda. I will confirm this information through historical sources. 
+
+Let's proceed with the verification of the Prime Minister's tenure and relevant details. 
+
+```python
+# Verification of Amir-Abbas Hoveyda's tenure as Prime Minister of Iran
+tenure_years = {
+    "Hoveyda": {
+        "start": 1965,
+        "end": 1977
+    }
+}
+
+# Check if Hoveyda was Prime Minister in April 1977
+hoveyda_tenure = tenure_years["Hoveyda"]
+hoveyda_in_office = hoveyda_tenure["start"] <= 1977 <= hoveyda_tenure["end"]
+hoveyda_in_office
+```

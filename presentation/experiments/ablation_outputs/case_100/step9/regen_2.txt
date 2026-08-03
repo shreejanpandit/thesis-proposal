@@ -1,0 +1,12 @@
+The search results confirm that "The Mother (2003)" is available on Netflix (US).
+
+Next, I will verify the availability of "Infamous (2006)".
+
+```python
+from functions import perform_web_search
+
+# Verify availability of Infamous (2006) on Netflix US
+result_infamous = perform_web_search("Infamous 2006 Netflix US availability")
+
+print(result_infamous)
+```

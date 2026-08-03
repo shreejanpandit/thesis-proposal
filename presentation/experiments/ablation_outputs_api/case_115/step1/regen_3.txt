@@ -1,0 +1,23 @@
+To proceed with the verification of the costs for California's Great America in San Jose, I will calculate the total cost of visiting with daily tickets compared to the season pass based on the provided prices.
+
+1. The total cost for daily tickets if visiting once a month from June to September (4 visits):
+   - Total Daily Ticket Cost = Cost per Daily Ticket × Number of Visits
+
+2. The cost of the season pass is already provided.
+
+I will now perform the calculations.
+
+```python
+# Python code to calculate the total cost of daily tickets and compare it with the season pass cost
+daily_ticket_cost = 60  # Cost of a daily ticket
+season_pass_cost = 120   # Cost of a season pass
+number_of_visits = 4     # Visits planned
+
+# Total cost for daily tickets
+total_daily_ticket_cost = daily_ticket_cost * number_of_visits
+
+# Calculate savings
+savings = total_daily_ticket_cost - season_pass_cost
+
+(total_daily_ticket_cost, season_pass_cost, savings)
+```

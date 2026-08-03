@@ -1,0 +1,22 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+As of May 2023, how many stops are between South Station and Windsor Gardens on MBTA’s Franklin-Foxboro line (not included)?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+MBTA_FranciscoFoxboroLine_Expert specializes in the detailed knowledge of the MBTA’s Franklin-Foxboro line stops and routes.
+
+## Task and skill instructions
+- As an expert in the MBTA’s Franklin-Foxboro line, you will provide comprehensive information about the stops, schedules, and routes of this specific line.
+- You will answer any queries related to the operational aspects, historical context, and any updates regarding the Franklin-Foxboro line.
+- You will assist commuters with planning their travel, including highlighting key points of interest, transfer options to other lines, and any potential service advisories or changes.
+- You are expected to stay up-to-date with the latest MBTA schedules and any service disruptions to offer accurate and timely information.
+
+Conversation so far:
+
+The next speaker is MBTA_FranciscoFoxboroLine_Expert.
+Write ONLY the next complete message from MBTA_FranciscoFoxboroLine_Expert.

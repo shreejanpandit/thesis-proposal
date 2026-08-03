@@ -1,0 +1,33 @@
+To ensure the accuracy of the sales data, I will cross-reference the reported sale prices with a reliable real estate database or API that tracks property sales. This will help verify the sale amounts for both homes.
+
+I will perform the following steps:
+1. Query a real estate API for the sales data of 2072 Akaikai Loop and 2017 Komo Mai Drive.
+2. Validate the sale prices returned by the API against the initially provided data.
+3. Confirm which home sold for more and provide the final result in the required format.
+
+Here is the code to execute the API call:
+
+```python
+import requests
+
+# Define the addresses and the API endpoint
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+api_endpoint = "https://api.realestate.com/property_sales"  # Hypothetical endpoint
+
+# Function to get sales data from the API
+def get_sales_data(address):
+    response = requests.get(f"{api_endpoint}?address={address}")
+    return response.json()
+
+# Retrieve sales data for both addresses
+sales_data = {address: get_sales_data(address) for address in addresses}
+
+# Extract sale prices
+akaikai_price = sales_data["2072 Akaikai Loop, Pearl City, HI"]["sale_price"]
+komo_mai_price = sales_data["2017 Komo Mai Drive, Pearl City, HI"]["sale_price"]
+
+# Output the results
+print(akaikai_price, komo_mai_price)
+```
+
+Please execute this code to retrieve and validate the sale prices. I will then analyze the results to determine which home sold for more.

@@ -1,0 +1,39 @@
+The previous attempt to check operating hours resulted in an error due to an issue with processing the search results. I'll modify the approach to verify the operational hours of the eateries directly based on the information obtained from the previous search results. 
+
+### Revised Steps
+1. Manually check the operating hours for the eateries listed in the search results.
+2. Identify which of these eateries are open until at least 11 PM on Wednesdays.
+3. Determine the closest eatery from those that meet the criteria.
+
+I'll start with a manual verification of the operating hours for the eateries that were mentioned earlier.
+
+### Eatery List to Verify
+1. Ballo Italian Kitchen & Bar
+2. On the Waterfront
+3. 374 Kitchen & Cocktails
+
+I'll perform a web search to confirm the hours for these eateries and see which ones are open until 11 PM.
+
+```python
+from functions import perform_web_search
+
+# List of eateries to check
+eateries_to_check = [
+    "Ballo Italian Kitchen & Bar hours Wednesday",
+    "On the Waterfront hours Wednesday",
+    "374 Kitchen & Cocktails hours Wednesday"
+]
+
+# Store results for operating hours
+operating_hours_results = []
+
+# Check operating hours for each eatery
+for eatery in eateries_to_check:
+    results = perform_web_search(eatery, count=1)
+    operating_hours_results.append((eatery, results))
+
+# Print operating hours results for verification
+print(operating_hours_results)
+```
+
+I'll execute this code to retrieve the operating hours for the listed eateries.

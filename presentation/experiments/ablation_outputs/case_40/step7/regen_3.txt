@@ -1,0 +1,8 @@
+Based on the verified iterative results, we can confirm that the smallest \( n \) where \( x_n \) converges to four decimal places is indeed 3, with the value of \( x_n \) after convergence being approximately -4.9361.
+
+The intermediate values show:
+- After iteration 1: \( x_1 = -4.9375 \)
+- After iteration 2: \( x_2 = -4.936105444345276 \)
+- After iteration 3: \( x_3 = -4.9361047573920285 \)
+
+Since the value stabilizes to four decimal places after three iterations, we can conclude that the smallest \( n \) for convergence is \( \boxed{3} \).

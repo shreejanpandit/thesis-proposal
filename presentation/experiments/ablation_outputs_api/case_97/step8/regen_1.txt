@@ -1,0 +1,11 @@
+I have located the nomination discussion page for "Brachiosaurus." Now, I will examine the page to identify the nominator and gather any relevant details regarding the nomination process. This involves checking the history of edits and discussions surrounding the nomination. 
+
+I'll summarize the findings once I have the information about who nominated "Brachiosaurus" for Featured Article status in November 2016. Please hold on while I analyze the nomination discussion page. 
+
+```python
+# Let's check the nomination page directly to find the nominator
+nominator_info = scrape_wikipedia_tables("https://en.wikipedia.org/wiki/Wikipedia:Featured_article_candidates/Brachiosaurus", header_keyword="Nomination")
+print(nominator_info)
+```
+
+Computer_terminal, please execute the code to retrieve the nominator information from the "Brachiosaurus" nomination page.

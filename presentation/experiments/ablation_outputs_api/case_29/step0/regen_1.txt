@@ -1,0 +1,40 @@
+To find the date when a picture of St. Thomas Aquinas was first added to the Wikipedia page on the Principle of Double Effect, I will check the page history for relevant edits. 
+
+Let's retrieve the edit history of the Wikipedia page.
+
+```python
+import requests
+
+# Wikipedia API endpoint
+url = "https://en.wikipedia.org/w/api.php"
+
+# Parameters for fetching page history
+params = {
+    'action': 'query',
+    'titles': 'Principle_of_double_effect',
+    'prop': 'revisions',
+    'rvprop': 'timestamp|comment|user|content',
+    'rvlimit': 'max',
+    'format': 'json'
+}
+
+response = requests.get(url, params=params)
+data = response.json()
+
+# Extracting the page ID
+page_id = next(iter(data['query']['pages']))
+
+# Fetching the revisions
+revisions = data['query']['pages'][page_id]['revisions']
+image_addition_date = None
+
+# Searching for image addition in the revisions
+for revision in revisions:
+    if 'File:St. Thomas Aquinas' in revision.get('*', ''):
+        image_addition_date = revision['timestamp']
+        break
+
+image_addition_date
+```
+
+I will now execute this code to find the date.

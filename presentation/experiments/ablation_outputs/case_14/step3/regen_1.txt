@@ -1,0 +1,14 @@
+Based on the search results, it appears there isn't a direct mention of a book that features recommendations by two James Beard Award winners for Frontier Restaurant in Albuquerque where Ali Khan enjoyed breakfast burritos during his "Cheap Eats" TV show. However, one promising lead is from TasteAtlas and another relevant source might be found through additional research focusing on cookbooks or guidebooks related to New Mexican cuisine.
+
+To refine our search further, I would suggest querying for books specifically about New Mexico restaurants that feature reviews by James Beard Award winners, narrowing it down to those mentioning Frontier Restaurant. Let me try a more targeted web search:
+
+```python
+from functions import perform_web_search
+
+query = "James Beard Award winners recommendations on New Mexican cuisine books featuring Frontier Restaurant"
+results = perform_web_search(query)
+
+results
+```
+
+Let's see if this yields any relevant book titles or authors discussing the restaurant.

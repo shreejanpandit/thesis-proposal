@@ -1,0 +1,19 @@
+Computer_terminal, please run the following query to fetch the revision history of the Wikipedia page on Antidisestablishmentarianism until June 2023 and count the number of edits.
+
+```python
+import pywikibot
+
+site = pywikibot.Site('en', 'wikipedia')
+page = pywikibot.Page(site, 'Antidisestablishmentarianism')
+
+revision_query = f"""
+SELECT rev_user_text, rev_timestamp, rev_comment, rev_minor_edit, rev_id
+FROM revision
+JOIN page ON rev_page = page_id
+WHERE page_title = '{page.title()}'::text
+AND rev_timestamp < '2023-07-01 00:00:00+00'
+ORDER BY rev_timestamp ASC;
+"""
+
+# Execute the query to get the revision history and count the number of edits.
+```

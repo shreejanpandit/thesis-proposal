@@ -1,0 +1,17 @@
+To determine the colors on the removed cube, we need to analyze the available information systematically. Since we know that the removed cube has two colors on its faces, and we have established what cubes have been found, we can eliminate the colors already accounted for.
+
+1. **Colors on the Rubik's Cube**: A standard cube has six colors: White, Yellow, Red, Orange, Blue, and Green.
+2. **Colors Identified**: 
+   - All blue cubes have been found.
+   - All orange cubes and their opposite faces have been found.
+   - All green corners and the green bordering yellow have been found.
+
+Since the orange center cube and its adjacent cubes have been located, orange is not a candidate for the removed cube. The only remaining candidates for the two colors on the removed cube must be from the remaining colors: Yellow, Red, and Green. However, since we already accounted for the greens bordering yellow, green can be eliminated for the removed cube.
+
+Thus, the two possible colors left are Yellow and Red. 
+
+Now, let's conclude with the result.
+
+```plaintext
+Red, Yellow
+```

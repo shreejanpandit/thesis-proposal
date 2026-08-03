@@ -1,0 +1,18 @@
+To determine the year the American Alligator was first found west of Texas (excluding Texas), I will access the USGS historical records and analyze the relevant data. This will involve searching for documented sightings or reports that indicate the geographical spread of the species beyond Texas. 
+
+I will now proceed with this analysis. 
+
+```python
+import pandas as pd
+
+# Load the species sightings data
+data = pd.read_csv('usgs_species_sightings.csv')
+
+# Filter for American Alligator sightings and exclude Texas
+alligator_sightings = data[(data['species'] == 'American Alligator') & (data['state'] != 'Texas')]
+
+# Get the first year of sighting west of Texas
+first_year_west_of_texas = alligator_sightings['year'].min()
+
+first_year_west_of_texas
+```

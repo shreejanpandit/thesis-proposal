@@ -1,0 +1,22 @@
+To determine how many clients will be receiving the sunset awning design, I will analyze the list of clients and their street addresses. Since houses with even-numbered street addresses face west, we need to count only those clients with even-numbered addresses. 
+
+I will extract the street addresses from the provided spreadsheet and then filter the data accordingly. 
+
+Let me proceed with that. 
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = 'clients_list.xlsx'
+df = pd.read_excel(file_path)
+
+# Filter for even-numbered addresses
+sunset_clients = df[df['Street Address'] % 2 == 0]
+
+# Count the number of clients receiving the sunset awning design
+sunset_clients_count = sunset_clients.shape[0]
+sunset_clients_count
+```
+
+I'll run this code and provide the count shortly.

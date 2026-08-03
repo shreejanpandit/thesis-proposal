@@ -1,0 +1,19 @@
+```python
+import requests
+
+# Function to retrieve book content using DOI
+def get_book_content(doi):
+    url = f"https://doi.org/{doi}"
+    response = requests.get(url)
+    if response.status_code == 200:
+        return response.text
+    else:
+        raise Exception("Failed to retrieve the book content.")
+
+# DOI for the book
+doi = "10.2307/j.ctv9b2xdv"
+
+# Retrieve the book content
+book_content = get_book_content(doi)
+print(book_content)  # Output the entire content for further analysis
+```

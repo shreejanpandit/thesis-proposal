@@ -1,0 +1,26 @@
+To validate the sales data provided for the homes in Pearl City, Hawaii, I will confirm the sale prices and determine which home sold for more in 2022.
+
+**Sales Data Provided:**
+- 2072 Akaikai Loop: Sold for 850000
+- 2017 Komo Mai Drive: Sold for 950000
+
+**Plan for Validation:**
+1. Compare the sale prices of both homes to identify which one sold for more.
+2. Ensure the format is correct by confirming the prices are presented without commas or decimal places.
+
+Here is the simple comparison logic I will implement to validate the information:
+
+```python
+# Python code to validate the sales data
+price_akaikai = 850000
+price_komo_mai = 950000
+
+if price_akaikai > price_komo_mai:
+    print("2072 Akaikai Loop")
+    print(price_akaikai)
+else:
+    print("2017 Komo Mai Drive")
+    print(price_komo_mai)
+```
+
+I will now execute this code to verify which home sold for more and its sale price. Computer_terminal, please run the above Python code.

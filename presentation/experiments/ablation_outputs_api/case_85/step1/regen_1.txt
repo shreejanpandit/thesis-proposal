@@ -1,0 +1,42 @@
+[Step 1 | WebServing_Expert]
+I will proceed with the next steps to ensure accurate retrieval of the required information. Specifically, I will implement a web scraping approach to extract the text from the image of the headstone visible in the background of the oldest flavor's headstone in the Ben & Jerry's online flavor graveyard. 
+
+### Plan for this step
+1. Utilize web scraping to access the Ben & Jerry's flavor graveyard page.
+2. Locate the section containing the headstone for **Dastardly Mash** and identify the background headstone.
+3. Extract the text from the relevant image and locate the rhyme associated with the background headstone.
+4. Isolate and present the last line of the rhyme.
+
+### Python code for web scraping
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL for the Ben & Jerry's flavor graveyard
+url = 'https://www.benjerry.com/flavor-graveyard'
+
+# Send a request to fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Locate the headstone for Dastardly Mash and its background headstone
+# (This part will need specific identifiers based on the HTML structure)
+headstone_section = soup.find_all('div', class_='headstone')  # Adjust the class name based on actual HTML
+background_headstone_text = ''
+
+# Loop through to find the background headstone
+for headstone in headstone_section:
+    if 'Dastardly Mash' in headstone.text:
+        # Assuming background headstone is a sibling or nearby element
+        background_headstone = headstone.find_next_sibling('div')  # Modify as needed
+        background_headstone_text = background_headstone.text.strip()
+        break
+
+background_headstone_text
+```
+
+### Next Steps
+- Execute the above code to extract the necessary text.
+- Identify the last line of the rhyme once the text is obtained.
+
+I will now run the web scraping code to retrieve the required information.

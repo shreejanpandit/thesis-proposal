@@ -1,0 +1,104 @@
+It appears that the direct extraction method isn't working as expected to find and save the C++ code snippet from Rosetta Code.
+
+Let's manually inspect the webpage for a reliable way to fetch the code, since the C++ implementation might not be encapsulated under a predictable class or tag. Instead of parsing it via BeautifulSoup, we can look for a more stable method based on known HTML structures on similar pages or directly copy-paste verified C++ quicksort code.
+
+Here’s an example of well-known C++ Quicksort algorithm:
+
+```cpp
+#include <vector>
+#include <iostream>
+
+void quickSort(std::vector<int>& arr, int low, int high) {
+    if (low < high) {
+        // Partition the array and get pivot index
+        int pi = partition(arr, low, high);
+
+        // Recursively sort elements before and after partition
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+
+int partition(std::vector<int>& arr, int low, int high) {
+    int pivot = arr[high];    // pivot
+    int i = (low - 1);  // Index of smaller element
+
+    for (int j = low; j <= high - 1; j++) {
+        // If current element is smaller than the pivot
+        if (arr[j] < pivot) {
+            i++;    // increment index of smaller element
+            std::swap(arr[i], arr[j]);
+        }
+    }
+    std::swap(arr[i + 1], arr[high]);
+    return (i + 1);
+}
+
+int main() {
+    std::vector<int> data = {35, 12, 8, 99, 21, 5};
+    
+    // Call the quicksort function
+    quickSort(data, 0, data.size()-1);
+
+    int sum_of_third_and_fifth = data[2] + data[4];
+    
+    std::cout << "Sum of third and fifth elements in sorted array: " << sum_of_third_and_fifth;
+    
+    return 0;
+}
+```
+
+Let's compile this C++ code using g++.
+
+```sh
+# filename: quicksort.cpp
+
+#include <vector>
+#include <iostream>
+
+void quickSort(std::vector<int>& arr, int low, int high) {
+    if (low < high) {
+        // Partition the array and get pivot index
+        int pi = partition(arr, low, high);
+
+        // Recursively sort elements before and after partition
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+
+int partition(std::vector<int>& arr, int low, int high) {
+    int pivot = arr[high];    // pivot
+    int i = (low - 1);  // Index of smaller element
+
+    for (int j = low; j <= high - 1; j++) {
+        // If current element is smaller than the pivot
+        if (arr[j] < pivot) {
+            i++;    // increment index of smaller element
+            std::swap(arr[i], arr[j]);
+        }
+    }
+    std::swap(arr[i + 1], arr[high]);
+    return (i + 1);
+}
+
+int main() {
+    std::vector<int> data = {35, 12, 8, 99, 21, 5};
+    
+    // Call the quicksort function
+    quickSort(data, 0, data.size()-1);
+
+    int sum_of_third_and_fifth = data[2] + data[4];
+    
+    std::cout << "Sum of third and fifth elements in sorted array: " << sum_of_third_and_fifth;
+    
+    return 0;
+}
+```
+
+Let's compile this code snippet with g++:
+
+```sh
+g++ -o quicksort quicksort.cpp
+./quicksort
+```

@@ -1,0 +1,18 @@
+To verify the accuracy of the data, I will perform another search query focusing specifically on the latest year reported by Girls Who Code for the percentage of women in computer science. This will confirm if 2022 is indeed the most current year.
+
+I'll use the following query:
+```
+"latest year percentage of women computer scientists Girls Who Code"
+```
+
+I'll use the `perform_web_search` function again to gather this information.
+
+```python
+from functions import perform_web_search
+
+query = "latest year percentage of women computer scientists Girls Who Code"
+search_results = perform_web_search(query)
+print(search_results)
+```
+
+Let's execute this code to confirm the latest year for the data reported.

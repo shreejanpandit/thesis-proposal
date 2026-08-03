@@ -1,0 +1,23 @@
+To determine the year the American Alligator was first found west of Texas (excluding Texas), I will access the relevant historical sightings data from the USGS databases. This will involve querying the records specifically for sightings of the American Alligator in states west of Texas and analyzing the earliest entries. 
+
+I will proceed with the data retrieval now.
+
+```python
+import usgs_data_api  # Hypothetical module for USGS data access
+
+# Function to retrieve alligator sightings data
+def get_alligator_sightings_west_of_texas():
+    # Define the states west of Texas
+    states_west_of_texas = ['New Mexico', 'Arizona', 'California', 'Oregon', 'Washington', 'Nevada', 'Utah', 'Colorado']
+    
+    # Query the USGS database for sightings
+    sightings = usgs_data_api.query_sightings(species='American Alligator', states=states_west_of_texas)
+    return sightings
+
+# Retrieve the data
+alligator_sightings = get_alligator_sightings_west_of_texas()
+
+# Check the earliest sighting year
+earliest_year = min(sighting['year'] for sighting in alligator_sightings)
+earliest_year
+```

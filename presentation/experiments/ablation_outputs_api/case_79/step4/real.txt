@@ -1,0 +1,55 @@
+exitcode: 1 (execution failed)
+Code output: Menu on March 22, 2021: ['Web icon\nAn illustration of a computer application window\n\n\n\nWayback Machine', 'Texts icon\nAn illustration of an open book.\n\n\n\nTexts', 'Video icon\nAn illustration of two cells of a film strip.\n\n\n\nVideo', 'Audio icon\nAn illustration of an audio speaker.\n\n\n\n\n\n\n\n\nAudio', 'Software icon\nAn illustration of a 3.5" floppy disk.\n\n\n\nSoftware', 'Images icon\nAn illustration of two photographs.\n\n\n\nImages', 'Donate icon\nAn illustration of a heart shape\n\n\n\nDonate', 'Ellipses icon\nAn illustration of text ellipses.\n\n\n\nMore']
+Traceback (most recent call last):
+  File "/home/envs/lib/python3.9/site-packages/urllib3/connection.py", line 199, in _new_conn
+    sock = connection.create_connection(
+  File "/home/envs/lib/python3.9/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/home/envs/lib/python3.9/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+TimeoutError: [Errno 110] Connection timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/envs/lib/python3.9/site-packages/urllib3/connectionpool.py", line 789, in urlopen
+    response = self._make_request(
+  File "/home/envs/lib/python3.9/site-packages/urllib3/connectionpool.py", line 490, in _make_request
+    raise new_e
+  File "/home/envs/lib/python3.9/site-packages/urllib3/connectionpool.py", line 466, in _make_request
+    self._validate_conn(conn)
+  File "/home/envs/lib/python3.9/site-packages/urllib3/connectionpool.py", line 1095, in _validate_conn
+    conn.connect()
+  File "/home/envs/lib/python3.9/site-packages/urllib3/connection.py", line 693, in connect
+    self.sock = sock = self._new_conn()
+  File "/home/envs/lib/python3.9/site-packages/urllib3/connection.py", line 214, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPSConnection object at 0x7fa118122910>: Failed to establish a new connection: [Errno 110] Connection timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/envs/lib/python3.9/site-packages/requests/adapters.py", line 667, in send
+    resp = conn.urlopen(
+  File "/home/envs/lib/python3.9/site-packages/urllib3/connectionpool.py", line 843, in urlopen
+    retries = retries.increment(
+  File "/home/envs/lib/python3.9/site-packages/urllib3/util/retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20210421000000*/https://www.virtuerestaurant.com/menu (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7fa118122910>: Failed to establish a new connection: [Errno 110] Connection timed out'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_717106ac9023d4768c5945656d3078a0.py", line 7, in <module>
+    response = requests.get(url_april)
+  File "/home/envs/lib/python3.9/site-packages/requests/api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+  File "/home/envs/lib/python3.9/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/home/envs/lib/python3.9/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/envs/lib/python3.9/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/envs/lib/python3.9/site-packages/requests/adapters.py", line 700, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='web.archive.org', port=443): Max retries exceeded with url: /web/20210421000000*/https://www.virtuerestaurant.com/menu (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7fa118122910>: Failed to establish a new connection: [Errno 110] Connection timed out'))

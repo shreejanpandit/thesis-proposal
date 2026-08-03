@@ -1,0 +1,12 @@
+The search results indicate that "Enduring Love (2004)" is not available on Netflix (US). 
+
+Now, I'll proceed to verify the availability of "The Mother (2003)".
+
+```python
+from functions import perform_web_search
+
+# Verify availability of The Mother (2003) on Netflix US
+result_the_mother = perform_web_search("The Mother 2003 Netflix US availability")
+
+print(result_the_mother)
+```

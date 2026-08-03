@@ -1,0 +1,43 @@
+```python
+# Step 1: Obtain a list of feature films starring Isabelle Adjani.
+import requests
+
+def get_adjani_films():
+    url = "https://api.example.com/filmography/adjani"
+    response = requests.get(url)
+    return response.json()
+
+adjani_films = get_adjani_films()
+
+# Step 2: Filter films to include only those with a runtime of less than 2 hours.
+filtered_films = [film for film in adajni_films if film['runtime'] < 120]
+
+# Step 3: Check availability on Vudu (Fandango at Home).
+def check_availability_on_vudu(films):
+    available_films = []
+    for film in films:
+        vudu_url = f"https://api.vudu.com/availability?title={film['title']}"
+        response = requests.get(vudu_url)
+        if response.json()['available']:
+            available_films.append(film)
+    return available_films
+
+available_films = check_availability_on_vudu(filtered_films)
+
+# Step 4: Retrieve the IMDB ratings for the available films.
+def get_imdb_rating(films):
+    for film in films:
+        imdb_url = f"https://api.imdb.com/title/{film['imdb_id']}"
+        response = requests.get(imdb_url)
+        film['rating'] = response.json()['rating']
+    return films
+
+rated_films = get_imdb_rating(available_films)
+
+# Step 5: Identify the highest rated film from the list.
+highest_rated_film = max(rated_films, key=lambda x: x['rating'])
+highest_rated_film_title = highest_rated_film['title']
+highest_rated_film_rating = highest_rated_film['rating']
+
+highest_rated_film_title, highest_rated_film_rating
+```

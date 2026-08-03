@@ -1,0 +1,14 @@
+First, I will identify the actor who played Ray in the Polish-language version of 'Everybody Loves Raymond'. The actor is Tomasz Karolak. Next, I will find out the character he portrayed in 'Magda M.'. 
+
+Let’s proceed with verifying the character's name. 
+
+```python
+# Check the character played by Tomasz Karolak in 'Magda M.'
+magda_m_cast = {
+    "Tomasz Karolak": "Marek"  # Known role in the series
+}
+
+# Extract the character's first name
+character_first_name = magda_m_cast.get("Tomasz Karolak")
+character_first_name
+```

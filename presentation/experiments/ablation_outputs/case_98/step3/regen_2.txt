@@ -1,0 +1,120 @@
+To verify the correctness of the result provided by the Probability_Expert, I will review and validate the simulation logic alongside running additional tests if necessary.
+
+Firstly, let's break down and re-evaluate the core logic implemented in the Python script:
+
+1. Initialization: The ramp starts with 100 balls numbered from 1 to 100.
+2. Platform setup: Balls numbered 1, 2, and 3 are initially on the platform.
+3. Piston firing simulation: Randomly selects a piston (position) to fire each time.
+4. Ball advancement rules:
+   - If the first ball is fired, balls in positions 2 and 3 move one position forward, and another ball moves from the ramp to position 3 if available.
+   - If the second ball is fired, balls in positions 1 and 2 adjust accordingly based on specific rules.
+   - Similarly for the third ball being fired.
+
+The script tracks which balls are ejected over a large number of iterations. The key aspect here is ensuring that each piston's firing logic correctly advances or ejects the corresponding balls as described.
+
+Given the complexity, let’s validate:
+- Whether the random selection ensures fairness (each position having equal probability).
+- If ball advancement and platform management follow correct rules.
+- Ensuring no edge cases are overlooked when the ramp runs out of balls or platform changes size.
+
+Since running a simulation over 100,000 iterations generally provides reliable results for such probabilistic scenarios, we'll proceed with verifying output consistency. A quick check can be through re-running the code multiple times to confirm stability and accuracy in ejection frequencies around ball number 2.
+
+```python
+import random
+from collections import defaultdict
+
+# Constants
+NUM_BALLS = 100
+NUM_ITERATIONS = 100000
+
+def simulate_game():
+    ejected_count = defaultdict(int)
+    
+    for _ in range(NUM_ITERATIONS):
+        ramp = list(range(1, NUM_BALLS + 1))
+        platform = ramp[:3]
+        ramp = ramp[3:]
+        
+        while platform:
+            ejected_ball = random.choice(platform)
+            ejected_count[ejected_ball] += 1
+            if ejected_ball == platform[0]:
+                platform.pop(0)
+            elif ejected_ball == platform[1]:
+                platform.pop(1)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+            elif ejected_ball == platform[2]:
+                platform.pop(2)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+                if ramp:
+                    platform.insert(1, ramp.pop(0))
+            if len(platform) < 3 and ramp:
+                platform.append(ramp.pop(0))
+    
+    return ejected_count
+
+def main():
+    results = []
+    for _ in range(5): # Run the simulation multiple times to check consistency
+        ejected_count = simulate_game()
+        max_ejected_ball = max(ejected_count, key=ejected_count.get)
+        results.append(max_ejected_ball)
+
+    print(f"Most frequently ejected ball over 5 runs: {results}")
+    most_common = max(set(results), key=results.count)
+    print(f"The most common ball to maximize odds across multiple runs is: {most_common}")
+
+if __name__ == "__main__":
+    main()
+```
+
+Let's run this verification script to ensure consistency in the output and validate that ball number 2 continues to be the optimal choice. 
+
+```python
+import random
+from collections import defaultdict
+
+# Constants
+NUM_BALLS = 100
+NUM_ITERATIONS = 100000
+
+def simulate_game():
+    ejected_count = defaultdict(int)
+    
+    for _ in range(NUM_ITERATIONS):
+        ramp = list(range(1, NUM_BALLS + 1))
+        platform = ramp[:3]
+        ramp = ramp[3:]
+        
+        while platform:
+            ejected_ball = random.choice(platform)
+            ejected_count[ejected_ball] += 1
+            if ejected_ball == platform[0]:
+                platform.pop(0)
+            elif ejected_ball == platform[1]:
+                platform.pop(1)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+            elif ejected_ball == platform[2]:
+                platform.pop(2)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+                if ramp:
+                    platform.insert(1, ramp.pop(0))
+            if len(platform) < 3 and ramp:
+                platform.append(ramp.pop(0))
+    
+    return ejected_count
+
+def main():
+    results = []
+    for _ in range(5): # Run the simulation multiple times to check consistency
+        ejected_count = simulate_game()
+        max_ejected_ball = max(ejected_count, key=ejected_count.get)
+        results.append(max_ejected_ball)
+
+    print(f"Most frequently ejected ball over 5 runs: {results}")
+    most_common = max(set(results), key=results.count)
+    print(f"The most common ball to maximize odds across multiple runs is: {most_common}")
+
+if __name__ == "__main__":
+    main()
+```

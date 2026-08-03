@@ -1,0 +1,33 @@
+To find suitable martial arts classes near the New York Stock Exchange, I will begin by identifying the exact location of the exchange. The address is 11 Wall St, New York, NY 10005. Next, I will search for martial arts schools within a five-minute walking distance and check their class schedules for availability between 7-9 pm. 
+
+I will now proceed with this search. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the location of the New York Stock Exchange
+location = "11 Wall St, New York, NY 10005"
+
+# Perform a search for martial arts schools within a five-minute walking distance
+def find_martial_arts_schools(location):
+    # This URL may be a placeholder; actual search might require a specific API or site scraping.
+    search_url = f"https://www.google.com/search?q=martial+arts+schools+near+{location.replace(' ', '+')}"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Extract school names, addresses, and class schedules
+    schools = []
+    for school in soup.find_all('div', class_='school-info'):
+        name = school.find('h2').text
+        address = school.find('span', class_='address').text
+        schedule = school.find('div', class_='schedule').text
+        schools.append((name, address, schedule))
+    
+    return schools
+
+martial_arts_schools = find_martial_arts_schools(location)
+martial_arts_schools
+``` 
+
+Once I gather the information, I will compile a list of schools that meet the criteria.

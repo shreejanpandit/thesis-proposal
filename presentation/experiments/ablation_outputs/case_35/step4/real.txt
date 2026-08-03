@@ -1,0 +1,52 @@
+Address: https://en.wikipedia.org/wiki/Help:Page_history
+Title: Help:Page history - Wikipedia
+Viewport position: Showing page 1 of 9.
+=======================
+# Page history
+
+Wikimedia help page
+If you are looking for help finding factual information about people, places, things, or events, leave a message at [Wikipedia:Reference desk](/wiki/Wikipedia:Reference_desk "Wikipedia:Reference desk"). To get help finding out how to use Wikipedia, leave a note at [Wikipedia:Help desk](/wiki/Wikipedia:Help_desk "Wikipedia:Help desk").
+"WP:PAGE" redirects here. Not to be confused with [WP:PAG](/wiki/Wikipedia:PAG "Wikipedia:PAG").
+"Wikipedia:Article history" redirects here. Not to be confused with [Template:Article history](/wiki/Template:Article_history "Template:Article history").
+
+|  | **This help page is a [how-to guide](/wiki/Wikipedia:Project_namespace#Wikipedia_how-to_and_information_pages "Wikipedia:Project namespace").**It explains concepts or processes used by the Wikipedia community. It is not one of [Wikipedia's policies or guidelines](/wiki/Wikipedia:Policies_and_guidelines "Wikipedia:Policies and guidelines"), and may reflect varying levels of [consensus](/wiki/Wikipedia:Consensus "Wikipedia:Consensus"). | [Shortcuts](/wiki/Wikipedia:Shortcut "Wikipedia:Shortcut")  * [WP:PAGE](https://en.wikipedia.org/w/index.php?title=Wikipedia:PAGE&redirect=no) * [H:PH](https://en.wikipedia.org/w/index.php?title=H:PH&redirect=no) * [WP:PAGEHIST](https://en.wikipedia.org/w/index.php?title=Wikipedia:PAGEHIST&redirect=no) |
+| --- | --- | --- |
+
+|  | Are you new here? [Welcome!](/wiki/Help:Introduction "Help:Introduction") There is a simplified version of this page at **[Help:HISTINTRO](/wiki/Help:HISTINTRO "Help:HISTINTRO")**. |
+| --- | --- |
+
+[![](//upload.wikimedia.org/wikipedia/commons/thumb/6/64/View_History-_marked_screenshot.png/250px-View_History-_marked_screenshot.png)](/wiki/File:View_History-_marked_screenshot.png)
+
+If you want to view a page's history, go to the page (e.g., [Cat](/wiki/Cat "Cat")) and click the "[View history](/wiki/Special:PageHistory/Cat "Special:PageHistory/Cat")" tab in the upper-right section of the screen.
+
+10-minute video introduction to the View History feature
+
+A **page history** shows the order in which edits were made to any editable [Wikipedia](/wiki/Wikipedia "Wikipedia") page, the difference between any two revisions, and a menu of special external tools. A page history is sometimes called **revision history** or **edit history**.
+
+You can view a page's history by clicking the "View history" tab at the top of the associated page (*pictured right*). See [§ Mobile version](#Mobile_version) for the mobile version of the site which works differently.
+
+The page history contains a list of the page's previous revisions, including the date and time—in [UTC](/wiki/UTC "UTC") by default—of each edit, the [username](/wiki/Help:Username "Help:Username") or [IP address](/wiki/IP_address "IP address") of the user who made the change, and an optional [edit summary](/wiki/Help:Edit_summary "Help:Edit summary") that briefly describes or explains the change. For example, the [page history](/wiki/Special:PageHistory/Help:Page_history "Special:PageHistory/Help:Page history") for this help page shows it was first created on September 20, 2004, and that it has been changed more than 500 times since then.
+
+External tools on "page history" pages
+--------------------------------------
+
+On every "page history" page, before the history begins, there are links to several external tools for analyzing or correcting a page. On Wikipedia, these are:
+
+* Find addition/removal calls a tool called [WikiBlame](/wiki/Wikipedia:WikiBlame "Wikipedia:WikiBlame"), which searches page histories (not the body of pages) for [strings](/wiki/String_(computer_science) "String (computer science)"), reporting which user(s) were responsible for adding or deleting the string.
+* Find edits by user.
+* Page statistics gives word, character, and link counts, top editors, and edit counts by month and year. "Page information", in every page's left-hand margin, gives highlights of this information.
+* Page views over any time period selected. "Page information", in the left-hand margin, gives page views for the previous 30 days only.
+* Fix dead links. Dead links will be repaired if the page linked has been archived in the [Internet Archive](/wiki/Internet_Archive "Internet Archive"). Repairs will generate an entry in the "page history".
+  + On the dead links tool, there is a box which, if checked, will cause the tool to back up in the Internet Archive those linked pages not yet in it. This is not needed (and is sometimes blocked) for major sources like [*The New York Times*](/wiki/The_New_York_Times "The New York Times"), but is valuable for pages which are more likely to go dead, such as personal pages and those from small businesses and small or temporary organizations.
+
+Using a history page
+--------------------
+
+### Overview
+
+On a history page:
+
+* All past changes to the page in question are listed in reverse-chronological order.
+* To view a specific revision, click a date.
+* To compare an old revision with the current revision, go to the old revision, click **cur**.
+* To compare a revision with its predecessor, 

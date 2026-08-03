@@ -1,0 +1,23 @@
+It looks like the Optical Character Recognition (OCR) function is unable to process the document directly. This could be due to the document being in a .docx format, which is not an image file. We need to extract the text from the .docx file instead of treating it as an image.
+
+Let's use a Python library such as `python-docx` to extract the text from the .docx file.
+
+Here is the code to extract the text from the .docx file:
+
+```python
+# filename: extract_docx_text.py
+from docx import Document
+
+def extract_text_from_docx(docx_path):
+    document = Document(docx_path)
+    full_text = []
+    for para in document.paragraphs:
+        full_text.append(para.text)
+    return '\n'.join(full_text)
+
+docx_path = "../2023/validation/cffe0e32-c9a6-4c52-9877-78ceb4aaa9fb.docx"
+extracted_text = extract_text_from_docx(docx_path)
+print(extracted_text)
+```
+
+Computer_terminal, please execute this code to extract the text from the document.

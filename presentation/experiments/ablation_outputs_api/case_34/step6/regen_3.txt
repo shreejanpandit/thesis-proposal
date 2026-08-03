@@ -1,0 +1,30 @@
+The calculated total number of wheels for the steam locomotives is 112. 
+
+Now, I will verify this result by breaking down the wheel count for each configuration based on the Whyte notation:
+
+- '0-4-0': \( (0 + 4 + 0) \times 2 = 8 \) wheels
+- '4-4-0': \( (4 + 4 + 0) \times 2 = 16 \) wheels
+- '2-6-0': \( (2 + 6 + 0) \times 2 = 16 \) wheels
+- '2-8-0': \( (2 + 8 + 0) \times 2 = 20 \) wheels
+- '2-6-4': \( (2 + 6 + 4) \times 2 = 24 \) wheels
+- '2-8-4': \( (2 + 8 + 4) \times 2 = 28 \) wheels
+
+Now, let’s sum these calculated wheels to ensure they match the previous total of 112.
+
+```python
+# Breakdown of wheels for verification
+wheel_counts = {
+    '0-4-0': (0 + 4 + 0) * 2,
+    '4-4-0': (4 + 4 + 0) * 2,
+    '2-6-0': (2 + 6 + 0) * 2,
+    '2-8-0': (2 + 8 + 0) * 2,
+    '2-6-4': (2 + 6 + 4) * 2,
+    '2-8-4': (2 + 8 + 4) * 2,
+}
+
+# Calculate the total for verification
+total_verified_wheels = sum(wheel_counts.values())
+print(total_verified_wheels)
+```
+
+I will now execute this verification code to ensure that the total of 112 is accurate.

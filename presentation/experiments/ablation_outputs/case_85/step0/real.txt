@@ -1,0 +1,31 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+What's the last line of the rhyme under the flavor name on the headstone visible in the background of the photo of the oldest flavor's headstone in the Ben & Jerry's online flavor graveyard as of the end of 2022? Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Find the last line of the rhyme under the flavor name on the headstone visible in the background of the photo of the oldest flavor's headstone in the Ben & Jerry's online flavor graveyard as of the end of 2022.
+
+## Plan for solving the task
+1. Navigate to the Ben & Jerry's online flavor graveyard.
+2. Identify the oldest flavor's headstone in the graveyard.
+3. Examine the photo of the headstone and locate the headstone visible in the background.
+4. Read the rhyme under the flavor name on the background headstone and extract the last line of the rhyme.
+
+## Output format
+Provide the last line of the rhyme under the flavor name on the headstone visible in the background of the photo of the oldest flavor's headstone.
+
+## Constraints and conditions for completion
+- The information must be extracted from the Ben & Jerry's online flavor graveyard as of the end of 2022.
+- Ensure the accuracy and completeness of the extracted information.
+
+## Results from last response
+The oldest flavor in the Ben & Jerry's Flavor Graveyard is **Dastardly Mash** which was discontinued in 1991. The expert inferred that by examining the headstone, they could locate one in the background to find the last line of the rhyme.
+
+Errors or issues in the conversation
+The conversation did not find the precise last line of the rhyme under the flavor name on the headstone visible in the background, partly due to relying on vague image inspections rather than concrete verifiable data. This approach might not yield complete accuracy, and the web scraping code executed by the Computer_terminal did not return useful results, indicating a potential implementation bottleneck.
+
+Need to double-check?
+Yes 

@@ -1,0 +1,12 @@
+I will proceed to load and validate the `words_alpha` dictionary from https://github.com/dwyl/english-words for our Boggle game. Let me fetch the data first.
+
+```python
+import requests
+
+url = 'https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt'
+response = requests.get(url)
+if response.status_code == 200:
+    words_dict = set(word.strip() for word in response.text.splitlines())
+else:
+    raise Exception(f"Failed to load dictionary: {response.status_code}")
+```

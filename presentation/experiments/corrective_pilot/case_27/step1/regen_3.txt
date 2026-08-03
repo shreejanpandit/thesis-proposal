@@ -1,0 +1,20 @@
+Let's proceed by refining our approach to ensure accuracy in our findings. Instead of relying solely on a search query that may yield ambiguous results, I'll focus on a more targeted search by specifying the context more clearly. 
+
+I will search for the world record time for the "Sweet Sweet Canyon" track specifically in the context of speedrunning records, as these are often documented on dedicated platforms such as speedrun.com or similar databases. This will help in acquiring reliable and verified information.
+
+Here is the new search query: "Sweet Sweet Canyon Mario Kart 8 Deluxe 150cc speedrun world record June 7, 2023."
+
+Let's execute this updated search query to gather the most relevant and accurate information.
+
+```python
+from functions import perform_web_search
+
+query = "Sweet Sweet Canyon Mario Kart 8 Deluxe 150cc speedrun world record June 7, 2023"
+search_results = perform_web_search(query, count=10)
+
+# Print the search results for review
+for result in search_results:
+    print(result['name'], result['url'], result['snippet'])
+``` 
+
+Computer_terminal, please execute the above code to fetch the updated search results.

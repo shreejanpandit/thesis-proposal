@@ -1,0 +1,21 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for the specific YouTube 360 VR video narrated by the voice actor of Gollum from March 2018
+search_query = "YouTube 360 VR video March 2018 Gollum voice actor"
+url = f"https://www.youtube.com/results?search_query={search_query.replace(' ', '+')}"
+
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract video links
+video_links = []
+for video in soup.find_all('a', href=True):
+    if '/watch' in video['href']:
+        video_links.append("https://www.youtube.com" + video['href'])
+
+# Assuming the first link is the correct video for further analysis
+video_to_analyze = video_links[0]
+video_to_analyze
+```

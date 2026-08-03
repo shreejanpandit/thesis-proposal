@@ -1,0 +1,13 @@
+Let's find the correct URL for the USGS Nonindigenous Aquatic Species database that contains the dataset on nonindigenous crocodiles in Florida. I will search online to identify the proper resource and confirm its accuracy.
+
+I will now perform an internet search using Bing Search API to locate the specific dataset from the USGS Nonindigenous Aquatic Species database for nonindigenous crocodiles found in Florida from 2000 through 2020.
+```python
+import requests
+
+# Perform a web search for the correct URL of the required CSV file on the USGS website using Bing Search API
+query = 'USGS Nonindigenous Aquatic Species database nonindigenous crocodiles Florida 2000-2020'
+response = requests.get(f'https://bing.com/search?q={query}')
+
+# Displaying search results to identify correct URL
+print(response.text)
+```

@@ -1,0 +1,25 @@
+Computer_terminal, could you please confirm the last names of the pitchers with jersey numbers 18 and 20 as of July 2023 in Roman characters? Use the provided URLs or any necessary web scraping techniques to retrieve this information accurately.
+
+# filename: validation_script.py
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_pitcher_last_name(jersey_number):
+    url = f"https://npb.jp/bis/eng/players/{jersey_number}.html"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Extracting player's last name
+    full_name_element = soup.find('h1', {'class': 'playerName'})
+    if full_name_element:
+        full_name = full_name_element.text.strip()
+        return full_name.split()[-1]
+    else:
+        return "Not Found"
+
+pitcher_before = get_pitcher_last_name(18)
+pitcher_after = get_pitcher_last_name(20)
+
+print(f"{pitcher_before}, {pitcher_after}")
+```

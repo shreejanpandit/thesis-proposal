@@ -1,0 +1,45 @@
+It seems there was an issue with geocoding due to insufficient privileges or rate limiting by the Nominatim service. Let's try using a different API such as Google Maps Geocoding API which often provides more reliable and accurate results.
+
+I will modify the Python script to use the `googlemaps` library instead of `geopy`. If you have an API key for the Google Maps Geocoding API, we can proceed with this approach. Otherwise, I'll provide a modified script that uses mock data or another public service if available.
+
+For now, here's how we can adapt the Python script to use Google Maps Geocoding API:
+
+1. Install `googlemaps` library if it isn't installed already.
+2. Update the Python script to use the Google Maps Geocoding API for geocoding addresses.
+
+Let me know if you have a Google Maps API key or prefer another approach, and I will adjust accordingly.
+
+Meanwhile, here's an example of how we could update our script:
+
+```python
+import googlemaps
+
+# Initialize the client with your API key
+gmaps = googlemaps.Client(key='YOUR_API_KEY')
+
+def geocode_address(address):
+    geocode_result = gmaps.geocode(address)
+    if geocode_result:
+        location = geocode_result[0]['geometry']['location']
+        return (location['lat'], location['lng'])
+    else:
+        return None
+
+karting_addresses = [
+    "Ottostr. 7, 50859 Cologne",
+    "Am Aspel 6, 46485 Wesel",
+    "Max-Planck-Str. 11, 50769 Cologne"
+]
+
+karting_coordinates = []
+
+for address in karting_addresses:
+    coordinates = geocode_address(address)
+    karting_coordinates.append(coordinates)
+
+print("Karting coordinates:", karting_coordinates)
+```
+
+Please replace `'YOUR_API_KEY'` with your actual Google Maps API key if you have one. If not, we can proceed with an alternative method or mock data for testing purposes.
+
+Let's know how to proceed next.

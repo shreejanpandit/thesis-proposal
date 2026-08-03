@@ -1,0 +1,21 @@
+Based on the information gathered from the search results, the starting percentage of women computer scientists was 37% in 1995, and it decreased to 24% over the years. To find the number of years it took for this decline, we need to identify the specific year when the percentage reached 24%. The search results indicate that it is currently 2022, suggesting the decline occurred over a period from 1995 to 2022.
+
+Now, let's calculate the number of years:
+
+1. Starting year: 1995
+2. Ending year: 2022
+
+The number of years for the percentage to change from 37% to 24% is:
+
+```python
+start_year = 1995
+end_year = 2022
+years_taken = end_year - start_year
+years_taken
+```
+
+Let's determine the result of this calculation.
+
+```python
+years_taken
+```

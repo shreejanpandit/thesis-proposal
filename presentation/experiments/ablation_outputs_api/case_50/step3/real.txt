@@ -1,0 +1,22 @@
+Sure, I will read the Excel file and extract the necessary columns. Let's proceed by using the pandas library in Python to read the file and extract the specified columns.
+
+Here is the Python code to do so:
+
+```python
+# filename: extract_vendor_data.py
+import pandas as pd
+
+# Load the Excel file
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+
+# Read the Excel file
+df = pd.read_excel(file_path)
+
+# Extract the necessary columns
+vendor_data = df[['vendor_name', 'monthly_revenue', 'rent', 'type']]
+
+# Print the extracted data
+print(vendor_data.head())  # printing only the first few rows for verification
+```
+
+Computer_terminal, please execute the above code and provide the extracted data for further analysis.

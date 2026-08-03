@@ -1,0 +1,35 @@
+## Plan
+I will execute a search query using the Bing Search API to find the world record time for the track “Sweet Sweet Canyon” in Mario Kart 8 Deluxe's 150cc mode as of June 7, 2023. I will focus on retrieving reliable sources that provide this specific information and then verify its accuracy.
+
+## Code to Execute
+```python
+import requests
+
+# Define the search query
+query = "Sweet Sweet Canyon world record time Mario Kart 8 Deluxe 150cc mode June 7 2023"
+
+# Bing Search API endpoint
+url = "https://api.bing.microsoft.com/v7.0/search"
+
+# Set the headers with the API key (replace 'YOUR_BING_API_KEY' with the actual key)
+headers = {"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"}
+
+# Set the parameters for the search
+params = {"q": query, "textDecorations": True, "textFormat": "HTML"}
+
+# Perform the search
+response = requests.get(url, headers=headers, params=params)
+search_results = response.json()
+
+# Extract the relevant information
+results = search_results.get('webPages', {}).get('value', [])
+world_record_time = None
+
+# Loop through results to find the world record time
+for result in results:
+    if "world record" in result['snippet'].lower():
+        world_record_time = result['snippet']
+        break
+
+print(world_record_time)
+```

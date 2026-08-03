@@ -1,0 +1,55 @@
+To further enhance our understanding, let's explore the potential for additional insights from the revision history itself. I will implement a query to retrieve not only the revision count but also the actual timestamps and summaries of the revisions leading up to the release date. This will give us a clearer picture of the development timeline for "God of War" and any major changes made prior to its release.
+
+Here is the Python script for this purpose:
+
+```python
+import requests
+from datetime import datetime
+
+def get_revision_details(title, release_date):
+    url = f"https://en.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "format": "json",
+        "prop": "revisions",
+        "titles": title,
+        "rvprop": "timestamp|comment",
+        "rvlimit": "max"
+    }
+    
+    all_revisions = []
+    cont = True
+    while cont:
+        response = requests.get(url, params=params)
+        data = response.json()
+        
+        page = next(iter(data["query"]["pages"].values()))
+        revisions = page.get("revisions", [])
+        all_revisions.extend(revisions)
+        
+        if 'continue' in data:
+            params['rvcontinue'] = data['continue']['rvcontinue']
+        else:
+            cont = False
+    
+    release_datetime = datetime.strptime(release_date, "%Y-%m-%d")
+    relevant_revisions = []
+    
+    for revision in all_revisions:
+        rev_timestamp = revision["timestamp"]
+        rev_datetime = datetime.strptime(rev_timestamp, "%Y-%m-%dT%H:%M:%SZ")
+        if rev_datetime < release_datetime:
+            relevant_revisions.append((rev_timestamp, revision.get("comment", "No comment")))
+    
+    return relevant_revisions
+
+title = "God of War (2018 video game)"
+release_date = "2018-04-20"
+revision_details = get_revision_details(title, release_date)
+
+print(f"Name of the game: {title}")
+print(f"Release month and year: {release_date}")
+print(f"Revisions before the release month and their comments: {revision_details}")
+```
+
+Let's execute this script to gather the detailed revision history before the game's release.

@@ -1,0 +1,43 @@
+It appears that there was an issue with extracting text from a hypothetical PDF as we do not have access to the actual file or the necessary function `extract_pdf_text`. Since our current task is related to calculating molar volume of CO₂ under specific conditions using van der Waals equation, let's shift focus to this calculation as per the instructions provided.
+
+To proceed with my designated task:
+
+1. I'll define and use the van der Waals equation for CO₂ at 500 K and 100 atm.
+2. The van der Waals constants for CO₂ are needed: \(a = 3.592 \, \text{L}^2\cdot\text{bar}\cdot\text{mol}^{-2}\) and \(b = 4.28 \times 10^{-2} \,\text{L}\cdot\text{mol}^{-1}\).
+3. Using Python with scipy's fsolve for finding the root of the equation, I'll calculate molar volume at specified temperature (T) and pressure (P).
+
+Here is my plan in code format:
+
+```python
+import numpy as np
+from scipy.optimize import fsolve
+
+# Constants for CO2
+a = 3.592 * (10**(-6))  # L^2*bar/mol^2 to Pa*m^6/mol^2
+b = 4.28e-2 / 1000      # dm^3/mol to m^3/mol
+
+# Temperature and Pressure
+T = 500 + 273           # Kelvin
+P = 100 * (10**5)       # Pa
+
+def van_der_Waals_equation(Vm, T=T, P=P):
+    """
+    Vm is the molar volume in m^3/mol.
+    Equation: (P + a/(Vm*b)) * (Vm - b) = RT
+    """
+    R = 8.314                  # Ideal gas constant in J/K/mol
+    return (P + a / np.power(Vm, 2)) * (Vm - b) - (R*T)
+
+# Initial guess for molar volume Vm [in m^3/mol]
+initial_guess_Vm = 0.05
+
+# Solve the equation
+Vm_solution = fsolve(van_der_Waals_equation, initial_guess_Vm)[0]
+
+# Convert molar volume from m^3/mol to dm^3/mol (liter/mol)
+Vm_solution_dm3mol = Vm_solution * 1000 # Conversion factor 1000
+
+print(f"Calculated molar volume of CO2 at 500 K and 100 atm: {Vm_solution_dm3mol:.4f} dm^3/mol")
+```
+
+Computer_terminal, please execute the Python code above to calculate the molar volume of CO₂ under given conditions.

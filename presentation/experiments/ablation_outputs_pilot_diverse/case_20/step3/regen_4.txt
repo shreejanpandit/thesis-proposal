@@ -1,0 +1,50 @@
+Address: https://api.wikimedia.org/wiki/Getting_started_with_Wikimedia_APIs  
+Title: Getting started with Wikimedia APIs - API Portal  
+Viewport position: Showing page 1 of 2.  
+=======================  
+Getting started with Wikimedia APIs  
+=======================  
+
+To start using the Wikimedia APIs, you need to authenticate your requests. This process ensures secure access to Wikimedia resources. Below are the steps to obtain a valid personal API token:
+
+1. **Create an Account**: If you do not have a Wikimedia account, create one by visiting the [Wikimedia Login Page](https://en.wikipedia.org/w/index.php?title=Special:UserLogin).
+   
+2. **Log in to Your Account**: Once your account is created, log in.
+
+3. **Access the API Keys Dashboard**: Go to the [API Keys Dashboard](https://api.wikimedia.org/wiki/Special:AppManagement) while logged in.
+
+4. **Create a Personal API Token**:
+   - Select the option to create a new API key.
+   - Choose **API token** as the key type.
+   - Fill out the required details and submit the form.
+
+5. **Save Your Token**: After submission, you will be provided with a client ID, client secret, and access token. Store these securely, as you will need the access token for making API requests.
+
+6. **Use the Token**: Include the token in the headers of your API requests to authenticate.
+
+Following these steps will allow you to obtain a valid token to access the Wikimedia API and continue with retrieving the edit history of the specified Wikipedia page.
+
+Next, I will proceed to execute an API call to get the edit history for the page.  
+
+```python
+# Modify the main function to include steps for obtaining a valid API token.
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+    token = 'YOUR_ACCESS_TOKEN'  # Replace this with the obtained API token
+
+    total_edits = 0
+    more_edits = True
+    while more_edits:
+        count = get_page_edits(title, start_date, end_date, token)
+        total_edits += count
+        more_edits = count == 500  # If 500 edits are fetched, there might be more
+
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+``` 
+
+Now I will execute the above function to gather the necessary edit information.

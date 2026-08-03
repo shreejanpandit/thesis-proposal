@@ -1,0 +1,22 @@
+```python
+# Checking availability on Netflix (US) for the list of Daniel Craig movies under 150 minutes
+movies_to_check = [
+    "Layer Cake (2004)",
+    "Road to Perdition (2002)",
+    "Enduring Love (2004)",
+    "The Mother (2003)",
+    "Infamous (2006)",
+    "The Jacket (2005)",
+    "Flashbacks of a Fool (2008)",
+    "Dream House (2011)"
+]
+
+# Function to check availability on Netflix US
+def check_availability(movie_title):
+    return perform_web_search(f"{movie_title} Netflix US availability")
+
+# Checking availability for each movie
+availability_results = {movie: check_availability(movie) for movie in movies_to_check}
+
+availability_results
+```

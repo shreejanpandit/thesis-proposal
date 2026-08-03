@@ -1,0 +1,19 @@
+[Step 3 | WebServing_Expert]
+I have gathered information on how to obtain a valid Wikimedia API token. The next step is to create a personal API token that will allow me to authenticate requests to the Wikimedia API.
+
+## Plan to Obtain API Token
+1. Visit the [Wikimedia API Portal](https://api.wikimedia.org/wiki/Managing_API_keys).
+2. Log in with my Wikimedia account.
+3. Select **Create key** and choose the **API token** key type.
+4. Complete the registration form to generate the token.
+5. Store the generated access token securely.
+
+Once I have the token, I will proceed to re-execute the API call to fetch the edit history of the page on Antidisestablishmentarianism.
+
+## Action Items
+- I will now create the personal API token and store it for use in the upcoming API requests.
+
+## Verification
+- After creating the token, I will confirm its status to ensure it is approved and ready for use.
+
+TERMINATE.

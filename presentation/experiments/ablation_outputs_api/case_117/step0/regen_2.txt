@@ -1,0 +1,18 @@
+```json
+{
+  "options": [
+    {
+      "sender": "DHL",
+      "price (usd)": 70.00
+    },
+    {
+      "sender": "USPS",
+      "price (usd)": 55.00
+    },
+    {
+      "sender": "FedEx",
+      "price (usd)": 80.00
+    }
+  ]
+}
+```

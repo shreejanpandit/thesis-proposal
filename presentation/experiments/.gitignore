@@ -3,32 +3,3 @@ __pycache__/
 *.pyc
 .DS_Store
 *.log
-
-# Large regen caches — reproduce with run_eval_alg.py / run_api_regen.py
-ablation_outputs/
-ablation_outputs_api/
-ablation_outputs_api_hc/
-ablation_outputs_pilot_diverse/
-
-# Pilot / eval artifact dirs (scripts + *_report.json are committed)
-corrective_pilot/
-hybrid_eval/
-top3_rerank_pilot/
-case2_smoke_outputs/
-mini_eval_outputs/
-
-# API billing / local spend
-api_run/
-
-# Scratch prompts and duplicate long reports
-PROMPT_FOR_CLAUDE_REVIEW.md
-PROMPT_FOR_GPT_DEEP_RESEARCH.md
-THESIS_INVESTIGATION_FULL_REPORT.md
-whowhen_case2*
-supervisor_report_whowhen*
-
-# Superseded small reports
-ablation_report.json
-interim_81_report.json
-investigation_report.json
-eval_api_alg_report.json

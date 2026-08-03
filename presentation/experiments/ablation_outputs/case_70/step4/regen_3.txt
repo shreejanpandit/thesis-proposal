@@ -1,0 +1,11 @@
+The validation checks confirm that the solution correctly handles both unsupported and supported languages, ensuring robustness and reliability.
+
+With all validations passed and tasks completed as per the constraints:
+
+- The code executes without errors for both scenarios (unsupported language and supported language).
+- It outputs relevant messages and processes data appropriately when necessary.
+- There are no logical inconsistencies observed after thorough verification.
+
+Given this successful validation process, I conclude that the task is fully resolved and verified. 
+
+TERMINATE.

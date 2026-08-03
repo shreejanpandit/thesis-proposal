@@ -1,0 +1,18 @@
+```python
+# filename: search_portrait.py
+import requests
+from bs4 import BeautifulSoup
+
+def perform_web_search(query):
+    url = f"https://www.metmuseum.org/search/collection?ft={query.replace(' ', '+')}"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    return soup.find_all('div', class_='search-result')
+
+results = perform_web_search("accession number 29.100.5")
+for result in results:
+    title = result.find('h3').text.strip()
+    print(title)
+```
+
+Please execute the above code to search for the portrait with accession number 29.100.5 in the Metropolitan Museum of Art's collection.

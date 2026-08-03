@@ -1,0 +1,17 @@
+To find the correct image and its date, I will navigate to Carl Nebel's Wikipedia page, locate the first citation reference link, follow that link to reach the cited webpage, and then analyze the image on this new webpage.
+
+Firstly, let’s identify the URL of the webpage which is the destination of the first citation in Carl Nebel's Wikipedia entry:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://en.wikipedia.org/wiki/Carl_Nebel"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first reference/citation link on the page and navigate to it.
+first_reference_tag = soup.find('sup', {'class': 'reference'}).find_next('a')['href']
+citation_url = "https://en.wikipedia.org" + first_reference_tag
+print(citation_url)
+```

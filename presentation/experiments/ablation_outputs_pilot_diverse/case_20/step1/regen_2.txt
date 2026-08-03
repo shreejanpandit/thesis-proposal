@@ -1,0 +1,43 @@
+```python
+def get_page_edits_v2(title, start_date, end_date):
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date,
+        'continue': ''
+    }
+
+    total_edits = 0
+    while True:
+        response = requests.get(url, params=params)
+        data = response.json()
+
+        if 'query' not in data or 'pages' not in data['query']:
+            raise ValueError("API response is invalid or no pages found.")
+
+        page_id = list(data['query']['pages'].keys())[0]
+        revisions = data['query']['pages'][page_id].get('revisions', [])
+        total_edits += len(revisions)
+
+        if 'continue' not in data:
+            break
+        params['continue'] = data['continue']['continue']
+
+    return total_edits
+
+def main_v2():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+
+    total_edits = get_page_edits_v2(title, start_date, end_date)
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main_v2()
+```

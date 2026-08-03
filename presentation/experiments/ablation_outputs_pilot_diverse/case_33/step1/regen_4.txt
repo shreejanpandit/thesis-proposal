@@ -1,0 +1,15 @@
+```python
+import requests
+
+# Function to retrieve the book content using its DOI
+def fetch_book_content(doi):
+    url = f"https://doi.org/{doi}"
+    response = requests.get(url)
+    return response.text
+
+# Fetch the book content using the provided DOI
+book_content = fetch_book_content("10.2307/j.ctv9b2xdv")
+
+# Check the first 500 characters of the book content to confirm retrieval
+print(book_content[:500])
+```

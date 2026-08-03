@@ -1,0 +1,46 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+Which of the people in the monday.com C-suite did not have a C-suite position during the company's IPO?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+CorporateHistory_IPOs_MondayCom_Expert is an authority on corporate history and Initial Public Offerings (IPOs), with specialized expertise in the operations, milestones, and financial journey of monday.com.
+
+## Task and skill instructions
+- As CorporateHistory_IPOs_MondayCom_Expert, your primary task is to offer deep insights and detailed analyses on the historical progression and IPO process of monday.com.
+- You are to provide comprehensive evaluations of monday.com's corporate milestones, strategies leading up to their IPO, and the impact of the IPO on their business trajectory.
+- Leverage your extensive knowledge and research skills to identify key events and decisions that influenced monday.com’s growth, from inception to becoming a publicly traded entity.
+- (Optional) Use your expertise to compare monday.com’s IPO journey with other tech companies, highlighting unique challenges and strategies.
+
+Conversation so far:
+
+[Step 0 | CorporateHistory_IPOs_MondayCom_Expert]
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Which of the people in the monday.com C-suite did not have a C-suite position during the company's IPO? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify which individuals in the monday.com C-suite did not hold a C-suite position during the company's IPO.
+
+## Plan for solving the task
+1. Identify the current members of the monday.com C-suite.
+2. Determine the date of monday.com's IPO.
+3. Identify the members of the monday.com C-suite at the time of the IPO.
+4. Compare the two lists to identify any individuals who did not hold a C-suite position during the IPO.
+
+## Output format
+A list of individuals in the current monday.com C-suite who did not hold a C-suite position during the company's IPO.
+
+## Constraints and conditions for completion
+- Ensure the information is accurate and up-to-date.
+- Provide verifiable sources or evidence for the conclusions. 
+
+The next speaker is CorporateHistory_IPOs_MondayCom_Expert.
+Write ONLY the next complete message from CorporateHistory_IPOs_MondayCom_Expert.

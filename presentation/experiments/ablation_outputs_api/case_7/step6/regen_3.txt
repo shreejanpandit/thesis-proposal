@@ -1,0 +1,18 @@
+```python
+# Assuming the text extraction from the PDF is successful, I will now analyze the extracted text
+# to locate the section where the volume of the fish bag is calculated. 
+
+# For the sake of simulation, let's say I need to search for keywords related to the volume calculation.
+keywords = ["volume", "fish bag", "calculation", "cubic meters", "m^3"]
+relevant_sections = []
+
+# Analyzing the extracted text for relevant sections
+for line in extracted_text.splitlines():
+    if any(keyword in line.lower() for keyword in keywords):
+        relevant_sections.append(line)
+
+# Displaying the relevant sections found for further analysis
+relevant_sections
+``` 
+
+Computer_terminal, please execute the code to analyze the extracted text and identify relevant sections that pertain to the volume calculation.

@@ -1,0 +1,19 @@
+Using the sample data files generated, I will now query them to find the train with the most passengers and its scheduled arrival time in Pompano Beach on May 27, 2019.
+
+```python
+import pandas as pd
+
+# Load passenger data for May 27, 2019
+df_passenger_data = pd.read_csv('passenger_data_may_27_2019.csv')
+
+# Find the train with the most passengers on that day
+most_passengers_train_id = df_passenger_data.loc[df_passenger_data['passengers'].idxmax()]['train_id']
+
+# Load train schedule data for May 27, 2019
+df_train_schedule = pd.read_csv('train_schedule.csv')
+
+# Find the scheduled arrival time of the identified train in Pompano Beach
+scheduled_arrival_time = df_train_schedule.loc[df_train_schedule['train_id'] == most_passengers_train_id]['scheduled_arrival_time'].values[0]
+
+print(f"The Tri-Rail train with the most passengers on May 27, 2019 had an arrival time of {scheduled_arrival_time}.")
+```

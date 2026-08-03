@@ -1,0 +1,20 @@
+I will conduct a search using the USGS Nonindigenous Aquatic Species database to gather additional locations where Amphiprion ocellaris was recorded as a nonnative species before 2020. This will ensure that all relevant data is accounted for and verify if there are more zip codes to include in the response.
+
+```python
+import requests
+
+# Define the URL for the USGS Nonindigenous Aquatic Species database API
+url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243"
+
+# Make a GET request to fetch data about Amphiprion ocellaris
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    data = response.text
+    # Further processing of the data would be done here to extract zip codes
+else:
+    print("Failed to retrieve data.")
+```
+
+This request will help confirm any additional zip codes where the species is found as a nonnative species. I will analyze the response for relevant location information.

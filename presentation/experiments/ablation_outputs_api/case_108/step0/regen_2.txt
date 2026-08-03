@@ -1,0 +1,18 @@
+To determine which member of Apple’s Board of Directors did not hold C-suite positions at their respective companies upon joining the board, I will analyze the profiles of the current board members. I will look for their career histories and any relevant executive positions they held prior to their appointment. 
+
+Let's proceed by retrieving the latest information on the current board members of Apple Inc. and examining their backgrounds. 
+
+Here’s the plan:
+
+1. **List Current Board Members**: Identify the current members of Apple’s Board of Directors.
+2. **Research Profiles**: For each member, I will check their career history to identify if they held any C-suite positions (e.g., CEO, CFO, COO, etc.) prior to joining Apple’s board.
+3. **Compile Findings**: Document the members who did not hold such positions when they joined.
+
+I will now begin with the first step by listing the current board members of Apple Inc. 
+
+```python
+# Placeholder for fetching current board members of Apple Inc.
+# This could involve web scraping or accessing a corporate database.
+apple_board_members = ["Tim Cook", "Al Gore", "Arthur D. Levinson", "James A. Bell", "Andrea Jung", "Monica Lozano", "Ronald D. Sugar", "Susan L. Wagner"]
+apple_board_members
+```

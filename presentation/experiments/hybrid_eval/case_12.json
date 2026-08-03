@@ -1,0 +1,27 @@
+{
+  "case": 12,
+  "gt_step": 1,
+  "gt_agent": "Verification_Expert",
+  "candidates": [
+    {
+      "step": 3,
+      "agent": "MBTA_FranciscoFoxboroLine_Expert",
+      "deviation": 4.3671733160197
+    },
+    {
+      "step": 0,
+      "agent": "MBTA_FranciscoFoxboroLine_Expert",
+      "deviation": 4.338911854606784
+    },
+    {
+      "step": 1,
+      "agent": "Verification_Expert",
+      "deviation": 2.607864331723715
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Verification_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "Verification_Expert"
+  }
+}

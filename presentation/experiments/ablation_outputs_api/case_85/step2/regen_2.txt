@@ -1,0 +1,32 @@
+[Step 2 | WebServing_Expert]
+I have accessed the Ben & Jerry's flavor graveyard and identified the headstone for **Dastardly Mash**. Next, I will locate the headstone visible in the background of its photo and extract the last line of the rhyme. 
+
+I will carefully analyze the images of the headstones to find one that fits the criteria. 
+
+Let's proceed with a detailed examination of the background image associated with the **Dastardly Mash** headstone. 
+
+# Action plan:
+1. Examine the images for other headstones in the background.
+2. Identify the flavor of the headstone and read the rhyme.
+3. Extract and present the last line of that rhyme.
+
+Initiating image analysis now. 
+
+## Code to retrieve all visible headstones in the background:
+```python
+# Pseudocode for image processing to identify visible headstones
+import requests
+from PIL import Image
+from io import BytesIO
+
+# URL of the Dastardly Mash headstone image
+image_url = "https://www.benjerry.com/files/live/sites/systemsite/files/US%20and%20Global%20Assets/Flavors/Graveyard/tombstones_2023_0038_graveyard_dastardly_mash.jpg"
+response = requests.get(image_url)
+img = Image.open(BytesIO(response.content))
+
+# Process the image to identify text in background
+# This is a placeholder for the image processing steps
+# such as detecting text using OCR (Optical Character Recognition)
+```
+
+I will wait for the results of the image processing to continue.

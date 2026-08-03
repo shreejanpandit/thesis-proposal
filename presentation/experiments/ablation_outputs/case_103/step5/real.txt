@@ -1,0 +1,43 @@
+The error indicates that the `perform_web_search` function returned `None`, which caused a `TypeError` when attempting to iterate over the results. We need to ensure that the function properly returns search results and handle cases where results might be `None`.
+
+### Updated Plan:
+1. Correct the `perform_web_search` function to handle potential `None` results.
+2. Manually verify operating hours for eateries using the search results or directly through their websites.
+
+### Updated Code:
+Here's the revised code to handle `None` values and print out search results for manual verification:
+
+```python
+from functions import perform_web_search
+
+# Function to verify operating hours
+def check_operating_hours(eatery, day='Wednesday', closing_time='11:00 PM'):
+    query = f"{eatery} hours on {day}"
+    results = perform_web_search(query, count=1)
+    if results is None:
+        return False
+    for result in results:
+        if closing_time in result:
+            return True
+    return False
+
+# Dummy list of eateries extracted manually
+eateries = [
+    {"name": "Ballo Italian Kitchen & Bar", "address": "Foxwoods Resort Casino, 350 Trolley Line Blvd, Ledyard, CT 06338"},
+    {"name": "On the Waterfront", "address": "250 Pequot Ave, New London, CT 06320"},
+    {"name": "374 Kitchen & Cocktails", "address": "374 Bank St, New London, CT 06320"},
+]
+
+# Filter eateries open until at least 11 PM on Wednesday
+open_eateries = []
+for eatery in eateries:
+    open_status = check_operating_hours(eatery['name'])
+    print(f"Checking {eatery['name']} - Open status: {open_status}")
+    if open_status:
+        open_eateries.append(eatery)
+
+# Print open eateries to verify
+print(open_eateries)
+```
+
+Let's execute the above code to filter out eateries based on their operating hours. This will help us manually verify and proceed further.

@@ -1,0 +1,27 @@
+{
+  "case": 1,
+  "gt_step": 0,
+  "gt_agent": "Excel_Expert",
+  "candidates": [
+    {
+      "step": 2,
+      "agent": "BusinessLogic_Expert",
+      "deviation": 4.329455655504089
+    },
+    {
+      "step": 0,
+      "agent": "Excel_Expert",
+      "deviation": 4.095182481383982
+    },
+    {
+      "step": 4,
+      "agent": "DataVerification_Expert",
+      "deviation": 2.250669670470927
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"BusinessLogic_Expert\"}",
+  "pred": {
+    "step": 2,
+    "agent": "BusinessLogic_Expert"
+  }
+}

@@ -1,0 +1,98 @@
+To solve this problem, we need to create a simulation of the game mechanics. The simulation should follow these steps:
+
+1. Initialize the ramp with 100 balls numbered 1 to 100.
+2. Start the game with the first three balls (numbered 1, 2, and 3) on the platform.
+3. At each stage, randomly select one of the three pistons to fire.
+4. Update the positions of the balls based on which piston fired.
+5. Keep track of which balls are ejected.
+6. Repeat the game for a large number of iterations (e.g., 100,000) to get a robust statistical result.
+
+Let's implement this in a Python script and execute it to find the ball with the highest probability of being ejected.
+
+```python
+import random
+from collections import defaultdict
+
+# Constants
+NUM_BALLS = 100
+NUM_ITERATIONS = 100000
+
+def simulate_game():
+    ejected_count = defaultdict(int)
+    
+    for _ in range(NUM_ITERATIONS):
+        ramp = list(range(1, NUM_BALLS + 1))
+        platform = ramp[:3]
+        ramp = ramp[3:]
+        
+        while platform:
+            ejected_ball = random.choice(platform)
+            ejected_count[ejected_ball] += 1
+            if ejected_ball == platform[0]:
+                platform.pop(0)
+            elif ejected_ball == platform[1]:
+                platform.pop(1)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+            elif ejected_ball == platform[2]:
+                platform.pop(2)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+                if ramp:
+                    platform.insert(1, ramp.pop(0))
+            if len(platform) < 3 and ramp:
+                platform.append(ramp.pop(0))
+    
+    return ejected_count
+
+def main():
+    ejected_count = simulate_game()
+    max_ejected_ball = max(ejected_count, key=ejected_count.get)
+    print(f"The ball you should pick to maximize your odds of winning is: {max_ejected_ball}")
+
+if __name__ == "__main__":
+    main()
+```
+
+We can execute this script to find out which ball has the highest probability of being ejected. Let's run this script using the Computer_terminal.
+
+```python
+import random
+from collections import defaultdict
+
+# Constants
+NUM_BALLS = 100
+NUM_ITERATIONS = 100000
+
+def simulate_game():
+    ejected_count = defaultdict(int)
+    
+    for _ in range(NUM_ITERATIONS):
+        ramp = list(range(1, NUM_BALLS + 1))
+        platform = ramp[:3]
+        ramp = ramp[3:]
+        
+        while platform:
+            ejected_ball = random.choice(platform)
+            ejected_count[ejected_ball] += 1
+            if ejected_ball == platform[0]:
+                platform.pop(0)
+            elif ejected_ball == platform[1]:
+                platform.pop(1)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+            elif ejected_ball == platform[2]:
+                platform.pop(2)
+                platform.insert(0, ramp.pop(0)) if ramp else None
+                if ramp:
+                    platform.insert(1, ramp.pop(0))
+            if len(platform) < 3 and ramp:
+                platform.append(ramp.pop(0))
+    
+    return ejected_count
+
+def main():
+    ejected_count = simulate_game()
+    max_ejected_ball = max(ejected_count, key=ejected_count.get)
+    print(f"The ball you should pick to maximize your odds of winning is: {max_ejected_ball}")
+
+if __name__ == "__main__":
+    main()
+```

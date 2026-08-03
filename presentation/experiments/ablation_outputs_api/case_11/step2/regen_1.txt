@@ -1,0 +1,14 @@
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_wikipedia_text(page_title):
+    url = f"https://en.wikipedia.org/wiki/{page_title}"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    return soup.get_text()
+
+# Retrieve text content from Mercedes Sosa's Wikipedia page
+wikipedia_text = get_wikipedia_text("Mercedes_Sosa")
+print(wikipedia_text)
+```

@@ -1,0 +1,32 @@
+To ensure we have accurate and comprehensive data for the analysis, I'll conduct a web search to retrieve the official records of the number of athletes from each country at the 1928 Summer Olympics. This will help verify the earlier findings and potentially provide a more extensive dataset.
+
+I'll search for "1928 Summer Olympics athletes by country" to gather the required information.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Perform a web search to retrieve the number of athletes by country for the 1928 Olympics
+url = "https://www.olympedia.org/editions/9"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting the relevant data from the web page
+data = []
+table = soup.find('table', {'class': 'results'})
+rows = table.find_all('tr')[1:]  # Skip the header row
+
+for row in rows:
+    cols = row.find_all('td')
+    country = cols[1].text.strip()  # Assuming the country is in the second column
+    athletes = int(cols[2].text.strip())  # Assuming the number of athletes is in the third column
+    data.append({'Country': country, 'Athletes': athletes})
+
+# Converting the data to a DataFrame
+df = pd.DataFrame(data)
+
+# Outputting the DataFrame to inspect the collected data
+print(df)
+```
+
+This will help gather the complete and accurate dataset needed for our analysis. Let's execute this and then determine the country with the least number of athletes.

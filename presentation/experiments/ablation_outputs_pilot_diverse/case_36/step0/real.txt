@@ -1,0 +1,55 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+As a comma separated list with no whitespace, using the provided image provide all the fractions that use / as the fraction line and the answers to the sample problems. Order the list by the order in which the fractions appear. Please solve the problem carefully.The attached file path is: ../2023/validation/9318445f-fe6a-4e1b-acbf-c68228c9906a.png.
+
+# Task and suggestions from manager
+## Task description
+Analyze the provided image and extract all the fractions that use / as the fraction line. Then solve the sample problems and provide the answers.
+## Plan for solving the task
+1. The image processing expert will analyze the image and extract all the fractions using / as the fraction line.
+2. The mathematical problem-solving expert will solve the extracted fractions.
+3. The checker will verify the accuracy of the extracted fractions and their solutions.
+## Output format
+Provide a comma-separated list with no whitespace, containing all the fractions and their solutions in the order they appear in the image.
+## Constraints and conditions for completion
+- Ensure all fractions using / as the fraction line are accurately extracted.
+- Ensure all sample problems are correctly solved.
+- Provide the output in the specified format.
+## Results from last response
+Final Result: 3/4,1/4,2/4,5/35,1/21,30/5,3/4,1/4,1/2,1/7,1/21,6
+## Reason for the results
+The team followed a structured plan:
+1. The ImageProcessing_Expert used OCR to extract text from the image, identifying the fractions.
+2. The ProblemSolving_Expert simplified and solved the fractions.
+3. The Verification_Expert compiled and verified the results.
+## Errors or issues in the conversation
+- The final result includes unsimplified fractions (2/4, 5/35, 30/5) alongside their simplified forms (1/2, 1/7, 6). Ideally, only the simplified forms should be included in the final result list, as per the task instructions to solve the fractions.
+### Need to double-check?
+Yes
+## Additional information (file path, code blocks, url, etc.)
+File path: ../2023/validation/9318445f-fe6a-4e1b-acbf-c68228c9906a.png
+OCR function code:
+```python
+from functions import optical_character_recognition
+
+# Perform OCR on the provided image
+image_path = "../2023/validation/9318445f-fe6a-4e1b-acbf-c68228c9906a.png"
+extracted_text = optical_character_recognition(image_path)
+print(extracted_text)
+```
+Fraction solving code:
+```python
+from functions import fraction_to_mixed_numbers
+
+# Simplify and solve the extracted fractions
+fractions = [(3, 4), (1, 4), (2, 4), (5, 35), (1, 21), (30, 5)]
+
+simplified_fractions = []
+for num, denom in fractions:
+    simplified_fraction = fraction_to_mixed_numbers(num, denom)
+    simplified_fractions.append(simplified_fraction)
+
+print(simplified_fractions)
+``` 

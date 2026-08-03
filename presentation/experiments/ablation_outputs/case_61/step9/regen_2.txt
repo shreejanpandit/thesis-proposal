@@ -1,0 +1,93 @@
+Given that directly scraping the C++ code from Rosetta Code wasn't straightforward, we'll manually inspect and copy a sample C++ Quicksort implementation instead.
+
+Here’s an example of a simple C++ Quicksort function:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void swap(int* a, int* b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int partition (int arr[], int low, int high) {
+    int pivot = arr[high];    
+    int i = (low - 1);  
+    
+    for (int j = low; j <= high- 1; j++) {
+        if (arr[j] < pivot) {
+            i++;    
+            swap(&arr[i], &arr[j]);
+        }
+    }
+    swap(&arr[i + 1], &arr[high]);
+    return (i + 1);
+}
+
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+        
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+```
+
+This code includes a `partition` function and the main Quicksort algorithm. Let's compile and run this C++ program with the given array [35, 12, 8, 99, 21, 5].
+
+Here is the Python script to compile and execute the C++ code:
+
+```python
+# filename: quicksort.cpp
+
+cpp_code = """
+#include <iostream>
+using namespace std;
+
+void swap(int* a, int* b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int partition (int arr[], int low, int high) {
+    int pivot = arr[high];    
+    int i = (low - 1);  
+    
+    for (int j = low; j <= high- 1; j++) {
+        if (arr[j] < pivot) {
+            i++;    
+            swap(&arr[i], &arr[j]);
+        }
+    }
+    swap(&arr[i + 1], &arr[high]);
+    return (i + 1);
+}
+
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+"""
+
+arr = [35, 12, 8, 99, 21, 5]
+cpp_code += f"int main() {{ int arr[] = {{{', '.join(map(str, arr))}}}; quickSort(arr, 0, {len(arr) - 1}); return 0; }}"
+
+with open('quicksort.cpp', 'w') as file:
+    file.write(cpp_code)
+
+# Compile and run the C++ code
+compile_command = "g++ quicksort.cpp -o quicksort"
+run_command = "./quicksort"
+
+print(f"Executing commands:\n{compile_command}\n{run_command}")
+```
+
+Let's execute this script to compile and run the C++ program.

@@ -1,0 +1,18 @@
+## Plan
+- Read the provided Excel file using pandas to load the dataset into a DataFrame.
+- Extract columns of interest: `Vendor Name`, `Monthly Revenue`, `Rent`, and `Type`.
+
+[Step 3 | DataAnalysis_Expert]
+```python
+# filename: vendor_analysis.py
+import pandas as pd
+
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+df = pd.read_excel(file_path)
+columns_of_interest = ['Vendor Name', 'Monthly Revenue', 'Rent', 'Type']
+filtered_df = df[columns_of_interest]
+
+print(filtered_df.head())  # Preview the first few rows to verify correctness
+```
+
+Please execute and share the output.

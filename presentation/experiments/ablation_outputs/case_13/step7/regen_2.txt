@@ -1,0 +1,35 @@
+Upon manual inspection of the provided sources, it appears that no detailed images or descriptions are available in these links specifically indicating which zodiac animals have visible hands.
+
+Therefore, to accurately determine how many of the twelve Chinese zodiac animals have a hand visible in the 2015 Metropolitan Museum of Art exhibition titled after the Year of the Goat, we need to use an image analysis tool. 
+
+Let's proceed by using the `image_qa` function on any images we can find from the Lunar New Year Festival 2015 event page: ["#MetKids—Lunar New Year Festival 2015"](https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015).
+
+Here is the Python code to download and analyze images:
+
+```python
+from functions import image_qa, download_images_from_url
+
+# Downloading images from the provided URL.
+url = "https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015"
+image_urls = download_images_from_url(url)
+
+# Iterating through downloaded images and checking for hands
+hands_count = 0
+
+for image_url in image_urls:
+    # Analyze the image to check if it contains a hand.
+    result = image_qa(image_url, question="Is there a visible hand?")
+    print(f"Image URL: {image_url}")
+    print("Result:", result)
+    
+    # Increment count if the answer is 'yes'.
+    if "yes" in result.lower():
+        hands_count += 1
+
+# Output the final number of animals with visible hands
+print(f"The total number of Chinese zodiac animals that have a hand visible: {hands_count}")
+```
+
+This script will download images from the specified URL and then analyze each one to determine whether it contains a visible hand.
+
+Please execute this code block now.

@@ -1,0 +1,19 @@
+```python
+import requests
+
+# Define the DOI and the URL for Project MUSE
+doi = "10.2979/tex.2008.3.1.44"
+url = f"https://muse.jhu.edu/article/{doi.split('.')[-1]}"
+
+# Function to retrieve the article
+def retrieve_article(url):
+    response = requests.get(url)
+    if response.status_code == 200:
+        return response.text  # Assuming the content is returned as text
+    else:
+        return None
+
+# Retrieve the article
+article_content = retrieve_article(url)
+article_content
+```

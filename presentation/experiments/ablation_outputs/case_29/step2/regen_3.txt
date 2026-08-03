@@ -1,0 +1,32 @@
+To address the task, I will proceed to track the edit history of the Wikipedia page for the Principle of double effect and identify when a picture of St. Thomas Aquinas was first added.
+
+I'll initiate this process now by navigating through the revision history. Let's start with examining the most recent edits before moving backwards in time until we locate the addition of the image.
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to get the HTML content of a Wikipedia page revision
+def get_wiki_page_revision(revision_id):
+    url = f'https://en.wikipedia.org/w/index.php?title=Principle_of_double_effect&diff={revision_id}&oldid=-'
+    response = requests.get(url)
+    return response.text
+
+# Function to extract the date when an image was first added
+def find_image_addition_date(html_content):
+    soup = BeautifulSoup(html_content, 'html.parser')
+    
+    # Look for a diff that mentions the addition of an image of St. Thomas Aquinas
+    if 'File:St thomas aquinas' in html_content.lower():
+        date_element = soup.find('li', {'class': 'history-firstcommitter'}).find_all('a')[2]
+        return date_element.text
+
+# Start from recent revisions and move backward to find the image addition
+revision_id = 1369507482 # Starting revision ID, adjust as necessary based on initial inspection.
+while True:
+    content = get_wiki_page_revision(revision_id)
+    if 'File:St thomas aquinas' in content.lower():
+        date_str = find_image_addition_date(content)
+        print(f"Image of St. Thomas Aquinas was added on {date_str}.")
+        break
+    revision_id -= 10 # Adjust step size as needed for efficiency.
+```

@@ -1,0 +1,28 @@
+I will first gather a list of former Chinese heads of government and their names transliterated into the Latin alphabet. This will help identify any potential matches with contributors to OpenCV 4.1.2. 
+
+Here are notable former heads of government:
+
+1. Sun Yat-sen (孫中山)
+2. Chiang Kai-shek (蔣介石)
+3. Mao Zedong (毛澤東)
+4. Zhou Enlai (周恩來)
+5. Deng Xiaoping (邓小平)
+6. Hu Jintao (胡锦涛)
+7. Xi Jinping (习近平)
+
+Next, I will cross-reference this list with the contributors to OpenCV 4.1.2 to find any matching names. I will need to access a database or repository to retrieve the names of contributors for that specific version. 
+
+Let me proceed with searching for the list of contributors to OpenCV 4.1.2. I will check the OpenCV GitHub repository for this information. 
+
+```python
+import requests
+
+# Fetching contributors for OpenCV version 4.1.2 from GitHub
+url = "https://api.github.com/repos/opencv/opencv/contributors?per_page=100"
+response = requests.get(url)
+contributors = response.json()
+
+# Display the list of contributors
+contributors_names = [contributor['login'] for contributor in contributors]
+contributors_names
+```

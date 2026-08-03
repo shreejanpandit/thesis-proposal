@@ -1,0 +1,30 @@
+### Step 1: Access 2020 Census Data
+I will now utilize an API call to access the population data for Seattle and Colville directly, ensuring that we have the most accurate and up-to-date information.
+
+### Step 2: Retrieve Population Data
+Let's proceed to fetch the population figures for both Seattle and Colville. Below is the Python code that will make the API call to retrieve the necessary data.
+
+```python
+import requests
+
+# URL for the 2020 Census data API for Washington state county seats
+url = "https://api.census.gov/data/2020/dec/responserate?get=NAME,P001001&for=place:*&in=state:53"
+
+response = requests.get(url)
+data = response.json()
+
+# Extract population for Seattle and Colville
+population_data = {}
+for entry in data[1:]:  # Skip header row
+    city_name = entry[0]
+    population = int(entry[1])
+    if city_name == "Seattle" or city_name == "Colville":
+        population_data[city_name] = population
+
+print(population_data)
+```
+
+### Step 3: Calculate the Population Difference
+Once we have the population data for both Seattle and Colville from the above code, we will compute the difference between their populations.
+
+Please execute this code to get the population figures, and then we can calculate the difference.

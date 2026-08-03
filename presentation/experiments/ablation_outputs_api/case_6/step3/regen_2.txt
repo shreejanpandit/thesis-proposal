@@ -1,0 +1,21 @@
+It appears that the search for Emily Midkiff's June 2014 article in the journal "Fafnir" did not yield any relevant results, possibly indicating that this journal is not indexed in the arXiv database. To proceed, we need to explore alternative academic databases or libraries that could house the journal "Fafnir." 
+
+I will now consult a broader database, such as JSTOR or Google Scholar, to locate the specific article. This will allow us to analyze the content for the quoted word regarding the nature of dragon depictions. 
+
+Here's the plan:
+
+1. Use a broader academic search tool to locate Emily Midkiff's June 2014 article in "Fafnir."
+2. Once located, analyze the article to find the specific word quoted from the two different authors in distaste for dragon depictions.
+
+Let's initiate this search using Google Scholar.
+
+```python
+from functions import google_scholar_search
+
+# Search query for Emily Midkiff's June 2014 article in the journal "Fafnir."
+query = "Emily Midkiff June 2014 Fafnir"
+results = google_scholar_search(query, max_results=5)
+print(results)
+```
+
+I will execute this search now to find the article.

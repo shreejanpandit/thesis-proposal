@@ -1,0 +1,35 @@
+Let's conduct a web search to gather additional information about the occurrences of Amphiprion ocellaris as a nonnative species. This will help us confirm the locations and their respective zip codes. I will search for the USGS database entries specifically related to Amphiprion ocellaris and extract any relevant data that might confirm or expand upon the previously identified zip codes.
+
+### Web Search Plan
+1. Search for "Amphiprion ocellaris nonnative species USGS database."
+2. Look for specific reports or datasets that list additional locations where this species has been found.
+3. Extract and compile any new zip codes identified in the search results.
+
+### Execution
+I will execute a search to find the relevant information.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the search URL for USGS database
+search_url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3243"
+
+# Perform the web request to get the page content
+response = requests.get(search_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract the relevant information
+# This is a placeholder for the actual extraction logic based on the page structure
+locations = []  # This will hold the zip codes found
+
+# Example of extracting zip codes (this may vary based on the actual HTML structure)
+for location in soup.find_all('div', class_='location-info'):
+    zip_code = location.find('span', class_='zip-code').text.strip()
+    locations.append(zip_code)
+
+# Print the found zip codes
+print(', '.join(locations))
+```
+
+This code will help us gather the zip codes associated with Amphiprion ocellaris from the USGS database. I will now execute this code to obtain the necessary zip codes.

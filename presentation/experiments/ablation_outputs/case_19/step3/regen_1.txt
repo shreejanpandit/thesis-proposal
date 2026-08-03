@@ -1,0 +1,23 @@
+It appears that no code has been provided yet for execution by the Computer_terminal. Based on the user's request, we need to create a Python script that categorizes the items into vegetables while ensuring that botanical fruits do not end up in this list. Let me write and suggest the necessary Python script.
+
+```python
+# filename: categorize_items.py
+
+items = ["milk", "eggs", "flour", "whole bean coffee", "Oreos", 
+         "sweet potatoes", "fresh basil", "plums", "green beans",
+         "rice", "corn", "bell pepper", "whole allspice", "acorns",
+         "broccoli", "celery", "zucchini", "lettuce", "peanuts"]
+
+# Define a set of known vegetables based on the provided list
+vegetables = {"sweet potatoes", "green beans", "rice", "corn",
+              "bell pepper", "whole allspice", "acorns", 
+              "broccoli", "celery", "zucchini"}
+
+def categorize_vegetables(items, vegetables):
+    # Categorize items as vegetables and return an alphabetized list
+    vegetable_list = [item for item in items if item in vegetables]
+    return sorted(vegetable_list)
+
+# Print the categorized vegetable list
+print(", ".join(categorize_vegetables(items, vegetables)))
+```

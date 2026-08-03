@@ -1,0 +1,40 @@
+I will now verify the relevance and accessibility of the links provided by the Bioinformatics Expert regarding the dog genome files that were most relevant in May 2020. 
+
+### Links to Verify:
+1. [Genome sequencing of 2000 canids by the Dog10K consortium advances the ...](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-03023-7)
+2. [Large-scale genomic analysis of the domestic dog informs biological ...](https://pmc.ncbi.nlm.nih.gov/articles/PMC11293549/)
+3. [Dog Genome Assembly - Lindblad-Toh Lab](https://lindbladtohlab.org/dog-genome-assembly/)
+4. [Dog10K: an integrated Dog10K database summarizing ... - Oxford Academic](https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkae928/7831084)
+5. [A new long-read dog assembly uncovers thousands of exons and ...](https://www.researchgate.net/publication/342688139_A_new_long-read_dog_assembly_uncovers_thousands_of_exons_and_functional_elements_missing_in_the_previous_reference)
+6. [Dog colour patterns explained by modular promoters of ancient canid ...](https://www.nature.com/articles/s41559-021-01524-x)
+7. [A novel canine reference genome resolves genomic architecture and ...](https://pmc.ncbi.nlm.nih.gov/articles/PMC7875987/)
+8. [Dog10K_Boxer_Tasha_1.0: A Long-Read Assembly of the Dog Reference Genome](https://pubmed.ncbi.nlm.nih.gov/34070911/)
+9. [A new long-read dog assembly uncovers thousands of exons and ... - bioRxiv](https://www.biorxiv.org/content/10.1101/2020.07.02.185108v1)
+10. [Integrative mapping of the dog epigenome: Reference annotation for ...](https://www.science.org/doi/10.1126/sciadv.ade3399)
+
+### Verification Steps:
+1. Check if each link is accessible.
+2. Assess whether the content of each link pertains to the dog genome updates as of May 2020.
+3. Compile a summary of the findings to confirm relevance and accessibility.
+
+I'll proceed with the verification now. 
+
+```python
+import requests
+
+links = [
+    "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-023-03023-7",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11293549/",
+    "https://lindbladtohlab.org/dog-genome-assembly/",
+    "https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkae928/7831084",
+    "https://www.researchgate.net/publication/342688139_A_new_long-read_dog_assembly_uncovers_thousands_of_exons_and_functional_elements_missing_in_the_previous_reference",
+    "https://www.nature.com/articles/s41559-021-01524-x",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7875987/",
+    "https://pubmed.ncbi.nlm.nih.gov/34070911/",
+    "https://www.biorxiv.org/content/10.1101/2020.07.02.185108v1",
+    "https://www.science.org/doi/10.1126/sciadv.ade3399"
+]
+
+results = {link: requests.get(link).status_code for link in links}
+print(results)
+```

@@ -1,0 +1,44 @@
+## Plan
+1. I will create a Python script to extract the relevant information from the provided document, specifically focusing on the list of employees, their assigned recipients, and their interests.
+2. I will then analyze the data to identify who did not give a gift based on the information extracted.
+
+## Python Code
+# filename: extract_santa_data.py
+```python
+import docx
+
+def extract_santa_data(file_path):
+    doc = docx.Document(file_path)
+    employees = {}
+    
+    for para in doc.paragraphs:
+        if para.text.strip():  # check for non-empty paragraphs
+            parts = para.text.split(';')  # assuming ';' separates entries
+            if len(parts) >= 2:
+                employee_name = parts[0].strip()
+                assigned_recipient = parts[1].strip()
+                interests = parts[2].strip().split(',')
+                employees[employee_name] = {
+                    'assigned_recipient': assigned_recipient,
+                    'interests': [interest.strip() for interest in interests]
+                }
+    
+    return employees
+
+# Path to the document
+file_path = '../2023/validation/cffe0e32-c9a6-4c52-9877-78ceb4aaa9fb.docx'
+employees_data = extract_santa_data(file_path)
+
+# Determine who did not give a gift
+def find_non_giver(employees):
+    givers = set(employees.keys())
+    recipients = set(emp['assigned_recipient'] for emp in employees.values())
+    non_giver = list(givers - recipients)
+    return non_giver
+
+# Identify the non-giver
+non_giver = find_non_giver(employees_data)
+print(non_giver)
+
+```
+I will now run this script to extract the data and identify who did not give a gift.

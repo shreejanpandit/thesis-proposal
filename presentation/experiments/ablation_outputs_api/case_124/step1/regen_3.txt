@@ -1,0 +1,19 @@
+[Step 1 | Research_Expert]
+I have confirmed that FuboTV went public on October 8, 2020. Now, I will gather the names and joining years of the current members of Fubo's Management Team to compare them with the IPO year. 
+
+I will retrieve this information from Fubo's official website and credible financial news sources to ensure accuracy. 
+
+Please hold on while I compile the necessary data. 
+
+## Code to gather data (pseudo-code):
+```
+# Pseudo-code to outline the process of gathering management team information
+def gather_management_team_data():
+    management_team_info = fetch_from_source("FuboTV Official Website")
+    return management_team_info
+
+# Execute the function to gather data
+management_team_data = gather_management_team_data()
+```
+
+Next, I will analyze the gathered data for any members who joined in 2020.

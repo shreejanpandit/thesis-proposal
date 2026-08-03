@@ -1,0 +1,21 @@
+The paper linked at the bottom of the article is titled "The Population of the Galactic Center Filaments: Position Angle Distribution Reveals a Degree-scale Collimated Outflow from Sgr A* along the Galactic Plane." I will now review this paper to verify the NASA award number under which R. G. Arendt's work was supported. 
+
+Let's proceed with accessing the paper through the provided link to gather the necessary funding information. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the paper to retrieve
+paper_url = "https://iopscience.iop.org/article/10.3847/2041-8213/acd54b"
+
+# Fetch the paper page
+response = requests.get(paper_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract funding information
+funding_info = soup.find('div', class_='acknowledgments')  # Assuming 'acknowledgments' class contains funding info
+funding_number = funding_info.text if funding_info else "Funding information not found."
+
+funding_number
+```

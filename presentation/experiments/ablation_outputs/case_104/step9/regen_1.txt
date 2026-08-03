@@ -1,0 +1,50 @@
+Based on the execution result, it's clear that the error originates from a value check related to an unsupported language setting within your code. The specific segment of your script that raises this exception needs further inspection.
+
+Given the output "Value Error: unknown language unknown", I can infer there is an explicit validation or assertion in place for supported languages, and somewhere your script encounters a non-supported language value.
+
+Here are next steps to identify and correct this issue:
+
+1. **Locate the validation logic**: Search through your code for any places where there might be a check against a list of supported languages or similar checks.
+2. **Check input sources**: Ensure that wherever you're getting the "language" value from (either hardcoded, file read, user input, database query, etc.) is providing a valid language string.
+
+For quick debugging, here's an optimized version of the previous debug template with enhanced error handling and logging for identifying problematic values:
+
+```python
+# filename: detailed_debug_template.py
+import sys
+
+def main():
+    try:
+        print("Script started")
+        
+        # Add your specific operations here
+        language = "unknown"  # Replace this with actual code or variable reference
+        
+        supported_languages = ["English", "Spanish", "French"]
+        
+        if language not in supported_languages:
+            raise ValueError(f"Unsupported language: {language}")
+            
+        print("Script executed successfully")
+        sys.exit(0)
+    except SyntaxError as e:
+        print(f"Syntax Error: {e}")
+        sys.exit(1)
+    except ImportError as e:
+        print(f"Import Error: {e}")
+        sys.exit(1)
+    except ValueError as e:
+        # Enhanced error handling
+        print(f"Value Error with language '{language}': {e}")
+        sys.exit(1)
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
+```
+
+You should replace the `language` assignment in this template with your actual variable or value that is being checked. Additionally, make sure to log or inspect where exactly "unknown" (or any other unsupported language) gets assigned before it's validated.
+
+Please integrate your specific code into this template and run it again. Provide the exact output so we can pinpoint precisely which part of your code needs fixing.

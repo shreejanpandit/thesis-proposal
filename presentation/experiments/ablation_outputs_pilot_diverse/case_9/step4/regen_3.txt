@@ -1,0 +1,36 @@
+To further substantiate the findings, I will conduct a computational check of the various distributions of coins among the boxes to verify Bob's optimal guesses. This will help confirm whether Bob's minimum guaranteed winnings align with the theoretical outcomes derived earlier. 
+
+We will use Python to iterate through all valid combinations of coins in the boxes while adhering to the given constraints. The goal is to identify the minimum guaranteed winnings based on Bob's guesses.
+
+```python
+# filename: calculate_bob_winnings.py
+from itertools import combinations_with_replacement
+
+# Total coins and constraints
+total_coins = 30
+min_coins_in_box = 2
+additional_coins = 6
+
+# Store valid distributions
+valid_distributions = []
+
+# Generate combinations for possible box configurations
+for b in range(min_coins_in_box, (total_coins // 2) + 1):  # middle box coins
+    c = b + additional_coins  # third box coins
+    a = total_coins - b - c   # first box coins
+    
+    # Check the validity of the distribution
+    if a >= min_coins_in_box and a <= b:
+        valid_distributions.append((a, b, c))
+
+# Calculate the minimum winnings for each valid distribution
+min_winnings = 0
+for distribution in valid_distributions:
+    a, b, c = distribution
+    winnings = a + b + c  # Bob guesses a, b, c
+    min_winnings = max(min_winnings, winnings)
+
+print(f'Minimum amount of money Bob can win: ${min_winnings * 1000}')
+```
+
+Now, let's execute this code to verify the minimum amount of money Bob can win based on the constraints and optimal strategy.

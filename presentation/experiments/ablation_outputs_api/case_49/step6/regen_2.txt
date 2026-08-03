@@ -1,0 +1,41 @@
+# Step 2: Organize the extracted data for analysis.
+Now that we have extracted the text from the document, I will organize the information into a structured format that includes the list of employees, their assigned recipients, and the gifts given. 
+
+Next, I'll create a structured representation of the data, focusing on identifying any missing gift assignments based on the number of gifts given versus the number of employees.
+
+Here’s how I plan to organize the data:
+
+1. Create a list of employees.
+2. List the gifts that were given.
+3. Identify which employee did not give a gift by comparing the total number of employees (12) with the number of gifts given (11).
+
+Let's proceed with the code to structure this information:
+
+```python
+# filename: analyze_gift_exchange.py
+employees = [
+    "Harry", "Rebecca", "Georgette", "Micah", "Perry", 
+    "Tyson", "Lucy", "Jun", "Sara", "Miguel", 
+    "Fred", "Alex"
+]
+
+gifts_given = [
+    "Galileo Galilei biography",
+    "Fishing reel",
+    "Raku programming guide",
+    "Chisel set",
+    "Custom dice",
+    "War and Peace American film copy",
+    "Yarn",
+    "One Piece graphic novel",
+    "War and Peace novel",
+    "Starbucks gift card",
+    "Foam exercise mat"
+]
+
+# Determine who did not give a gift
+missing_giver = set(employees) - set(gifts_given)
+print(f"The employee who did not give a gift is: {missing_giver}")
+```
+
+Computer_terminal, please execute this code to analyze the gift exchange data and identify the employee who did not give a gift.

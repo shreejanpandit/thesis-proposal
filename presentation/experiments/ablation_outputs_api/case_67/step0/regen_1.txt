@@ -1,0 +1,19 @@
+To find the maximum length of #9 in the first National Geographic short on YouTube according to the Monterey Bay Aquarium website, I will need to conduct a search on the Monterey Bay Aquarium's website to locate the relevant information. 
+
+Let's proceed with the search.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to search for specific marine life data on Monterey Bay Aquarium website
+def search_monterey_bay_aquarium(query):
+    url = f"https://www.montereybayaquarium.org/search?q={query}"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    return soup
+
+# Searching for #9 in the context of the first National Geographic short
+search_results = search_monterey_bay_aquarium("first National Geographic short #9")
+search_results
+```

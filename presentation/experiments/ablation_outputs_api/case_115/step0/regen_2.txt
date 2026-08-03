@@ -1,0 +1,33 @@
+To determine how much you saved by purchasing a season pass instead of daily tickets for California's Great America, we need to follow these steps:
+
+1. **Define the cost of daily tickets**: We'll assume the price for a daily ticket is known. Let's denote it as `daily_ticket_price`.
+2. **Calculate the total cost for daily tickets**: If you plan to visit once a month for four months (June, July, August, and September), the total cost for daily tickets would be:
+   \[
+   \text{total\_daily\_cost} = 4 \times \text{daily\_ticket\_price}
+   \]
+3. **Define the cost of the season pass**: We'll denote the price of the season pass as `season_pass_price`.
+4. **Calculate the savings**: The savings from purchasing the season pass instead of daily tickets can be expressed as:
+   \[
+   \text{savings} = \text{total\_daily\_cost} - \text{season\_pass\_price}
+   \]
+
+Next, I will write a Python script that will execute these calculations, allowing you to input the prices for daily tickets and the season pass.
+
+```python
+# filename: calculate_savings.py
+
+# Define the prices
+daily_ticket_price = float(input("Enter the price of a daily ticket: "))
+season_pass_price = float(input("Enter the price of the season pass: "))
+
+# Calculate the total cost for daily tickets
+total_daily_cost = 4 * daily_ticket_price
+
+# Calculate the savings
+savings = total_daily_cost - season_pass_price
+
+# Output the savings
+print(f"You saved: ${savings:.2f}")
+```
+
+Please execute this script to find out how much you saved.

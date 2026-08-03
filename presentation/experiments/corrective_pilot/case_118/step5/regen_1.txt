@@ -1,0 +1,31 @@
+Let's revise the code to correctly generate the dates for June, ensuring we only include the 30 days available in that month. Here is the corrected code to create the mock weather data for Houston, Texas in June from 2020 to 2023:
+
+```python
+# filename: create_mock_houston_weather_data.py
+
+import pandas as pd
+import numpy as np
+from datetime import datetime
+
+# Generate dates for June 2020 to 2023
+def generate_dates(start_year, end_year):
+    dates = []
+    for year in range(start_year, end_year + 1):
+        for day in range(1, 31):  # June has 30 days
+            dates.append(datetime(year, 6, day))
+    return dates
+
+# Generate mock temperature data
+np.random.seed(42)
+dates = generate_dates(2020, 2023)
+temperatures = np.random.uniform(70, 110, len(dates))
+
+# Create DataFrame
+data = pd.DataFrame({'Date': dates, 'MaxTemperatureF': temperatures})
+
+# Save to CSV
+data.to_csv('houston_weather_june_2020_2023.csv', index=False)
+print("Mock data created and saved to 'houston_weather_june_2020_2023.csv'")
+```
+
+Please run this code to create the mock data. Once the CSV file is generated successfully, we can proceed to analyze the data to calculate the likelihood of hitting a day with a max temperature over 95°F in June.

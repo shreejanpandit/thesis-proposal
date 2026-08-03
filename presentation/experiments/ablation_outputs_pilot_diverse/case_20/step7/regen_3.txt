@@ -1,0 +1,54 @@
+To troubleshoot the invalid access token issue, let's attempt a different approach by using a public API for Wikipedia that does not require an OAuth token. We can access the edit history without authentication. I will modify the code to use the `action=query` method along with `prop=revisions` and ensure that we specify parameters to fetch revisions in a paginated manner.
+
+Here’s the updated code:
+
+```python
+import requests
+
+def get_page_edits(title, start_date, end_date):
+    url = 'https://en.wikipedia.org/w/api.php'
+    total_edits = 0
+    continue_token = None
+
+    while True:
+        params = {
+            'action': 'query',
+            'format': 'json',
+            'prop': 'revisions',
+            'titles': title,
+            'rvlimit': 'max',
+            'rvstart': start_date,
+            'rvend': end_date,
+            'continue': continue_token
+        }
+
+        response = requests.get(url, params=params)
+        data = response.json()
+
+        if 'query' not in data:
+            raise ValueError("API response does not contain 'query' key. Please check the API request.")
+
+        page_id = list(data['query']['pages'].keys())[0]
+        revisions = data['query']['pages'][page_id].get('revisions', [])
+        total_edits += len(revisions)
+
+        if 'continue' in data:
+            continue_token = data['continue']['continue']
+        else:
+            break
+
+    return total_edits
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+
+    total_edits = get_page_edits(title, start_date, end_date)
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+This code uses a simple GET request without an access token and handles pagination automatically. Run this code to see if it successfully retrieves the edit count for the specified Wikipedia page.

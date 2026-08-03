@@ -1,0 +1,27 @@
+{
+  "case": 122,
+  "gt_step": 3,
+  "gt_agent": "BingAPI_Expert",
+  "candidates": [
+    {
+      "step": 1,
+      "agent": "Accessibility_Expert",
+      "deviation": 6.373443356841262
+    },
+    {
+      "step": 0,
+      "agent": "BingAPI_Expert",
+      "deviation": 5.998889440888856
+    },
+    {
+      "step": 9,
+      "agent": "Verification_Expert",
+      "deviation": 4.846201095723444
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Accessibility_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "Accessibility_Expert"
+  }
+}

@@ -1,0 +1,11 @@
+exitcode: 0 (execution succeeded)
+Code output: WARNING: ffmpeg not found. The downloaded format may not be the best available. Installing ffmpeg is strongly recommended: https://github.com/yt-dlp/yt-dlp#dependencies
+[youtube] Extracting URL: https://www.youtube.com/watch?v=L1vXCYZAYYM
+[youtube] L1vXCYZAYYM: Downloading webpage
+[youtube] L1vXCYZAYYM: Downloading ios player API JSON
+[youtube] L1vXCYZAYYM: Downloading mweb player API JSON
+[youtube] L1vXCYZAYYM: Downloading m3u8 information
+[info] L1vXCYZAYYM: Downloading 1 format(s): 18
+[download] downloaded_video.mp4 has already been downloaded
+
+[download] 100% of    7.76MiB

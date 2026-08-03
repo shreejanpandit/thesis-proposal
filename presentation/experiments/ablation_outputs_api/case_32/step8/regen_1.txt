@@ -1,0 +1,20 @@
+[Step 8 | SpeciesSightingsData_Expert]
+I will proceed to review the USGS article linked in Search Result 1 to identify the specific year when the American Alligator was first found west of Texas (not including Texas). This will allow us to gather the necessary data and provide context for the sighting.
+
+I will extract the relevant information from the article directly.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=221"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extracting the relevant information
+data = soup.find_all('p')  # Assuming the data of interest is within <p> tags
+for paragraph in data:
+    print(paragraph.text)
+```
+
+Computer_terminal, please run the above code to extract the relevant information from the USGS article.

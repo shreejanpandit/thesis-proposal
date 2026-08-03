@@ -1,0 +1,18 @@
+Let's start by verifying the extracted fractions against a reliable mathematical library to ensure their simplification is accurate. I will use the `sympy` library, which provides robust support for symbolic mathematics, including fraction simplification. Here’s the code to achieve that:
+
+```python
+# filename: verify_fractions.py
+from sympy import Rational
+
+# Given fractions
+fractions = ["3/4", "1/4", "2/4", "5/35", "1/21", "30/5"]
+
+# Simplified fractions
+simplified_fractions = [str(Rational(frac)) for frac in fractions]
+
+# Join the fractions into a comma-separated list without spaces
+output = ",".join(simplified_fractions)
+print(output)
+```
+
+I will execute this code to verify the simplification of the fractions and ensure the output is consistent with our previous results.

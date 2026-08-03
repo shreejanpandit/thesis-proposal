@@ -1,0 +1,19 @@
+It seems that there might be a discrepancy between the column names I used and those actually present in the Excel file. Let's first inspect the columns available in the dataset.
+
+Here is the Python code to check the column names:
+
+```python
+# filename: inspect_columns.py
+import pandas as pd
+
+# Load the Excel file
+file_path = '../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx'
+
+# Read the Excel file
+df = pd.read_excel(file_path)
+
+# Print all column names to identify and correct them
+print(df.columns)
+```
+
+Computer_terminal, please execute the above code to print out all column names in the dataset. This will help us accurately name the columns we need for further analysis.

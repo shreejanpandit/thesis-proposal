@@ -1,0 +1,23 @@
+It seems like the scraping function did not return any data, possibly because the discography information might be in a different format or layout on the Wikipedia page.
+
+Let's try an alternative approach to extract the relevant section manually by parsing through the text content of the Wikipedia page specifically looking for the years and album titles published between 2000 and 2009.
+
+I'll use the `parse_wikipedia_content` function to get the full content of Mercedes Sosa's discography section, and then parse it to identify studio albums within the specified time range.
+
+Here is the code to retrieve and parse the Wikipedia content:
+
+```python
+from functions import get_wikipedia_text, parse_wikipedia_content
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Retrieve full text from the URL
+wikipedia_page_content = get_wikipedia_text(url)
+
+# Parse the Wikipedia page content to extract relevant sections and information on discography
+discography_info = parse_wikipedia_content(wikipedia_page_content, ["Discography"])
+print(discography_info)
+```
+
+Computer_terminal, please run this code to retrieve and parse the Wikipedia content.

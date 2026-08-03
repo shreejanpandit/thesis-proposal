@@ -1,0 +1,20 @@
+Let's begin by reading the attached CSV file and identifying the steam locomotives along with their wheel counts. I will then sum up all the wheels for these steam locomotives to get the total number of wheels.
+
+Here is the Python code to accomplish this:
+
+```python
+# filename: locomotive_data_analysis.py
+
+import pandas as pd
+
+# Load data from CSV file into a DataFrame
+locomotives_df = pd.read_csv('railroad_museum_locomotives.csv')
+
+# Filter out only the steam locomotives and select their wheel count column
+steam_locomotives = locomotives_df[locomotives_df['Type'] == 'Steam']
+
+# Calculate total number of wheels for all steam locomotives
+total_wheels = steam_locomotives['Wheels'].sum()
+
+print(total_wheels)
+```

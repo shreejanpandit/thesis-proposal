@@ -1,0 +1,26 @@
+To begin the data extraction process, I will query the Arxiv API for High Energy Physics - Lattice articles listed in January 2020. I will filter the results to identify articles that have a corresponding PDF version available. Below is the code I will use to perform this extraction:
+
+```python
+import requests
+from datetime import datetime
+
+# Define the search parameters
+search_query = 'high energy physics - lattice'
+start_date = '2020-01-01'
+end_date = '2020-01-31'
+
+# Query the Arxiv API
+url = f'http://export.arxiv.org/api/query?search_query=all:{search_query}&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending&start_date={start_date}&end_date={end_date}'
+response = requests.get(url)
+
+# Process the response
+if response.status_code == 200:
+    articles = response.json()['feed']['entry']
+    ps_available_count = sum(1 for article in articles if 'pdf' in article['links'])
+else:
+    ps_available_count = 0
+
+ps_available_count
+```
+
+I will now execute this code to gather the required information.

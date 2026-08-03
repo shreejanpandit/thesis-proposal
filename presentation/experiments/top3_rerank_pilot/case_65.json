@@ -1,0 +1,27 @@
+{
+  "case": 65,
+  "gt_step": 1,
+  "gt_agent": "VideoContentAnalysis_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "VSCode_Expert",
+      "deviation": 4.925935025263448
+    },
+    {
+      "step": 1,
+      "agent": "VideoContentAnalysis_Expert",
+      "deviation": 3.464422106650624
+    },
+    {
+      "step": 5,
+      "agent": "VideoContentAnalysis_Expert",
+      "deviation": 2.769079181845583
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"VideoContentAnalysis_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "VideoContentAnalysis_Expert"
+  }
+}

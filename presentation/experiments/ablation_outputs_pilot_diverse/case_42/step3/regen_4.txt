@@ -1,0 +1,33 @@
+Let's retrieve the gender split data from an online reliable source regarding the 2011 Bulgarian census and extract information on those who have completed tertiary education. After acquiring the data, I will analyze it to determine the number of men and women who have completed tertiary education.
+
+I'll conduct a web search for the 2011 Bulgarian census data. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL for the 2011 Bulgarian Census data on tertiary education
+url = "https://www.census2011.bg/en/results"
+response = requests.get(url)
+
+# Parse the response content
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract relevant data on gender split for tertiary education
+# Assuming there are specific tags to extract the number of men and women
+men_count = None
+women_count = None
+
+# Placeholder logic to find the counts; needs to be adapted based on actual webpage structure
+# Example of finding counts (this should be updated to reflect actual tags)
+for item in soup.find_all('div', class_='gender-data'):
+    if 'Men' in item.text:
+        men_count = int(item.find('span', class_='count').text.replace(',', ''))
+    if 'Women' in item.text:
+        women_count = int(item.find('span', class_='count').text.replace(',', ''))
+
+# After extracting counts, print the results to check
+print(f"Men: {men_count}, Women: {women_count}")
+```
+
+This code will help us gather the necessary gender split data from the Bulgarian census website. Once the counts are retrieved, I will proceed with the calculations.

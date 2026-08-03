@@ -1,0 +1,16 @@
+The error indicates that the DataFrame does not contain a column named 'Platform'. It seems like the structure of the spreadsheet may differ from what we anticipated. Let's inspect the first few rows of the DataFrame to understand its structure better.
+
+I'll provide an updated code block to print the first few rows of the DataFrame.
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame
+df = pd.read_excel(file_path)
+
+# Display the first few rows of the DataFrame to understand its structure
+print(df.head())
+```

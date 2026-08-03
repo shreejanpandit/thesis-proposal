@@ -1,0 +1,9 @@
+Given the repeated issue of the file not being found in the current directory, it's clear we need to ensure the CSV file is correctly downloaded and placed as instructed.
+
+Please follow these steps:
+1. Visit [Google Finance](https://www.google.com/finance/) and search for Apple Inc (AAPL).
+2. Download historical stock data.
+3. Ensure the downloaded file is named `apple_stock_data.csv`.
+4. Place this file in the current working directory before running the Python code provided.
+
+Once these steps are completed, we can re-run the code to determine when Apple's stock price first exceeded $50 without adjusting for splits. If you need assistance with any of these steps or encounter issues during the process, feel free to ask.

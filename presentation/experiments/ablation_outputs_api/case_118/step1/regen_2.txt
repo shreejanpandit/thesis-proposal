@@ -1,0 +1,33 @@
+## Plan
+I will start by collecting the historical weather data for Houston, Texas, specifically focusing on the month of June from the years 2020 to 2023. Once I obtain this data, I will analyze it to count the number of days with maximum temperatures exceeding 95°F. Finally, I will calculate the percentage of those days relative to the total number of June days across the four years.
+
+## Code
+I will write a Python script that uses Pandas to achieve this. The script will assume that the weather data is in a CSV format, with columns for date and max temperature.
+
+```python
+# filename: analyze_houston_june_weather.py
+import pandas as pd
+
+# Load the weather data
+data = pd.read_csv('houston_weather_2020_2023.csv')
+
+# Convert the date column to datetime
+data['date'] = pd.to_datetime(data['date'])
+
+# Filter for June months in the years 2020 to 2023
+june_data = data[(data['date'].dt.month == 6) & (data['date'].dt.year.isin([2020, 2021, 2022, 2023]))]
+
+# Count the total number of days in June
+total_days = june_data['date'].nunique()
+
+# Count the number of days with max temperature over 95°F
+hot_days = june_data[june_data['max_temp'] > 95].shape[0]
+
+# Calculate the percentage
+likelihood_percentage = (hot_days / total_days) * 100
+
+# Print the result
+print(f"Likelihood of hitting a day over 95°F in June: {likelihood_percentage:.2f}%")
+```
+
+Now I will execute this code to get the result. Please make sure the historical data file `houston_weather_2020_2023.csv` is in the correct directory before running the script.

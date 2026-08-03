@@ -1,0 +1,53 @@
+To troubleshoot the invalid authorization error you encountered, let's change our approach slightly. Instead of relying on the OAuth token for API access, we can use the Wikimedia API's built-in functionality to fetch the edit history without authentication, as the edit history can be accessed publicly. 
+
+We will modify the API request to not include the authorization header and remove the reliance on the token. Here’s the updated code:
+
+```python
+import requests
+import json
+
+def get_page_edits(title, start_date, end_date):
+    url = f'https://en.wikipedia.org/w/api.php'
+    params = {
+        'action': 'query',
+        'format': 'json',
+        'prop': 'revisions',
+        'titles': title,
+        'rvlimit': 'max',
+        'rvstart': start_date,
+        'rvend': end_date,
+        'continue': ''
+    }
+
+    total_edits = 0
+    while True:
+        response = requests.get(url, params=params)
+        data = response.json()
+
+        if 'error' in data:
+            raise ValueError(f"API error: {data['error']}")
+
+        page_id = list(data['query']['pages'].keys())[0]
+        revisions = data['query']['pages'][page_id].get('revisions', [])
+        total_edits += len(revisions)
+
+        if 'continue' in data:
+            params['continue'] = data['continue']['continue']
+        else:
+            break
+
+    return total_edits
+
+def main():
+    title = 'Antidisestablishmentarianism'
+    start_date = '2001-01-01T00:00:00Z'
+    end_date = '2023-06-30T23:59:59Z'
+
+    total_edits = get_page_edits(title, start_date, end_date)
+    print(f'Total edits made to the Wikipedia page on {title} until June 2023: {total_edits}')
+
+if __name__ == '__main__':
+    main()
+```
+
+This approach eliminates the need for an API token, allowing us to proceed directly with counting the edits. Please execute this revised code to get the total number of edits made to the Wikipedia page on Antidisestablishmentarianism until June 2023.

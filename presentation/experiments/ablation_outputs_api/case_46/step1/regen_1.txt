@@ -1,0 +1,17 @@
+To solve the problem, we first need to analyze the statement provided by the villagers: "At least one of us is a human." This statement is interesting because it has implications based on whether the speaker is a human or a vampire.
+
+1. **Truthfulness of Humans**: If a human makes the statement, it is true that at least one of them is a human. Since humans cannot lie, this statement is consistent with their nature.
+
+2. **Deceit of Vampires**: If a vampire makes the same statement, it would still be false that "at least one of us is a human" because vampires lie. This means that if there are any vampires among the residents, the statement would not hold true.
+
+Next, let’s consider the implications of the number of vampires in the village:
+
+- If **all 100 residents are humans**, the statement is true, and there are 0 vampires.
+- If there is **1 vampire**, the statement would be false when made by that vampire, leading to a contradiction since humans are telling the truth.
+- If there are **2 or more vampires**, the statement would also be false when made by those vampires, leading to further contradictions.
+
+Given that every resident made the same statement, and that there must be at least one human (which is true), it follows that there cannot be any vampires. If there were vampires, they would contradict the universal truth of the statement made by all residents.
+
+Thus, the logical conclusion is that **0 residents of Șirnea have been turned into vampires**. The consistency of their statement only holds if they are all humans, confirming the absence of vampires in the village. 
+
+Therefore, the number of residents who have been turned into vampires is: **0**.

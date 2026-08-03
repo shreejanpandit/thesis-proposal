@@ -1,0 +1,22 @@
+To provide an accurate answer, I will perform a web search for the historical data on the percentage of women in computer science and how long it took for that percentage to change by 13% from a starting point of 37%. This will help establish a timeline and any relevant historical context for this change. 
+
+Let's start the search now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to search for statistics on women in computer science
+def search_women_in_computer_science():
+    search_url = "https://www.girlswhocode.com/"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    
+    # Extract relevant data, assuming there is a section on statistics
+    stats_section = soup.find_all('section', class_='statistics')
+    return stats_section
+
+# Execute the search
+women_in_cs_stats = search_women_in_computer_science()
+women_in_cs_stats
+```

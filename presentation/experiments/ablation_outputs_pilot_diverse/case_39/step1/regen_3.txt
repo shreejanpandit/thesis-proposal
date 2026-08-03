@@ -1,0 +1,20 @@
+I will access the USGS Nonindigenous Aquatic Species database API to retrieve the specific records of Amphiprion ocellaris as a nonnative species, focusing on entries before 2020. This will ensure I have the most accurate and current data for the locations identified. 
+
+```python
+import requests
+
+def get_nonnative_locations(species_id):
+    url = f"https://nas.er.usgs.gov/api/v1/Species/{species_id}/Nonnative"
+    response = requests.get(url)
+    if response.status_code == 200:
+        return response.json()
+    else:
+        return None
+
+# Fetching data for Amphiprion ocellaris
+species_id = 3243
+nonnative_data = get_nonnative_locations(species_id)
+nonnative_data
+```
+
+I will execute this code to extract the relevant zip codes from the results.

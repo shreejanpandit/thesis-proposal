@@ -1,0 +1,46 @@
+To proceed effectively, we need to address the issues encountered while attempting to fetch data from the API. It appears that the API endpoint provided is invalid or not returning the expected data (status code 404). 
+
+Let's revise our approach to ensure that we can still calculate the probability of snowfall on New Year's Eve in Chicago. I recommend using a different API that is known to provide reliable historical weather data, or if possible, we should consider finding an alternative source for this data, such as a reputable weather database or government website.
+
+Meanwhile, I will provide a modified version of the API fetch code that includes additional error handling and diagnostic information to help identify the issues more effectively. This will also allow us to capture the structure of the JSON response if the endpoint is valid.
+
+Please replace `NEW_API_ENDPOINT` and `YOUR_API_KEY` with actual values if you find a suitable API:
+
+```python
+# filename: fetch_weather_data_api_v2.py
+import requests
+import pandas as pd
+
+API_KEY = 'YOUR_API_KEY'
+LOCATION = 'Chicago,IL'
+START_YEAR = 2014
+END_YEAR = 2023
+NEW_API_ENDPOINT = 'http://newapi.example.com/api/weather'  # Replace with actual API endpoint
+
+data = []
+for year in range(START_YEAR, END_YEAR + 1):
+    date = f'{year}-12-31'
+    response = requests.get(f'{NEW_API_ENDPOINT}?date={date}&location={LOCATION}&key={API_KEY}')
+    if response.status_code == 200:
+        weather_data = response.json()
+        snowfall = weather_data.get('snowfall', 0)
+        data.append({'Date': date, 'Snowfall': snowfall})
+    else:
+        print(f"Failed to retrieve data for {date}. Status Code: {response.status_code}")
+        print(f"Response: {response.text}")  # Print the response for debugging
+
+# Create a DataFrame
+weather_df = pd.DataFrame(data)
+
+if not weather_df.empty:
+    # Calculate probability of snowfall
+    snowfall_occurrences = weather_df[weather_df['Snowfall'] > 0].shape[0]
+    total_years = weather_df.shape[0]
+    probability = (snowfall_occurrences / total_years) * 100
+
+    print(f"Probability of snowfall on New Year's Eve: {probability:.2f}%")
+else:
+    print("No valid weather data retrieved.")
+```
+
+Please execute this code with the appropriate modifications, or if anyone has an alternative reliable data source, that would be beneficial as well.

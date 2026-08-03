@@ -1,0 +1,13 @@
+Based on the provided wheel configurations, we can identify and count the wheels for steam locomotives using Whyte notation.
+
+Here are the identified steam locomotives with their corresponding wheel configurations:
+- 0-4-0: 6 wheels (0 leading + 4 driving + 2 trailing)
+- 4-4-0: 8 wheels (4 leading + 4 driving + 0 trailing)
+- 2-6-0: 8 wheels (2 leading + 6 driving + 0 trailing)
+- 2-8-0: 10 wheels (2 leading + 8 driving + 0 trailing)
+- 2-6-4: 12 wheels (2 leading + 6 driving + 4 trailing)
+- 2-8-4: 14 wheels (2 leading + 8 driving + 4 trailing)
+
+The configurations 'NW2', 'F3', 'PA', 'GP15', 'GP30', 'RDC', 'Brill', 'PCC' and 'Handcar' do not follow the Whyte notation for steam locomotives and will be excluded from this analysis.
+
+Let's proceed with writing code to count these wheels based on the identified configurations in the Excel file.

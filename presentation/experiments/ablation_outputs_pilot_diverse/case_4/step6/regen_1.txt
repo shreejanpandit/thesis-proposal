@@ -1,0 +1,25 @@
+I will now take a different approach to verify the sales data by conducting a web search for recent property sales in Pearl City, Hawaii, specifically for the addresses 2072 Akaikai Loop and 2017 Komo Mai Drive. This will help ensure the accuracy of the information we have received and confirm the sale prices independently.
+
+Let's execute a search query to gather the most recent sales information for these properties.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to search for property sales data
+def search_property_sales(address):
+    search_url = f"https://www.zillow.com/homes/for_sale/{address.replace(' ', '-')}/"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    # Extract sale price from the page
+    price_element = soup.find('span', class_='zsg-photo-card-price')
+    return price_element.text if price_element else None
+
+# Addresses to search
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+sales_data = {address: search_property_sales(address) for address in addresses}
+
+print(sales_data)
+```
+
+This code will search for the sale prices of both properties on Zillow and return the results. I will now proceed with this code execution to gather the necessary data.

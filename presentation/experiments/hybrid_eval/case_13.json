@@ -1,0 +1,27 @@
+{
+  "case": 13,
+  "gt_step": 4,
+  "gt_agent": "ArtHistory_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "ArtHistory_Expert",
+      "deviation": 5.0797848683843725
+    },
+    {
+      "step": 1,
+      "agent": "Chinese_Zodiac_Expert",
+      "deviation": 3.640836333400699
+    },
+    {
+      "step": 5,
+      "agent": "ArtHistory_Expert",
+      "deviation": 3.530209597828712
+    }
+  ],
+  "judge_raw": "{\"step\": 1, \"agent\": \"Chinese_Zodiac_Expert\"}",
+  "pred": {
+    "step": 1,
+    "agent": "Chinese_Zodiac_Expert"
+  }
+}

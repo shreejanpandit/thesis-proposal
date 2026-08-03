@@ -1,0 +1,18 @@
+The steam locomotives in the list with their corresponding Whyte notations are '0-4-0', '4-4-0', '2-6-0', '2-8-0', '2-6-4', and '2-8-4'. We will now proceed to calculate the total number of wheels for these locomotives.
+
+Here's how we interpret each notation:
+- A locomotive with a Whyte notation of `a-b-c` has `a` leading wheels, `b` driving wheels, and `c` trailing wheels.
+  
+Let's tally up the wheel count according to this scheme. We will use the following wheel counts for the steam locomotives:
+
+```python
+# Counting wheels in each configuration using Whyte notation
+steam_locomotive_wheels = {
+    '0-4-0': 6,
+    '4-4-0': 8,
+    '2-6-0': 8,
+    '2-8-0': 10,
+    '2-6-4': 12,
+    '2-8-4': 14
+}
+```

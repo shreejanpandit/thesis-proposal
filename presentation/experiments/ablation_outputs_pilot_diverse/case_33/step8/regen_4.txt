@@ -1,0 +1,24 @@
+To expedite our progress, let's attempt a different approach by utilizing the Google Books API to directly search for the book and retrieve the text from page 11. This might provide us with a quicker resolution without requiring manual access.
+
+Here's the plan:
+1. Use the Google Books API to search for the book using the DOI.
+2. Retrieve the content specifically from page 11.
+3. Extract the second-to-last paragraph to find the endnote.
+
+Let's execute a search query to the Google Books API for the book with the specified DOI.
+
+```python
+import requests
+
+# Google Books API endpoint
+url = "https://www.googleapis.com/books/v1/volumes?q=10.2307:j.ctv9b2xdv"
+
+# Perform the search
+response = requests.get(url)
+book_data = response.json()
+
+# Extract the necessary information from the API response
+print(book_data)
+```
+
+Please run this code to obtain the book information, and we'll continue from there to extract the relevant text.

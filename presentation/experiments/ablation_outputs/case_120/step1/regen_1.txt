@@ -1,0 +1,33 @@
+To ensure that all information provided by the Food_Expert is accurate, I will verify each restaurant's location in relation to Washington Square Park and confirm if they are not takeaway-only establishments with vegan main dishes under $15 on their current menus.
+
+First, let's check the locations of these restaurants relative to Washington Square Park. We can use a mapping service API or database that provides distance information between addresses.
+```python
+import requests
+
+def verify_restaurant_location(restaurant_address):
+    base_url = "https://maps.googleapis.com/maps/api/distancematrix/json"
+    api_key = "<API_KEY>"
+    
+    # Construct the parameters for the request
+    params = {
+        'origins': 'Washington Square Park, New York, NY',
+        'destinations': restaurant_address,
+        'key': api_key,
+    }
+    
+    response = requests.get(base_url, params=params)
+    return response.json()['rows'][0]['elements'][0]['distance']['value'] <= 164
+
+restaurants_to_verify = [
+    "185 Bleecker Street, New York, NY",
+    "114 MacDougal Street, New York, NY",
+    "13 Carmine Street, New York, NY",
+    "41 E 11th Street, New York, NY",
+    "261 6th Avenue, New York, NY",
+    "119 MacDougal Street, New York, NY"
+]
+
+# Verify each restaurant's location
+verified_restaurants = [restaurant for restaurant in restaurants_to_verify if verify_restaurant_location(restaurant)]
+print(verified_restaurants)
+```

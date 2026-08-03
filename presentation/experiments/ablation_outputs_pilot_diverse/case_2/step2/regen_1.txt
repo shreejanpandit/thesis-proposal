@@ -1,0 +1,17 @@
+# filename: olympics_data_analysis.py
+```python
+import pandas as pd
+
+# Load data from a CSV file containing the number of athletes per country at the 1928 Summer Olympics
+data = pd.read_csv('1928_olympics_athletes.csv')
+
+# Find the country with the least number of athletes
+least_athletes_country = data.loc[data['Number of Athletes'].idxmin()]
+
+# If there are ties, get the first country in alphabetical order
+result = data[data['Number of Athletes'] == least_athletes_country['Number of Athletes']]
+first_alpha_country = result.sort_values('Country').iloc[0]
+
+# Output the IOC country code
+print(first_alpha_country['IOC Code'])
+```

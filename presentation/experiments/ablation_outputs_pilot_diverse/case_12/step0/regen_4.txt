@@ -1,0 +1,24 @@
+I will check the official MBTA website for the most current stop information on the Franklin-Foxboro line, specifically focusing on the segment between South Station and Windsor Gardens, to accurately determine how many stops are between these two points. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL to the MBTA's Franklin-Foxboro line schedule page
+url = 'https://www.mbta.com/schedules/franklin-foxboro'
+
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Parsing the stops information (this will depend on the specific structure of the page)
+stops = soup.find_all('div', class_='stop-name')  # Example class; this may need to be adjusted
+stop_list = [stop.get_text() for stop in stops]
+
+# Identifying the stops between South Station and Windsor Gardens
+south_station_index = stop_list.index('South Station')
+windsor_gardens_index = stop_list.index('Windsor Gardens')
+
+# Calculate the number of stops in between (not including South Station and Windsor Gardens)
+num_stops_between = windsor_gardens_index - south_station_index - 1
+num_stops_between
+```

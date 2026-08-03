@@ -1,0 +1,23 @@
+[Step 1 | WebServing_Expert]
+I will proceed to verify and extract the image URL from the webpage of Carl Nebel on the MFAH site to ensure we are working with the correct image for OCR analysis. Here’s the code to fetch the webpage content and locate the first image source URL:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the webpage to analyze
+page_url = "https://emuseum.mfah.org/people/8856/carl-nebel"
+
+# Fetch the webpage content
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first image URL on the page (assuming it's the required image)
+image_tag = soup.find('img')
+
+# Print the image source URL
+image_url = image_tag['src'] if image_tag else None
+print(image_url)
+```
+
+I will execute this code to retrieve the correct image URL, ensuring it is suitable for the OCR process. This will help us avoid the previous error and proceed with extracting the latest chronological year date.

@@ -1,0 +1,27 @@
+{
+  "case": 18,
+  "gt_step": 7,
+  "gt_agent": "Poetry_Expert",
+  "candidates": [
+    {
+      "step": 0,
+      "agent": "Poetry_Expert",
+      "deviation": 3.5894664022278118
+    },
+    {
+      "step": 8,
+      "agent": "Literature_Expert",
+      "deviation": 3.2884318362553273
+    },
+    {
+      "step": 2,
+      "agent": "Literature_Expert",
+      "deviation": 2.97636536885608
+    }
+  ],
+  "judge_raw": "{\"step\":2,\"agent\":\"Literature_Expert\"}",
+  "pred": {
+    "step": 2,
+    "agent": "Literature_Expert"
+  }
+}

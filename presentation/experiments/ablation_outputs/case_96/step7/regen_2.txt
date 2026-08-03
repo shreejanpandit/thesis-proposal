@@ -1,0 +1,25 @@
+Let's take a closer look at the actual table data by inspecting it directly on the Wikipedia page or using BeautifulSoup for more precise scraping. Here, we will use BeautifulSoup to scrape the specific table that contains chinstrap penguin population data.
+
+```python
+from bs4 import BeautifulSoup
+import requests
+
+url = "https://en.wikipedia.org/wiki/List_of_Sphenisciformes_by_population"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find the table containing species populations
+table = soup.find('table', {'class': 'wikitable sortable'})
+
+# Extract and print rows from this specific table
+for row in table.find_all('tr'):
+    cells = row.find_all('td')
+    if len(cells) > 1:
+        # Extracting relevant data for chinstrap penguin
+        species = cells[0].text.strip()
+        population = cells[2].text.strip().replace(',', '')
+        if 'chinstrap' in species.lower():
+            print(f"Species: {species}, Population (as of the end of 2018): {population}")
+```
+
+Computer_terminal, please execute this Python code block to retrieve and display the specific chinstrap penguin population data from the Wikipedia table.

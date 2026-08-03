@@ -1,0 +1,27 @@
+{
+  "case": 57,
+  "gt_step": 0,
+  "gt_agent": "TextExtraction_Expert",
+  "candidates": [
+    {
+      "step": 3,
+      "agent": "DataManipulation_Expert",
+      "deviation": 3.1963709073208615
+    },
+    {
+      "step": 0,
+      "agent": "TextExtraction_Expert",
+      "deviation": 2.625083243753942
+    },
+    {
+      "step": 2,
+      "agent": "Verification_Expert",
+      "deviation": 1.74949095227687
+    }
+  ],
+  "judge_raw": "{\"step\": 3, \"agent\": \"DataManipulation_Expert\"}",
+  "pred": {
+    "step": 3,
+    "agent": "DataManipulation_Expert"
+  }
+}

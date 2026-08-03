@@ -1,0 +1,21 @@
+I will now search for the specific section of the University of Leicester paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" that discusses the calculation of the volume of the fish bag. This may involve using academic databases or repositories to locate the full text of the paper. Once I have access to the paper, I will extract the relevant data and assumptions used for the volume calculation. 
+
+Let's begin by searching for the paper in academic databases like Google Scholar or directly accessing the University of Leicester's research repository. 
+
+```python
+import requests
+
+# Define the search query for the paper
+search_query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet site:le.ac.uk"
+
+# Perform the search
+response = requests.get(f"https://scholar.google.com/scholar?q={search_query}")
+
+# Check if the response is successful
+if response.status_code == 200:
+    paper_link = response.url  # Extract the link to the paper
+else:
+    paper_link = None  # Handle the case where the paper cannot be found
+
+paper_link
+```

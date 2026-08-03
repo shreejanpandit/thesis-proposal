@@ -1,0 +1,51 @@
+I will address the error encountered during the execution of the script. The error indicates that the script could not find the table with the batting statistics, resulting in `table` being `None`. This could be due to changes in the website's structure or the page not loading as expected.
+
+To resolve this, I will add error handling to check if the table was found before attempting to iterate over its rows. Additionally, I will verify the correct URL and adjust the code accordingly.
+
+Here's the revised Python script:
+
+```python
+# filename: yankees_1977_stats.py
+import requests
+from bs4 import BeautifulSoup
+
+# Function to scrape stats from Baseball Reference
+def scrape_yankees_1977_stats():
+    url = 'https://www.baseball-reference.com/teams/NYY/1977.shtml'
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+
+    # Locate the table with the batting statistics
+    table = soup.find('table', {'id': 'team_batting'})
+    
+    # Check if the table is found
+    if table is None:
+        print("Error: Unable to find the batting statistics table.")
+        return None, None, None
+
+    # Initialize variables
+    most_walks = 0
+    player_name = ''
+    at_bats = 0
+
+    # Iterate through table rows to find the player with the most walks
+    for row in table.tbody.find_all('tr'):
+        player = row.find('th').text.strip()
+        walks = int(row.find('td', {'data-stat': 'bb'}).text)
+        if walks > most_walks:
+            most_walks = walks
+            player_name = player
+            at_bats = int(row.find('td', {'data-stat': 'ab'}).text)
+
+    return player_name, most_walks, at_bats
+
+# Fetch and print the results
+player, walks, at_bats = scrape_yankees_1977_stats()
+if player:
+    print(f'Player with the most walks: {player}')
+    print(f'Number of walks: {walks}')
+    print(f'Number of at bats: {at_bats}')
+
+```
+
+I will run this updated script to verify the statistics once more. Let’s execute it now.

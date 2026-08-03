@@ -1,0 +1,44 @@
+To find the actual enrollment count of the clinical trial on H. pylori in acne vulgaris patients from Jan-May 2018, I will navigate the NIH ClinicalTrials.gov database. I will search for trials related to H. pylori and acne vulgaris during that specific time frame. 
+
+Here is the plan:
+1. Access the NIH ClinicalTrials.gov website.
+2. Use the search parameters for "H. pylori" and "acne vulgaris."
+3. Filter results by the enrollment period of Jan-May 2018.
+4. Extract the enrollment count from the identified clinical trial record.
+
+Now, I will execute the search. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Define the search parameters
+base_url = "https://clinicaltrials.gov/ct2/results"
+params = {
+    "term": "H. pylori acne vulgaris",
+    "filter": "defined",
+    "recrs": "Open",
+    "cntry": "US",
+    "state": "CA",
+    "recrs": "Active",
+    "age": "0",
+    "phase": "1,2,3",
+    "show_locs": "Y"
+}
+
+# Perform the search
+response = requests.get(base_url, params=params)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extract trial information
+trials = soup.find_all("tr")
+trial_data = []
+for trial in trials:
+    title = trial.find("a", class_="truncated-title").text.strip()
+    enrollment = trial.find("td", class_="enrollment").text.strip()
+    trial_data.append((title, enrollment))
+
+trial_data
+``` 
+
+I'll now proceed to run this code and retrieve the enrollment count.

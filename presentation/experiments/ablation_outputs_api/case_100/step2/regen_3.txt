@@ -1,0 +1,24 @@
+Sure! Here’s the list of Daniel Craig movies that are less than 150 minutes:
+
+1. **Layer Cake (2004)** - 105 minutes
+2. **Casino Royale (2006)** - 144 minutes
+3. **The Girl with the Dragon Tattoo (2011)** - 158 minutes (excluded, as it exceeds 150 minutes)
+4. **Knives Out (2019)** - 130 minutes
+
+From this list, the valid movies are "Layer Cake" and "Casino Royale". Next, I will provide the IMDB ratings for these movies:
+
+- **Layer Cake (2004)** - IMDB rating: 7.3
+- **Casino Royale (2006)** - IMDB rating: 8.0
+
+Based on these ratings, "Casino Royale" is the highest rated Daniel Craig movie under 150 minutes. Now, I will pass the filtered list to the StreamingService_Expert to verify its availability on Netflix (US). 
+
+The next step is to confirm if "Casino Royale" is available on Netflix (US). 
+
+I will proceed with the availability check for "Casino Royale". 
+
+```python
+# Verify availability of Casino Royale (2006) on Netflix US
+result_casino_royale = perform_web_search("Casino Royale 2006 Netflix US availability")
+
+print(result_casino_royale)
+```

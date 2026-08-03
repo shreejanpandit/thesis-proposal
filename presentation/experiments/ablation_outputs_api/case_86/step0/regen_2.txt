@@ -1,0 +1,12 @@
+To determine the country of origin for the unknown language article with a unique flag under DDC 633 in Bielefeld University Library's BASE, I will need to access the library's database and perform a search query specifically targeting articles published in 2020. I will filter the results to find articles classified under DDC 633 and identify the one with a distinctive flag. 
+
+I will execute the following SQL query to gather the necessary information:
+
+```sql
+SELECT country, language, flag 
+FROM articles 
+WHERE ddc = '633' AND publication_year = 2020 AND language IS NOT NULL
+ORDER BY flag DESC;
+```
+
+This query will help in identifying the articles that fit the specified criteria. I will proceed to run this query now.

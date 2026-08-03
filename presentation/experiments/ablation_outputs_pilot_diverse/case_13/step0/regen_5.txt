@@ -1,0 +1,25 @@
+To determine how many of the "twelve animals of the Chinese zodiac" had a hand visible in the 2015 Metropolitan Museum of Art exhibition, I will conduct a focused web search on the exhibition's details, specifically looking for images and descriptions of the artworks presented. This should give insight into the representation of each zodiac animal. I will proceed with the search now. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the exhibition page
+url = "https://www.metmuseum.org/exhibitions/listings/2015/chinese-zodiac"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extracting information about the zodiac animals in the exhibition
+animals_info = soup.find_all('div', class_='exhibition-animal')
+animal_hands_visible = {}
+
+for animal in animals_info:
+    name = animal.find('h4').text.strip()
+    description = animal.find('p').text.strip()
+    animal_hands_visible[name] = "hand visible" in description.lower()
+
+# Count how many animals have hands visible
+hands_visible_count = sum(1 for visible in animal_hands_visible.values() if visible)
+
+hands_visible_count
+```

@@ -1,0 +1,39 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/extract_neurips_2022_papers.py", line 8, in <module>
+    driver = webdriver.Chrome()
+  File "/home/envs/lib/python3.9/site-packages/selenium/webdriver/chrome/webdriver.py", line 45, in __init__
+    super().__init__(
+  File "/home/envs/lib/python3.9/site-packages/selenium/webdriver/chromium/webdriver.py", line 66, in __init__
+    super().__init__(command_executor=executor, options=options)
+  File "/home/envs/lib/python3.9/site-packages/selenium/webdriver/remote/webdriver.py", line 241, in __init__
+    self.start_session(capabilities)
+  File "/home/envs/lib/python3.9/site-packages/selenium/webdriver/remote/webdriver.py", line 329, in start_session
+    response = self.execute(Command.NEW_SESSION, caps)["value"]
+  File "/home/envs/lib/python3.9/site-packages/selenium/webdriver/remote/webdriver.py", line 384, in execute
+    self.error_handler.check_response(response)
+  File "/home/envs/lib/python3.9/site-packages/selenium/webdriver/remote/errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.SessionNotCreatedException: Message: session not created: Chrome failed to start: exited normally.
+  (session not created: DevToolsActivePort file doesn't exist)
+  (The process started from chrome location /home/.cache/selenium/chrome/linux64/131.0.6778.204/chrome is no longer running, so ChromeDriver is assuming that Chrome has crashed.)
+Stacktrace:
+#0 0x5592856548fa <unknown>
+#1 0x559285165d20 <unknown>
+#2 0x55928519d438 <unknown>
+#3 0x559285198f96 <unknown>
+#4 0x5592851e4d86 <unknown>
+#5 0x5592851e43d6 <unknown>
+#6 0x5592851d8893 <unknown>
+#7 0x5592851a730d <unknown>
+#8 0x5592851a832e <unknown>
+#9 0x55928562100b <unknown>
+#10 0x559285624f97 <unknown>
+#11 0x55928560d71c <unknown>
+#12 0x559285625b17 <unknown>
+#13 0x5592855f26cf <unknown>
+#14 0x5592856436b8 <unknown>
+#15 0x559285643880 <unknown>
+#16 0x559285653776 <unknown>
+#17 0x7f81602e2ac3 <unknown>
+

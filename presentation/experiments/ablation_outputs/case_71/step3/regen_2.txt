@@ -1,0 +1,19 @@
+It appears there are no explicit tables containing images using my initial approach, so we need a different strategy to locate image elements within the article.
+
+Given that web scraping for images specifically would be more appropriate here, let's adjust our plan slightly and use `scrape_wikipedia_images` function from the provided functions instead. This should help us fetch all images present on the Lego Wikipedia page for 2022.
+
+Let's try using this method to extract the image data:
+
+```python
+from functions import scrape_wikipedia_images
+
+# URL of the Lego Wikipedia page
+url = "https://en.wikipedia.org/wiki/Lego"
+
+# Scrape the images from the Wikipedia page
+images = scrape_wikipedia_images(url)
+
+print(images)
+```
+
+Computer_terminal, please execute this code to fetch all image URLs and display them.

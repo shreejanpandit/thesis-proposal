@@ -1,0 +1,27 @@
+{
+  "case": 44,
+  "gt_step": 1,
+  "gt_agent": "WebDevelopment_Expert",
+  "candidates": [
+    {
+      "step": 6,
+      "agent": "Web_Design_Expert",
+      "deviation": 3.1990850973949776
+    },
+    {
+      "step": 4,
+      "agent": "Web_Design_Expert",
+      "deviation": 3.1492106148046055
+    },
+    {
+      "step": 0,
+      "agent": "Web_Design_Expert",
+      "deviation": 2.988983075789979
+    }
+  ],
+  "judge_raw": "{\"step\": 6, \"agent\": \"Web_Design_Expert\"}",
+  "pred": {
+    "step": 6,
+    "agent": "Web_Design_Expert"
+  }
+}

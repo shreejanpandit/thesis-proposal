@@ -1,0 +1,21 @@
+I will begin by searching for the largest and smallest county seats by land area in Washington state, then I will retrieve the population data for those county seats from the official census database. This will allow me to calculate the population difference accurately.
+
+To proceed, I will first identify the largest and smallest county seats by land area. After that, I'll formulate a request to the census data API to obtain the population figures.
+
+```python
+import requests
+
+# Define the URL for the census data API
+census_api_url = "https://api.census.gov/data/2020/pep/population?get=NAME,POP,COUNTY,STATE&for=county:*&in=state:53"
+
+# Fetch data from the API
+response = requests.get(census_api_url)
+data = response.json()
+
+# Process the data to find the largest and smallest county seats
+county_data = {item[0]: int(item[1]) for item in data[1:]}  # {county_name: population}
+largest_county_seat = max(county_data, key=county_data.get)
+smallest_county_seat = min(county_data, key=county_data.get)
+
+largest_county_seat, smallest_county_seat
+```

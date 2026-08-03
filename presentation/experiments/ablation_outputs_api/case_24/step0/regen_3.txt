@@ -1,0 +1,34 @@
+To address the user's request, I will first gather the names of the universities attended by the individuals who held the position of United States secretary of homeland security prior to April 2019, excluding those who served in an acting capacity. I will then determine the geographical locations of these universities to identify the westernmost and easternmost cities. 
+
+Here's my plan:
+1. Compile a list of the secretaries and their respective universities.
+2. Extract the geographical coordinates of these universities to find the westernmost and easternmost locations.
+3. Output the names of the cities in a comma-separated format.
+
+Let's start by compiling the necessary data about the secretaries and their universities.
+
+```python
+# filename: get_secretary_universities.py
+import pandas as pd
+
+# Data: Secretaries of Homeland Security and their universities
+data = {
+    "Secretary": [
+        "Tom Ridge", "Michael Chertoff", "Janet Napolitano", 
+        "Jeh Johnson", "Kirstjen Nielsen", "Kevin McAleenan"
+    ],
+    "University": [
+        "Lebanon Valley College", "Harvard University", 
+        "University of California, Berkeley", "Columbia University", 
+        "University of Alabama", "University of California, Santa Barbara"
+    ]
+}
+
+# Create DataFrame
+df = pd.DataFrame(data)
+
+# Output the universities
+print(df['University'].tolist())
+```
+
+Now, I'll execute this code to gather the universities. After that, I will find their locations.

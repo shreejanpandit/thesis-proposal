@@ -1,0 +1,31 @@
+It appears that the previous attempt to extract the C++ code from the webpage did not succeed because the specific class was not found. To enhance our chances of successfully locating the C++ code, let's modify our approach slightly. Instead of relying on a specific class, we can search for all `<pre>` tags and then check their content for the presence of "C++". 
+
+Here's the revised script that should improve our chances of fetching the C++ code correctly:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate the C++ code segment
+code_sections = soup.find_all('pre')
+cpp_code = None
+
+for section in code_sections:
+    if 'C++' in section.text:
+        cpp_code = section.get_text()
+        break
+
+if cpp_code:
+    # Save the C++ code to a file
+    with open('quicksort.cpp', 'w') as file:
+        file.write(cpp_code)
+    print("C++ code fetched and saved to quicksort.cpp")
+else:
+    print("C++ code segment not found.")
+```
+
+Let's execute this updated script to fetch and save the C++ code.

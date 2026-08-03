@@ -1,0 +1,18 @@
+## Plan
+I will read the passenger data for May 27, 2019, from the `passenger_data_may_27_2019.csv` file and identify the train with the highest number of passengers. Then, I will extract the corresponding train ID to fetch the scheduled arrival time from the train schedule file.
+
+## Execution
+Let's execute the code to find the train ID with the most passengers.
+
+```python
+import pandas as pd
+
+# Load the passenger data
+passenger_data = pd.read_csv('passenger_data_may_27_2019.csv')
+
+# Identify the train ID with the most passengers
+max_passenger_row = passenger_data.loc[passenger_data['passengers'].idxmax()]
+train_id_with_most_passengers = max_passenger_row['train_id']
+
+print(train_id_with_most_passengers)
+```

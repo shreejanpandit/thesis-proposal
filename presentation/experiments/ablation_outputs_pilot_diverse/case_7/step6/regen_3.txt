@@ -1,0 +1,27 @@
+To enhance our search for the necessary information, I will now access an alternative database, such as Google Scholar, to search for the paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" and verify if it is accessible there. This will allow us to ensure we are examining the correct document and can extract the relevant data directly.
+
+I will initiate a search on Google Scholar using the title.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to search Google Scholar for the paper
+def google_scholar_search(title):
+    search_url = f"https://scholar.google.com/scholar?q={title.replace(' ', '+')}"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    results = []
+    for item in soup.select('.gs_ri'):
+        title = item.select_one('.gs_rt a').text
+        link = item.select_one('.gs_rt a')['href']
+        results.append({'title': title, 'link': link})
+    return results
+
+# Searching for the paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+title = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+search_results = google_scholar_search(title)
+print(search_results)
+```
+
+Computer_terminal, please execute the code above to search Google Scholar for the specified paper and retrieve the relevant links.

@@ -1,0 +1,9 @@
+For the Unlambda code given to output "For penguins", the character needed is `k`. This character in Unlambda represents the identity function, effectively passing along and printing the desired string.
+
+Unlambda code with correction:
+
+`r```````````.F.o.r.k .p.e.n.g.u.i.n.sik
+
+This will correctly output: For penguins
+
+No further action required here as this is a standalone fix for the specified Unlambda instruction.

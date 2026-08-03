@@ -1,0 +1,24 @@
+Based on the provided information, it appears that there's a specific condition within your code that triggers the "unknown language unknown" error when the script runs into an unsupported language setting or similar case.
+
+Given the latest output:
+
+```python
+exitcode: 1 (execution failed)
+Code output: Script started
+Value Error: unknown language unknown
+```
+
+This confirms that there's a `ValueError` being raised specifically due to an "unknown language" issue, which aligns with our suspicion from previous messages. This is likely originating from a condition in your code where it encounters a value for a language or similar setting that isn't supported.
+
+Let’s narrow down the problematic segment further. If possible, isolate and share the exact line or block of code that raises this error. For example, if there's an if statement checking language validity like:
+
+```python
+if language not in supported_languages:
+    raise ValueError("unknown language unknown")
+```
+
+You might want to inspect how `language` is being assigned and under what conditions it might be set to an unsupported value.
+
+If you can provide the exact code snippet or logic that's failing, we'll be able to debug this more precisely. Additionally, understanding the context of where this occurs (e.g., file handling, API calls) could also help us figure out why a language check is being triggered unexpectedly.
+
+Once you have identified and provided the relevant section(s), I can offer specific guidance on how to handle or modify it to prevent this error from occurring.

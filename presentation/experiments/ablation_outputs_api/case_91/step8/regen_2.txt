@@ -1,0 +1,17 @@
+It seems that the filtered DataFrame for Blu-Ray entries is empty, which is likely due to the absence of valid data in the 'Platform' column for Blu-Ray titles. Let's confirm this by checking the unique values in the 'Platform' column.
+
+I will update the code to display the unique values in the 'Platform' column.
+
+```python
+import pandas as pd
+
+# Load the spreadsheet
+file_path = '../2023/validation/32102e3e-d12a-4209-9163-7b3a104efe5d.xlsx'
+
+# Load the data into a DataFrame, skipping the first two rows
+df = pd.read_excel(file_path, skiprows=2)
+
+# Display the unique values in the 'Platform' column to investigate the issue
+unique_platforms = df['Platform'].unique()
+print("Unique values in the 'Platform' column:", unique_platforms)
+```

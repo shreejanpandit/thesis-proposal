@@ -1,0 +1,48 @@
+To ensure the accuracy of our analysis, I'll gather updated data from a reliable online source regarding the athletes who participated in the 1928 Summer Olympics. I will use the `requests` library to fetch the data and `pandas` to process it.
+
+Here's the modified plan:
+
+1. **Data Collection**:
+   - Use an API or a reliable web page to obtain the complete list of countries and the number of athletes they sent to the 1928 Summer Olympics.
+
+2. **Determine the Country with the Least Number of Athletes**:
+   - After retrieving the data, identify the country with the least number of athletes.
+
+3. **Handle Ties**:
+   - If there are multiple countries with the same minimum number of athletes, select the first one alphabetically.
+
+4. **Return the IOC Country Code**:
+   - Extract and return the IOC country code for the identified country.
+
+Let's implement the data collection step using the `requests` library to get the necessary information.
+
+```python
+import requests
+import pandas as pd
+
+# Fetch the data from a reliable source
+url = 'https://example.com/1928-olympics-athletes'  # Placeholder URL
+response = requests.get(url)
+
+# Assuming the response is in JSON format; adjust as necessary for the actual data format
+data = response.json()
+
+# Create a DataFrame
+df = pd.DataFrame(data)
+
+# Determine the country with the least number of athletes
+min_athletes = df['Athletes'].min()
+least_athletes_countries = df[df['Athletes'] == min_athletes]
+
+# Handle ties by selecting the first country in alphabetical order
+least_athletes_country = least_athletes_countries.sort_values(by='Country').iloc[0]
+
+# Extract the IOC country code
+ioc_country_code = least_athletes_country['Country']
+
+print(f'The country with the least number of athletes at the 1928 Summer Olympics is: {ioc_country_code}')
+```
+
+This code fetches the data directly from a specified URL, processes it, and provides the necessary IOC country code. 
+
+Let me know if I should proceed with this approach or if there is a specific dataset you would like to analyze instead.

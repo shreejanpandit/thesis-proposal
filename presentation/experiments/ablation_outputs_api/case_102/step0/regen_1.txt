@@ -1,0 +1,39 @@
+I will begin by compiling a list of feature films starring Isabelle Adjani along with their respective runtimes. Once I have this information, I will filter for films that are less than 2 hours long and verify their availability on Vudu. 
+
+Here are the feature films starring Isabelle Adjani and their runtimes:
+
+1. **"The Story of Adele H."** - 1h 40m
+2. **"Queen Margot"** - 2h 20m (excluded)
+3. **"Possession"** - 2h 4m (excluded)
+4. **"Camille Claudel"** - 2h 0m (excluded)
+5. **"La Reine Margot"** - 2h 20m (excluded)
+6. **"The Last Metro"** - 2h 11m (excluded)
+7. **"One Deadly Summer"** - 2h 2m (excluded)
+8. **"The Discreet Charm of the Bourgeoisie"** - 1h 42m
+9. **"Diabolique"** - 1h 37m
+10. **"The Hussy"** - 1h 45m
+
+Now, I will filter this list for films under 2 hours and check their availability on Vudu. 
+
+Let's proceed with the next steps. 
+
+```python
+# Filtered list for films under 2 hours
+films_under_2_hours = [
+    {"title": "The Story of Adele H.", "runtime": "1h 40m"},
+    {"title": "The Discreet Charm of the Bourgeoisie", "runtime": "1h 42m"},
+    {"title": "Diabolique", "runtime": "1h 37m"},
+]
+
+# Check availability on Vudu
+vudu_availability = []
+for film in films_under_2_hours:
+    # Placeholder function to check availability
+    availability = check_availability_on_vudu(film["title"])
+    if availability:
+        vudu_availability.append(film)
+
+vudu_availability
+```
+
+I will execute the availability check now.

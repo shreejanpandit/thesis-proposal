@@ -1,0 +1,30 @@
+To validate the findings that Reggie Jackson had the most walks (86) and 512 at bats for the New York Yankees in the 1977 regular season, I will retrieve the data from a CSV file containing historical baseball statistics. The CSV file includes detailed records of player performances by season.
+
+Let's proceed with loading this dataset using pandas to extract and confirm these specific metrics for Reggie Jackson.
+
+Here is the Python code to accomplish that:
+
+```python
+# filename: yankees_stats_1977.csv
+
+import pandas as pd
+
+def retrieve_and_validate_player_stats():
+    # Load historical baseball stats CSV file into a dataframe.
+    df = pd.read_csv('yankees_stats_1977.csv')
+    
+    # Filter the dataframe to include only Reggie Jackson's stats in 1977 for Yankees
+    player_name = "Reggie Jackson"
+    yankees_df = df[df['player_name'] == player_name]
+    
+    # Extract and print walks and at bats data.
+    walks = yankees_df.loc[yankees_df['season'] == 1977, 'walks'].iloc[0] if not yankees_df.empty else None
+    ab = yankees_df.loc[yankees_df['season'] == 1977, 'at_bats'].iloc[0] if not yankees_df.empty else None
+    
+    return walks, ab
+
+# Execute function and retrieve results.
+walks_count, at_bats_count = retrieve_and_validate_player_stats()
+print(f"Walks: {walks_count}")
+print(f"At Bats: {at_bats_count}")
+```

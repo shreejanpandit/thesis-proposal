@@ -1,0 +1,16 @@
+I recognize that our current approach is not yielding the needed results efficiently. Instead of relying solely on web searches or manual access to the document, let's focus on alternative databases or repositories where the text from the book may be available. 
+
+I will perform a web search specifically targeting academic or educational repositories that might contain the text of "The Responsibility of Intellectuals." This could provide us with access to the necessary details, including the second-to-last paragraph on page 11 and its associated endnote.
+
+Let's execute a refined search query to locate the text from the book in other academic databases.
+
+```python
+from functions import perform_web_search
+
+# Refined web search for the book content across academic repositories
+query = "'The Responsibility of Intellectuals' Noam Chomsky page 11 endnote"
+results = perform_web_search(query)
+print(results)
+```
+
+This should help us find a reliable source for the information we need.

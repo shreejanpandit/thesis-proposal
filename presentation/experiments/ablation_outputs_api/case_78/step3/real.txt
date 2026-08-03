@@ -1,0 +1,19 @@
+It appears that there was an issue with the language used. Let me correct that.
+
+We will use the following query:
+```
+DOI 10.1353/book.24372
+```
+
+Here is the corrected code:
+
+```python
+from functions import perform_web_search
+
+# Perform a web search to find the book with the specified DOI
+query = "DOI 10.1353/book.24372"
+search_results = perform_web_search(query)
+
+# Output the search results
+print(search_results)
+```

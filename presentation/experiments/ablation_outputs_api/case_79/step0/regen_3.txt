@@ -1,0 +1,27 @@
+To locate the dinner menu for Virtue restaurant & bar on March 22, 2021, and compare it to the menu on April 21, 2021, I will access the Wayback Machine and search for snapshots of the Virtue website on those specific dates. 
+
+Let's begin by retrieving the archived page for March 22, 2021. 
+
+```python
+import requests
+
+# Define the URL for Virtue restaurant & bar
+url = "http://virtuechicago.com"
+
+# Define the date for the snapshot
+date_march_22 = "2021-03-22"
+date_april_21 = "2021-04-21"
+
+# Function to get archived snapshot
+def get_archived_page(url, date):
+    response = requests.get(f"https://web.archive.org/web/{date}/{url}")
+    return response.text
+
+# Retrieve the menus
+menu_march_22 = get_archived_page(url, date_march_22)
+menu_april_21 = get_archived_page(url, date_april_21)
+
+menu_march_22, menu_april_21
+```
+
+I will analyze the retrieved menus once I have both pages. Please hold on.

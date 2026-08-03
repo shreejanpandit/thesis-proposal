@@ -1,0 +1,40 @@
+To retrieve the necessary information from the book, I will access the link to the book directly and programmatically extract the relevant text from page 11. This will allow us to locate the second-to-last paragraph and the associated endnote.
+
+### Step 1: Access the book via the provided link
+I will write a script that uses a PDF processing library to extract the text from page 11 of the document. Then, I will search for the second-to-last paragraph and retrieve the associated endnote.
+
+Here's the plan:
+1. Download the PDF of the book.
+2. Use a PDF text extraction library to read page 11.
+3. Locate the second-to-last paragraph and extract the endnote information.
+
+Let’s implement this.
+
+```python
+# filename: extract_endnote.py
+import requests
+from PyPDF2 import PdfReader
+from io import BytesIO
+
+# URL of the book PDF
+url = "https://www.jstor.org/stable/j.ctv9b2xdv.pdf"
+
+# Download the PDF
+response = requests.get(url)
+pdf_file = BytesIO(response.content)
+
+# Read the PDF
+reader = PdfReader(pdf_file)
+page = reader.pages[10]  # Page 11 is index 10
+text = page.extract_text()
+
+# Find the second-to-last paragraph and its endnote
+paragraphs = text.split('\n')
+second_to_last_paragraph = paragraphs[-2].strip()
+endnote = paragraphs[-1].strip()  # Assuming the endnote is the last line
+
+print(f"Second to last paragraph: {second_to_last_paragraph}")
+print(f"Endnote: {endnote}")
+```
+
+Now, let’s execute the script to extract the necessary details.

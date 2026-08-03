@@ -1,0 +1,11 @@
+It seems that we don't have the PDF file downloaded yet. Let's proceed to download the PDF file from JSTOR.
+
+However, the provided link is for accessing the book on JSTOR, and it might require user authentication or access rights. Therefore, direct PDF download might not be possible programmatically.
+
+To proceed, please download the PDF manually from the provided JSTOR link and make sure it is available in the working directory with the name `responsibility_of_intellectuals.pdf`. Once the PDF is available, we can then use the extraction function to continue.
+
+Here is the next step after manually downloading the PDF:
+
+1. Download the PDF from [JSTOR Link](https://www.jstor.org/stable/j.ctv9b2xdv)
+2. Save the PDF with the name `responsibility_of_intellectuals.pdf` in the working directory
+3. Notify me to proceed with the extraction of text from page 11

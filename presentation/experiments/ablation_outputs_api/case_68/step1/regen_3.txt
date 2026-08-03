@@ -1,0 +1,26 @@
+The distance calculation appears to be correctly implemented in the provided code. The coordinates for Honolulu, Hawaii (lat2, lon2) and Quincy, Massachusetts (lat1, lon1) are accurate. The calculated distance of 8197.94 km aligns with our expectations. 
+
+To further verify the findings, I will run the code to confirm that the output matches the stated distance. Here’s the code for execution:
+
+```python
+import math
+
+def haversine(lat1, lon1, lat2, lon2):
+    R = 6371  # Earth radius in kilometers
+
+    dlat = math.radians(lat2 - lat1)
+    dlon = math.radians(lon2 - lon1)
+    a = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+    distance = R * c
+    return distance
+
+lat1, lon1 = 42.2529, -71.0023  # Quincy, Massachusetts
+lat2, lon2 = 21.3156, -157.8581  # Honolulu, Hawaii
+
+# Verify the distance calculation
+print(f"Distance: {haversine(lat1, lon1, lat2, lon2)} km")
+``` 
+
+Please execute this code to confirm the distance once more.

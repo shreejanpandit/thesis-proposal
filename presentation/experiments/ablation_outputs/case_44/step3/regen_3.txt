@@ -1,0 +1,17 @@
+From the search results the correct YouTube page link is https://www.youtube.com/c/EvaDraconis/videos Let me now navigate to her channel and locate the link to her personal website
+
+I'll extract the webpage content of Eva Draconis's YouTube page to find a link to her personal website.
+
+```python
+# Extract webpage content from Eva Draconis's YouTube page
+from bs4 import BeautifulSoup
+
+url = "https://www.youtube.com/c/EvaDraconis/videos"
+html_content = get_webpage_html(url)
+
+soup = BeautifulSoup(html_content, 'html.parser')
+
+# Find the link to her personal website and extract it
+website_link = soup.find('a', {'class': '_eprz68'}).get('href')
+print(website_link)
+```

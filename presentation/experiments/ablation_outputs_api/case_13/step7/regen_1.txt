@@ -1,0 +1,18 @@
+Given the previous findings, we need to gather images or visual data from the second source, ["#MetKids—Lunar New Year Festival 2015"](https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015), to determine which zodiac animals have hands visible. 
+
+Once I access the visual content from this source, I will save the images and then apply the `image_qa` function to analyze them. This will allow us to accurately identify the animals with a visible hand.
+
+Let's proceed by executing the image retrieval and analysis:
+
+```python
+# filename: image_retrieval.py
+from functions import retrieve_images
+
+source_url = "https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015"
+images = retrieve_images(source_url)
+
+# Display the retrieved images for analysis
+print(images)
+```
+
+I will now execute the above code block to retrieve the relevant images for analysis.

@@ -1,0 +1,30 @@
+It seems that the previous approach still might not be robust enough to accurately locate the C++ code segment. To ensure we capture the C++ code correctly, let’s refine our strategy further by checking the text for specific keywords associated with C++. Here’s an updated script that will look for the code more reliably:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://rosettacode.org/wiki/Sorting_algorithms/Quicksort"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find all 'pre' tags to look for C++ code
+code_sections = soup.find_all('pre')
+cpp_code = None
+
+# Search through the sections for C++ code
+for section in code_sections:
+    if 'C++' in section.find_previous('h2').text:
+        cpp_code = section.get_text()
+        break
+
+if cpp_code:
+    # Save the C++ code to a file
+    with open('quicksort.cpp', 'w') as file:
+        file.write(cpp_code)
+    print("C++ code fetched and saved to quicksort.cpp")
+else:
+    print("C++ code not found on the page.")
+```
+
+Let's execute this script to attempt to fetch and save the C++ code again.

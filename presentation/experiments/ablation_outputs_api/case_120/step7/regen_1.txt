@@ -1,0 +1,8 @@
+We encountered an issue due to the absence of a valid Google Maps API key. To proceed with the verification of proximity, we will need to obtain a valid API key from Google Cloud Platform. Once we have the key, we can update the code and rerun the verification process.
+
+### Next Steps
+1. **Obtain a Google Maps API key**: Sign in to Google Cloud Platform, create a new project if necessary, and enable the Google Maps API to generate an API key.
+2. **Update the code**: Replace 'YOUR_API_KEY' in the script with the obtained API key.
+3. **Re-run the verification steps**: Once the key is updated, we can run the proximity verification again.
+
+Please proceed to obtain the API key, and then we can continue with the verification.

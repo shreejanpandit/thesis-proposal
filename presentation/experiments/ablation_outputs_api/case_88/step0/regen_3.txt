@@ -1,0 +1,16 @@
+To determine the first year that Apple stock went above $50 without adjusting for stock splits, I will need to analyze historical stock price data for Apple Inc. (AAPL). I will gather the relevant data and identify the specific year when the stock first exceeded the $50 mark. 
+
+Let's proceed to extract the historical price data for AAPL and analyze it.
+
+```python
+import pandas as pd
+import yfinance as yf
+
+# Download historical stock data for Apple Inc.
+aapl_data = yf.download('AAPL', start='1980-01-01', end='2023-12-31')
+aapl_data['Year'] = aapl_data.index.year
+
+# Find the first year when the adjusted close price exceeded $50
+first_year_above_50 = aapl_data[aapl_data['Close'] > 50]['Year'].min()
+first_year_above_50
+```

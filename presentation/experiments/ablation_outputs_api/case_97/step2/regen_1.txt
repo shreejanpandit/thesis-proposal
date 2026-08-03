@@ -1,0 +1,30 @@
+[Step 2 | WikipediaHistory_Expert]
+To identify the dinosaur article promoted to Featured Article status in November 2016, I will search the records of Featured Article promotions during that month. 
+
+I will begin by checking the Wikipedia archives for Featured Articles promoted in November 2016 and filter for dinosaur-related topics. Once I find the relevant article, I will examine its nomination page to ascertain the nominator.
+
+Let's proceed with the following code to extract the list of Featured Articles from November 2016:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+def get_featured_articles_november_2016():
+    url = "https://en.wikipedia.org/wiki/Wikipedia:Featured_article_log/2016"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.content, 'html.parser')
+    articles = []
+    
+    for entry in soup.find_all('li'):
+        if 'November 2016' in entry.text:
+            articles.append(entry.text)
+    
+    return articles
+
+featured_articles_november_2016 = get_featured_articles_november_2016()
+featured_articles_november_2016
+```
+
+I will execute this code to retrieve the list of Featured Articles promoted in November 2016. Following that, I will analyze the results for any dinosaur-related articles. 
+
+Please hold on while I process this information.

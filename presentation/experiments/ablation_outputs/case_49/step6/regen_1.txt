@@ -1,0 +1,41 @@
+# Step 2: Organize the extracted data in a structured format for analysis.
+
+From the document, we have the list of employees and their interests as well as the gifts given based on those interests:
+
+- Harry: Fishing, Camping, Wine -> Fishing reel (given to an employee)
+- Rebecca: Cars, Dogs, Chocolate
+- Georgette: Yoga, Cooking, Green Energy
+- Micah: Knitting, Rainy Weather, Books -> Yarn (given to an employee)
+- Perry: Old Movies, Rats, Journaling
+- Tyson: Historical Fiction Novels, Biking, Parakeets -> "War and Peace" American film copy (given to an employee)
+- Lucy: Coffee, Physics, Board Games
+- Jun: Woodworking, Barbecue, JavaScript -> Chisel set (given to an employee)
+- Sara: Tabletop RPGs, Spas, Music -> Custom dice (given to an employee)
+- Miguel: Astronomy, Decorative Washi Tape, Ketchup -> "War and Peace" novel (given to an employee)
+- Fred: Chemistry, Perl, Cats
+- Alex: Surfing, Audrey Hepburn, Manga -> Galileo Galilei biography ("One Piece" graphic novel)
+
+The gifts that were given are:
+
+- Fishing reel
+- Yarn 
+- "War and Peace" American film copy
+- Chisel set
+- Custom dice
+- "War and Peace" novel
+- Starbucks gift card (not specific to an employee's interest)
+- Foam exercise mat (not specific to an employee's interest)
+- Galileo Galilei biography ("One Piece" graphic novel)
+
+From the list of given gifts, we can see that eleven gifts were mentioned. One more gift was not accounted for in this list and it is "Galileo Galilei biography". It seems there are two potential matches:
+
+1. **Alex**: Surfing, Audrey Hepburn, Manga -> "One Piece" graphic novel or
+2. **Someone else's gift** (which might be missing or misattributed).
+
+However, the unique specific gifts given to Harry, Micah, Tyson, Jun, Sara, and Miguel are accounted for in this list, leaving us with:
+
+Fred: Chemistry, Perl, Cats -> No associated gift found.
+
+Given that only eleven of twelve employees gave a gift based on their profile information, it seems Fred did not give a gift, as no unique interest-matched gift is listed for him. Therefore, let's verify if the absence of his specific gift can be confirmed.
+
+Next step: Verify by cross-checking any missed gifts or potential misattributions.

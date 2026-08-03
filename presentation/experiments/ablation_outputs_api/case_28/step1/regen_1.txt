@@ -1,0 +1,31 @@
+[Step 1 | WebServing_Expert]
+I will refine the process of extracting the image URL from the webpage to ensure I retrieve the correct image file suitable for OCR. I will also verify the first citation reference link to ensure it points to the right page. Let’s fetch the image URL again and confirm its validity.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the webpage to analyze
+page_url = "https://emuseum.mfah.org/people/8856/carl-nebel"
+
+# Fetch the webpage content
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first citation reference link
+citation_link = soup.find('a', href=True)  # Adjust this to find the correct citation link
+citation_url = citation_link['href'] if citation_link else None
+print(f"Citation URL: {citation_url}")
+
+# Now, let's try to fetch the image from the citation page if the citation link is valid
+if citation_url:
+    citation_response = requests.get(citation_url)
+    citation_soup = BeautifulSoup(citation_response.content, 'html.parser')
+    image_tag = citation_soup.find('img')  # Assuming the image is the first one on the citation page
+    image_url = image_tag['src'] if image_tag else None
+    print(f"Image URL: {image_url}")
+else:
+    print("Citation link not found.")
+``` 
+
+I will execute this code to gather the necessary information for the next steps.

@@ -1,0 +1,70 @@
+Since there's still no code provided for debugging, I'll address the current task based on the logical equivalences given:
+
+To determine which statement among those provided does not logically match the rest, we need to evaluate each one for its truth value across all possible combinations of A and B (truth table). However, instead of writing out a full truth table, we can use logical reasoning to analyze these statements.
+
+Looking at the first four equivalences:
+1. ¬(A ∧ B) ↔ (¬A ∨ ¬B) - This is De Morgan's law.
+2. ¬(A ∨ B) ↔ (¬A ∧ ¬B) - Also a form of De Morgan's law.
+3. (A → B) ↔ (¬B → ¬A) - Contraposition.
+4. (A → B) ↔ (¬A ∨ B) - Definition of implication.
+
+The last two equivalences are more complex and involve conditional statements with negations:
+5. (¬A → B) ↔ (A ∨ ¬B)
+6. ¬(A → B) ↔ (A ∧ ¬B)
+
+Given that the first four statements are well-known logical equivalences, we should focus on evaluating the last two for potential discrepancies.
+
+Let's consider statement 5: (¬A → B) ↔ (A ∨ ¬B). This is not a standard logical equivalence and requires verification. 
+
+Statement 6: ¬(A → B) ↔ (A ∧ ¬B), however, follows from the definition of implication where if A implies B doesn't hold when A is true but B is false.
+
+Given this analysis, statement 5 appears to be the one that needs further scrutiny as it does not directly correlate with a well-established logical equivalence.
+
+Let's verify this by constructing truth tables for each side of the equation in statement 5 and comparing them:
+
+```python
+import itertools
+
+# Function to evaluate logical expressions
+def evaluate_expression(expr, A_val, B_val):
+    return eval(expr.replace('A', str(A_val)).replace('B', str(B_val)))
+
+# Define the expression sides
+expr1 = 'not A or B'
+expr2 = 'A or not B'
+
+# Generate all combinations of truth values for A and B
+combinations = list(itertools.product([0, 1], repeat=2))
+
+results = []
+for A, B in combinations:
+    res1 = evaluate_expression(expr1, A, B)
+    res2 = evaluate_expression(expr2, A, B)
+    results.append((A, B, res1, res2, res1 == res2))
+
+print(results)
+```
+
+# filename: verify_logical_equivalence.py
+```python
+import itertools
+
+# Function to evaluate logical expressions
+def evaluate_expression(expr, A_val, B_val):
+    return eval(expr.replace('A', str(A_val)).replace('B', str(B_val)))
+
+# Define the expression sides
+expr1 = 'not A or B'
+expr2 = 'A or not B'
+
+# Generate all combinations of truth values for A and B
+combinations = list(itertools.product([0, 1], repeat=2))
+
+results = []
+for A, B in combinations:
+    res1 = evaluate_expression(expr1, A, B)
+    res2 = evaluate_expression(expr2, A, B)
+    results.append((A, B, res1, res2, res1 == res2))
+
+print(results)
+```

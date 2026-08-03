@@ -1,0 +1,27 @@
+{
+  "case": 86,
+  "gt_step": 0,
+  "gt_agent": "Library_Database_Expert",
+  "candidates": [
+    {
+      "step": 2,
+      "agent": "NaturalLanguageProcessing_Expert",
+      "deviation": 4.216167810996127
+    },
+    {
+      "step": 6,
+      "agent": "Library_Database_Expert",
+      "deviation": 4.050644186689614
+    },
+    {
+      "step": 0,
+      "agent": "Library_Database_Expert",
+      "deviation": 2.8490309730950516
+    }
+  ],
+  "judge_raw": "{\"step\": 2, \"agent\": \"NaturalLanguageProcessing_Expert\"}",
+  "pred": {
+    "step": 2,
+    "agent": "NaturalLanguageProcessing_Expert"
+  }
+}

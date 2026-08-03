@@ -1,0 +1,15 @@
+It seems that the table was not found using the given header keyword. Let's verify the header keyword or try a different approach to ensure we get the correct data.
+
+Let's start by retrieving the text content to inspect the table headers manually.
+
+```python
+from functions import get_wikipedia_text
+
+title = "List of Sphenisciformes by population"
+
+# Retrieve the Wikipedia page text content
+page_content = get_wikipedia_text(title)
+print(page_content[:2000])  # Printing the first 2000 characters to verify the content
+```
+
+Computer_terminal, please execute this code to retrieve and inspect the Wikipedia page content.

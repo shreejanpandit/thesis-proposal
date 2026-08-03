@@ -1,0 +1,12 @@
+Based on the search result provided, we need a more targeted approach to find the exact content of the second-to-last paragraph on page 11 and its corresponding endnote. Given that the direct PDF extraction method is not feasible at this moment, let's refine our web search query to specifically target the mentioned section in the book.
+
+Let's perform another refined search with detailed context to try finding the specific information we need:
+
+```python
+from functions import perform_web_search
+
+# Perform a refined web search for the second-to-last paragraph of page 11
+query = "second-to-last paragraph on page 11 endnote 'The Responsibility of Intellectuals: Reflections by Noam Chomsky' November"
+results = perform_web_search(query)
+print(results)
+```

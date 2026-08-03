@@ -1,0 +1,23 @@
+To provide accurate information regarding the visibility of hands among the twelve animals of the Chinese zodiac in the 2015 Metropolitan Museum of Art exhibition, I will conduct a detailed search of the exhibition catalog and related online resources. This will help identify which specific artworks featured the zodiac animals and how many of them displayed a hand. 
+
+I'll start by searching for the exhibition details and images that might illustrate these animals. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Search for the exhibition details on the Met Museum's website
+url = "https://www.metmuseum.org/exhibitions/listings/2015/chinese-zodiac"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extract relevant information about the zodiac animals
+exhibition_info = soup.find_all('div', class_='exhibition-info')
+zodiac_animals = []
+
+for info in exhibition_info:
+    if "zodiac" in info.text.lower():
+        zodiac_animals.append(info.text)
+
+zodiac_animals
+```

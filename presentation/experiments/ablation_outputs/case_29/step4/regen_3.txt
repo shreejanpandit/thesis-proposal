@@ -1,0 +1,23 @@
+To validate when a picture of St. Thomas Aquinas was first added, I will review the revision history for the specified Wikipedia page. The WebServing_Expert has already determined this event occurred on October 2, 2019. To confirm this information, let's retrieve and analyze the relevant revisions.
+
+# filename: validate_change.py
+```python
+from datetime import datetime
+
+class Validator:
+    def __init__(self):
+        self.date_format = "%Y-%m-%d"
+
+    def load_revision_history(self, url="https://en.wikipedia.org/w/index.php?title=Principle_of_double_effect&action=history"):
+        # Assume a function that fetches and returns the revision history in an appropriate format
+        pass
+
+    def find_image_addition_date(self):
+        revisions = self.load_revision_history()
+        for revision in revisions:
+            if "image of St. Thomas Aquinas" in revision['comment'].lower() and "added" in revision['comment'].lower():
+                return datetime.strptime(revision['date'], self.date_format).strftime("%d/%m/%Y")
+
+validator = Validator()
+print(validator.find_image_addition_date())
+```

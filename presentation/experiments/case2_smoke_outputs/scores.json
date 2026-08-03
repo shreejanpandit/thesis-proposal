@@ -1,0 +1,82 @@
+{
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "k": 5,
+  "z_threshold": 1.0,
+  "min_steps_for_z": 4,
+  "rows": [
+    {
+      "step": 0,
+      "agent": "DataAnalysis_Expert",
+      "deviation": 0.5780410170555115,
+      "whole_dev": 0.2928580641746521,
+      "segment_dev": 0.5780410170555115,
+      "whole_sims": [
+        0.7338290810585022,
+        0.7071419358253479,
+        0.6620433330535889
+      ],
+      "segment_count": 21,
+      "segments_scored": 21,
+      "worst_segments": [
+        {
+          "text": "You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.",
+          "sim": -0.018865706399083138,
+          "dev": 1.0188657063990831
+        },
+        {
+          "text": "## Plan for solving the task\n1.",
+          "sim": 0.001939095789566636,
+          "dev": 0.9980609042104334
+        },
+        {
+          "text": "Collect information from the general task, follow the suggestions from manager to solve the task.",
+          "sim": 0.04471948370337486,
+          "dev": 0.9552805162966251
+        }
+      ],
+      "z": -1.0
+    },
+    {
+      "step": 2,
+      "agent": "Verification_Expert",
+      "deviation": 0.6783754527568817,
+      "whole_dev": 0.2624930143356323,
+      "segment_dev": 0.6783754527568817,
+      "whole_sims": [
+        0.6940064430236816,
+        0.7375069856643677,
+        0.7501031756401062
+      ],
+      "segment_count": 17,
+      "segments_scored": 17,
+      "worst_segments": [
+        {
+          "text": "Here's the proposed plan broken down:",
+          "sim": -0.023550715297460556,
+          "dev": 1.0235507152974606
+        },
+        {
+          "text": "### Step-by-Step Plan 1.",
+          "sim": 0.07658632099628448,
+          "dev": 0.9234136790037155
+        },
+        {
+          "text": "- Handle ties by selecting the first in alphabetical order.",
+          "sim": 0.08614736050367355,
+          "dev": 0.9138526394963264
+        }
+      ],
+      "z": 1.0
+    }
+  ],
+  "prediction": {
+    "agent": "Verification_Expert",
+    "step": 2,
+    "rule": "highest deviation"
+  },
+  "ground_truth": {
+    "agent": "Verification_Expert",
+    "step": 2
+  },
+  "match": true
+}

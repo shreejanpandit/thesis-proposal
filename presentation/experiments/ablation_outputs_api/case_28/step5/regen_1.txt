@@ -1,0 +1,28 @@
+[Step 5 | WebServing_Expert]
+Now that we have the correct webpage URL and have verified the first citation reference link, let's attempt to fetch the image URL directly from the page and ensure it's suitable for OCR. I will use the existing code with minor adjustments to extract the image source accurately. 
+
+## Adjusted Code to Extract Image URL:
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the webpage to analyze
+page_url = "https://emuseum.mfah.org/people/8856/carl-nebel"
+
+# Fetch the webpage content
+response = requests.get(page_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first image URL on the page (assuming it's the required image)
+image_tag = soup.find('img')
+image_url = image_tag['src'] if image_tag else None
+
+# Construct the full URL for the image
+if image_url and not image_url.startswith('http'):
+    image_url = "https:" + image_url
+
+print(image_url)
+```
+I will execute this adjusted code to obtain the correct image URL and ensure we can proceed with OCR on the image for extracting the latest chronological year date. 
+
+Executing now...

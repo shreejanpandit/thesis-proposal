@@ -1,0 +1,12 @@
+To further our task, I will try searching the University of Leicester's institutional repository for the paper titled "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" to see if it is available there. This may yield a more relevant result.
+
+```python
+from functions import institutional_repository_search
+
+# Searching the University of Leicester repository for the paper
+query = "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?"
+results = institutional_repository_search(query)
+print(results)
+```
+
+Computer_terminal, please execute this search to check if the paper is accessible in the University of Leicester repository.

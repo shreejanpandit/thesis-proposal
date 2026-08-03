@@ -1,0 +1,9 @@
+[Step 9 | WebServing_Expert]
+Now that I have gathered information on how to obtain a valid Wikimedia API token and the necessary steps to fetch the edit history, I will proceed to create a new API token by following the outlined process. Once I have the token, I will replace it in the Python code and execute it again to retrieve the number of edits made to the Wikipedia page on Antidisestablishmentarianism from its inception until June 2023.
+
+### Next Steps:
+1. **Create a Personal API Token**: I will log in to the Wikimedia API Portal and create a personal API token.
+2. **Update the Python Code**: Replace `'YOUR_ACCESS_TOKEN'` with the newly generated token in the provided Python script.
+3. **Run the Code**: Execute the updated code to fetch the edit history and count the edits.
+
+I will now proceed with these steps and report back with the results.

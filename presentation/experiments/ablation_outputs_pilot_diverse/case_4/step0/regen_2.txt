@@ -1,0 +1,20 @@
+I'll perform a search for the recent sales data of the two homes in Pearl City, Hawaii, specifically for the addresses 2072 Akaikai Loop and 2017 Komo Mai Drive, to determine which one sold for more in 2022 and the sale prices. 
+
+```python
+import requests
+
+# Define the API endpoint for retrieving home sales data
+api_url = "https://api.hawaiirealestate.com/sales"
+addresses = ["2072 Akaikai Loop, Pearl City, HI", "2017 Komo Mai Drive, Pearl City, HI"]
+
+# Prepare the request
+response = requests.post(api_url, json={"addresses": addresses})
+
+# Check the response status
+if response.status_code == 200:
+    sales_data = response.json()
+else:
+    sales_data = None
+
+sales_data
+```

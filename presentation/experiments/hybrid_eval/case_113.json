@@ -1,0 +1,27 @@
+{
+  "case": 113,
+  "gt_step": 7,
+  "gt_agent": "Reviews_Expert",
+  "candidates": [
+    {
+      "step": 8,
+      "agent": "Hiking_Expert",
+      "deviation": 4.6235753497324055
+    },
+    {
+      "step": 0,
+      "agent": "Hiking_Expert",
+      "deviation": 4.49479681556198
+    },
+    {
+      "step": 3,
+      "agent": "Verification_Expert",
+      "deviation": 3.873243292076595
+    }
+  ],
+  "judge_raw": "{\"step\": 8, \"agent\": \"Hiking_Expert\"}",
+  "pred": {
+    "step": 8,
+    "agent": "Hiking_Expert"
+  }
+}

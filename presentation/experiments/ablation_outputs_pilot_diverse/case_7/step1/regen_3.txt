@@ -1,0 +1,21 @@
+I will access the University of Leicester paper "Can Hiccup Supply Enough Fish to Maintain a Dragon’s Diet?" through a scientific database to find the section that details the calculation of the fish bag's volume. Once I locate that section, I will extract the relevant data, including any assumptions or parameters used in the calculation. This will provide a foundation for verifying the volume in cubic meters.
+
+```python
+import requests
+
+# Example URL to search for the paper (replace with the actual URL)
+paper_url = "https://example.com/university_of_leicester_paper"
+
+# Function to fetch the paper content
+def fetch_paper(url):
+    response = requests.get(url)
+    if response.status_code == 200:
+        return response.text
+    else:
+        return None
+
+# Fetch the paper content
+paper_content = fetch_paper(paper_url)
+```
+
+Next, I will analyze the content of the paper to extract the specific volume calculation details.

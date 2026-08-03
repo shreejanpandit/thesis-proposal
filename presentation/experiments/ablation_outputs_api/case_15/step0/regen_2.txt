@@ -1,0 +1,63 @@
+To find the longest word from the provided Boggle board, I will first extract all possible letter combinations based on valid paths and then compare them against the words_alpha dictionary. 
+
+Here’s a breakdown of my approach:
+
+1. **Extract Letter Combinations**: I will traverse the Boggle board to generate all possible words by moving horizontally, vertically, or diagonally without revisiting any letter.
+
+2. **Check Against Dictionary**: I will filter these combinations against the words_alpha dictionary to identify valid words.
+
+3. **Determine Longest Word**: Finally, I will sort the valid words first by length and then alphabetically to find the longest word.
+
+Let me run the code to achieve this. 
+
+```python
+import numpy as np
+from itertools import product
+
+# Define the Boggle board
+board = [
+    ['A', 'B', 'R', 'L'],
+    ['E', 'I', 'T', 'E'],
+    ['I', 'O', 'N', 'S'],
+    ['F', 'P', 'E', 'I']
+]
+
+# Load words_alpha dictionary
+with open('words_alpha.txt') as f:
+    word_set = set(f.read().splitlines())
+
+# Function to get valid words from the Boggle board
+def get_valid_words(board, word_set):
+    rows, cols = len(board), len(board[0])
+    found_words = set()
+    
+    # DFS to explore all paths
+    def dfs(x, y, path, current_word):
+        if current_word in word_set:
+            found_words.add(current_word)
+        if len(current_word) > 7:  # Stop if the word is longer than the max length we care about
+            return
+        for dx, dy in product([-1, 0, 1], repeat=2):
+            if abs(dx) + abs(dy) == 1:  # Move to adjacent cells
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < rows and 0 <= ny < cols and (nx, ny) not in path:
+                    dfs(nx, ny, path | {(nx, ny)}, current_word + board[nx][ny])
+
+    for i in range(rows):
+        for j in range(cols):
+            dfs(i, j, {(i, j)}, board[i][j])
+    
+    return found_words
+
+# Find valid words
+valid_words = get_valid_words(board, word_set)
+
+# Find the longest word(s)
+max_length = max(len(word) for word in valid_words)
+longest_words = sorted([word for word in valid_words if len(word) == max_length])
+
+longest_word = longest_words[0] if longest_words else ""
+longest_word
+```
+
+Now I will execute this code to retrieve the longest word from the Boggle board.

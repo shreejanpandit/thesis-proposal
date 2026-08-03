@@ -1,0 +1,20 @@
+[Step 5 | WebServing_Expert]
+Accessing the linked paper titled "The Population of the Galactic Center Filaments: Position Angle Distribution Reveals a Degree-scale Collimated Outflow from Sgr A* along the Galactic Plane" to review the acknowledgments or funding section for the NASA award number for R. G. Arendt. 
+
+# Code to access the paper and scrape the necessary information
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://iopscience.iop.org/article/10.3847/2041-8213/acd54b"
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Locate the acknowledgments section
+acknowledgments_section = soup.find(text="Acknowledgments")
+if acknowledgments_section:
+    # Assuming the acknowledgments follow immediately after the section header
+    acknowledgments_text = acknowledgments_section.find_next().get_text()
+else:
+    acknowledgments_text = "Acknowledgments section not found."
+
+acknowledgments_text

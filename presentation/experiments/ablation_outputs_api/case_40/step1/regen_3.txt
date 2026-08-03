@@ -1,0 +1,29 @@
+```python
+# filename: newtons_method.py
+
+def f(x):
+    return x**3 + 4*x**2 - 3*x + 8
+
+def df(x):
+    return 3*x**2 + 8*x - 3
+
+def newtons_method(x0, tolerance=1e-4, max_iterations=100):
+    x_n = x0
+    for n in range(max_iterations):
+        f_xn = f(x_n)
+        df_xn = df(x_n)
+        if df_xn == 0:  # Prevent division by zero
+            return None, n
+        x_next = x_n - f_xn / df_xn
+        if abs(x_next - x_n) < tolerance:  # Check for convergence
+            return x_next, n + 1
+        x_n = x_next
+    return x_n, max_iterations
+
+# Initial guess
+x0 = -5
+result, n = newtons_method(x0)
+
+# Output the result rounded to four decimal places
+print(f"Converged value: {result:.4f}, Number of iterations: {n}")
+```

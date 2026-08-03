@@ -1,0 +1,11 @@
+The issue has been resolved successfully with the creation of `data.txt` containing "Nowak 2160". When running `file_io_example.py`, it correctly reads and outputs:
+
+```
+Nowak 2160
+```
+
+This confirms that the script is working as expected, reading from the file without any errors. The problem was indeed due to the missing `data.txt` file in the directory where the Python script was executed.
+
+If you have any further questions or another issue to debug, feel free to let me know!
+
+TERMINATE

@@ -1,0 +1,25 @@
+```python
+import requests
+
+# Function to get the walking distance between two locations using Google Maps API
+def get_walking_distance(origin, destination):
+    api_key = "YOUR_GOOGLE_MAPS_API_KEY"
+    url = f"https://maps.googleapis.com/maps/api/directions/json?origin={origin}&destination={destination}&mode=walking&key={api_key}"
+    response = requests.get(url)
+    directions = response.json()
+    
+    if directions['status'] == 'OK':
+        distance = directions['routes'][0]['legs'][0]['distance']['text']
+        return distance
+    else:
+        return None
+
+# Define locations
+nyse_location = "11 Wall Street, New York, NY 10005"
+academy_location = "25 Park Pl, New York, NY 10007"
+
+# Get the walking distance
+walking_distance = get_walking_distance(nyse_location, academy_location)
+print(f"Walking distance from NYSE to Anderson's Martial Arts Academy: {walking_distance}")
+```
+Please replace `"YOUR_GOOGLE_MAPS_API_KEY"` with your actual Google Maps API key before executing the code. This will help verify if the distance is indeed within a five-minute walk. Additionally, I will check the class schedules on the academy's official website. Please hold on while I gather that information.

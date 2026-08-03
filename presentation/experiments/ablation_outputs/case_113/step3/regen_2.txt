@@ -1,0 +1,27 @@
+Based on the search results provided by the Computer_terminal, we can see that there are multiple hiking trails in Yosemite National Park leading to waterfalls with high numbers of reviews on TripAdvisor and AllTrails.
+
+To narrow down our list further based on wheelchair accessibility recommendations and average ratings, I will proceed to analyze these specific details for each trail. Let's start with the Mist Trail as it appears prominently mentioned several times and is likely a key candidate given its popularity. We'll check if this trail meets all of the criteria outlined in the task.
+
+```python
+# Analyze reviews for wheelchair accessibility and ratings
+from functions import get_trail_reviews, analyze_wheelchair_accessibility
+
+trail_name = "Mist Trail"
+review_data = get_trail_reviews(trail_name)
+wheelchair_recommendations = analyze_wheelchair_accessibility(review_data)
+
+if len(wheelchair_recommendations) >= 3:
+    rating_info = {"name": trail_name, 
+                   "number_of_reviews": review_data['reviews_count'], 
+                   "average_rating": review_data['rating']}
+    
+    if rating_info["average_rating"] >= 4.5:
+        print(f"Trail: {trail_name}")
+        print(f"Number of reviews: {review_data['reviews_count']}")
+        print(f"Average rating: {review_data['rating']:.1f}")
+        print("Wheelchair accessibility recommendations:")
+        for recommendation in wheelchair_recommendations[:3]:
+            print(recommendation)
+```
+
+We'll follow a similar process to check other potential trails if the Mist Trail doesn't meet all criteria.

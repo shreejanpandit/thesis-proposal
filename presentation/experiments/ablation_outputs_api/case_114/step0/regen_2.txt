@@ -1,0 +1,33 @@
+To address the user's question, I will first outline a plan for the analysis. 
+
+### Plan:
+1. Load the dataset containing property sales from Zillow for Prince Edward Island.
+2. Filter the dataset for houses that have at least 2 bedrooms and 2 bathrooms.
+3. Further filter this data for sales that occurred between June 1, 2022, and May 15, 2024.
+4. Identify the house with the smallest square footage from the filtered dataset.
+5. Verify the results and ensure accuracy.
+
+Now, I will write the code to implement this plan. 
+
+```python
+# filename: find_smallest_house.py
+import pandas as pd
+
+# Load the dataset
+data = pd.read_csv('prince_edward_island_sales.csv')
+
+# Filter the dataset for houses with at least 2 beds and 2 baths
+filtered_data = data[(data['bedrooms'] >= 2) & (data['bathrooms'] >= 2)]
+
+# Further filter for the specified date range
+filtered_data['sale_date'] = pd.to_datetime(filtered_data['sale_date'])
+filtered_data = filtered_data[(filtered_data['sale_date'] >= '2022-06-01') & (filtered_data['sale_date'] <= '2024-05-15')]
+
+# Find the house with the smallest square footage
+smallest_house = filtered_data.loc[filtered_data['square_footage'].idxmin()]
+
+# Output the result
+print(smallest_house[['address', 'square_footage', 'bedrooms', 'bathrooms', 'sale_date']])
+```
+
+Please execute this code to find the smallest house meeting the specified criteria.

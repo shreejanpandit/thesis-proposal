@@ -1,0 +1,23 @@
+To verify the result of the previous analysis, I will first extract the text from the provided PDF file to ensure that the qualifications and applicant data are correctly captured. Following that, I will analyze the extracted text to confirm the number of applicants missing a single qualification. 
+
+I will execute the code to extract the text from the PDF file. Here is the code:
+
+```python
+# filename: extract_pdf_text.py
+from PyPDF2 import PdfReader
+
+def extract_pdf_text(pdf_path):
+    text = ""
+    with open(pdf_path, "rb") as file:
+        reader = PdfReader(file)
+        for page in reader.pages:
+            text += page.extract_text() + "\n"
+    return text
+
+pdf_path = '../2023/validation/Job Listing.pdf'
+extracted_text = extract_pdf_text(pdf_path)
+
+print(extracted_text)
+``` 
+
+Now, I will run the code to extract the text from the PDF file.

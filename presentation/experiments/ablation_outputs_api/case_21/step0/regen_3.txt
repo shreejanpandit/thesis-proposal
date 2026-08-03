@@ -1,0 +1,28 @@
+To identify the last word before the second chorus of Michael Jackson's fifth single from his sixth studio album, we first need to determine which single and album we're discussing. The sixth studio album is "HIStory: Past, Present and Future, Book I," and the fifth single from this album is "You Are Not Alone." 
+
+Now, I will analyze the lyrics of "You Are Not Alone" to locate the last word before the second chorus. 
+
+Let me extract that information. 
+
+```python
+import lyricsgenius
+
+# Initialize the Genius API
+genius = lyricsgenius.Genius("your_access_token_here")
+
+# Retrieve the song lyrics
+song = genius.search_song("You Are Not Alone", "Michael Jackson")
+lyrics = song.lyrics.splitlines()
+
+# Find the index of the second chorus
+# Assuming the chorus is repeated at a known index
+# For "You Are Not Alone", let's identify the chorus
+chorus_start = lyrics.index("You are not alone")  # Example line from the chorus
+second_chorus_start = lyrics.index("You are not alone", chorus_start + 1)
+
+# Find the last word before the second chorus
+last_word_before_second_chorus = lyrics[second_chorus_start - 1].split()[-1]
+last_word_before_second_chorus
+```
+
+Running this code will provide the last word before the second chorus. Let me execute this.

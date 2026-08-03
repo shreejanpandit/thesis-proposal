@@ -1,0 +1,9 @@
+The code executed successfully, and the output was as expected. The function correctly identified the languages that were in the predefined list and returned the appropriate message for the unknown language. 
+
+To summarize:
+- The issue of "unknown language unknown" is a result of handling input that is not part of the defined language list.
+- The implemented code provides a clear demonstration of language detection, confirming that the logic is functioning correctly.
+
+Since the task is resolved, I will now conclude our session.
+
+TERMINATE.

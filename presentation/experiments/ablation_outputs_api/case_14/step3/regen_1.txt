@@ -1,0 +1,14 @@
+To pinpoint the complete title of the book that contains recommendations by two James Beard Award winners for Frontier Restaurant, I will now analyze the search results more closely for any relevant mentions of a book. 
+
+Result analysis indicates that while there are mentions of James Beard Award winners and accolades related to restaurants in New Mexico, none of the results directly reference a specific book title. I will focus on extracting any potential leads from the results regarding books by James Beard Award winners that may include recommendations for Frontier Restaurant.
+
+I will now initiate a second web search, this time targeting books authored by James Beard Award winners that might include recommendations for restaurants in New Mexico, specifically Frontier Restaurant. 
+
+```python
+query = "books by James Beard Award winners Frontier Restaurant recommendation"
+results = perform_web_search(query)
+
+results
+```
+
+Let's see if we can find a title that matches our requirements.

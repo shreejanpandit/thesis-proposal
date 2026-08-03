@@ -1,0 +1,24 @@
+Alright, let's proceed with the first step in the plan. I'll start by extracting the content of the latest 2022 Lego English Wikipedia article using the appropriate function. 
+
+To do this, I'll use the function `get_wikipedia_text` to get the text content of the "Lego" Wikipedia page. However, to include the images, we should use `scrape_wikipedia_tables` as it can handle more complex content extraction, including tables and images.
+
+Let's use the `scrape_wikipedia_tables` function with a suitable keyword to find the appropriate sections which could include image data.
+
+First, I'll use the function to scrape the tables and then identify potential sections that might include image information.
+
+```python
+from functions import scrape_wikipedia_tables
+
+# URL of the Lego Wikipedia page
+url = "https://en.wikipedia.org/wiki/Lego"
+
+# Using a keyword that might cover the sections with images
+header_keyword = "Image"
+
+# Scraping the Wikipedia page for tables
+tables = scrape_wikipedia_tables(url, header_keyword)
+
+print(tables)
+```
+
+Computer_terminal, please execute this code to scrape the tables from the Wikipedia article and display the results.

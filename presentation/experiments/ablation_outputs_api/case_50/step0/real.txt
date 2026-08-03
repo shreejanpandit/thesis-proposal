@@ -1,0 +1,23 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+The attached file contains a list of vendors in the Liminal Springs mall, along with each vendor’s monthly revenue and the rent they pay the mall. I want you to find the vendor that makes the least money, relative to the rent it pays. Then, tell me what is listed in the “type” column for that vendor. Please solve the problem carefully.The attached file path is: ../2023/validation/076c8171-9b3b-49b9-a477-244d2a532826.xlsx.
+
+# Task and suggestions from manager
+## Task description
+Analyze the provided Excel file to find the vendor that makes the least money relative to the rent it pays and identify the type of that vendor.
+
+## Plan for solving the task
+1. The Data Analyst will read the Excel file and extract the necessary columns (vendor name, monthly revenue, rent, and type).
+2. The Financial Analyst will calculate the revenue-to-rent ratio for each vendor and identify the vendor with the lowest ratio.
+3. The Quality Checker will verify the calculations and ensure the correct vendor and type are identified.
+
+## Output format
+- Vendor name with the least revenue-to-rent ratio
+- Type of the vendor
+
+## Constraints and conditions for completion
+- Ensure the data is accurately read from the Excel file.
+- Correctly calculate the revenue-to-rent ratio for each vendor.
+- Accurately identify the vendor with the lowest ratio and its type. 

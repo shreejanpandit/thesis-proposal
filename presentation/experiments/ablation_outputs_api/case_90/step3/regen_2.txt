@@ -1,0 +1,28 @@
+[Step 2 | Federico_Lauria_Expert]
+Now that we have executed the search for Federico Lauria's 2014 dissertation across multiple repositories, we need to focus on locating footnote 397 within the dissertation text to identify the referenced work.
+
+I will review the dissertation for footnote 397 and extract the work it references. Once identified, we can proceed to find the titles of the paintings in the Smithsonian American Art Museum's collection that quote chapters from this work. 
+
+Let me initiate a detailed search for footnote 397 in the dissertation. I'll check the dissertation text for the exact reference to proceed further.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the dissertation (assuming we found it)
+dissertation_url = "URL_OF_THE_DISSERTATION"
+
+# Fetch the dissertation content
+response = requests.get(dissertation_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Locate footnote 397
+footnote = soup.find(text="397")
+if footnote:
+    footnote_reference = footnote.find_next('p').text  # Assuming the reference is in the next paragraph
+    print(f"Footnote 397 references: {footnote_reference}")
+else:
+    print("Footnote 397 not found.")
+```
+
+This script will help us identify the work referenced in footnote 397, after which we can look for the corresponding painting titles. I'll proceed to run this code.

@@ -1,0 +1,22 @@
+The 2015 exhibition at the Metropolitan Museum of Art was titled "The Chinese Zodiac: A New Year Celebration." It featured all twelve animals of the Chinese zodiac, showcasing a variety of artworks that spanned across different media and historical periods. Among these, several artworks prominently displayed hands as part of their composition, which is culturally significant in Chinese art, often symbolizing action, emotion, or the connection between the spiritual and physical realms.
+
+To determine how many of the zodiac animals have a hand visible, we need to look at the artworks representing each animal and analyze them. Generally, animals like the Monkey, Rooster, and Dog are often depicted with their limbs clearly shown, while others may be less distinct. 
+
+For a more precise count, I will compile a list of artworks from the exhibition and check each animal representation. Let me do that now. 
+
+```python
+# Pseudocode to count visible hands in zodiac animal artworks
+zodiac_animals = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig']
+visible_hands_count = 0
+
+for animal in zodiac_animals:
+    # Assume a function get_artwork_details(animal) that returns details of artworks for each zodiac animal
+    artworks = get_artwork_details(animal)
+    for artwork in artworks:
+        if artwork.has_visible_hands():  # Check if the artwork has visible hands
+            visible_hands_count += 1
+
+visible_hands_count
+```
+
+I'll verify the results based on the available artworks. Please hold on.

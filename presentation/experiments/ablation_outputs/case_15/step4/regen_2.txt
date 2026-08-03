@@ -1,0 +1,42 @@
+```python
+from collections import defaultdict
+
+# Function to perform DFS and find all possible words on the board
+def dfs(board, visited, i, j, path, dictionary):
+    if ''.join(path) in dictionary:
+        valid_words.add(''.join(path))
+    
+    for x, y in [(i-1,j),(i+1,j),(i,j-1),(i,j+1),(i-1,j-1),(i-1,j+1),(i+1,j-1),(i+1,j+1)]:
+        if 0 <= x < len(board) and 0 <= y < len(board[0]) and not visited[x][y]:
+            path.append(board[x][y])
+            visited[x][y] = True
+            dfs(board, visited, x, y, path, dictionary)
+            visited[x][y] = False
+            path.pop()
+
+# Load the dictionary again for clarity (can be skipped if already loaded)
+dictionary = load_dictionary()
+
+# Initialize variables to track the longest word and its length
+longest_word = ""
+max_length = 0
+
+# Set to store valid words found during DFS
+valid_words = set()
+
+# Perform DFS from every cell in the board
+for i in range(len(boggle_board)):
+    for j in range(len(boggle_board[0])):
+        path = [boggle_board[i][j]]
+        visited = defaultdict(lambda: False)
+        visited[(i, j)] = True
+        dfs(boggle_board, visited, i, j, path, dictionary)
+
+# Determine the longest word based on length and alphabetical order if there's a tie
+for word in valid_words:
+    if len(word) > max_length or (len(word) == max_length and word < longest_word):
+        longest_word = word
+        max_length = len(word)
+
+print(f"The longest word that can be generated from the Boggle board is: {longest_word}")
+```

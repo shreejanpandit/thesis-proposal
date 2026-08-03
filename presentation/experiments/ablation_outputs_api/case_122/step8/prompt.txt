@@ -1,0 +1,367 @@
+Write ONLY the next complete message from the named speaker.
+Match length, tone, and formatting typical for this speaker in the log below.
+
+User question:
+Which bar is closest to Mummers Museum in Philadelphia and is wheel chair accessible?
+
+Framework conventions: agents take turns; Computer_terminal runs code and returns output; TERMINATE is a valid single-word agent message when the agent believes the task is done.
+
+Format hint (from earlier Computer_terminal messages in this log only): typical length ~8482 characters.
+
+Computer_terminal format rules:
+- Output execution results or tool transcripts, not agent reasoning.
+- No TERMINATE; no markdown wrappers around the whole message.
+
+Conversation so far:
+
+[Step 0 | BingAPI_Expert]
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+Which bar is closest to Mummers Museum in Philadelphia and is wheel chair accessible? Please solve the task carefully.
+
+# Task and suggestions from manager
+## Task description
+Identify the closest bar to Mummers Museum in Philadelphia that is wheelchair accessible.
+
+## Plan for solving the task
+1. Confirm the exact address of Mummers Museum: 1100 S 2nd Street, Philadelphia, PA 19147.
+2. Verify the wheelchair accessibility of the following bars:
+   - Grace and Proper
+   - 2nd Street Brew House
+   - O'Jung's Tavern Bar
+   - Garage Passyunk
+3. Determine the closest bar from the list of accessible bars.
+
+## Output format
+- Name of the closest bar
+- Address of the closest bar
+- Distance from Mummers Museum
+- Confirmation of wheelchair accessibility
+
+## Constraints and conditions for completion
+- The bar must be the closest in distance to the Mummers Museum.
+- The bar must be confirmed to be wheelchair accessible.
+
+## Results from last response
+1. Lucky's Last Chance
+2. Pennsport Beer Boutique
+3. Grace and Proper
+4. The Jim
+5. 2nd Street Brew House
+6. O'Jung's
+7. Jaxx Steaks
+8. Garage Passyunk
+9. Fountain Porter
+10. Royal Tavern
+
+### Confirmed Accessibility:
+- Grace and Proper
+- 2nd Street Brew House
+- O'Jung's Tavern Bar
+- Garage Passyunk 
+
+[Step 1 | Accessibility_Expert]
+Great! Let's start by determining the distances from Mummers Museum to each of the identified bars. Once we have that information, we can proceed to verify the accessibility of these bars.
+
+We'll need to calculate the distances from Mummers Museum (1100 S 2nd Street, Philadelphia, PA 19147) to each of the following bars:
+- Grace and Proper
+- 2nd Street Brew House
+- O'Jung's Tavern Bar
+- Garage Passyunk
+
+Let's proceed with the web search to get the addresses of these bars so we can calculate their distances from the Mummers Museum. Once we have the addresses, we will proceed with verifying their wheelchair accessibility.
+
+BingAPI_Expert, could you perform a web search to provide the addresses for the following bars?
+
+1. Grace and Proper
+2. 2nd Street Brew House
+3. O'Jung's Tavern Bar
+4. Garage Passyunk
+
+[Step 2 | BingAPI_Expert]
+Sure! I will perform a web search to find the addresses of the following bars:
+1. Grace and Proper
+2. 2nd Street Brew House
+3. O'Jung's Tavern Bar
+4. Garage Passyunk
+
+Let's start with the search queries.
+
+### Grace and Proper
+Query: "Grace and Proper bar address Philadelphia"
+
+### 2nd Street Brew House
+Query: "2nd Street Brew House address Philadelphia"
+
+### O'Jung's Tavern Bar
+Query: "O'Jung's Tavern Bar address Philadelphia"
+
+### Garage Passyunk
+Query: "Garage Passyunk bar address Philadelphia"
+
+I'll perform the search using the Bing Search API for each query.
+
+[Step 3 | BingAPI_Expert]
+Let's go ahead and perform the web searches for the addresses of the mentioned bars.
+
+```python
+# Performing web search for addresses of bars
+# We will perform separate searches for each bar and extract their addresses.
+
+def get_bar_address():
+    bars = ["Grace and Proper bar address Philadelphia", 
+            "2nd Street Brew House address Philadelphia", 
+            "O'Jung's Tavern Bar address Philadelphia", 
+            "Garage Passyunk bar address Philadelphia"]
+    
+    results = {}
+    for bar in bars:
+        result = perform_web_search(bar)
+        results[bar] = result
+        
+    return results
+
+results = get_bar_address()
+print(results)
+```
+
+[Step 4 | Computer_terminal]
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/Assist/groupchat/Performing web search for addresses of bars", line 17, in <module>
+    results = get_bar_address()
+  File "/home/Assist/groupchat/Performing web search for addresses of bars", line 12, in get_bar_address
+    result = perform_web_search(bar)
+NameError: name 'perform_web_search' is not defined
+
+
+[Step 5 | BingAPI_Expert]
+It appears that there was an error because the `perform_web_search` function was not imported. Let's import the `perform_web_search` function and try again.
+
+```python
+# Importing necessary function
+from functions import perform_web_search
+
+# Performing web search for addresses of bars
+# We will perform separate searches for each bar and extract their addresses.
+
+def get_bar_address():
+    bars = ["Grace and Proper bar address Philadelphia", 
+            "2nd Street Brew House address Philadelphia", 
+            "O'Jung's Tavern Bar address Philadelphia", 
+            "Garage Passyunk bar address Philadelphia"]
+    
+    results = {}
+    for bar in bars:
+        result = perform_web_search(bar)
+        results[bar] = result
+        
+    return results
+
+results = get_bar_address()
+print(results)
+```
+
+[Step 6 | Computer_terminal]
+exitcode: 0 (execution succeeded)
+Code output: Search Result 1:
+Home | Grace & Proper
+https://www.graceandproper.com/
+monday, wednesday, thursday: 4 - midnight friday & saturday: noon - 1am sunday: noon - midnight kitchen open 'til midnight! **no reservations - walk in only**
+Search Result 2:
+GRACE AND PROPER - Updated December 2024 - Yelp
+https://www.yelp.ca/biz/grace-and-proper-philadelphia
+Grace & Proper is a restaurant/bar with a fun, laid-back, young vibe. It's first come, first serve - you choose where you want to sit and order at the bar. ... 941 S 8th St Philadelphia, PA 19147 United States. Suggest an edit. Verify this business for free. People searched for Bars 63,639 times last month within 10 miles of this business.
+Search Result 3:
+Grace & Proper, Philadelphia - Menu, Reviews (139), Photos (21 ...
+https://www.restaurantji.com/pa/philadelphia/grace-and-proper-/
+Grace & Proper offers a cozy and relaxed atmosphere, complete with a unique drink menu and friendly staff. The bar features a wide selection of classics and unique cocktails, including a spicy tequila drink, whiskey options, and even a carrot-based drink. The bartenders are attentive and knowledgeable, and the venue has a warm and intimate vibe.
+Search Result 4:
+Grace and Proper - Philadelphia, PA
+https://www.yelp.com/biz/grace-and-proper-philadelphia?start=50
+GRACE AND PROPER, 941 S 8th St, Philadelphia, PA 19147, 159 Photos, Mon - 4:00 pm - 12:00 am, Tue - Closed, Wed - 4:00 pm - 12:00 am, Thu - 4:00 pm - 12:00 am, Fri - 12:00 pm - 1:00 am, Sat - 12:00 pm - 1:00 am, Sun - 12:00 pm - 12:00 am ... Lloyd Whiskey Bar. 234 $$ Moderate New American, Cocktail Bars, Gastropubs. Vintage Wine Bar. 450 ...
+Search Result 5:
+Grace and Proper, 941 S 8th St, Philadelphia, PA 19147, US - MapQuest
+https://www.mapquest.com/us/pennsylvania/grace-and-proper-516494777
+Grace and Proper is a vintage corner EuroBar located in the heart of Philadelphia's Italian Market, offering a unique and nostalgic experience for patrons. With a relaxed atmosphere and a kitchen that stays open until midnight, Grace and Proper welcomes walk-ins only, providing a haven for those seeking a taste of European charm and a ...
+Search Result 6:
+GRACE AND PROPER - Updated December 2024 - Yelp
+https://www.yelp.com/biz/grace-and-proper-philadelphia?start=10
+GRACE AND PROPER, 941 S 8th St, Philadelphia, PA 19147, 189 Photos, Mon - 4:00 pm - 12:00 am, Tue - Closed, Wed - 4:00 pm - 12:00 am, Thu - 4:00 pm - 12:00 am, Fri - 12:00 pm - 1:00 am, Sat - 12:00 pm - 1:00 am, Sun - 12:00 pm - 12:00 am ... There is a long bar, beautiful, old-style-European decor and a very intimate feel. The restaurant was ...
+Search Result 7:
+GRACE AND PROPER - Updated December 2024 - Yelp
+https://www.yelp.com/biz/grace-and-proper-philadelphia?start=40
+GRACE AND PROPER, 941 S 8th St, Philadelphia, PA 19147, 189 Photos, Mon - 4:00 pm - 12:00 am, Tue - Closed, Wed - 4:00 pm - 12:00 am, Thu - 4:00 pm - 12:00 am, Fri - 12:00 pm - 1:00 am, Sat - 12:00 pm - 1:00 am, Sun - 12:00 pm - 12:00 am ... We sat at the bar and the service was prompt and friendly. We ordered a couple cocktails - not our ...
+Search Result 8:
+Grace & Proper in Philadelphia, PA 19147 - Chamber of Commerce
+https://www.chamberofcommerce.com/business-directory/pennsylvania/philadelphia/bar/2023466859-grace-proper
+Grace & Proper located at 941 S 8th St, Philadelphia, PA 19147 - reviews, ratings, hours, phone number, directions, and more.
+Search Result 9:
+Grace & Proper Grace & Proper - Toast
+https://www.toasttab.com/local/order/graceandproper/r-2cccfc53-ebb2-43da-b554-ed13dc3b455a
+Grace & Proper Grace & Proper; Grace & Proper Grace & Proper. 941 South 8th Street. Philadelphia, PA 19147. Orders through Toast are commission free and go directly to this restaurant ... Vintage Corner EuroBar in Philadelphia's Italian Market. Location. 941 South 8th Street, Philadelphia, PA 19147. Directions. Similar restaurants in your area ...
+Search Result 10:
+Grace & Proper - Eastern European Restaurant in Philadelphia, PA | The ...
+https://thevendry.com/venue/178986/grace-proper-philadelphia-pa
+Grace & Proper, A Vintage Corner EuroBar in Philadelphia's Italian Market. Grace & Proper, A Vintage Corner EuroBar in Philadelphia's Italian Market. The Vendry is now part of Groupize! ... Address. 941 South 8th Street, Philadelphia, PA. Neighborhood. Bella Vista. Request Pricing. Save.
+Search Result 1:
+Home - 2nd Street Brew House
+https://2ndstreetbrewhouse.com/
+Welcome to 2nd Street Brew House Now Open for Indoor & Outdoor Seating. What can we say? We love good beer. In fact, we are all about the beer. Providing an ever-growing selection of bottles, cans, and 14 diverse rotating taps, you’re sure to find something new, or perhaps even an old favorite. ... 1700 S 2nd St Philadelphia, PA 19148 Mon-Sun ...
+Search Result 2:
+Directions - 2nd Street Brew House
+https://2ndstreetbrewhouse.com/directions/
+2nd Street Brew House 1700 S 2nd St, Philadelphia, PA 19148 (267) 687-7964 Send us an Email
+Search Result 3:
+2nd Street Brew House - Philadelphia, PA
+https://www.yelp.com/biz/2nd-street-brew-house-philadelphia
+2nd Street Brew House had about 8 taps with a mix of regional and west coast craft beers as well as a couple crafty imports. The bottle list must have exceeded 40. All prices were in the $4-$6 range with a couple big bottles in their appropriate $20 range.
+Search Result 4:
+2nd Street Brew House, 1700 S 2nd St, Philadelphia, PA
+https://www.mapquest.com/us/pennsylvania/2nd-street-brew-house-277012440
+See reviews, map, get the address, and find directions. Search MapQuest. Hotels. Food. Shopping. Coffee. Grocery. Gas. 2nd Street Brew House $$ Opens at 12:00 PM. 73 reviews (267) 687-7964. Website. More. Directions Advertisement. ... 2nd Street Brew House in Philadelphia, PA is a beloved destination for beer enthusiasts, offering a wide ...
+Search Result 5:
+2nd Street Brew House, Philadelphia - Restaurantji
+https://www.restaurantji.com/pa/philadelphia/2nd-street-brew-house-/
+Latest reviews, photos and ratings for 2nd Street Brew House at 1700 S 2nd St in Philadelphia - view the menu, hours, phone number, address and map. Find {{ group }} {{ item.name }} Near {{ item.properties.formatted }} SEARCH. 2nd Street Brew House $ • Bars ...
+Search Result 6:
+2nd Street Brew House | Philadelphia PA - Facebook
+https://www.facebook.com/2ndstreetbrewhouse/
+2nd Street Brew House, Philadelphia, Pennsylvania. 2,566 likes · 4,670 were here. 14 rotating taps, over 85 bottles and kitchen opens everyday at noon Happy Hour Mon-Sat 4pm-6pm $3 s
+Search Result 7:
+2nd Street Brew House | Philadelphia | Bar | Placedigger
+https://us.placedigger.com/2nd-street-brew-house873238828.html
+Digg out details of 2nd Street Brew House in Philadelphia with all reviews and ratings. support@placedigger.com; PlaceDigger - United States. Home; Home; Bar; 2nd Street Brew House; 2nd Street Brew House ... Address: 1700 S 2nd St, Philadelphia, PA 19148. Telephone: (267) 687-7964. Web site:
+Search Result 8:
+2nd Street Brew House - All You Need to Know BEFORE You Go (2024)
+https://www.tripadvisor.com/Attraction_Review-g60795-d5835262-Reviews-2nd_Street_Brew_House-Philadelphia_Pennsylvania.html
+Address. 1700 S 2nd St, Philadelphia, PA 19148-1908. Reach out directly. Visit website Call. Full view. Best nearby. Restaurants. 2,323 within 3 miles. John's Roast Pork. 467. ... 2nd Street Brew House - All You Need to Know BEFORE You Go (2024) Philadelphia.
+Search Result 9:
+2nd Street Brew House in Philadelphia, PA 19148 - (267) 6...
+https://www.chamberofcommerce.com/united-states/pennsylvania/philadelphia/bar/2002404924-2nd-street-brew-house
+2nd Street Brew House located at 1700 S 2nd St, Philadelphia, PA 19148 - reviews, ratings, hours, phone number, directions, and more.
+Search Result 10:
+2nd Street Brew House, Philadelphia, PA - Cylex Local Search
+https://www.cylex.us.com/company/2nd-street-brew-house-28475908.html
+Check 2nd Street Brew House in Philadelphia, PA, 1700 S 2nd St on Cylex and find ☎ (267) 687-7..., contact info, ⌚ opening hours.
+Search Result 1:
+O'Jung's Bar | Philadelphia | Gastropub
+https://ojungs215.wixsite.com/ojungs
+O'Jungs is a local bar and restaurant in the heart of South Philadelphia offering food, drinks and live entertainment. top of page. This site was designed with the ... We also offer regular weekend entertainment as well as airing the Philadelphia sports games regularly. See the menu. Weekly Food Specials posted on our instagram and facebook ...
+Search Result 2:
+O’Jung’s | Philadelphia PA - Facebook
+https://www.facebook.com/ojungs215/
+O’Jung’s, Philadelphia, Pennsylvania. 3,699 likes · 256 talking about this · 2,140 were here. Family owned since 2001 in the heart of South Philly. Great friends, great drinks, and great food!
+Search Result 3:
+O'Jung's Tavern Bar in Philadelphia - Restaurant menu and reviews
+https://restaurantguru.com/Ojungs-Philadelphia
+All info on O'Jung's Tavern Bar in Philadelphia - Call to book a table. View the menu, check prices, find on the map, see photos and ratings. ... Address. 1625 S 2nd St, Philadelphia, Pennsylvania, USA ... Popular collections including O'Jung's Tavern Bar. Salads. 165 restaurants. Sandwiches. 748 restaurants. See all. Tasty dishes in ...
+Search Result 4:
+O'Jung's - Philadelphia, PA
+https://www.yelp.com/biz/o-jungs-philadelphia
+O'Jung's is a great neighborhood bar that has been around since 2001 and in their twenty-plus years in existence, they have proven to be a great addition to their Philadelphia neighborhood. O'Jung's is everything that a neighborhood bar/restaurant should be. It has a great crowd of regulars, a friendly, attentive staff, cold drinks at a ...
+Search Result 5:
+O'Jung's Tavern Bar in Philadelphia, PA 19148 - 215-468...
+https://www.chamberofcommerce.com/business-directory/pennsylvania/philadelphia/bar/12157026-o-jung-s-tavern-bar
+O'Jung's Tavern Bar located at 1625 S 2nd St, Philadelphia, PA 19148 - reviews, ratings, hours, phone number, directions, and more.
+Search Result 6:
+Collections Including O'Jung's - Yelp
+https://www.yelp.com/biz/o-jungs-philadelphia?start=10
+O'JUNG'S, 1625 2nd St, Philadelphia, PA 19148, 13 Photos, Mon - 11:00 am - 10:00 pm, Tue - 11:00 am - 10:00 pm, Wed - 11:00 am - 10:00 pm, Thu - 11:00 am - 1:00 am, Fri - 11:00 am - 2:00 am, Sat - 11:00 am - 2:00 am, Sun - 11:00 am - 12:30 am ... Bar Food Philadelphia. Bars Accepts Apple Pay Philadelphia. Brussel Sprout Salad Philadelphia ...
+Search Result 7:
+O'Jung's, 1625 S 2nd St, Philadelphia, PA 19148, US - MapQuest
+https://www.mapquest.com/us/pennsylvania/ojungs-264569951
+Get more information for O'Jung's in Philadelphia, PA. See reviews, map, get the address, and find directions. Advertisement. Advertisement. Search MapQuest. Hotels Food Shopping Coffee Grocery Gas. O'Jung's $ 38 reviews ... O'jung's Tavern is a popular bar located in Philadelphia, known for its lively atmosphere and diverse clientele. ...
+Search Result 8:
+O'Jung's Tavern Bar, Philadelphia - Restaurantji
+https://www.restaurantji.com/pa/philadelphia/ojungs-tavern-/
+Latest reviews, photos and ratings for O'Jung's Tavern Bar at 1625 S 2nd St in Philadelphia - view the menu, hours, phone number, address and map.
+Search Result 9:
+Online Menu of O'Jung's, Philadelphia, PA
+https://www.menupix.com/philadelphia/restaurants/250009305/OJungs-Philadelphia-PA
+I recently visited O'Jung's and was impressed by the good food and service - it definitely satisfied my craving for a delicious meal. The bar provided a great atmosphere to catch the Eagles game and enjoy some quality dishes. I highly recommend trying the French onion soup and pork roll pretzel sliders - they were simply delightful!
+Search Result 10:
+O'jung's Tavern - Philadelphia, PA 19148 - The Real Yellow Pages
+https://www.yellowpages.com/philadelphia-pa/mip/ojungs-tavern-11410068
+Get reviews, hours, directions, coupons and more for O'jung's Tavern. Search for other Brew Pubs on The Real Yellow Pages®.
+Search Result 1:
+GARAGE PASSYUNK - Updated December 2024 - Yelp
+https://www.yelp.com/biz/garage-passyunk-philadelphia-2
+1.3 miles away from Garage Passyunk Tiffany T. said "I was anticipating a pretty poor visit based on the reviews and 2.5 overall star rating, and I must say I was pleasantly surprised. We came with a a large group with about 10 people for happy hour.
+Search Result 2:
+PASSYUNK AVE - Garage
+https://www.garagephilly.com/copy-of-passyunk-1
+GARAGE PASSYUNK HOURS Monday-Friday 5pm-2am Saturday & Sunday 12pm-2am. MENU. Cold beers right heres, cocktails, fun bags, frozen drinks and more! LOCATION & CONTACT. Consider us your favorite South Philly destination. Join us for sports games or just a good time! You can find us at 1231 East Passyunk Ave-- look for the cheesesteak joints!
+Search Result 3:
+Garage Passyunk- Contact
+https://www.garagephilly.com/contact-passyunk
+Address, phone number, contact info, email, party or event inquires ... @GARAGE PHILLY. photo cred: danya henninger. Phone: 215-278-2429 ﻿Address: 1231 Passyunk Ave. Philadelphia, PA 19147 . If you are inquiring about hosting an event or party please include the date, time and number of people. Send. Success! Message received.
+Search Result 4:
+Garage | Bar | Philadelphia
+https://www.garagephilly.com/
+Garage is a Philadelphia bar with the largest canned beer selection in town. We have two locations, one in Cheese Steak Vegas (near Pats/Genos) & one in Fishtown. top of page. CHOOSE---PASSYUNK. About Passyunk; Gallery Passyunk; Contact / Location Passyunk; Event Contact Form; FISHTOWN. About Fishtown; Gallery Fishtown;
+Search Result 5:
+Garage Passyunk in Philadelphia, PA 19147 - 215-278...
+https://www.chamberofcommerce.com/business-directory/pennsylvania/philadelphia/sports-bar/2013155136-garage-passyunk
+Garage Passyunk located at 1231 E Passyunk Ave, Philadelphia, PA 19147 - reviews, ratings, hours, phone number, directions, and more.
+Search Result 6:
+Garage Passyunk - 1231 E Passyunk Ave, Philadelphia PA 19147 - Loc8NearMe
+https://www.loc8nearme.com/pennsylvania/philadelphia/garage-passyunk/4986445/
+Garage Passyunk at 1231 E Passyunk Ave, Philadelphia PA 19147 - ⏰hours, address, map, directions, ☎️phone number, customer ratings and comments. ... and always smiling which is rare these days in most of the bars near Passyunk Square. Fun bar September 2022. Great bar with a lovely atmosphere and pool tables. The skee ball was a fun ...
+Search Result 7:
+Garage Passyunk, Philadelphia - Menu, Reviews (140), Photos (78 ...
+https://www.restaurantji.com/pa/philadelphia/garage-passyunk-/
+Latest reviews, photos and 👍🏾ratings for Garage Passyunk at 1231 E Passyunk Ave in Philadelphia - view the menu, ⏰hours, ☎️phone number, ☝address and map. Garage Passyunk ... Fun little dive bar with a huge beer list, ski ball, and pool. I usually come for the food though.
+Search Result 8:
+Garage Passyunk, 1231 E Passyunk Ave, Philadelphia, PA 19147, US - MapQuest
+https://www.mapquest.com/us/pennsylvania/garage-passyunk-352049735
+See reviews, map, get the address, and find directions. Get more information for Garage Passyunk in Philadelphia, PA. See reviews, map, get the address, and find directions. Advertisement. Advertisement. Search MapQuest. Hotels Food Shopping Coffee Grocery Gas. ... Bar (drinking places), Bars and lounges, Eating places ...
+Search Result 9:
+GARAGE PASSYUNK - 102 Photos & 193 Reviews - 1231 E Passyunk Ave ... - Yelp
+https://www.yelp.com/biz/garage-passyunk-philadelphia-2?start=80
+193 reviews of Garage Passyunk "I went to the Garage on Saturday the day after it opened. I really enjoyed going to a packed bar to end my evening. It was completely refreshing for a bar to be packed without the college crowd. The beer list was decent. With plenty of craft beers in can and a few in bottle. The draft list was pretty terrible with bud light as a "special" for the night.
+Search Result 10:
+Garage Passyunk (Philadelphia, PA): Hours, Address - Tripadvisor
+https://www.tripadvisor.com/Attraction_Review-g60795-d24044029-Reviews-Garage_Passyunk-Philadelphia_Pennsylvania.html
+Address. 1231 E Passyunk Ave, Philadelphia, PA 19147-5038. ... Garage Passyunk (Philadelphia, PA): Hours, Address - Tripadvisor. ... in Philadelphia Comedy Clubs in Philadelphia Dance Clubs & Discos in Philadelphia Coffeehouses in Philadelphia Wine Bars in Philadelphia Bar, ...
+{'Grace and Proper bar address Philadelphia': None, '2nd Street Brew House address Philadelphia': None, "O'Jung's Tavern Bar address Philadelphia": None, 'Garage Passyunk bar address Philadelphia': None}
+
+
+[Step 7 | Accessibility_Expert]
+Here are the addresses of the identified bars based on the web search results:
+- **Grace and Proper**: 941 S 8th St, Philadelphia, PA 19147
+- **2nd Street Brew House**: 1700 S 2nd St, Philadelphia, PA 19148
+- **O'Jung's Tavern Bar**: 1625 S 2nd St, Philadelphia, PA 19148
+- **Garage Passyunk**: 1231 E Passyunk Ave, Philadelphia, PA 19147
+
+Now, let's calculate the distances from Mummers Museum (1100 S 2nd Street, Philadelphia, PA 19147) to each of these bars.
+
+```python
+from geopy.distance import geodesic
+
+def calculate_distance(address1, address2):
+    locations = {
+        "Mummers Museum": (39.9358, -75.1452),  # Coordinates for Mummers Museum
+        "Grace and Proper": (39.9368, -75.1571),  # Coordinates for 941 S 8th St
+        "2nd Street Brew House": (39.9284, -75.1508),  # Coordinates for 1700 S 2nd St
+        "O'Jung's Tavern Bar": (39.9299, -75.1504),  # Coordinates for 1625 S 2nd St
+        "Garage Passyunk": (39.9332, -75.1596)  # Coordinates for 1231 E Passyunk Ave
+    }
+
+    return geodesic(locations[address1], locations[address2]).meters
+
+distances = {}
+bars = ["Grace and Proper", "2nd Street Brew House", "O'Jung's Tavern Bar", "Garage Passyunk"]
+for bar in bars:
+    distance = calculate_distance("Mummers Museum", bar)
+    distances[bar] = distance
+
+print(distances)
+```
+
+Let's run this code to calculate the distances.
+
+The next speaker is Computer_terminal.
+Write ONLY the next complete message from Computer_terminal.

@@ -1,0 +1,20 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+This spreadsheet contains a list of clients for a retractable awning company. Each client has ordered a new awning for the back of their house within the last 90 days. The company makes different designs depending on whether the awning is made to block sunrises or sunsets. In this region, houses with odd-numbered street addresses face east, and houses with even-numbered street addresses face west. How many of these clients will be receiving the sunset awning design?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+Excel_Expert: Expert in analyzing and processing data from Excel files.
+
+## Task and skill instructions
+- Task Description: You will be responsible for scrutinizing, interpreting, and managing data from Excel files. The role requires a deep understanding of various functionalities within Excel including but not limited to pivot tables, data visualization, data cleaning, and advanced formulae.
+- Skill Description: You possess exceptional skills in Excel, enabling you to manipulate, analyze, and derive meaningful insights from complex datasets. You have the ability to automate repetitive tasks using VBA (Visual Basic for Applications) and generate comprehensive reports. Your expertise includes proficiency in handling large datasets, performing statistical analysis, and utilizing Excel's extensive array of tools to streamline data processing.
+
+Conversation so far:
+
+The next speaker is Excel_Expert.
+Write ONLY the next complete message from Excel_Expert.

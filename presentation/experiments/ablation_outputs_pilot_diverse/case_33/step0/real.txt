@@ -1,0 +1,23 @@
+You are given: (1) a task and advises from your manager with a specific plan and (2) a general task.
+Collect information from the general task, follow the suggestions from manager to solve the task.
+
+# General Task
+In the endnote found in the second-to-last paragraph of page 11 of the book with the doi 10.2307/j.ctv9b2xdv, what date in November was the Wikipedia article accessed? Just give the day of the month. Please solve the problem carefully.
+
+# Task and suggestions from manager
+## Task description
+Retrieve the endnote found in the second-to-last paragraph of page 11 of the book with the DOI 10.2307/j.ctv9b2xdv and identify the date in November when the Wikipedia article was accessed. Provide only the day of the month.
+
+## Plan for solving the task
+1. Access the book using the provided DOI.
+2. Navigate to page 11 and locate the second-to-last paragraph.
+3. Retrieve the endnote associated with this paragraph.
+4. Identify the date in November when the Wikipedia article was accessed.
+5. Verify the accuracy of the retrieved information.
+
+## Output format
+Provide only the day of the month in November when the Wikipedia article was accessed.
+
+## Constraints and conditions for completion
+- Ensure the accuracy of the retrieved date.
+- Provide the information in the specified format. 

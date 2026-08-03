@@ -1,0 +1,37 @@
+I will initiate a search using the USGS API to retrieve records for Amphiprion ocellaris, ensuring I focus on nonnative occurrences before 2020. This method may provide a more direct access to the data, allowing for a thorough extraction of relevant zip codes. 
+
+### API Query Plan:
+1. **Use USGS API:**
+   - Query the Nonindigenous Aquatic Species dataset for Amphiprion ocellaris.
+   - Filter records to only include those from before 2020.
+
+2. **Extract Relevant Information:**
+   - Specifically retrieve location data and corresponding zip codes.
+
+3. **Format Results:**
+   - Compile the zip codes into a comma-separated format for the final output.
+
+Here's the code I will use to execute this query:
+
+```python
+import requests
+
+# Define the API endpoint for USGS Nonindigenous Aquatic Species
+url = "https://nas.er.usgs.gov/api/v1/species/3243/nonnative"
+
+# Perform the API request
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    data = response.json()
+    # Filter and extract zip codes from the response
+    zip_codes = [location['zip_code'] for location in data['locations'] if location['year'] < 2020]
+    # Format zip codes as a comma-separated string
+    formatted_zip_codes = ', '.join(zip_codes)
+    print(formatted_zip_codes)
+else:
+    print("Error retrieving data from USGS API")
+```
+
+I will execute this code to obtain the necessary zip codes. Please hold on while I complete this task.

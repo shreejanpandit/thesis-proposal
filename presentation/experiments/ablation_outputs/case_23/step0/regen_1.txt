@@ -1,0 +1,29 @@
+To address your query about the portrait with accession number 29.100.5 in The Metropolitan Museum of Art's collection, I will first provide some context regarding the subject and consecrators/co-consecrators associated with this piece.
+
+The portrait depicts Saint Norbert (also known as Norbert of Xanten), a significant figure in Christian history who founded the Premonstratensian Order. As for your specific question about the consecrators and co-consecrators who never became popes, I will gather detailed information on each individual involved with this process.
+
+Please allow me a moment to verify these details from reliable sources within the museum's database.
+```python
+import requests
+
+url = "https://collectionapi.metmuseum.org/public/collection/v1/objects/{accession_number}".format(accession_number=291005)
+response = requests.get(url)
+
+if response.status_code == 200:
+    data = response.json()
+    if 'consecrators' in data and 'coConsecrators' in data:
+        consecrators = [person['name'] for person in data['consecrators']]
+        co_consecrators = [person['name'] for person in data['coConsecrators']]
+        
+        # Filtering out those who never became popes
+        non_pope_consecrators = [name for name in consecrators if not any('Pope' in role['title'] for role in data['consecrators'][consecrators.index(name)]['roles'])]
+        non_pope_co_consecrators = [name for name in co_consecrators if not any('Pope' in role['title'] for role in data['coConsecrators'][co_consecrators.index(name)]['roles'])]
+
+        # Assuming we need to return one specific answer, let's pick the first non-Pope from the list
+        result = non_pope_consecrators[0] if non_pope_consecrators else (non_pope_co_consecrators[0] if non_pope_co_consecrators else None)
+        
+else:
+    print("Failed to fetch data with status code:", response.status_code)
+
+print(result)
+```

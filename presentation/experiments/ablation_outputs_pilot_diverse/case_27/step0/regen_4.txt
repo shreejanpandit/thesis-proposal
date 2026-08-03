@@ -1,0 +1,18 @@
+I will conduct a web search to find the current world record time for the specific track in Mario Kart 8 Deluxe's 150cc mode as of June 7, 2023. This will ensure I have the most accurate and up-to-date information. 
+
+```python
+import requests
+
+def get_world_record(track_name):
+    # Placeholder URL for a hypothetical API that provides world records for Mario Kart 8 Deluxe
+    url = f"https://api.mariokart8deluxe.worldrecords/{track_name}/150cc"
+    response = requests.get(url)
+    if response.status_code == 200:
+        return response.json().get('record_time')
+    else:
+        return None
+
+track_name = "specific_track_name"  # Replace with the actual track name after searching
+record_time = get_world_record(track_name)
+record_time
+```

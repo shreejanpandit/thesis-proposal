@@ -1,0 +1,20 @@
+To verify if 2022 is indeed the latest year used in the statistical data reported for women in computer science, I will perform another search specifically targeting the most recent updates or reports from Girls Who Code or other authoritative sources. 
+
+I'll execute a search query to find the most current statistics regarding women in computer science and confirm the latest year of data.
+
+The search query will be:
+```
+"Girls Who Code latest statistics women in computer science 2023"
+```
+
+I will now run the following code to gather this information.
+
+```python
+from functions import perform_web_search
+
+query = "Girls Who Code latest statistics women in computer science 2023"
+search_results = perform_web_search(query)
+print(search_results)
+``` 
+
+Let the Computer_terminal execute this code to check for the most recent statistics.

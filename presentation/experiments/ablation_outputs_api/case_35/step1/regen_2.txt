@@ -1,0 +1,26 @@
+[Step 1 | WebServing_Expert]
+To ensure the accuracy of the identified phrase and confirm that it was indeed removed on a leap day before 2008, I will proceed to check the edit history of the Wikipedia page for "Dragon" specifically focusing on February 29th occurrences before 2008.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to get the edit history for the Wikipedia page on Dragon
+def get_edit_history(page_title):
+    url = f"https://en.wikipedia.org/w/index.php?title={page_title}&action=history"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    edits = []
+    for item in soup.find_all('li', class_='mw-history-histlinks'):
+        date = item.find('a').text
+        edits.append((date, item.text))
+    
+    return edits
+
+# Fetch edit history for the Dragon page
+edit_history = get_edit_history("Dragon")
+edit_history
+```
+
+I will analyze the output to identify any edits made on February 29th before 2008 and confirm the removal of the joke phrase. This will verify whether the identified phrase is indeed correct.

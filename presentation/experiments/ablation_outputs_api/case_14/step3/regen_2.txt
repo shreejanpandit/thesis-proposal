@@ -1,0 +1,14 @@
+To find the complete title of the book, I will analyze the search results for any specific mentions of recommendations by James Beard Award winners regarding the Frontier Restaurant. The focus will be on results that may provide insights into any publications or authors connected to the restaurant.
+
+From the search results, the most relevant link appears to be the one discussing James Beard Award nominations and winners in New Mexico, but it does not directly reference a book. However, the result mentioning "4 New Mexico establishments, 6 chefs named as James Beard Award semifinalists" might lead to further insights on publications related to the restaurant.
+
+Next, I will check if any specific book titles are mentioned within the context of the results or explore further sources that may detail the recommendations. This will help in identifying the correct book title.
+
+I will perform a follow-up search focusing on books authored by James Beard Award winners that may include recommendations for the Frontier Restaurant.
+
+```python
+query = "books by James Beard Award winners recommending Frontier Restaurant"
+results = perform_web_search(query)
+
+results
+```

@@ -1,0 +1,16 @@
+It seems that `ffmpeg` is not installed. We need to install `ffmpeg` first to proceed with audio extraction.
+
+Let's first install `ffmpeg` using the appropriate package manager for the environment. For most systems, you can install it using `apt-get` (for Debian-based systems) or `brew` (for macOS).
+
+Let's try to install `ffmpeg` using `apt-get`:
+
+```sh
+# Installing ffmpeg using apt-get
+sudo apt-get update
+sudo apt-get install ffmpeg -y
+
+# Extracting audio from the video
+ffmpeg -i downloaded_video.mp4 -q:a 0 -map a downloaded_audio.mp3
+```
+
+Please run this shell script to install `ffmpeg` and extract the audio from the downloaded video.

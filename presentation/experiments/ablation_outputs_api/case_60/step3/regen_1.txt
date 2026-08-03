@@ -1,0 +1,14 @@
+```python
+# It seems that the scraping returned no winners for Survivor. 
+# I need to verify the scraping function and ensure that the data is correctly gathered.
+# I'll check the function definition and the URL response for possible issues.
+
+url = "https://en.wikipedia.org/wiki/Survivor_(American_TV_series)"
+header_keyword = "winner"
+
+# Re-scraping the table data to confirm
+survivor_winners_data = scrape_wikipedia_tables(url, header_keyword)
+
+# Check the data collected
+print(survivor_winners_data)
+```

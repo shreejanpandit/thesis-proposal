@@ -1,0 +1,8 @@
+Now that we know which films are available on Vudu, let's fetch their IMDB ratings:
+
+1. **Subway** (1985)
+2. **Diabolique** (1996)
+
+I will retrieve the IMDB ratings for these two movies and then determine which one has the highest rating.
+
+Let me check the IMDB ratings now.

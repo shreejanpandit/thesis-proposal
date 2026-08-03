@@ -1,0 +1,33 @@
+# Step 1: Access Eva Draconis's personal website
+import requests
+
+# Access the YouTube page to find the personal website link
+youtube_url = "https://www.youtube.com/user/EvaDraconis"
+response = requests.get(youtube_url)
+
+# Step 2: Check the response status
+if response.status_code == 200:
+    print("Successfully accessed Eva Draconis's YouTube page.")
+else:
+    print("Failed to access the YouTube page.")
+
+# Step 3: Extract the link to the personal website
+from bs4 import BeautifulSoup
+
+soup = BeautifulSoup(response.text, 'html.parser')
+website_link = soup.find('a', href=True, text='Website')  # Assuming the link has text 'Website'
+
+# Check if the website link is found
+if website_link:
+    personal_website_url = website_link['href']
+    print(f"Found personal website link: {personal_website_url}")
+else:
+    print("Personal website link not found on YouTube page.")
+
+# Proceeding to access the personal website if the link is found
+if website_link:
+    website_response = requests.get(personal_website_url)
+    if website_response.status_code == 200:
+        print("Successfully accessed Eva Draconis's personal website.")
+    else:
+        print("Failed to access the personal website.")

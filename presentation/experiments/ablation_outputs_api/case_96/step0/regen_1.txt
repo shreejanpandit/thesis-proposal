@@ -1,0 +1,23 @@
+I will retrieve the population data for chinstrap penguins from the Wikipedia page for penguin species populations as of the end of 2018. I'll then compare this data with the population recorded in the Nature.com article from 2020. 
+
+Let me proceed with the retrieval of the 2018 population data from Wikipedia. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to scrape Wikipedia for chinstrap penguin population
+def get_chinstrap_population():
+    url = "https://en.wikipedia.org/wiki/Penguin#Population"
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+
+    # Find the relevant section for chinstrap penguins
+    population_section = soup.find('th', text='Chinstrap Penguin').find_next('td')
+    population_2018 = population_section.text.strip().split()[0]  # Get the population number
+
+    return int(population_2018)
+
+chinstrap_population_2018 = get_chinstrap_population()
+chinstrap_population_2018
+```

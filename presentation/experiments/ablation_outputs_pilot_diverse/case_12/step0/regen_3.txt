@@ -1,0 +1,15 @@
+To find the number of stops between South Station and Windsor Gardens on the MBTA’s Franklin-Foxboro line, I will first access the most recent schedule data from the MBTA API to gather an accurate list of stops. I will then count the stops along the route, excluding South Station and Windsor Gardens themselves.
+
+Here is the API call I will execute:
+
+```python
+import requests
+
+# Define the API endpoint for the MBTA stops
+url = "https://api.mbta.com/v3/stops?filter[route]=Franklin-Foxboro"
+
+response = requests.get(url)
+stops_data = response.json()
+```
+
+I will process this data to identify the relevant stops along the route.

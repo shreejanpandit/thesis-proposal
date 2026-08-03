@@ -1,0 +1,27 @@
+[Step 1 | WebServing_Expert]
+To gather the necessary information on the remaining members of Apple’s Board of Directors, I will access relevant databases and professional profiles to compile their career histories. This will include their positions prior to joining the board and whether they held any C-suite roles. 
+
+### Plan
+1. Search for Alex Gorsky's professional history and determine if he held a C-suite position before joining Apple's Board of Directors.
+2. Search for Andrea Jung's professional history and determine if she held a C-suite position before joining Apple's Board of Directors.
+3. Search for Monica Lozano's professional history and determine if she held a C-suite position before joining Apple's Board of Directors.
+4. Search for Ronald D. Sugar's professional history and determine if he held a C-suite position before joining Apple's Board of Directors.
+5. Search for Susan L. Wagner's professional history and determine if she held a C-suite position before joining Apple's Board of Directors.
+
+### Execution
+I will proceed with the searches now and summarize the findings.
+
+```python
+# Placeholder for function that would search and retrieve professional histories
+def get_board_member_histories(members):
+    histories = {}
+    for member in members:
+        # Simulate retrieval of professional history
+        histories[member] = retrieve_professional_history(member)  # Placeholder function
+    return histories
+
+board_members = ['Alex Gorsky', 'Andrea Jung', 'Monica Lozano', 'Ronald D. Sugar', 'Susan L. Wagner']
+member_histories = get_board_member_histories(board_members)
+```
+
+I will continue with this process and report back with the findings shortly.

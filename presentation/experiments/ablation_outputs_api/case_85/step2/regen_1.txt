@@ -1,0 +1,30 @@
+[Step 2 | WebServing_Expert]
+Continuing the task, I will now extract the last lines of the rhymes from the headstones of the flavors listed on the graveyard page, as I need to identify the flavor that is visible in the background of the oldest flavor's headstone, **Dastardly Mash**. 
+
+1. Check the first few entries for potential candidates in the background.
+2. Specifically look for the rhyme under the flavor name on these headstones.
+3. Identify and extract the last line of the rhyme from the suitable flavor headstone.
+
+Proceeding with this extraction.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Fetch the flavor graveyard page
+url = "https://www.benjerry.com/flavors/flavor-graveyard"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find all flavors and their rhymes
+flavors = soup.find_all('div', class_='flavor-tombstone')
+extracted_rhymes = {}
+
+for flavor in flavors:
+    name = flavor.find('h3').text.strip()
+    rhyme = flavor.find('p').text.strip().split('\n')
+    if rhyme:
+        extracted_rhymes[name] = rhyme[-1]  # Last line of the rhyme
+
+extracted_rhymes
+```

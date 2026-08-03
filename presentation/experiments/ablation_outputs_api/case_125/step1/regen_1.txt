@@ -1,0 +1,22 @@
+1. **Identify the location of the New York Stock Exchange**: The New York Stock Exchange is located at 11 Wall St, New York, NY 10005.
+
+2. **Search for martial arts schools within a five-minute walking distance**: I will now find martial arts schools located within approximately 0.25 miles of the New York Stock Exchange.
+
+3. **Verify class schedules**: I will check the schedules of these martial arts schools to ensure they offer classes between 7-9 pm.
+
+Let's start by gathering the relevant data on martial arts schools nearby. 
+
+```python
+import requests
+
+# Define the location of the New York Stock Exchange
+location = "11 Wall St, New York, NY 10005"
+
+# Search for martial arts schools within a five-minute walk
+# Using a placeholder API endpoint for demonstration purposes
+response = requests.get(f"https://api.example.com/search?location={location}&radius=0.25&category=martial_arts")
+schools = response.json()
+
+# Display the results
+schools
+```

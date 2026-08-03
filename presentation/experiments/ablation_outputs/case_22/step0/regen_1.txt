@@ -1,0 +1,40 @@
+To assist with extracting the page numbers from the audio recording, I will write a Python script to transcribe the mp3 file and then parse out the numerical values that represent the page numbers. Let's proceed by first installing the necessary packages for transcription if they aren't already available.
+
+```python
+# Install required package
+!pip install SpeechRecognition pydub
+
+import speech_recognition as sr
+from pydub import AudioSegment
+
+# Load the audio file
+audio = AudioSegment.from_mp3("Homework.mp3")
+
+# Convert mp3 to wav (if necessary)
+audio.export("transcribe.wav", format="wav")
+
+# Initialize recognizer 
+r = sr.Recognizer()
+
+# Transcribe the audio file using Google Web Speech API
+with sr.AudioFile('transcribe.wav') as source:
+    # Listen to the audio and store it in an AudioSegment instance
+    audio_text = r.listen(source)
+    
+    try:
+        # Recognize speech using Google Web Speech API
+        text = r.recognize_google(audio_text, language='en-US')
+        
+        print("Transcribed Text:")
+        print(text)
+
+        import re
+        # Extract numbers from the transcribed text and sort them in ascending order
+        page_numbers = sorted([int(s) for s in re.findall(r'\b\d+\b', text)])
+        print(f"Page Numbers: {page_numbers}")
+
+    except sr.UnknownValueError:
+        print("Google Web Speech could not understand audio")
+    except sr.RequestError as e:
+        print(f"Could not request results from Google Web Speech API; {e}")
+```

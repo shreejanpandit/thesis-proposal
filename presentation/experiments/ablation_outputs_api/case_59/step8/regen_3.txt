@@ -1,0 +1,14 @@
+```python
+import pandas as pd
+
+# Load the data from the CSV file
+df = pd.read_csv('neurips_2022_papers.csv')
+
+# Filter for papers authored by someone named Yuri with a "certain" recommendation
+yuri_papers = df[(df['authors'].str.contains('Yuri')) & (df['recommendation'] == 'certain')]
+
+# Count the number of such papers
+yuri_paper_count = yuri_papers.shape[0]
+
+print(yuri_paper_count)
+```

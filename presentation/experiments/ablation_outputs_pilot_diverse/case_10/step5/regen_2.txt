@@ -1,0 +1,19 @@
+To streamline our process, I will write a Python script that can be executed to calculate the population difference once we have the figures for Seattle and Colville. This way, we can quickly verify the results without additional manual calculations. 
+
+Here’s the code that will take the population figures as inputs and compute the difference:
+
+```python
+# filename: calculate_population_difference.py
+def calculate_population_difference(population_seattle, population_colville):
+    return abs(population_seattle - population_colville)
+
+# Example population figures (to be replaced with actual data)
+population_seattle = 724305  # Replace with actual Seattle population from 2020 census
+population_colville = 4865    # Replace with actual Colville population from 2020 census
+
+# Calculate the difference
+difference = calculate_population_difference(population_seattle, population_colville)
+print(difference)
+```
+
+Please execute this script once you have the actual population figures for Seattle and Colville, and let me know the results for validation.

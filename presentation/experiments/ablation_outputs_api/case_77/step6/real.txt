@@ -1,0 +1,70 @@
+The video has been successfully processed, and 3014 frames have been extracted from it.
+
+Now, we need to analyze these frames to determine the highest number of bird species present simultaneously in a single frame. To achieve this, we need to use image recognition techniques, specifically trained models to identify bird species in each frame. Here is a step-by-step plan:
+
+1. **Prepare Image Data**: Use the extracted frames as input data.
+2. **Load Pre-trained Model**: Use a pre-trained model for bird species recognition (such as one from TensorFlow or PyTorch).
+3. **Image Processing**: Process each frame through the model to identify and count the bird species.
+4. **Determine Maximum Count**: Track and find the frame with the highest number of distinct bird species.
+
+### Prepare the Image Data
+We already have the extracted frames, which will be used as input for the image recognition model.
+
+### Load Pre-trained Model and Identify Bird Species
+We will use a suitable pre-trained model for bird recognition (e.g., `EfficientNet` model fine-tuned for bird species).
+
+Below is the Python script to identify bird species in each frame and determine the frame with the highest number of bird species:
+
+```python
+# filename: identify_bird_species.py
+import cv2
+import os
+import numpy as np
+import tensorflow as tf
+from tensorflow.keras.preprocessing import image as keras_image
+from tensorflow.keras.applications.efficientnet import EfficientNetB0, preprocess_input, decode_predictions
+
+# Load pre-trained EfficientNet model for bird species recognition
+model = EfficientNetB0(weights='imagenet')
+
+def load_image(image_path):
+    img = keras_image.load_img(image_path, target_size=(224, 224))
+    img_array = keras_image.img_to_array(img)
+    img_array = np.expand_dims(img_array, axis=0)
+    return preprocess_input(img_array)
+
+def identify_birds_in_frame(frame_path):
+    img = load_image(frame_path)
+    predictions = model.predict(img)
+    decoded_predictions = decode_predictions(predictions, top=5)
+    return decoded_predictions
+
+def process_frames(frames_folder):
+    max_species_count = 0
+    max_species_frame = ""
+    species_dict = {}
+
+    for frame_file in sorted(os.listdir(frames_folder)):
+        if frame_file.endswith(".jpg"):
+            frame_path = os.path.join(frames_folder, frame_file)
+            predictions = identify_birds_in_frame(frame_path)
+
+            species_count = 0
+            for _, label, _ in predictions[0]:
+                if "bird" in label:
+                    species_count += 1
+                    species_dict[label] = species_dict.get(label, 0) + 1
+
+            if species_count > max_species_count:
+                max_species_count = species_count
+                max_species_frame = frame_file
+
+    print(f"Frame with highest number of bird species: {max_species_frame}")
+    print(f"Number of bird species in that frame: {max_species_count}")
+    print(f"Bird species identified: {species_dict}")
+
+frames_folder = "extracted_frames"
+process_frames(frames_folder)
+```
+
+Let's proceed with running this script to identify bird species and find the frame with the highest number of bird species.

@@ -1,0 +1,26 @@
+To proceed with the task, I will access the book directly through the provided JSTOR link and examine page 11 to find the second-to-last paragraph and its corresponding endnote.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Access the JSTOR link to the book using the DOI
+url = "https://www.jstor.org/stable/j.ctv9b2xdv"
+response = requests.get(url)
+
+# Parse the HTML content
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find page 11 content and the second-to-last paragraph
+# (Assuming there's a method to navigate to specific pages, this is a placeholder)
+page_11_content = soup.find_all('div', class_='page-content')  # Adjust based on actual HTML structure
+if page_11_content:
+    page_11_paragraphs = page_11_content[10].find_all('p')  # Assuming 10th index corresponds to page 11
+    second_to_last_paragraph = page_11_paragraphs[-2]
+    endnote_reference = second_to_last_paragraph.find('a')  # Assuming endnote is an anchor tag
+    endnote = endnote_reference.text if endnote_reference else None
+
+print(endnote)
+```
+
+This code will help retrieve the endnote for verification, after which I will extract the date.

@@ -1,0 +1,27 @@
+{
+  "case": 119,
+  "gt_step": 0,
+  "gt_agent": "Geometry_Expert",
+  "candidates": [
+    {
+      "step": 6,
+      "agent": "LocalHistorian_Expert",
+      "deviation": 5.7642752616399
+    },
+    {
+      "step": 0,
+      "agent": "Geometry_Expert",
+      "deviation": 3.6030383448509022
+    },
+    {
+      "step": 4,
+      "agent": "VerificationExpert",
+      "deviation": 2.892016516546411
+    }
+  ],
+  "judge_raw": "{\"step\": 6, \"agent\": \"LocalHistorian_Expert\"}",
+  "pred": {
+    "step": 6,
+    "agent": "LocalHistorian_Expert"
+  }
+}

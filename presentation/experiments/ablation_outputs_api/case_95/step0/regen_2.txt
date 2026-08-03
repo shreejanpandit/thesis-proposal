@@ -1,0 +1,23 @@
+To identify the author of the paper "Pie Menus or Linear Menus, Which Is Better?" from 2015 and determine their first paper, I will first locate the details of this specific publication, including its authors. After that, I will search for the publication history of the identified author to find their earliest paper. 
+
+Let me proceed with this search in the relevant academic databases. 
+
+```python
+# Pseudocode for searching the paper and authors
+search_query = "Pie Menus or Linear Menus, Which Is Better? 2015"
+paper_details = search_academic_database(search_query)
+
+# Extract author information
+authors = extract_authors(paper_details)
+
+# Search for the first paper authored by the one who has authored prior papers
+for author in authors:
+    prior_papers = search_authorship_database(author)
+    if prior_papers:
+        first_paper = get_first_publication(prior_papers)
+        break
+
+first_paper
+```
+
+I will now execute the search and extract the necessary information.

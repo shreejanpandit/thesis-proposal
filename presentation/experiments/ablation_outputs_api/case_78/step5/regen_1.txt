@@ -1,0 +1,19 @@
+It seems that the web search function is encountering issues with execution. To circumvent this, I will attempt a different approach by utilizing a direct lookup for the book based on its DOI. This may yield results without needing to run a web search function.
+
+I will proceed by formulating a request to retrieve the book directly through a DOI resolver service.
+
+```python
+import requests
+
+# Define the DOI to retrieve the book
+doi = "10.1353/book.24372"
+url = f"https://doi.org/{doi}"
+
+# Attempt to fetch the book information
+response = requests.get(url)
+
+# Output the response to check if we can access the book
+print(response.text)
+```
+
+I will execute this code to see if we can retrieve the necessary information from the DOI directly.

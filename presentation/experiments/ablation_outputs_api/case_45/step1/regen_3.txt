@@ -1,0 +1,16 @@
+```python
+# Step 1: Determine the false positive rate based on the p-value threshold of 0.05.
+false_positive_rate = 0.05
+
+# Step 2: Assume the total number of articles published in 2020 is 1000 for demonstration.
+total_articles = 1000
+
+# Step 3: Calculate the number of incorrect papers.
+incorrect_papers = total_articles * false_positive_rate
+
+# Step 4: Round up the result to the next integer.
+import math
+incorrect_papers_rounded = math.ceil(incorrect_papers)
+
+incorrect_papers_rounded
+```

@@ -1,0 +1,33 @@
+[Step 4 | WebServing_Expert]
+I will extract the image URL from the webpage linked on the first citation reference of Carl Nebel's Wikipedia page to ensure that I have the correct image for further analysis. This will involve revisiting the webpage and locating the first image again, as the previous attempt to extract the date failed. 
+
+Here’s the plan for this step:
+1. Use BeautifulSoup to re-fetch and parse the webpage content.
+2. Identify the first citation reference link which directs to the relevant image page.
+3. Extract the specific image URL from that page.
+
+I'll execute the necessary code to accomplish this.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Carl Nebel Wikipedia page
+wikipedia_url = "https://en.wikipedia.org/wiki/Carl_Nebel"
+
+# Fetch the Wikipedia page content
+response = requests.get(wikipedia_url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the first citation reference link
+first_citation = soup.find('a', href=True, text='[1]')
+
+if first_citation:
+    citation_link = first_citation['href']
+    citation_url = f"https://en.wikipedia.org{citation_link}"
+    print(citation_url)
+else:
+    print("Citation link not found.")
+``` 
+
+After successfully obtaining the citation URL, I'll then follow that link to retrieve the image URL. Let's proceed.

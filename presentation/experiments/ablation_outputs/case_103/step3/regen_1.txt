@@ -1,0 +1,21 @@
+From the search results, no eateries are explicitly mentioned as being open until 11 PM on Wednesdays near Harkness Memorial State Park in Waterford, Connecticut. However, I need to verify if any of these locations have additional information or reviews indicating extended hours.
+
+Let's check specific eateries from the list for more detailed operating hours:
+- Ballo Italian Kitchen & Bar
+- On the Waterfront
+- 374 Kitchen & Cocktails
+
+I will look up each one individually.
+```python
+from functions import perform_web_search
+
+# Search specific restaurants for their operating hours on Wednesdays at 11pm
+restaurants = ["Ballo Italian Kitchen & Bar", "On the Waterfront", "374 Kitchen & Cocktails"]
+
+for restaurant in restaurants:
+    query = f"{restaurant} open until 11 PM Wednesday"
+    results = perform_web_search(query, count=5)
+    
+    # Print results for each restaurant
+    print(f"Search Result: {results}")
+```

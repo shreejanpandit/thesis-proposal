@@ -1,0 +1,27 @@
+# Plan to solve the task:
+
+1. Identify the correct URL for the USGS Nonindigenous Aquatic Species database to ensure we can access the right dataset.
+2. Download the dataset from the confirmed URL and save it as `nonindigenous_aquatic_species.csv`.
+3. Verify the downloaded file to ensure it contains the necessary data.
+
+I will begin by identifying the correct URL for the dataset from the USGS Nonindigenous Aquatic Species database. 
+
+To find the URL, I will search online or access the USGS website directly to locate the dataset. Once I find the correct URL, I will download the dataset.
+
+Here’s the code I will use to download the dataset after confirming the URL:
+
+```python
+import requests
+
+# Replace this URL with the confirmed correct URL for the dataset
+url = 'https://example.com/path/to/nonindigenous_aquatic_species.csv'  
+response = requests.get(url)
+
+# Save the dataset as a CSV file
+with open('nonindigenous_aquatic_species.csv', 'wb') as file:
+    file.write(response.content)
+
+print("Dataset downloaded successfully.")
+```
+
+I will now proceed to confirm the correct URL for the dataset.

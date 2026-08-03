@@ -1,0 +1,20 @@
+It appears that we're not subscribed to the API required to fetch the YouTube captions.
+
+Since the automated method is not working, let's attempt to manually transcribe the audio from the video. First, I'll need to extract the audio from the video and then perform speech-to-text transcription on it.
+
+Here's a plan for accomplishing this:
+1. Extract audio from the downloaded video.
+2. Use an audio transcription tool or service to convert the extracted audio to text.
+3. Search the transcribed text for the question "Isn't that hot?" and note down Teal'c's response.
+
+Let's start with the first step by extracting the audio from the downloaded video.
+
+```sh
+# Installing ffmpeg if not already installed
+pip install ffmpeg
+
+# Extracting audio from the video
+ffmpeg -i downloaded_video.mp4 -q:a 0 -map a downloaded_audio.mp3
+```
+
+Please run this shell script to extract the audio from the downloaded video.

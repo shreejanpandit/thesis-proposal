@@ -1,0 +1,30 @@
+Upon reviewing ["Twelve animals of the Chinese zodiac - The Metropolitan Museum of Art"](https://www.metmuseum.org/art/collection/search/42102), I didn't find specific images or descriptions of each animal with visible hands for the 2015 Year of the Goat exhibition. Therefore, we will proceed to analyze images using the `image_qa` function as outlined by Verification_Expert.
+
+To ensure accuracy, let's first gather relevant images from both sources provided:
+
+- ["Twelve animals of the Chinese zodiac - The Metropolitan Museum of Art"](https://www.metmuseum.org/art/collection/search/42102)
+- ["#MetKids—Lunar New Year Festival 2015"](https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015)
+
+I will use the `image_qa` function to analyze these images for visibility of hands in each animal depiction. Let's proceed with executing this step.
+
+```python
+from functions import image_qa
+
+# Gather relevant URLs from sources provided
+url_list = [
+    "https://www.metmuseum.org/art/collection/search/42102",
+    "https://archived.metmuseum.org/art/online-features/metkids/videos/MetKids-Lunar-New-Year-Festival-2015"
+]
+
+# Analyze images for each animal depiction
+for url in url_list:
+    print(f"Analyzing {url}...")
+    
+    # Extract images from URL and analyze them with image_qa function
+    results = extract_images_from_url(url)
+    if results:
+        for img_url in results['image_urls']:
+            response = image_qa(img_url, question="Does this animal have a visible hand?")
+            print(f"Image: {img_url}")
+            print(response)
+```

@@ -1,0 +1,27 @@
+[Step 2 | WebServing_Expert]
+Now that I have confirmed the article's existence, I will locate the link to the relevant research paper mentioned at the bottom of Carolyn Collins Petersen's article. This will involve parsing the content for any hyperlinks pointing to the paper. 
+
+Let's extract the link to the research paper. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the article
+url = "https://www.universetoday.com/161812/there-are-hundreds-of-mysterious-filaments-at-the-center-of-the-milky-way/"
+
+# Send a request to the URL
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Find the link to the research paper
+paper_link = None
+for link in soup.find_all('a'):
+    if "paper" in link.text.lower() or "research" in link.text.lower():
+        paper_link = link['href']
+        break
+
+paper_link
+```
+
+I will run this code to extract the link to the research paper.

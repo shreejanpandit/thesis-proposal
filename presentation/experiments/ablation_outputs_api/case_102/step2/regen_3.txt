@@ -1,0 +1,20 @@
+I will now check the availability of the filtered films on Vudu (Fandango at Home) to confirm if they can be bought or rented. The films to check are:
+
+1. **La Gifle** (1974)
+2. **Subway** (1985)
+3. **Diabolique** (1996)
+
+I'll proceed with the availability check for these titles. 
+
+```python
+# Pseudocode for checking availability on Vudu
+titles_to_check = ["La Gifle", "Subway", "Diabolique"]
+availability_results = {}
+
+for title in titles_to_check:
+    availability_results[title] = check_vudu_availability(title)  # Function to check Vudu availability
+
+availability_results
+``` 
+
+Once I have the results, I will verify which films are available and their IMDB ratings to identify the highest rated one.

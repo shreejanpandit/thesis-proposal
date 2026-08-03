@@ -1,0 +1,18 @@
+From the executed example, it seems that the `langdetect` library successfully detected the language of the input text "Hello, world!" as 'en' (English). However, our task is to address a different issue related to logical equivalence in propositional logic statements.
+
+Given there's no direct Python code needed for solving the initial problem presented by the user about identifying logically inequivalent statements among provided logical equivalences, I will approach this through mathematical analysis instead of computational execution:
+
+The given logical equivalences are classic transformations within propositional logic. The task is to determine which one doesn't align with others in terms of logical equivalence.
+
+1. **¬(A ∧ B) ↔ (¬A ∨ ¬B)** - De Morgan's Law
+2. **¬(A ∨ B) ↔ (¬A ∧ ¬B)** - Another form of De Morgan's Law
+3. **(A → B) ↔ (¬B → ¬A)** - Contraposition
+4. **(A → B) ↔ (¬A ∨ B)** - Material Implication
+5. **(¬A → B) ↔ (A ∨ ¬B)** - Another material implication variant
+6. **¬(A → B) ↔ (A ∧ ¬B)** - Negation of Material Implication
+
+The sixth statement, **¬(A → B) ↔ (A ∧ ¬B)**, expresses the negation of a conditional and its equivalent disjunctive normal form (DNF). This is logically sound but less commonly used compared to others that directly relate to basic logical transformations.
+
+Upon closer inspection, each of these statements except perhaps the sixth one are fundamental equivalences frequently cited in introductory logic texts. The sixth statement, while valid, might be seen as more specialized or its direct utility being less prevalent in common logical discourse compared to De Morgan's laws and contrapositions which feature prominently across different fields utilizing propositional logic.
+
+Thus, considering the context and typical usage within basic logic frameworks, **¬(A → B) ↔ (A ∧ ¬B)** stands out as a statement that is logically equivalent but not as immediately recognized or utilized compared to others in standard logical contexts.

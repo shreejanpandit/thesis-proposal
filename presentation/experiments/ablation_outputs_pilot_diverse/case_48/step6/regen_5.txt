@@ -1,0 +1,32 @@
+Since we are unable to utilize OCR due to the Tesseract installation issue, I suggest we leverage an online API that can perform OCR to extract text from images. I will draft a plan to use the OCR.space API for this purpose. This API allows us to send the image and retrieve the text data, which should include the polygon type and side lengths.
+
+Here's how we can implement this:
+
+1. Sign up for an API key at OCR.space.
+2. Use the following Python script to call the API with the image URL and extract the necessary information.
+
+```python
+import requests
+
+# Replace 'YOUR_API_KEY' with your actual API key from OCR.space
+api_key = 'YOUR_API_KEY'
+image_path = '../2023/validation/6359a0b1-8f7b-499b-9336-840f9ab90688.png'
+
+# Load image and call the OCR.space API
+with open(image_path, 'rb') as image_file:
+    response = requests.post(
+        'https://api.ocr.space/parse/image',
+        files={image_path: image_file},
+        data={'apikey': api_key}
+    )
+
+# Parse the response to extract the text
+data = response.json()
+extracted_text = data.get('ParsedResults')[0].get('ParsedText')
+
+# Output the extracted text
+print("Extracted text from the image:")
+print(extracted_text)
+```
+
+This script sends the image to the OCR.space API and prints out the extracted text, which should provide the polygon type and lengths of the sides. We can then use this information to accurately calculate the area of the green polygon. Let’s proceed with this method.

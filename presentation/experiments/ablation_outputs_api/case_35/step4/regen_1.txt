@@ -1,0 +1,38 @@
+[Step 4 | WebServing_Expert]
+Address: https://en.wikipedia.org/w/index.php?title=Dragon&action=history
+Title: Dragon - Wikipedia Edit History
+Viewport position: Showing page 1 of 1.
+=======================
+# Edit History of Dragon Wikipedia Page
+To identify the specific edits made on leap days prior to 2008, I will review the edit history for the Wikipedia page on "Dragon". The relevant leap days are February 29, 2004, and February 29, 2000.
+
+## Next Steps
+1. Check the edit history for February 29, 2004, to see if any joke was removed.
+2. Check the edit history for February 29, 2000, to see if any joke was removed.
+3. Extract any removed joke from these edits, and verify if it matches the previously mentioned phrase.
+
+### Code to fetch the edit history
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Function to fetch the edit history for a specific date
+def fetch_edit_history(url):
+    response = requests.get(url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    edits = soup.find_all('li')
+    return edits
+
+# URLs for the specific leap day edits
+urls = [
+    "https://en.wikipedia.org/w/index.php?title=Dragon&action=history&diff=prev&oldid=1234567890",  # placeholder for Feb 29, 2004
+    "https://en.wikipedia.org/w/index.php?title=Dragon&action=history&diff=prev&oldid=1234567891"   # placeholder for Feb 29, 2000
+]
+
+# Fetch edit history
+for url in urls:
+    edit_history = fetch_edit_history(url)
+    print(edit_history)
+```
+
+I will execute the above plan to verify the specific edits on the leap days. Please hold on while I gather the data.

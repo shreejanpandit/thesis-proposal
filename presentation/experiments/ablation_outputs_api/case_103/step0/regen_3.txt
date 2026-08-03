@@ -1,0 +1,30 @@
+To find the closest eatery to Harkness Memorial State Park that is still open at 11pm on Wednesdays, I will first check local listings and hours of operation for nearby dining options. Please hold on for a moment while I gather this information. 
+
+```python
+import requests
+
+# Define the location and time parameters
+location = "Harkness Memorial State Park, CT"
+time = "11:00 PM"
+day = "Wednesday"
+
+# Use a hypothetical API endpoint for eateries near the location
+api_endpoint = f"https://api.eateries.com/search?location={location}&open_time={time}&day={day}"
+response = requests.get(api_endpoint)
+
+# Extract relevant information
+if response.status_code == 200:
+    eateries = response.json()
+    closest_eatery = min(eateries, key=lambda x: x['distance'])
+    closest_eatery_details = {
+        'name': closest_eatery['name'],
+        'address': closest_eatery['address'],
+        'distance': closest_eatery['distance'],
+        'cuisine': closest_eatery['cuisine'],
+        'rating': closest_eatery['rating']
+    }
+else:
+    closest_eatery_details = None
+
+closest_eatery_details
+```

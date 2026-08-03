@@ -1,0 +1,17 @@
+I'll start by crafting a query to extract High Energy Physics - Lattice (hep-lat) papers listed on Arxiv in January 2020 and then check for those that have ps versions available. Let's begin with searching the relevant articles first.
+Computer_terminal, please execute the following Python code block to fetch the data:
+
+```python
+import requests
+
+def search_arxiv(query):
+    url = f"http://export.arxiv.org/api/query"
+    params = {"search_query": query,
+              "id_list": "",
+              "start": 0,
+              "max_results": 1000}
+    return requests.get(url, params=params)
+
+response = search_arxiv("cat:hep-lat AND submittedDate:[2020-01-01 TO 2020-01-31]")
+print(response.text)
+```

@@ -1,0 +1,17 @@
+I will conduct a web search to find information regarding the nonnative distribution of the fish species popularized in "Finding Nemo" before 2020. Specifically, I will look for the five-digit zip codes where this species has been reported as invasive according to the USGS. 
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# Searching for the nonnative fish species information
+search_query = "Finding Nemo fish invasive species site:usgs.gov"
+response = requests.get(f"https://www.google.com/search?q={search_query}")
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Extracting relevant information from the search results
+results = soup.find_all('h3')
+for result in results:
+    print(result.get_text())
+```
+I will analyze the results to extract the necessary zip codes.

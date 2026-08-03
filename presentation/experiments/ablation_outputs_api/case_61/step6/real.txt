@@ -1,0 +1,5 @@
+exitcode: 1 (execution failed)
+Code output: Traceback (most recent call last):
+  File "/home/CaptainAgent/groupchat/tmp_code_d8ab166955e436a3e853de18f0e7d408.py", line 10, in <module>
+    cpp_code = code_section.get_text()
+AttributeError: 'NoneType' object has no attribute 'get_text'

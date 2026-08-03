@@ -1,0 +1,13 @@
+I will search for reliable sources that provide historical data about the percentage of women in computer science according to Girls Who Code, focusing on the change from 37% to 24%.
+
+Based on my previous searches, I'll refine the query to specifically look for information regarding the time frame when the percentage of women in computing dropped by approximately 13%, going from a peak around 37% to about 24%. The search will prioritize sources directly linked with Girls Who Code or similar credible educational platforms focused on gender diversity in STEM.
+
+Let me execute this refined query now.
+```python
+# filename: search_query.py
+from BingSearchAPI import BingWebSearch
+
+query = "Girls Who Code women computer scientists percentage change 37% to 24%"
+response = BingWebSearch(query)
+print(response.json())
+```

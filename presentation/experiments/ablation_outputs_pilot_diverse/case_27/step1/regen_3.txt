@@ -1,0 +1,14 @@
+```python
+import requests
+
+def get_world_record(track_name, mode, date):
+    search_query = f"{track_name} world record time {mode} as of {date}"
+    url = f"https://api.bing.microsoft.com/v7.0/search?q={search_query}&count=10"
+    headers = {"Ocp-Apim-Subscription-Key": "YOUR_BING_API_KEY"}
+
+    response = requests.get(url, headers=headers)
+    return response.json()
+
+result = get_world_record("Sweet Sweet Canyon", "150cc", "June 7, 2023")
+print(result)
+```

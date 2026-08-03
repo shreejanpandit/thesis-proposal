@@ -1,0 +1,21 @@
+To proceed, I will first perform a web search to access the book with the DOI 10.1353/book.24372. Once accessed, I will navigate to Chapter 2 to find the information required.
+
+Let's start with performing a web search for the book with DOI 10.1353/book.24372.
+
+I will use the following query to perform the search:
+```
+DOI 10.1353/book.24372 full text
+```
+
+I will request the Computer_terminal to perform this search for us.
+
+```python
+from functions import perform_web_search
+
+# Perform a web search to find the book with the specified DOI
+query = "DOI 10.1353/book.24372 full text"
+search_results = perform_web_search(query)
+
+# Output the search results
+print(search_results)
+```

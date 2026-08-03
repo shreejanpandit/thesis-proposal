@@ -1,0 +1,22 @@
+I will now check the availability of the following films starring Isabelle Adjani, which have a runtime of less than 2 hours, on Vudu (Fandango at Home):
+
+1. **La Gifle** (1974) - 98 minutes
+2. **Subway** (1985) - 104 minutes
+3. **Diabolique** (1996) - 107 minutes
+
+Let me verify their availability on the Vudu platform. 
+
+```python
+# Pseudo-code to check availability on Vudu
+films_to_check = [
+    {"title": "La Gifle", "year": 1974},
+    {"title": "Subway", "year": 1985},
+    {"title": "Diabolique", "year": 1996}
+]
+
+availability_results = {}
+for film in films_to_check:
+    availability_results[film["title"]] = check_vudu_availability(film["title"], film["year"])
+```
+
+I will proceed to execute the checks and report back with the results.

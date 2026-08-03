@@ -1,0 +1,28 @@
+To confirm the findings provided by Baseball_Historian_Expert, I will utilize my analytical skills with Python and pandas to process data from a reliable source such as Baseball Reference or another similar database if available in CSV format.
+
+Let's start by downloading the necessary data for the New York Yankees in the 1977 regular season and then analyze it.
+
+Here is the suggested code:
+
+```python
+# filename: yankees_1977_data_analysis.py
+
+import pandas as pd
+
+url = 'https://raw.githubusercontent.com/chadwickbureau/baseballdatabank/master/core/Batting.csv'
+batting_df = pd.read_csv(url)
+
+# Filter for New York Yankees in the 1977 season
+yankees_1977 = batting_df[(batting_df['yearID'] == 1977) & (batting_df['teamID'] == 'NYY')]
+
+# Sort by number of walks (SO column might need to be checked for correctness, BB is the actual column)
+walks_sorted = yankees_1977.sort_values(by='BB', ascending=False)
+
+# Get the player with most walks and their corresponding at bats
+player_most_walks = walks_sorted.iloc[0]
+name_player_most_walks = player_most_walks['playerID']
+at_bats_player_most_walks = player_most_walks['AB']
+
+print(f"Player with the most walks in 1977 for New York Yankees: {name_player_most_walks}")
+print(f"At bats for that player in 1977 season: {at_bats_player_most_walks}")
+```

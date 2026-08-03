@@ -1,0 +1,22 @@
+To extract the number of studio albums published by Mercedes Sosa between 2000 and 2009 (included) from the latest 2022 version of English Wikipedia, I will first need to scrape the relevant page for this information. Let's start with retrieving the discography section from her Wikipedia page.
+
+Here is the Python code block to fetch the content:
+
+```python
+# filename: wiki_scrape.py
+
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://en.wikipedia.org/w/index.php?title=Mercedes_Sosa&oldid=1309628573"
+
+response = requests.get(url)
+html_content = response.text
+
+soup = BeautifulSoup(html_content, 'lxml')
+discography_section = soup.find('span', id='Discography').find_next_sibling('table')
+
+print(discography_section.prettify())
+```
+
+Now the Computer_terminal will execute the script and return the discography section of the Wikipedia page.

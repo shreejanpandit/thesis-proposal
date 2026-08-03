@@ -1,0 +1,7 @@
+To determine the title of the oldest Blu-Ray recorded in this spreadsheet, we need to follow these steps:
+1. Filter the dataset for entries that are Blu-Rays.
+2. Determine the release year (or production year) for each entry since the age is relative to it.
+3. Identify the minimum value among these years as it corresponds to the oldest item.
+4. Retrieve the title of the corresponding record.
+
+Let's begin with loading and filtering the dataset accordingly. Could you provide me with the structure or a snippet of data from this spreadsheet? If not available, I'll proceed based on common assumptions about such datasets for accurate analysis.

@@ -1,0 +1,32 @@
+[Step 4 | WebServing_Expert]
+I will now check the edit history of the Wikipedia page for "Dragon" specifically on February 29 in the years leading up to 2008 to confirm the removal of the identified joke phrase and ensure it aligns with the requirements of the task. 
+
+Address: https://en.wikipedia.org/w/index.php?title=Dragon&action=history
+Title: Edit history of Dragon - Wikipedia
+Viewport position: Showing page history.
+=======================
+
+# Checking edit history
+I will extract the edits made on February 29 prior to 2008 and review the specific changes to see if the joke phrase was indeed removed on that date.
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+url = "https://en.wikipedia.org/w/index.php?title=Dragon&action=history"
+response = requests.get(url)
+soup = BeautifulSoup(response.content, 'html.parser')
+
+# Extracting edit history
+edits = soup.find_all('li', class_='mw-history-hist')
+leap_day_edits = []
+
+for edit in edits:
+    date = edit.find('a', class_='mw-changeslist-date').text
+    if "February 29" in date:
+        leap_day_edits.append(edit)
+
+leap_day_edits
+```
+
+I will run this code to gather the relevant edits and check for the joke phrase removal. This will help confirm the accuracy of the previous response and complete the verification step.

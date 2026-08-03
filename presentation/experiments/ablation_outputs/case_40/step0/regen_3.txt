@@ -1,0 +1,35 @@
+To solve this problem using Newton's method, we need to find the root of the equation \( f(x) = x^3 + 4x^2 - 3x + 8 \). The initial guess is given as \( x_0 = -5 \).
+
+Firstly, let's define the function and its derivative. Then I will write a Python script to implement Newton's method. We'll run it until the values converge up to four decimal places.
+
+Let me draft the python code now.
+```python
+# filename: newtons_method.py
+
+import numpy as np
+
+def f(x):
+    return x**3 + 4*x**2 - 3*x + 8
+
+def df_dx(x):
+    return 3*x**2 + 8*x - 3
+
+def newton_method(x0, tol=1e-4, max_iter=100):
+    x = x0
+    n = 0
+    
+    while True:
+        x_new = x - f(x) / df_dx(x)
+        if abs(x_new - x) < tol or n >= max_iter: # check convergence and iteration count
+            break 
+        x = x_new
+        n += 1
+
+    return x, n
+
+
+x_initial_guess = -5
+root, iterations = newton_method(x_initial_guess)
+
+print(f"The root of the equation converges at {root} after {iterations+1} iterations.")
+```

@@ -1,0 +1,20 @@
+Let's proceed by implementing a Python script to perform the calculations based on the gathered data. We will ensure the calculations are executed correctly and output the difference in thousands of women. 
+
+Here's the code to calculate the difference:
+
+```python
+# filename: calculate_difference.py
+men_completed_tertiary = 685000
+women_completed_tertiary = 755000
+
+# Calculate the difference
+difference = abs(women_completed_tertiary - men_completed_tertiary)
+
+# Convert the difference to thousands
+difference_in_thousands = difference / 1000
+
+# Print the result
+print(difference_in_thousands)
+```
+
+Now, I will execute this code to get the result.

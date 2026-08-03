@@ -1,0 +1,24 @@
+To verify the in-line citation against the cited text from David Greetham's article, I will need to access the source directly via Project MUSE to confirm the exact wording of the quotation. I will check if the text matches the phrase provided in your citation. 
+
+Let's proceed with this verification:
+
+```python
+import requests
+
+# Define the DOI and headers to access the article
+doi = "10.2979/tex.2008.3.1.44"
+url = f"https://doi.org/{doi}"
+
+# Make a request to fetch the article
+response = requests.get(url)
+
+# Check if the request was successful
+if response.status_code == 200:
+    article_content = response.text
+else:
+    article_content = None
+
+article_content
+```
+
+I'll run the verification now. If the quoted text matches, I will confirm with "Yes." If there is a discrepancy, I will identify the word that does not match. Please hold on.

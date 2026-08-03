@@ -1,0 +1,33 @@
+Based on the geocoding results, we have the coordinates for the karting tracks:
+
+### Karting Tracks Coordinates:
+1. **Kartcenter Cologne**: Latitude 50.9494, Longitude 6.8393
+2. **Michael Schumacher Kartcenter**: No valid coordinates (excluded)
+3. **Karting North**: Latitude 50.9214, Longitude 6.8528
+
+Next, we will geocode the paintball places to obtain their coordinates and then calculate the walking distances to find out which ones are within a 10-minute walk from the karting tracks.
+
+### Paintball Places in Cologne:
+1. **Paintball Arena Cologne**: Dieselstr. 30, 50735 Cologne
+2. **Paintball Sports Park**: Mathias-Brüggen-Str. 10, 50829 Cologne
+3. **Gotcha Paintball Cologne**: Buschweg 15, 51149 Cologne
+
+I will write a Python script to geocode these paintball places using the same OpenStreetMap's Nominatim service:
+
+```python
+paintball_addresses = [
+    "Dieselstr. 30, 50735 Cologne",
+    "Mathias-Brüggen-Str. 10, 50829 Cologne",
+    "Buschweg 15, 51149 Cologne"
+]
+
+paintball_coordinates = []
+
+for address in paintball_addresses:
+    coordinates = geocode_address_osm(address)
+    paintball_coordinates.append(coordinates)
+
+print("Paintball coordinates:", paintball_coordinates)
+```
+
+Let's execute this script to get the coordinates of the paintball places.

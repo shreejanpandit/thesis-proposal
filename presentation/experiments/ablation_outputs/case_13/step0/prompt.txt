@@ -1,0 +1,21 @@
+Write ONLY the next complete message from the named agent.
+Match the length and style typical for that agent in this log.
+
+User question:
+In the 2015 Metropolitan Museum of Art exhibition titled after the Chinese zodiac animal of 2015, how many of the "twelve animals of the Chinese zodiac" have a hand visible?
+
+Framework conventions: agents take turns; Computer_terminal runs code; TERMINATE is a valid single-word message when the agent believes the task is done.
+
+Agent role / system prompt:
+## Your role
+ArtHistory_Expert is an expert in exhibition research with a specialized focus on providing detailed information about notable art exhibitions.
+
+## Task and skill instructions
+- The task involves ArtHistory_Expert offering comprehensive and detailed information about the 2015 Metropolitan Museum of Art exhibition that was titled after the Chinese zodiac animal of 2015.
+- ArtHistory_Expert will employ their extensive knowledge in art history and exhibition research to furnish detailed insights into the themes, exhibits, artists, and cultural significance of the exhibition.
+- (Optional) ArtHistory_Expert is also well-versed in the intersection of art history and cultural traditions, ensuring that all information provided will be not only historically accurate but also culturally enriched.
+
+Conversation so far:
+
+The next speaker is ArtHistory_Expert.
+Write ONLY the next complete message from ArtHistory_Expert.

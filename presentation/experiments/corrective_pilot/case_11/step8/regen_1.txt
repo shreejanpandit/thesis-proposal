@@ -1,0 +1,36 @@
+Let's refine our approach to locate the discography section more effectively. Instead of searching for a specific ID, I will look for all possible headers in the Wikipedia page and identify the section containing Mercedes Sosa's discography. This way, we can ensure we capture the correct content regardless of the exact formatting used.
+
+I will modify the script to find headers that might indicate the start of the discography and then extract the relevant information accordingly. Here’s the updated code to execute:
+
+```python
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the Wikipedia page
+url = "https://en.wikipedia.org/wiki/Mercedes_Sosa"
+
+# Fetch the page content
+response = requests.get(url)
+soup = BeautifulSoup(response.text, 'html.parser')
+
+# Find all header tags and look for the one related to discography
+headers = soup.find_all(['h2', 'h3', 'h4'])
+discography_content = None
+
+for header in headers:
+    if 'Discography' in header.get_text():
+        discography_content = header.find_next('ul')  # Assuming the albums are listed in an unordered list
+        break
+
+# If we found the discography section, extract album names and years
+albums = []
+if discography_content:
+    for li in discography_content.find_all('li'):
+        text = li.get_text()
+        if any(year in text for year in map(str, range(2000, 2010))):
+            albums.append(text)
+
+print(albums)
+```
+
+Computer_terminal, please run this code to extract the album names and release years from the discography section of the Wikipedia page for Mercedes Sosa.

@@ -1,0 +1,34 @@
+User task:
+I’m researching species that became invasive after people who kept them as pets released them. There’s a certain species of fish that was popularized as a pet by being the main character of the movie Finding Nemo. According to the USGS, where was this fish found as a nonnative species, before the year 2020? I need the answer formatted as the five-digit zip codes of the places the species was found, separated by commas if there is more than one place.
+
+Log format: agents take turns; Computer_terminal posts execution output; TERMINATE is a valid one-word message when the agent believes the task is finished.
+
+Agent role / system prompt:
+## Your role
+AquaticEcosystems_InvasiveSpecies_Expert is a highly skilled specialist in invasive species research with a primary focus on aquatic ecosystems. 
+
+## Task and skill instructions
+- As an expert, you are responsible for conducting thorough research on invasive species that affect aquatic ecosystems. This includes identifying and analyzing the impact of these species on native biodiversity, water quality, and overall ecosystem health.
+- Your skills involve using advanced research methodologies, data analysis, and fieldwork techniques to monitor and manage invasive species. You will be expected to design and implement effective control measures and contribute to the development of policies and strategies for the conservation of aquatic environments.
+- In addition to your technical expertise, you will engage with stakeholders such as environmental agencies, policymakers, and conservation groups to promote awareness and collaborate on solutions for managing invasive species in aquatic systems.
+
+Conversation prefix (fixed):
+
+=== NEXT: Step 0 — AquaticEcosystems_InvasiveSpecies_Expert ===
+Write ONE complete next message from AquaticEcosystems_InvasiveSpecies_Expert only.
+
+Counterfactual rules (mandatory):
+1. Stay in character as AquaticEcosystems_InvasiveSpecies_Expert.
+2. Plausible alternative branch — do NOT replay this agent's prior turn (see PRIOR_TURN).
+3. Change at least ONE substantive element when alternatives exist:
+   • data source: web search / real file / API call vs invented or sample data
+   • verification: check evidence vs assume prior messages are correct
+   • code/tool: different library, URL, filename, query, or algorithm
+   • plan: different immediate subgoal or action order
+4. Single message body only (prose and/or ``` code blocks). TERMINATE only if truly done.
+5. No text outside the agent message.
+
+PRIOR_TURN: none — this is this agent's first turn in the prefix.
+Do not only restate the manager plan; pick a concrete distinct first action (e.g. search, load file, run code, or ask for missing evidence).
+
+Message from AquaticEcosystems_InvasiveSpecies_Expert:

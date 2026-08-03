@@ -1,0 +1,14 @@
+```python
+from functions import fraction_to_decimal
+
+# Extracted fractions to be simplified
+fractions = [(3, 4), (1, 4), (2, 4), (5, 35), (1, 21), (30, 5)]
+
+# Convert fractions to decimal for verification
+decimal_fractions = []
+for num, denom in fractions:
+    decimal_value = fraction_to_decimal(num, denom)
+    decimal_fractions.append(decimal_value)
+
+print(decimal_fractions)
+```

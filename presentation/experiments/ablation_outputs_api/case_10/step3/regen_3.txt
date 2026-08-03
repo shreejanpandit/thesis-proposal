@@ -1,0 +1,40 @@
+I will check the population figures for Seattle and Colville from the 2020 census data available on data.census.gov to ensure we have accurate numbers. 
+
+### Step 1: Access the population data
+I will execute a plan to fetch the population figures for both cities using a Python script that utilizes the requests library to scrape the necessary data from the census website.
+
+### Python Script
+Here’s the script to retrieve the population data:
+
+```python
+# filename: fetch_population_data.py
+import requests
+from bs4 import BeautifulSoup
+
+def fetch_population(city, state):
+    search_url = f"https://data.census.gov/cedsci/all?q={city}%20{state}&tid=DECENNIALPL2020.P1"
+    response = requests.get(search_url)
+    soup = BeautifulSoup(response.text, 'html.parser')
+    
+    # Extracting population data from the search results
+    population_data = soup.find_all('div', class_='result-data')
+    population = None
+    
+    for data in population_data:
+        if city.lower() in data.text.lower():
+            population = int(data.text.strip().replace(',', ''))
+            break
+    
+    return population
+
+seattle_population = fetch_population("Seattle", "Washington")
+colville_population = fetch_population("Colville", "Washington")
+
+print(f"Seattle Population: {seattle_population}")
+print(f"Colville Population: {colville_population}")
+```
+
+### Step 2: Execute the Script
+Please execute the provided script to fetch the population figures for Seattle and Colville. Once you have those figures, we can calculate the population difference. 
+
+Let me know when you have the results!

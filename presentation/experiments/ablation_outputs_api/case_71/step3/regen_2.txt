@@ -1,0 +1,30 @@
+It seems that the attempt to scrape the tables did not yield any results, as indicated by the empty output. This might suggest that the specific keyword used did not match any sections containing images. 
+
+I will adjust my approach to directly extract the full content of the Wikipedia article, which should include images as part of the HTML content. I will utilize a function that retrieves the full HTML content of the Wikipedia page, allowing us to then parse it to count the images.
+
+Here’s the revised plan:
+
+1. Use the `get_full_wikipedia_content` function to extract the entire HTML content of the Lego Wikipedia page.
+2. Parse the HTML to count the `<img>` tags, which represent the images.
+
+Let's proceed with the implementation:
+
+```python
+from functions import get_full_wikipedia_content
+from bs4 import BeautifulSoup
+
+# URL of the Lego Wikipedia page
+url = "https://en.wikipedia.org/wiki/Lego"
+
+# Getting the full HTML content of the Wikipedia page
+html_content = get_full_wikipedia_content(url)
+
+# Parsing the HTML to count images
+soup = BeautifulSoup(html_content, 'html.parser')
+images = soup.find_all('img')
+image_count = len(images)
+
+print(image_count)
+```
+
+Computer_terminal, please execute this code to retrieve the full HTML content and count the images in the Lego Wikipedia article.
