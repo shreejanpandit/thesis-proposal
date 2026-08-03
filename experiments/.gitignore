@@ -3,14 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 *.log
-.hf_upload_staging/
 
-# Regen caches — Hugging Face (see ARTIFACTS.md)
 ablation_outputs/
-ablation_outputs_api/
-ablation_outputs_api_hc/
-ablation_outputs_pilot_diverse/
-corrective_pilot/
-hybrid_eval/
-top3_rerank_pilot/
 api_run/

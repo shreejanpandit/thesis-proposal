@@ -362,20 +362,16 @@ At GT among failures:
 
 ---
 
-## 13. Source commands to reproduce
+## 13. Reproduce
 
 ```bash
-cd proposal-latex/experiments
-.venv/bin/python diagnose_bottleneck.py    # writes diagnosis_126.json
-.venv/bin/python run_proposal_metrics.py   # baseline / cosine / spread
-.venv/bin/python run_ensemble_eval.py      # ensemble + McNemar
+cd experiments
+hf download shreejan6/whowhen-regen-artifacts --local-dir . --repo-type dataset
+python run_eval_alg.py --scores-only
+python run_proposal_metrics.py
 ```
 
-Key files:
-
-- `diagnosis_126.json` — per-case sim, rank, mistake type
-- `eval_alg_report.json` — per-case preds and ranks
-- `ROOT_CAUSE_REPORT.md` — this document
+Key files: `eval_alg_report.json`, `proposal_metrics_report.json`, `ROOT_CAUSE_REPORT.md` (this document).
 
 ---
 

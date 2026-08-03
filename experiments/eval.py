@@ -5,8 +5,7 @@ from __future__ import annotations
 import statistics
 from pathlib import Path
 
-from config import MAIN_PICKER, OUT_DIR
-from deviation import is_skippable_step, resolve_picker, score_step
+from deviation import is_skippable_step, pick_failure_step, score_step
 from whowhen_io import agent_steps, ground_truth, load_case, prefix_text
 
 
@@ -14,10 +13,7 @@ def load_regens(step_dir: Path) -> list[str]:
     return [p.read_text().strip() for p in sorted(step_dir.glob("regen_*.txt"))]
 
 
-def score_one_case(
-    case_path: Path, out_dir: Path, embedder, method: str, picker_name: str = MAIN_PICKER
-) -> dict:
-    """Return per-case result: did we predict the right step and agent?"""
+def score_one_case(case_path: Path, out_dir: Path, embedder, method: str = "spread") -> dict:
     case = load_case(case_path)
     gt = ground_truth(case)
     history = case["history"]
@@ -35,10 +31,7 @@ def score_one_case(
         pfx = prefix_text(history, step_idx)
         scores = score_step(embedder, real, regens, pfx, method=method)
         entry = {"step": step_idx, "agent": row["agent"], **scores}
-        if picker_name == "cosine_tiebreak_5":
-            entry["cosine_dev"] = score_step(
-                embedder, real, regens, pfx, method="cosine"
-            )["deviation"]
+        entry["cosine_dev"] = score_step(embedder, real, regens, pfx, method="cosine")["deviation"]
         rows.append(entry)
 
     empty = {
@@ -56,8 +49,7 @@ def score_one_case(
     if not rows:
         return empty
 
-    picker = resolve_picker(picker_name)
-    pred, _ = picker([dict(r) for r in rows])
+    pred, _ = pick_failure_step([dict(r) for r in rows])
     ranked = sorted(rows, key=lambda r: r["deviation"], reverse=True)
     gt_rank = next((i for i, r in enumerate(ranked, 1) if r["step"] == gt["step"]), None)
     return {
@@ -89,7 +81,6 @@ def summarize(results: list[dict]) -> dict:
 
 
 def baseline_no_regen(embedder, case_paths: list[Path]) -> dict:
-    """Compare each agent step to other agent steps in the same log (no regen)."""
     from deviation import cosine_sim
 
     hits = top3 = agent_hits = 0
