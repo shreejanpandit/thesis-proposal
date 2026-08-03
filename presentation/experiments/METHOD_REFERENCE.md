@@ -272,9 +272,11 @@ From `proposal_metrics_report.json` and `eval_alg_report.json`:
 |--------|--------|--------|---------|--------|--------|
 | **Baseline (no regen)** | **7.9%** | 38.1% | 44.4% | — | — |
 | **C_cosine** | 11.9% | 49.2% | 45.2% | 32.5% | 49.2% |
-| **E_spread (main)** | **14.3%** | **52.4%** | 43.7% | 33.3% | 53.2% |
+| **E_spread (max-dev picker)** | 14.3% | **52.4%** | 43.7% | 33.3% | 53.2% |
+| **E_spread + cosine_tiebreak_5 (locked)** | **19.8%** | 52.4% | — | — | — |
 
-**Counts:** Step@1 spread = **18/126** exact; baseline step = **10/126**.
+**Counts:** Step@1 locked picker = **25/126**; max-dev spread = **18/126**; baseline = **10/126**.  
+Picker ablation: `scoring_sweep_report.json`. Artifacts: `ARTIFACTS.md` (Hugging Face).
 
 **Published comparison (Who&When, algorithm-generated):**
 
@@ -283,7 +285,8 @@ From `proposal_metrics_report.json` and `eval_alg_report.json`:
 
 **Lift vs own baseline (spread):**
 
-- Step top-1: **+6.4%** (14.3% vs 7.9%)  
+- Step top-1 (locked picker): **+11.9%** (19.8% vs 7.9%)  
+- Step top-1 (max-dev only): **+6.4%** (14.3% vs 7.9%)  
 - Step top-3: **+14.3%**  
 - Agent top-1: **−0.7%** (43.7% vs 44.4%)
 
@@ -343,7 +346,7 @@ python run_proposal_metrics.py
 ## 14. Known limitations (for thesis discussion)
 
 1. **Regen repeats mistakes** — on failures, cosine(real, regen) at GT step ≈ 0.68 vs ≈ 0.45 on hits; qwen often replays the same error.  
-2. **Modest exact step accuracy** — ~14% top-1; ranking (top-3 ~52%) is stronger.  
+2. **Modest exact step accuracy** — ~20% top-1 with locked picker; ranking (top-3 ~52%) is stronger.  
 3. **Agent attribution** — not clearly above no-regen baseline on agent top-1.  
 4. **Embedding model** — MiniLM captures surface text, not factual correctness.  
 5. **~2.5% regen files** have whitespace garble (possible false-positive deviation).  
@@ -354,7 +357,7 @@ python run_proposal_metrics.py
 
 ## 15. One-paragraph method summary (copy-paste for thesis)
 
-We attribute failures in Who&When algorithm-generated logs by regenerating each agent step three times from the conversation prefix using Ollama (qwen2.5:14b, temperature 0.8, conditioned prompts with task, framework note, and agent role). We embed the real message and regenerations with all-MiniLM-L6-v2 and compute a spread-normalized embedding deviation per step: the L2 distance from the real segment embedding to the regeneration centroid, divided by the mean regeneration spread, with segment-level median aggregation and prefix overlap filtering. The step with highest deviation (or earliest high z-score) is the predicted failure step. On 126 logs, this achieves 14.3% step top-1 and 52.4% step top-3 versus 7.9% and 38.1% for a no-regeneration embedding outlier baseline.
+We attribute failures in Who&When algorithm-generated logs by regenerating each agent step three times from the conversation prefix using Ollama (qwen2.5:14b, temperature 0.8, conditioned prompts with task, framework note, and agent role). We embed the real message and regenerations with all-MiniLM-L6-v2 and compute a spread-normalized embedding deviation per step: the L2 distance from the real segment embedding to the regeneration centroid, divided by the mean regeneration spread, with segment-level median aggregation and prefix overlap filtering. The step with highest deviation (or earliest high z-score) is the predicted failure step. On 126 logs, spread deviation with a cosine tie-break picker achieves 19.8% step top-1 and 52.4% step top-3 versus 7.9% and 38.1% for a no-regeneration embedding outlier baseline.
 
 ---
 

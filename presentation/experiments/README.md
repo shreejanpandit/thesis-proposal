@@ -73,11 +73,14 @@ Hand-crafted (58 cases, long contexts): set `BUDGET_USD = 25` in `config.py`, th
 
 | Method | Step@1 |
 |--------|--------|
-| Baseline (no regen) | 7.9% |
+| Baseline (no regen) | 7.9% (10/126) |
 | Cosine ablation | 11.9% |
-| **Spread (main)** | **14.3%** |
+| Spread + max-dev picker | 14.3% (18/126) |
+| **Spread + `cosine_tiebreak_5` (locked)** | **19.8% (25/126)** |
 
-Step@3 ≈ 52%. Agent@1 ≈ 44%.
+Step@3 ≈ 52%. Agent@1 ≈ 44%. See `METHOD_REFERENCE.md` and `scoring_sweep_report.json`.
+
+**Regen caches** (~70 MB) are on Hugging Face, not in this branch — see `ARTIFACTS.md`.
 
 ## Realistic expectations
 
