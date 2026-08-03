@@ -301,16 +301,20 @@ Picker ablation: `scoring_sweep_report.json`. Artifacts: `ARTIFACTS.md` (Hugging
 | `regen.py` | Prompt build + Ollama |
 | `deviation.py` | Embed, cosine, spread, pick step |
 | `eval.py` | Per-case scoring + baseline |
-| `run_eval_alg.py` | **Regen + score** (`--scores-only` for scoring only) |
-| `run_proposal_metrics.py` | **Thesis table** (baseline + cosine + spread) |
-| `README.md` | Short human guide |
+| `run_eval_alg.py` | Regen + score (`--scores-only` skips Ollama) |
+| `run_proposal_metrics.py` | Thesis metrics table |
+| `run_api_regen.py` | Optional GPT-4o-mini ablation |
+| `analyze_regen_repeat.py` | Regen-repeat wall analysis |
+| `diagnose_bottleneck.py` | Failure decomposition |
+| `README.md`, `ARTIFACTS.md` | Guide + HF download |
 
 **Reports:**
 
-- `eval_alg_report.json` — per-case spread results (126 entries)  
+- `eval_alg_report.json` — per-case results (126)  
 - `proposal_metrics_report.json` — summary table  
-
-**Legacy (ignore for main thesis):** `run_ablation_24.py`, `investigate.py`, `run_mini_eval.py`, NLI code removed from main path.
+- `scoring_sweep_report.json` — picker ablation → `cosine_tiebreak_5`  
+- `diagnosis_126.json`, `regen_repeat_analysis.json` — bottleneck analysis  
+- `*_pilot_report.json` — negative results (judge / corrective; limitations only)
 
 ---
 

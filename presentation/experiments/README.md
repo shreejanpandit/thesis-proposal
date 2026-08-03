@@ -27,16 +27,22 @@ Ground truth is used **only** to compute accuracy after prediction.
 ## Repository layout
 
 ```
-config.py           paths, k=3, models
-whowhen_io.py       load logs, agent_steps(), ground_truth()
-regen.py            build_prompt(), ollama_chat(), api_chat()
-deviation.py        spread + cosine scorers
-eval.py             score_one_case(), baseline_no_regen()
-cost_tracker.py     API budget cap
-run_eval_alg.py     Ollama regen + score (126 alg)
-run_proposal_metrics.py   thesis table: baseline / cosine / spread
-run_api_regen.py    API regen + score (same prompts as Ollama)
+config.py              paths, k=3, MAIN_PICKER
+whowhen_io.py          load logs, agent_steps(), ground_truth()
+regen.py               build_prompt(), ollama_chat(), api_chat()
+deviation.py           spread + cosine scorers, pickers
+eval.py                score_one_case(), baseline_no_regen()
+cost_tracker.py        API budget cap
+run_eval_alg.py        Ollama regen + score (126 alg)
+run_proposal_metrics.py    thesis metrics table
+run_api_regen.py       optional GPT-4o-mini ablation
+analyze_regen_repeat.py    regen-repeat bottleneck analysis
+diagnose_bottleneck.py     failure decomposition (126 alg)
 ```
+
+**Reports:** `eval_alg_report.json`, `proposal_metrics_report.json`, `scoring_sweep_report.json`, `diagnosis_126.json`, `regen_repeat_analysis.json`, `ROOT_CAUSE_REPORT.md`
+
+**Artifacts:** Hugging Face — see `ARTIFACTS.md`
 
 ## Setup
 
@@ -84,7 +90,7 @@ Step@3 ≈ 52%. Agent@1 ≈ 44%. See `METHOD_REFERENCE.md` and `scoring_sweep_re
 
 ## Realistic expectations
 
-- **25% on 184** requires ~46 exact step hits. Current locked qwen result is 18/126 on alg.
+- **25% on 184** requires ~46 exact step hits. Locked qwen result is **25/126** on alg.
 - Swapping to gpt-4o-mini may add cases if regens stop repeating mistakes; it is **not guaranteed**.
 - Report API numbers as a **separate row** (model ablation), not a replacement for the locked Ollama run unless you explicitly promote it.
 

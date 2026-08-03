@@ -1,63 +1,29 @@
-# Experiment artifacts (Hugging Face)
+# Regeneration caches (Hugging Face)
 
-Large regen caches (~70 MB, ~11k small `.txt` files) are **not** in this Git branch.
-They live on Hugging Face so the repo stays small and reviewable.
+Regen text files (~28 MB) are **not** in Git. Download from:
 
-## Dataset (after you upload)
-
-**Repo:** `https://huggingface.co/datasets/shreejanpandit/whowhen-regen-artifacts`  
-*(create this — name can match your HF username)*
+**https://huggingface.co/datasets/shreejan6/whowhen-regen-artifacts**
 
 | Folder | Contents |
 |--------|----------|
-| `ablation_outputs/` | Qwen2.5-14B regens, 126 alg cases |
-| `ablation_outputs_api/` | GPT-4o-mini regens, 126 alg |
-| `ablation_outputs_pilot_diverse/` | 24-case diverse-prompt pilot |
-| `corrective_pilot/` | Corrective-regen pilot (24 hard cases) |
-| `hybrid_eval/` | Always-judge hybrid (126) |
-| `top3_rerank_pilot/` | LLM judge rerank (48 cases) |
+| `ablation_outputs/` | Qwen2.5-14B, 126 alg (main run) |
+| `ablation_outputs_api/` | GPT-4o-mini, 126 alg |
+| `ablation_outputs_pilot_diverse/` | Diverse-prompt pilot |
+| `corrective_pilot/` | Corrective-regen pilot |
+| `hybrid_eval/` | Always-judge hybrid |
+| `top3_rerank_pilot/` | Top-3 judge rerank |
 
-**Git branch with full files (backup):** `thesis/experiments-locked` on GitHub.
+Full file backup (all commits): Git branch `thesis/experiments-locked`.
 
-## Package locally
-
-From `presentation/experiments/` on a machine that has the artifact folders:
-
-```bash
-./package_for_hf.sh
-```
-
-Produces `whowhen-regen-artifacts.tar.gz` (~60 MB compressed).
-
-## Upload to Hugging Face (one-time)
-
-```bash
-pip install huggingface_hub
-huggingface-cli login
-
-# Option A: dataset repo + tarball
-huggingface-cli repo create whowhen-regen-artifacts --type dataset --private  # or public
-tar -xzf whowhen-regen-artifacts.tar.gz -C /tmp/hf_upload
-huggingface-cli upload shreejanpandit/whowhen-regen-artifacts /tmp/hf_upload .
-
-# Option B: upload extracted folders directly (same result)
-huggingface-cli upload shreejanpandit/whowhen-regen-artifacts ./ablation_outputs ablation_outputs
-# ... repeat per folder, or use the tarball
-```
-
-Add a short `README.md` on the dataset card:
-
-- Who&When alg split, qwen2.5:14b + gpt-4o-mini, k=3, temp=0.8  
-- Cite your thesis + original Who&When paper  
-- Link back to this GitHub experiments folder  
-
-## Download for scoring only
+## Download + score (no Ollama)
 
 ```bash
 cd presentation/experiments
-huggingface-cli download shreejanpandit/whowhen-regen-artifacts \
-  --local-dir . --repo-type dataset
+hf download shreejan6/whowhen-regen-artifacts --local-dir . --repo-type dataset
 python run_eval_alg.py --scores-only
+python run_proposal_metrics.py
 ```
 
-No Ollama needed if caches are present.
+## Browse on HF
+
+`ablation_outputs` → `case_1` → `step0` → `real.txt`
