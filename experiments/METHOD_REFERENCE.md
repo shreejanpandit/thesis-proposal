@@ -2,7 +2,7 @@
 
 **Student:** Shreejan Pandit, MSc, Pokhara University  
 **Supervisor:** Dr. Yagyanath Rimal  
-**Repo path:** `proposal-latex/presentation/experiments/`  
+**Repo path:** `proposal-latex/experiments/`  
 **Status:** Full 126 algorithm-generated Who&When logs evaluated (March 2026)
 
 Use this document as the single source of truth for method, formulas, prompts, and reported numbers.
@@ -321,7 +321,7 @@ Picker ablation: `scoring_sweep_report.json`. Artifacts: `ARTIFACTS.md` (Hugging
 ## 12. Commands
 
 ```bash
-cd proposal-latex/presentation/experiments
+cd proposal-latex/experiments
 source .venv/bin/activate
 
 # Regenerate (needs Ollama)

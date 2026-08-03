@@ -365,7 +365,7 @@ At GT among failures:
 ## 13. Source commands to reproduce
 
 ```bash
-cd proposal-latex/presentation/experiments
+cd proposal-latex/experiments
 .venv/bin/python diagnose_bottleneck.py    # writes diagnosis_126.json
 .venv/bin/python run_proposal_metrics.py   # baseline / cosine / spread
 .venv/bin/python run_ensemble_eval.py      # ensemble + McNemar

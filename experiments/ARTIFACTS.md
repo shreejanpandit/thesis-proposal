@@ -18,7 +18,7 @@ Full file backup (all commits): Git branch `thesis/experiments-locked`.
 ## Download + score (no Ollama)
 
 ```bash
-cd presentation/experiments
+cd experiments
 hf download shreejan6/whowhen-regen-artifacts --local-dir . --repo-type dataset
 python run_eval_alg.py --scores-only
 python run_proposal_metrics.py
