@@ -11,7 +11,7 @@
 \setstretch{1.5}
 \setlength{\parskip}{6pt plus 1pt minus 1pt}
 \setlength{\parindent}{0pt}
-\RequirePackage{microtype,graphicx,booktabs,array,longtable,tabularx,ragged2e,enumitem,amsmath,pgfgantt,float,needspace}
+\RequirePackage{microtype,graphicx,booktabs,array,longtable,tabularx,ragged2e,enumitem,amsmath,pgfgantt,float,needspace,rotating}
 \setlist[itemize]{itemsep=2pt, parsep=0pt, topsep=4pt, partopsep=0pt}
 \setlist[enumerate]{itemsep=2pt, parsep=0pt, topsep=4pt, partopsep=0pt}
 \RequirePackage{tikz}

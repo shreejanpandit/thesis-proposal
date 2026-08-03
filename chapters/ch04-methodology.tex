@@ -13,19 +13,19 @@ This research will not build a new multi agent system, will not train a new mode
 
 \section{Data Sources}
 
-The data will come from the public Who and When benchmark \parencite{zhang2025whowhen}. It contains 184 failure logs from LLM multi agent runs. Each case has the user query, the full failure log, and labels for the failure-responsible agent and the decisive error step. The logs come from algorithm-generated systems and one hand-crafted system. Weng et al.\ also use 126 algorithm-generated and 58 hand-crafted cases when they test A2P on the same benchmark \parencite{weng2025a2p}.
+The data will come from the public Who and When benchmark \parencite{zhang2025whowhen}. It contains 184 failure logs from LLM multi agent runs. Each case has the user query, the full failure log, and labels for the failure-responsible agent and the decisive error step. The logs come from algorithm-generated systems and one hand-crafted system.
 
 The dataset is available from GitHub and Hugging Face \parencite{zhang2025whowhen}. This research will use the saved log text and the labels only. System prompts, tools, and live agent setup are not needed because the original systems will not be replayed.
 
-\Needspace{34\baselineskip}
-\begin{figure}[H]
+\begin{sidewaysfigure}
   \centering
-  \includegraphics[width=0.75\textwidth]{figures/whowhen_task_example}
+  \includegraphics[width=0.88\textheight]{figures/whowhen_task_example}
   \captionsetup{justification=centering,singlelinecheck=true}
   \caption{A task example from the Who and When benchmark. Each case annotates the failure-responsible agent, the decisive error step, and a short reason in the failure log (adapted from \textcite{zhang2025whowhen}).}
   \label{fig:whowhen-task-example}
-\end{figure}
+\end{sidewaysfigure}
 
+\clearpage
 \section{Tools and Software Environment}
 
 The proposed method may be implemented in Python. Table~\ref{tab:software-tools} lists the main tools that are expected for this research. The LLM and embedding model are likely to be chosen in a small run and then kept fixed for the main experiments.
@@ -53,11 +53,11 @@ The proposed method may be implemented in Python. Table~\ref{tab:software-tools}
   \end{tabularx}
 \end{table}
 
-\clearpage
 \section{Proposed Procedure}
 
 For one failed log, the method takes the user query and the log text as input and returns one predicted agent and one predicted error step \parencite{zhang2025whowhen}. The benchmark labels are not used while the method is running. They are used only at the end to see whether the prediction is correct. The LLM is not asked which step failed.
 
+\clearpage
 Figure~\ref{fig:attribution-overview} shows the main steps.
 
 \begin{figure}[H]
