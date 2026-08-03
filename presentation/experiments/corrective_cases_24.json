@@ -1,0 +1,32 @@
+{
+  "description": "wrong + regen-repeat at GT + GT not in spread top-3",
+  "n": 24,
+  "case_ids": [
+    33,
+    13,
+    31,
+    54,
+    101,
+    11,
+    109,
+    20,
+    26,
+    72,
+    27,
+    113,
+    98,
+    112,
+    10,
+    61,
+    5,
+    39,
+    16,
+    76,
+    79,
+    71,
+    34,
+    118
+  ],
+  "sim_threshold": 0.65,
+  "pass_hits": 8
+}

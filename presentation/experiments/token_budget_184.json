@@ -1,0 +1,40 @@
+{
+  "k": 3,
+  "avg_output_chars_observed": 906.2060566161948,
+  "algorithm_generated_126": {
+    "label": "Algorithm-Generated",
+    "files": 126,
+    "steps": 796,
+    "calls": 2388,
+    "prompt_chars": 21654060,
+    "system_chars": 1277580,
+    "prompt_tok": 5413515,
+    "system_tok": 319395,
+    "input_tok": 5732910,
+    "output_tok": 541005,
+    "total_tok": 6273915
+  },
+  "hand_crafted_58": {
+    "label": "Hand-Crafted",
+    "files": 58,
+    "steps": 2915,
+    "calls": 8745,
+    "prompt_chars": 474424542,
+    "system_chars": 4678575,
+    "prompt_tok": 118606136,
+    "system_tok": 1169644,
+    "input_tok": 119775780,
+    "output_tok": 1981193,
+    "total_tok": 121756973
+  },
+  "total_184": {
+    "files": 184,
+    "steps": 3711,
+    "calls": 11133,
+    "prompt_tok": 124019651,
+    "system_tok": 1489039,
+    "input_tok": 125508690,
+    "output_tok": 2522198,
+    "total_tok": 128030888
+  }
+}

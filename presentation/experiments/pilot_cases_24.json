@@ -1,0 +1,16 @@
+{
+  "description": "24-case pilot: spread misses with gt_whole_sim>=0.65 (regen-repeat bucket)",
+  "source": "pilot_target_cases.json (first 24 of 67)",
+  "case_ids": [
+    2, 4, 5, 7, 9, 10, 11, 12, 13, 16, 20, 26, 27, 31, 33, 34, 36, 37, 39, 42,
+    45, 46, 47, 48
+  ],
+  "regen": {
+    "model": "gpt-4o-mini",
+    "prompt_mode": "diverse",
+    "prompt_version": "v3_final",
+    "k": 5,
+    "temperatures": [0.5, 0.7, 0.9, 1.0, 1.0]
+  },
+  "scoring": ["spread", "max_regen"]
+}

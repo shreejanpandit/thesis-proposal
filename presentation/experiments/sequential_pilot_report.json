@@ -1,0 +1,4610 @@
+{
+  "n": 126,
+  "method": "spread",
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "summary": {
+    "current": {
+      "step_top1": 0.14285714285714285,
+      "step_top1_hits": 18,
+      "step_top3": 0.5238095238095238,
+      "flips_vs_current": null
+    },
+    "earliest_z": {
+      "step_top1": 0.14285714285714285,
+      "step_top1_hits": 18,
+      "step_top3": 0.5238095238095238,
+      "flips_vs_current": {
+        "win": [],
+        "lose": []
+      }
+    },
+    "prefix_z": {
+      "step_top1": 0.15873015873015872,
+      "step_top1_hits": 20,
+      "step_top3": 0.5238095238095238,
+      "flips_vs_current": {
+        "win": [
+          "67",
+          "68",
+          "85",
+          "90",
+          "116"
+        ],
+        "lose": [
+          "15",
+          "25",
+          "80"
+        ]
+      }
+    },
+    "prefix_z_lo": {
+      "step_top1": 0.1746031746031746,
+      "step_top1_hits": 22,
+      "step_top3": 0.5238095238095238,
+      "flips_vs_current": {
+        "win": [
+          "1",
+          "24",
+          "67",
+          "68",
+          "85",
+          "90",
+          "100",
+          "116"
+        ],
+        "lose": [
+          "15",
+          "25",
+          "80",
+          "104"
+        ]
+      }
+    }
+  },
+  "per_case": {
+    "current": [
+      {
+        "file": "1.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "highest deviation"
+      },
+      {
+        "file": "2.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "3.json",
+        "gt_step": 4,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "4.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "5.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "6.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "7.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "8.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "9.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "highest deviation"
+      },
+      {
+        "file": "10.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "11.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "12.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "highest deviation"
+      },
+      {
+        "file": "13.json",
+        "gt_step": 4,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "14.json",
+        "gt_step": 2,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "highest deviation"
+      },
+      {
+        "file": "15.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 6,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "16.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "17.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "18.json",
+        "gt_step": 7,
+        "scored_steps": 9,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (9 scored steps)"
+      },
+      {
+        "file": "19.json",
+        "gt_step": 0,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "20.json",
+        "gt_step": 0,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "21.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "22.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (4 scored steps)"
+      },
+      {
+        "file": "23.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "24.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "25.json",
+        "gt_step": 4,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "26.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "27.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "28.json",
+        "gt_step": 8,
+        "scored_steps": 9,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (9 scored steps)"
+      },
+      {
+        "file": "29.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "30.json",
+        "gt_step": 3,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "31.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "32.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "33.json",
+        "gt_step": 8,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "34.json",
+        "gt_step": 4,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "35.json",
+        "gt_step": 8,
+        "scored_steps": 10,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (10 scored steps)"
+      },
+      {
+        "file": "36.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "37.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "38.json",
+        "gt_step": 2,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "39.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "40.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "41.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "42.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (4 scored steps)"
+      },
+      {
+        "file": "43.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "44.json",
+        "gt_step": 1,
+        "scored_steps": 9,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (9 scored steps)"
+      },
+      {
+        "file": "45.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (4 scored steps)"
+      },
+      {
+        "file": "46.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "47.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "48.json",
+        "gt_step": 6,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "49.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "highest deviation"
+      },
+      {
+        "file": "50.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "51.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (4 scored steps)"
+      },
+      {
+        "file": "52.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "53.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "highest deviation"
+      },
+      {
+        "file": "54.json",
+        "gt_step": 5,
+        "scored_steps": 9,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (9 scored steps)"
+      },
+      {
+        "file": "55.json",
+        "gt_step": 5,
+        "scored_steps": 10,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (10 scored steps)"
+      },
+      {
+        "file": "56.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "57.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (4 scored steps)"
+      },
+      {
+        "file": "58.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "59.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "highest deviation"
+      },
+      {
+        "file": "60.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "61.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "62.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "63.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "64.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "65.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "66.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "67.json",
+        "gt_step": 4,
+        "scored_steps": 8,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "68.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "69.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "70.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (4 scored steps)"
+      },
+      {
+        "file": "71.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "72.json",
+        "gt_step": 8,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "73.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "highest deviation"
+      },
+      {
+        "file": "74.json",
+        "gt_step": 4,
+        "scored_steps": 8,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "75.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "76.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "77.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "78.json",
+        "gt_step": 9,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "79.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "80.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "81.json",
+        "gt_step": 5,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "82.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "83.json",
+        "gt_step": 8,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "84.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "85.json",
+        "gt_step": 6,
+        "scored_steps": 8,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "86.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "87.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "88.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "89.json",
+        "gt_step": 8,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "90.json",
+        "gt_step": 5,
+        "scored_steps": 9,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (9 scored steps)"
+      },
+      {
+        "file": "91.json",
+        "gt_step": 8,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "92.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "93.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "94.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "95.json",
+        "gt_step": 5,
+        "scored_steps": 8,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "96.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "97.json",
+        "gt_step": 2,
+        "scored_steps": 8,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "98.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "99.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "100.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "101.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "102.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (8 scored steps)"
+      },
+      {
+        "file": "103.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "104.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "105.json",
+        "gt_step": 6,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "highest deviation"
+      },
+      {
+        "file": "106.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (4 scored steps)"
+      },
+      {
+        "file": "107.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "108.json",
+        "gt_step": 8,
+        "scored_steps": 9,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (9 scored steps)"
+      },
+      {
+        "file": "109.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "110.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "111.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "112.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "113.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "114.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "115.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "116.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "117.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "118.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "119.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "120.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "121.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (5 scored steps)"
+      },
+      {
+        "file": "122.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "123.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      },
+      {
+        "file": "124.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0 (7 scored steps)"
+      },
+      {
+        "file": "125.json",
+        "gt_step": 5,
+        "scored_steps": 10,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (10 scored steps)"
+      },
+      {
+        "file": "126.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0 (6 scored steps)"
+      }
+    ],
+    "earliest_z": [
+      {
+        "file": "1.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "2.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "3.json",
+        "gt_step": 4,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "4.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "5.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "6.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "7.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "8.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "9.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "10.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "11.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "12.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "13.json",
+        "gt_step": 4,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "14.json",
+        "gt_step": 2,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "15.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 6,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "16.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "17.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "18.json",
+        "gt_step": 7,
+        "scored_steps": 9,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "19.json",
+        "gt_step": 0,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "20.json",
+        "gt_step": 0,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "21.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "22.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "23.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "24.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "25.json",
+        "gt_step": 4,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "26.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "27.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "28.json",
+        "gt_step": 8,
+        "scored_steps": 9,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "29.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "30.json",
+        "gt_step": 3,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "31.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "32.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "33.json",
+        "gt_step": 8,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "34.json",
+        "gt_step": 4,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "35.json",
+        "gt_step": 8,
+        "scored_steps": 10,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "36.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "37.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "38.json",
+        "gt_step": 2,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "39.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "40.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "41.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "42.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "43.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "44.json",
+        "gt_step": 1,
+        "scored_steps": 9,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "45.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "46.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "47.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "48.json",
+        "gt_step": 6,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "49.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "50.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "51.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "52.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "53.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "54.json",
+        "gt_step": 5,
+        "scored_steps": 9,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "55.json",
+        "gt_step": 5,
+        "scored_steps": 10,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "56.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "57.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "58.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "59.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "60.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "61.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "62.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "63.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "64.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "65.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "66.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "67.json",
+        "gt_step": 4,
+        "scored_steps": 8,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "68.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "69.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "70.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "71.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "72.json",
+        "gt_step": 8,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "73.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "74.json",
+        "gt_step": 4,
+        "scored_steps": 8,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "75.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "76.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "77.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "78.json",
+        "gt_step": 9,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "79.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "80.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "81.json",
+        "gt_step": 5,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "82.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "83.json",
+        "gt_step": 8,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "84.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "85.json",
+        "gt_step": 6,
+        "scored_steps": 8,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "86.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "87.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "88.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "89.json",
+        "gt_step": 8,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "90.json",
+        "gt_step": 5,
+        "scored_steps": 9,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "91.json",
+        "gt_step": 8,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "92.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "93.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "94.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "95.json",
+        "gt_step": 5,
+        "scored_steps": 8,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "96.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "97.json",
+        "gt_step": 2,
+        "scored_steps": 8,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "98.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "99.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "100.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "101.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "102.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "103.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "104.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "105.json",
+        "gt_step": 6,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "106.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "107.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "108.json",
+        "gt_step": 8,
+        "scored_steps": 9,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "109.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "110.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "111.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "112.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "113.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "114.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "115.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "116.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "117.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "118.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "119.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "120.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "121.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "122.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "123.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "124.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "125.json",
+        "gt_step": 5,
+        "scored_steps": 10,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "126.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      }
+    ],
+    "prefix_z": [
+      {
+        "file": "1.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "2.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "3.json",
+        "gt_step": 4,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "4.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "5.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "6.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "7.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "8.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "9.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "10.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "11.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "12.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "13.json",
+        "gt_step": 4,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "14.json",
+        "gt_step": 2,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "15.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "16.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "17.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "18.json",
+        "gt_step": 7,
+        "scored_steps": 9,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 7 prior steps)"
+      },
+      {
+        "file": "19.json",
+        "gt_step": 0,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "20.json",
+        "gt_step": 0,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "21.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "22.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "23.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "24.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "25.json",
+        "gt_step": 4,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "26.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "27.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "28.json",
+        "gt_step": 8,
+        "scored_steps": 9,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "29.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "30.json",
+        "gt_step": 3,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "31.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "32.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "33.json",
+        "gt_step": 8,
+        "scored_steps": 8,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "34.json",
+        "gt_step": 4,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "35.json",
+        "gt_step": 8,
+        "scored_steps": 10,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "36.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "37.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "38.json",
+        "gt_step": 2,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "39.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "40.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "41.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "42.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "43.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "44.json",
+        "gt_step": 1,
+        "scored_steps": 9,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "45.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "46.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "47.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "48.json",
+        "gt_step": 6,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "49.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest in top-95% dev tier (no z>=1.0)"
+      },
+      {
+        "file": "50.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "51.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "52.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "53.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "54.json",
+        "gt_step": 5,
+        "scored_steps": 9,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "55.json",
+        "gt_step": 5,
+        "scored_steps": 10,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "56.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "57.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "58.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "59.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "60.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "61.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "62.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "63.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "64.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "65.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "66.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "67.json",
+        "gt_step": 4,
+        "scored_steps": 8,
+        "pred_step": 4,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "68.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "69.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "70.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "71.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "72.json",
+        "gt_step": 8,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "73.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "74.json",
+        "gt_step": 4,
+        "scored_steps": 8,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "75.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "76.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "77.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "78.json",
+        "gt_step": 9,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "79.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 7 prior steps)"
+      },
+      {
+        "file": "80.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "81.json",
+        "gt_step": 5,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "82.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "83.json",
+        "gt_step": 8,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "84.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "85.json",
+        "gt_step": 6,
+        "scored_steps": 8,
+        "pred_step": 6,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "86.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "87.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "88.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "89.json",
+        "gt_step": 8,
+        "scored_steps": 8,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "90.json",
+        "gt_step": 5,
+        "scored_steps": 9,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "91.json",
+        "gt_step": 8,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "92.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "93.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "94.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "95.json",
+        "gt_step": 5,
+        "scored_steps": 8,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "96.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "97.json",
+        "gt_step": 2,
+        "scored_steps": 8,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 7 prior steps)"
+      },
+      {
+        "file": "98.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "99.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "100.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "101.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "102.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "103.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "104.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "105.json",
+        "gt_step": 6,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "106.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "107.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "108.json",
+        "gt_step": 8,
+        "scored_steps": 9,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 8 prior steps)"
+      },
+      {
+        "file": "109.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "110.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "111.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "112.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "113.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "114.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "115.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "116.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 4 prior steps)"
+      },
+      {
+        "file": "117.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "118.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "119.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "120.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 3 prior steps)"
+      },
+      {
+        "file": "121.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "122.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "123.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=1.0"
+      },
+      {
+        "file": "124.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      },
+      {
+        "file": "125.json",
+        "gt_step": 5,
+        "scored_steps": 10,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 5 prior steps)"
+      },
+      {
+        "file": "126.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=1.0 (vs 2 prior steps)"
+      }
+    ],
+    "prefix_z_lo": [
+      {
+        "file": "1.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "2.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "3.json",
+        "gt_step": 4,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "4.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "5.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "6.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "7.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "8.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "9.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "10.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "11.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "12.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "13.json",
+        "gt_step": 4,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "14.json",
+        "gt_step": 2,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "15.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "16.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "17.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "18.json",
+        "gt_step": 7,
+        "scored_steps": 9,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 7 prior steps)"
+      },
+      {
+        "file": "19.json",
+        "gt_step": 0,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "20.json",
+        "gt_step": 0,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "21.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "22.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "23.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "24.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "25.json",
+        "gt_step": 4,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "26.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "27.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "28.json",
+        "gt_step": 8,
+        "scored_steps": 9,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "29.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "30.json",
+        "gt_step": 3,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "31.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "32.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "33.json",
+        "gt_step": 8,
+        "scored_steps": 8,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "34.json",
+        "gt_step": 4,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "35.json",
+        "gt_step": 8,
+        "scored_steps": 10,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "36.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "37.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "38.json",
+        "gt_step": 2,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "39.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "40.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "41.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "42.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "43.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "44.json",
+        "gt_step": 1,
+        "scored_steps": 9,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "45.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "46.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "47.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "48.json",
+        "gt_step": 6,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "49.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "50.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "51.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "52.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "53.json",
+        "gt_step": 1,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "54.json",
+        "gt_step": 5,
+        "scored_steps": 9,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "55.json",
+        "gt_step": 5,
+        "scored_steps": 10,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "56.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "57.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "58.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "59.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "60.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "61.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "62.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "63.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "64.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "65.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "66.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "67.json",
+        "gt_step": 4,
+        "scored_steps": 8,
+        "pred_step": 4,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "68.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "69.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "70.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "71.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "72.json",
+        "gt_step": 8,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "73.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "74.json",
+        "gt_step": 4,
+        "scored_steps": 8,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "75.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "76.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "77.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "78.json",
+        "gt_step": 9,
+        "scored_steps": 6,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "79.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 6 prior steps)"
+      },
+      {
+        "file": "80.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "81.json",
+        "gt_step": 5,
+        "scored_steps": 8,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "82.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "83.json",
+        "gt_step": 8,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "84.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "85.json",
+        "gt_step": 6,
+        "scored_steps": 8,
+        "pred_step": 6,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "86.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "87.json",
+        "gt_step": 1,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "88.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "89.json",
+        "gt_step": 8,
+        "scored_steps": 8,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "90.json",
+        "gt_step": 5,
+        "scored_steps": 9,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "91.json",
+        "gt_step": 8,
+        "scored_steps": 5,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "92.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "93.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "94.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 6 prior steps)"
+      },
+      {
+        "file": "95.json",
+        "gt_step": 5,
+        "scored_steps": 8,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "96.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "97.json",
+        "gt_step": 2,
+        "scored_steps": 8,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 7 prior steps)"
+      },
+      {
+        "file": "98.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "99.json",
+        "gt_step": 2,
+        "scored_steps": 5,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "100.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 2,
+        "step_match": true,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "101.json",
+        "gt_step": 2,
+        "scored_steps": 7,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "102.json",
+        "gt_step": 1,
+        "scored_steps": 8,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "103.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "104.json",
+        "gt_step": 0,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "105.json",
+        "gt_step": 6,
+        "scored_steps": 7,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "106.json",
+        "gt_step": 0,
+        "scored_steps": 4,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "107.json",
+        "gt_step": 6,
+        "scored_steps": 6,
+        "pred_step": 4,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "108.json",
+        "gt_step": 8,
+        "scored_steps": 9,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 8 prior steps)"
+      },
+      {
+        "file": "109.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "110.json",
+        "gt_step": 5,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "111.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 1,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "112.json",
+        "gt_step": 4,
+        "scored_steps": 6,
+        "pred_step": 9,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "113.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 8,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "114.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "115.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "116.json",
+        "gt_step": 7,
+        "scored_steps": 6,
+        "pred_step": 7,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 4 prior steps)"
+      },
+      {
+        "file": "117.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "118.json",
+        "gt_step": 1,
+        "scored_steps": 6,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "119.json",
+        "gt_step": 0,
+        "scored_steps": 5,
+        "pred_step": 6,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "120.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 5,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 3 prior steps)"
+      },
+      {
+        "file": "121.json",
+        "gt_step": 1,
+        "scored_steps": 5,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "122.json",
+        "gt_step": 3,
+        "scored_steps": 7,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "123.json",
+        "gt_step": 3,
+        "scored_steps": 6,
+        "pred_step": 0,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "earliest z>=0.75"
+      },
+      {
+        "file": "124.json",
+        "gt_step": 8,
+        "scored_steps": 7,
+        "pred_step": 2,
+        "step_match": false,
+        "top3_hit": false,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      },
+      {
+        "file": "125.json",
+        "gt_step": 5,
+        "scored_steps": 10,
+        "pred_step": 5,
+        "step_match": true,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 5 prior steps)"
+      },
+      {
+        "file": "126.json",
+        "gt_step": 5,
+        "scored_steps": 6,
+        "pred_step": 3,
+        "step_match": false,
+        "top3_hit": true,
+        "rule": "prefix z>=0.75 (vs 2 prior steps)"
+      }
+    ]
+  }
+}
